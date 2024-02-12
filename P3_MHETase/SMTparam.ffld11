@@ -1,0 +1,376 @@
+================================================================================
+  ATOMTYPES and PARAMETERS for molecule: 
+
+================================================================================
+
+ Total charge of the system =  0.0000
+Formal charge of the system =  0.0000
+
+
+Charges
+atom  formal fractional formal 
+1       0     0.000  
+2       0     0.000  
+3       0     0.000  
+4       0     0.000  
+5       0     0.000  
+6       0     0.000  
+7       0     0.000  
+8       0     0.000  
+9       0     0.000  
+10      0     0.000  
+11      0     0.000  
+12      0     0.000  
+13      0     0.000  
+14      0     0.000  
+15      0     0.000  
+16      0     0.000  
+17      0     0.000  
+18      0     0.000  
+19      0     0.000  
+20      0     0.000  
+21      0     0.000  
+22      0     0.000  
+23      0     0.000  
+24      0     0.000  
+25      0     0.000  
+26      0     0.000  
+27      0     0.000  
+28      0     0.000  
+29      0     0.000  
+30      0     0.000  
+31      0     0.000  
+32      0     0.000  
+33      0     0.000  
+34      0     0.000  
+35      0     0.000  
+36      0     0.000  
+37      0     0.000  
+38      0     0.000  
+39      0     0.000  
+40      0     0.000  
+
+BCI's             index  type   type    bci        assignement info
+ O1      C2          0   154    135     0.2650   exact type       OH-CT
+ O1      H26         0   154    240     0.4180   exact type       OH-HO
+ C2      O3          0   135    154    -0.2650   exact type       CT-OH
+ C2      C4          0   135    135     0.0000   exact type       CT-CT
+ C2      H27         0   135    140     0.0600   exact type       CT-HC
+ O3      H28         0   154    240     0.4180   exact type       OH-HO
+ C4      C5          0   135    135     0.0000   exact type       CT-CT
+ C4      C7          0   135    135     0.0000   exact type       CT-CT
+ C4      H29         0   135    140     0.0600   exact type       CT-HC
+ C5      C6          0   135    135     0.0000   exact type       CT-CT
+ C5      H18         0   135    140     0.0600   exact type       CT-HC
+ C5      H30         0   135    140     0.0600   exact type       CT-HC
+ C6      C9          0   135    135     0.0000   exact type       CT-CT
+ C6      H19         0   135    140     0.0600   exact type       CT-HC
+ C6      H31         0   135    140     0.0600   exact type       CT-HC
+ C7      C8          0   135    135     0.0000   exact type       CT-CT
+ C7      H20         0   135    140     0.0600   exact type       CT-HC
+ C7      H32         0   135    140     0.0600   exact type       CT-HC
+ C8      C9          0   135    135     0.0000   exact type       CT-CT
+ C8      H21         0   135    140     0.0600   exact type       CT-HC
+ C8      H33         0   135    140     0.0600   exact type       CT-HC
+ C9      C10         0   135    195     0.0000   exact type       CT-CO
+ C9      H34         0   135    140     0.0600   exact type       CT-HC
+ C10     O11         0   195    154    -0.1647   exact type       CO-OH
+ C10     O12         0   195    180    -0.2000   exact type       CO-OS
+ C10     H35         0   195    140     0.1000   exact type       CO-HC
+ O11     H36         0   154    240     0.4180   exact type       OH-HO
+ O12     C13         0   180    181     0.2000   exact type       OS-CT
+ C13     C14         0   181    135    -0.0000   exact type       CT-CT
+ C13     H22         0   181    140     0.0300   exact type       CT-HC
+ C13     H23         0   181    140     0.0300   exact type       CT-HC
+ C14     N15         0   135    900    -0.1800   exact type       CT-NTH2
+ C14     C16         0   135    135     0.0000   exact type       CT-CT
+ C14     H25         0   135    140     0.0600   exact type       CT-HC
+ N15     H24         0   900    240     0.3600   exact type       NTH2-H
+ N15     H37         0   900    240     0.3600   exact type       NTH2-H
+ C16     O17         0   135    154    -0.2650   exact type       CT-OH
+ C16     H38         0   135    140     0.0600   exact type       CT-HC
+ C16     H39         0   135    140     0.0600   exact type       CT-HC
+ O17     H40         0   154    240     0.4180   exact type       OH-HO
+
+OPLSAA FORCE FIELD TYPE ASSIGNED
+-------------------------------------------------------------------------------
+ atom   type  vdw  symbol    charge   sigma    epsilon  quality   comment 
+-------------------------------------------------------------------------------
+ O1       154  O3   OH      -0.6830   3.1200   0.1700 high   O: mono alcohols
+ C2       135  C1   CT       0.4700   3.5000   0.0660 high   C: alkanes
+ O3       154  O3   OH      -0.6830   3.1200   0.1700 high   O: mono alcohols
+ C4       135  C1   CT      -0.0600   3.5000   0.0660 high   C: alkanes
+ C5       135  C1   CT      -0.1200   3.5000   0.0660 high   C: alkanes
+ C6       135  C1   CT      -0.1200   3.5000   0.0660 high   C: alkanes
+ C7       135  C1   CT      -0.1200   3.5000   0.0660 high   C: alkanes
+ C8       135  C1   CT      -0.1200   3.5000   0.0660 high   C: alkanes
+ C9       135  C1   CT      -0.0600   3.5000   0.0660 high   C: alkanes
+ C10      195  C1   CO       0.2647   3.5000   0.0660 high   C(HCO2): (hemi-)acetal/aminal
+ O11      154  O3   OH      -0.5827   3.1200   0.1700 high   O: mono alcohols
+ O12      180  O1   OS      -0.4000   2.9000   0.1400 high   O: ether
+ C13      181  C1   CT       0.1400   3.5000   0.0660 high   C: ether
+ C14      135  C1   CT       0.1200   3.5000   0.0660 high   C: alkanes
+ N15      900  N4   NTH2    -0.9000   3.3000   0.1700 high   N primary aliphatic
+ C16      135  C1   CT       0.1450   3.5000   0.0660 high   C: alkanes
+ O17      154  O3   OH      -0.6830   3.1200   0.1700 high   O: mono alcohols
+ H18      140  H1   HC       0.0600   2.5000   0.0300 high   H: alkanes
+ H19      140  H1   HC       0.0600   2.5000   0.0300 high   H: alkanes
+ H20      140  H1   HC       0.0600   2.5000   0.0300 high   H: alkanes
+ H21      140  H1   HC       0.0600   2.5000   0.0300 high   H: alkanes
+ H22      140  H1   HC       0.0300   2.5000   0.0300 high   H: alkanes
+ H23      140  H1   HC       0.0300   2.5000   0.0300 high   H: alkanes
+ H24      240  H8   H        0.3600   0.5000   0.0300 high   H on neutral N
+ H25      140  H2   HC       0.0600   2.5000   0.0150 high   H(C)-N in amines, diamines
+ H26      240  H8   HO       0.4180   0.5000   0.0300 high   H(O): alcohols
+ H27      140  H1   HC       0.0600   2.5000   0.0300 high   H: alkanes
+ H28      240  H8   HO       0.4180   0.5000   0.0300 high   H(O): alcohols
+ H29      140  H1   HC       0.0600   2.5000   0.0300 high   H: alkanes
+ H30      140  H1   HC       0.0600   2.5000   0.0300 high   H: alkanes
+ H31      140  H1   HC       0.0600   2.5000   0.0300 high   H: alkanes
+ H32      140  H1   HC       0.0600   2.5000   0.0300 high   H: alkanes
+ H33      140  H1   HC       0.0600   2.5000   0.0300 high   H: alkanes
+ H34      140  H1   HC       0.0600   2.5000   0.0300 high   H: alkanes
+ H35      140  H1   HC       0.1000   2.5000   0.0300 high   H: alkanes
+ H36      240  H8   HO       0.4180   0.5000   0.0300 high   H(O): alcohols
+ H37      240  H8   H        0.3600   0.5000   0.0300 high   H on neutral N
+ H38      140  H1   HC       0.0600   2.5000   0.0300 high   H: alkanes
+ H39      140  H1   HC       0.0600   2.5000   0.0300 high   H: alkanes
+ H40      240  H8   HO       0.4180   0.5000   0.0300 high   H(O): alcohols
+------------------------------------------------------------------------------
+
+
+ Stretch            k            r0    quality         bt        comment
+ O1      C2      320.00000    1.41000   high         0  => 0     OH-CT      ==> OH-CT     
+ O1      H26     553.00000    0.94500   high         0  => 0     OH-HO      ==> OH-HO     
+ C2      O3      320.00000    1.41000   high         0  => 0     CT-OH      ==> OH-CT     
+ C2      C4      268.00000    1.52900   high         0  => 0     CT-CT      ==> CT-CT     
+ C2      H27     340.00000    1.09000   high         0  => 0     CT-HC      ==> HC-CT     
+ O3      H28     553.00000    0.94500   high         0  => 0     OH-HO      ==> OH-HO     
+ C4      C5      268.00000    1.52900   high         0  => 0     CT-CT      ==> CT-CT     
+ C4      C7      268.00000    1.52900   high         0  => 0     CT-CT      ==> CT-CT     
+ C4      H29     340.00000    1.09000   high         0  => 0     CT-HC      ==> HC-CT     
+ C5      C6      268.00000    1.52900   high         0  => 0     CT-CT      ==> CT-CT     
+ C5      H18     340.00000    1.09000   high         0  => 0     CT-HC      ==> HC-CT     
+ C5      H30     340.00000    1.09000   high         0  => 0     CT-HC      ==> HC-CT     
+ C6      C9      268.00000    1.52900   high         0  => 0     CT-CT      ==> CT-CT     
+ C6      H19     340.00000    1.09000   high         0  => 0     CT-HC      ==> HC-CT     
+ C6      H31     340.00000    1.09000   high         0  => 0     CT-HC      ==> HC-CT     
+ C7      C8      268.00000    1.52900   high         0  => 0     CT-CT      ==> CT-CT     
+ C7      H20     340.00000    1.09000   high         0  => 0     CT-HC      ==> HC-CT     
+ C7      H32     340.00000    1.09000   high         0  => 0     CT-HC      ==> HC-CT     
+ C8      C9      268.00000    1.52900   high         0  => 0     CT-CT      ==> CT-CT     
+ C8      H21     340.00000    1.09000   high         0  => 0     CT-HC      ==> HC-CT     
+ C8      H33     340.00000    1.09000   high         0  => 0     CT-HC      ==> HC-CT     
+ C9      C10     250.00000    1.52700   high         0  => 0     CT-CO      ==> CT-CO     
+ C9      H34     340.00000    1.09000   high         0  => 0     CT-HC      ==> HC-CT     
+ C10     O11     380.00000    1.40700   high         0  => 0     CO-OH      ==> OH-CO     
+ C10     O12     320.00000    1.38000   high         0  => 0     CO-OS      ==> OS-CO     
+ C10     H35     340.00000    1.09000   high         0  => 0     CO-HC      ==> HC-CO     
+ O11     H36     553.00000    0.94500   high         0  => 0     OH-HO      ==> OH-HO     
+ O12     C13     320.00000    1.41000   high         0  => 0     OS-CT      ==> OS-CT     
+ C13     C14     268.00000    1.52900   high         0  => 0     CT-CT      ==> CT-CT     
+ C13     H22     340.00000    1.09000   high         0  => 0     CT-HC      ==> HC-CT     
+ C13     H23     340.00000    1.09000   high         0  => 0     CT-HC      ==> HC-CT     
+ C14     N15     300.00000    1.46800   high         0  => 0     CT-NTH2    ==> NTH2-CT   
+ C14     C16     268.00000    1.52900   high         0  => 0     CT-CT      ==> CT-CT     
+ C14     H25     340.00000    1.09000   high         0  => 0     CT-HC      ==> HC-CT     
+ N15     H24     495.00000    1.01900   high         0  => 0     NTH2-H     ==> NTH2-H    
+ N15     H37     495.00000    1.01900   high         0  => 0     NTH2-H     ==> NTH2-H    
+ C16     O17     320.00000    1.41000   high         0  => 0     CT-OH      ==> OH-CT     
+ C16     H38     340.00000    1.09000   high         0  => 0     CT-HC      ==> HC-CT     
+ C16     H39     340.00000    1.09000   high         0  => 0     CT-HC      ==> HC-CT     
+ O17     H40     553.00000    0.94500   high         0  => 0     OH-HO      ==> OH-HO     
+
+ Bending                      k       theta0    quality   at  comment
+ C2      O1      H26       55.00000  108.50000   high     0   CT-OH-HO          ==> HO-OH-CT         
+ O1      C2      O3       115.00000  113.08500   high     0   OH-CT-OH          ==> OH-CT-OH         
+ O1      C2      C4        50.00000  109.50000   high     0   OH-CT-CT          ==> OH-CT-CT         
+ O1      C2      H27       35.00000  109.50000   high     0   OH-CT-HC          ==> OH-CT-HC         
+ O3      C2      C4        50.00000  109.50000   high     0   OH-CT-CT          ==> OH-CT-CT         
+ O3      C2      H27       35.00000  109.50000   high     0   OH-CT-HC          ==> OH-CT-HC         
+ C4      C2      H27       37.50000  110.70000   high     0   CT-CT-HC          ==> HC-CT-CT         
+ C2      O3      H28       55.00000  108.50000   high     0   CT-OH-HO          ==> HO-OH-CT         
+ C2      C4      C5        58.35000  112.70000   high     0   CT-CT-CT          ==> CT-CT-CT         
+ C2      C4      C7        58.35000  112.70000   high     0   CT-CT-CT          ==> CT-CT-CT         
+ C2      C4      H29       37.50000  110.70000   high     0   CT-CT-HC          ==> HC-CT-CT         
+ C5      C4      C7        58.35000  112.70000   high     0   CT-CT-CT          ==> CT-CT-CT         
+ C5      C4      H29       37.50000  110.70000   high     0   CT-CT-HC          ==> HC-CT-CT         
+ C7      C4      H29       37.50000  110.70000   high     0   CT-CT-HC          ==> HC-CT-CT         
+ C4      C5      C6        58.35000  112.70000   high     0   CT-CT-CT          ==> CT-CT-CT         
+ C4      C5      H18       37.50000  110.70000   high     0   CT-CT-HC          ==> HC-CT-CT         
+ C4      C5      H30       37.50000  110.70000   high     0   CT-CT-HC          ==> HC-CT-CT         
+ C6      C5      H18       37.50000  110.70000   high     0   CT-CT-HC          ==> HC-CT-CT         
+ C6      C5      H30       37.50000  110.70000   high     0   CT-CT-HC          ==> HC-CT-CT         
+ H18     C5      H30       33.00000  107.80000   high     0   HC-CT-HC          ==> HC-CT-HC         
+ C5      C6      C9        58.35000  112.70000   high     0   CT-CT-CT          ==> CT-CT-CT         
+ C5      C6      H19       37.50000  110.70000   high     0   CT-CT-HC          ==> HC-CT-CT         
+ C5      C6      H31       37.50000  110.70000   high     0   CT-CT-HC          ==> HC-CT-CT         
+ C9      C6      H19       37.50000  110.70000   high     0   CT-CT-HC          ==> HC-CT-CT         
+ C9      C6      H31       37.50000  110.70000   high     0   CT-CT-HC          ==> HC-CT-CT         
+ H19     C6      H31       33.00000  107.80000   high     0   HC-CT-HC          ==> HC-CT-HC         
+ C4      C7      C8        58.35000  112.70000   high     0   CT-CT-CT          ==> CT-CT-CT         
+ C4      C7      H20       37.50000  110.70000   high     0   CT-CT-HC          ==> HC-CT-CT         
+ C4      C7      H32       37.50000  110.70000   high     0   CT-CT-HC          ==> HC-CT-CT         
+ C8      C7      H20       37.50000  110.70000   high     0   CT-CT-HC          ==> HC-CT-CT         
+ C8      C7      H32       37.50000  110.70000   high     0   CT-CT-HC          ==> HC-CT-CT         
+ H20     C7      H32       33.00000  107.80000   high     0   HC-CT-HC          ==> HC-CT-HC         
+ C7      C8      C9        58.35000  112.70000   high     0   CT-CT-CT          ==> CT-CT-CT         
+ C7      C8      H21       37.50000  110.70000   high     0   CT-CT-HC          ==> HC-CT-CT         
+ C7      C8      H33       37.50000  110.70000   high     0   CT-CT-HC          ==> HC-CT-CT         
+ C9      C8      H21       37.50000  110.70000   high     0   CT-CT-HC          ==> HC-CT-CT         
+ C9      C8      H33       37.50000  110.70000   high     0   CT-CT-HC          ==> HC-CT-CT         
+ H21     C8      H33       33.00000  107.80000   high     0   HC-CT-HC          ==> HC-CT-HC         
+ C6      C9      C8        58.35000  112.70000   high     0   CT-CT-CT          ==> CT-CT-CT         
+ C6      C9      C10       75.00000  109.43000   high     0   CT-CT-CO          ==> CT-CT-CO         
+ C6      C9      H34       37.50000  110.70000   high     0   CT-CT-HC          ==> HC-CT-CT         
+ C8      C9      C10       75.00000  109.43000   high     0   CT-CT-CO          ==> CT-CT-CO         
+ C8      C9      H34       37.50000  110.70000   high     0   CT-CT-HC          ==> HC-CT-CT         
+ C10     C9      H34       45.00000  108.72000   high     0   CO-CT-HC          ==> HC-CT-CO         
+ C9      C10     O11       90.00000  110.19100   high     0   CT-CO-OH          ==> OH-CO-CT         
+ C9      C10     O12       90.00000  108.56700   high     0   CT-CO-OS          ==> OS-CO-CT         
+ C9      C10     H35       45.00000  112.01100   high     0   CT-CO-HC          ==> HC-CO-CT         
+ O11     C10     O12      110.00000  112.08000   high     0   OH-CO-OS          ==> OS-CO-OH         
+ O11     C10     H35       60.00000  108.02500   high     0   OH-CO-HC          ==> OH-CO-HC         
+ O12     C10     H35       35.00000  109.50000   high     0   OS-CO-HC          ==> OS-CO-HC         
+ C10     O11     H36       70.00000  107.92000   high     0   CO-OH-HO          ==> HO-OH-CO         
+ C10     O12     C13       60.00000  109.50000   high     0   CO-OS-CT          ==> CT-OS-CO         
+ O12     C13     C14       50.00000  109.50000   high     0   OS-CT-CT          ==> OS-CT-CT         
+ O12     C13     H22       35.00000  109.50000   high     0   OS-CT-HC          ==> OS-CT-HC         
+ O12     C13     H23       35.00000  109.50000   high     0   OS-CT-HC          ==> OS-CT-HC         
+ C14     C13     H22       37.50000  110.70000   high     0   CT-CT-HC          ==> HC-CT-CT         
+ C14     C13     H23       37.50000  110.70000   high     0   CT-CT-HC          ==> HC-CT-CT         
+ H22     C13     H23       33.00000  107.80000   high     0   HC-CT-HC          ==> HC-CT-HC         
+ C13     C14     N15       80.00000  112.76400   high     0   CT-CT-NTH2        ==> NTH2-CT-CT       
+ C13     C14     C16       58.35000  112.70000   high     0   CT-CT-CT          ==> CT-CT-CT         
+ C13     C14     H25       37.50000  110.70000   high     0   CT-CT-HC          ==> HC-CT-CT         
+ N15     C14     C16       80.00000  112.76400   high     0   NTH2-CT-CT        ==> NTH2-CT-CT       
+ N15     C14     H25       50.00000  110.79000   high     0   NTH2-CT-HC        ==> NTH2-CT-HC       
+ C16     C14     H25       37.50000  110.70000   high     0   CT-CT-HC          ==> HC-CT-CT         
+ C14     N15     H24       50.00000  110.30900   high     0   CT-NTH2-H         ==> H-NTH2-CT        
+ C14     N15     H37       50.00000  110.30900   high     0   CT-NTH2-H         ==> H-NTH2-CT        
+ H24     N15     H37       40.00000  106.77200   high     0   H-NTH2-H          ==> H-NTH2-H         
+ C14     C16     O17       50.00000  109.50000   high     0   CT-CT-OH          ==> OH-CT-CT         
+ C14     C16     H38       37.50000  110.70000   high     0   CT-CT-HC          ==> HC-CT-CT         
+ C14     C16     H39       37.50000  110.70000   high     0   CT-CT-HC          ==> HC-CT-CT         
+ O17     C16     H38       35.00000  109.50000   high     0   OH-CT-HC          ==> OH-CT-HC         
+ O17     C16     H39       35.00000  109.50000   high     0   OH-CT-HC          ==> OH-CT-HC         
+ H38     C16     H39       33.00000  107.80000   high     0   HC-CT-HC          ==> HC-CT-HC         
+ C16     O17     H40       55.00000  108.50000   high     0   CT-OH-HO          ==> HO-OH-CT         
+
+ proper Torsion                     V1      V2      V3      V4    quality  tt  comment
+ H26     O1      C2      O3        0.269  -1.166   0.286   0.000    high   0   HO-OH-CT-OH          ==> HO-OH-CT-OH         
+ H26     O1      C2      C4       -0.232  -0.189   0.425   0.000    high   0   HO-OH-CT-CT          ==> HO-OH-CT-CT         
+ H26     O1      C2      H27       0.000   0.000   0.389   0.000    high   0   HO-OH-CT-HC          ==> HO-OH-CT-HC         
+ O1      C2      O3      H28       0.269  -1.166   0.286   0.000    high   0   OH-CT-OH-HO          ==> HO-OH-CT-OH         
+ C4      C2      O3      H28      -0.232  -0.189   0.425   0.000    high   0   CT-CT-OH-HO          ==> HO-OH-CT-CT         
+ H27     C2      O3      H28       0.000   0.000   0.389   0.000    high   0   HC-CT-OH-HO          ==> HO-OH-CT-HC         
+ O1      C2      C4      C5        1.730  -0.350   0.416   0.000    high   0   OH-CT-CT-CT          ==> OH-CT-CT-CT         
+ O1      C2      C4      C7        1.730  -0.350   0.416   0.000    high   0   OH-CT-CT-CT          ==> OH-CT-CT-CT         
+ O1      C2      C4      H29       0.000   0.000   0.468   0.000    high   0   OH-CT-CT-HC          ==> O?-CT-CT-HC         
+ O3      C2      C4      C5        1.730  -0.350   0.416   0.000    high   0   OH-CT-CT-CT          ==> OH-CT-CT-CT         
+ O3      C2      C4      C7        1.730  -0.350   0.416   0.000    high   0   OH-CT-CT-CT          ==> OH-CT-CT-CT         
+ O3      C2      C4      H29       0.000   0.000   0.468   0.000    high   0   OH-CT-CT-HC          ==> O?-CT-CT-HC         
+ H27     C2      C4      C5        0.000   0.000   0.300   0.000    high   0   HC-CT-CT-CT          ==> HC-CT-CT-CT         
+ H27     C2      C4      C7        0.000   0.000   0.300   0.000    high   0   HC-CT-CT-CT          ==> HC-CT-CT-CT         
+ H27     C2      C4      H29       0.000   0.000   0.300   0.000    high   0   HC-CT-CT-HC          ==> HC-CT-CT-HC         
+ C2      C4      C5      C6        1.135  -0.151   0.400   0.000    high   0   CT-CT-CT-CT          ==> CT-CT-CT-CT         
+ C2      C4      C5      H18       0.000   0.000   0.300   0.000    high   0   CT-CT-CT-HC          ==> HC-CT-CT-CT         
+ C2      C4      C5      H30       0.000   0.000   0.300   0.000    high   0   CT-CT-CT-HC          ==> HC-CT-CT-CT         
+ C7      C4      C5      C6        1.135  -0.151   0.400   0.000    high   0   CT-CT-CT-CT          ==> CT-CT-CT-CT         
+ C7      C4      C5      H18       0.000   0.000   0.300   0.000    high   0   CT-CT-CT-HC          ==> HC-CT-CT-CT         
+ C7      C4      C5      H30       0.000   0.000   0.300   0.000    high   0   CT-CT-CT-HC          ==> HC-CT-CT-CT         
+ H29     C4      C5      C6        0.000   0.000   0.300   0.000    high   0   HC-CT-CT-CT          ==> HC-CT-CT-CT         
+ H29     C4      C5      H18       0.000   0.000   0.300   0.000    high   0   HC-CT-CT-HC          ==> HC-CT-CT-HC         
+ H29     C4      C5      H30       0.000   0.000   0.300   0.000    high   0   HC-CT-CT-HC          ==> HC-CT-CT-HC         
+ C2      C4      C7      C8        1.135  -0.151   0.400   0.000    high   0   CT-CT-CT-CT          ==> CT-CT-CT-CT         
+ C2      C4      C7      H20       0.000   0.000   0.300   0.000    high   0   CT-CT-CT-HC          ==> HC-CT-CT-CT         
+ C2      C4      C7      H32       0.000   0.000   0.300   0.000    high   0   CT-CT-CT-HC          ==> HC-CT-CT-CT         
+ C5      C4      C7      C8        1.135  -0.151   0.400   0.000    high   0   CT-CT-CT-CT          ==> CT-CT-CT-CT         
+ C5      C4      C7      H20       0.000   0.000   0.300   0.000    high   0   CT-CT-CT-HC          ==> HC-CT-CT-CT         
+ C5      C4      C7      H32       0.000   0.000   0.300   0.000    high   0   CT-CT-CT-HC          ==> HC-CT-CT-CT         
+ H29     C4      C7      C8        0.000   0.000   0.300   0.000    high   0   HC-CT-CT-CT          ==> HC-CT-CT-CT         
+ H29     C4      C7      H20       0.000   0.000   0.300   0.000    high   0   HC-CT-CT-HC          ==> HC-CT-CT-HC         
+ H29     C4      C7      H32       0.000   0.000   0.300   0.000    high   0   HC-CT-CT-HC          ==> HC-CT-CT-HC         
+ C4      C5      C6      C9        1.135  -0.151   0.400   0.000    high   0   CT-CT-CT-CT          ==> CT-CT-CT-CT         
+ C4      C5      C6      H19       0.000   0.000   0.300   0.000    high   0   CT-CT-CT-HC          ==> HC-CT-CT-CT         
+ C4      C5      C6      H31       0.000   0.000   0.300   0.000    high   0   CT-CT-CT-HC          ==> HC-CT-CT-CT         
+ H18     C5      C6      C9        0.000   0.000   0.300   0.000    high   0   HC-CT-CT-CT          ==> HC-CT-CT-CT         
+ H18     C5      C6      H19       0.000   0.000   0.300   0.000    high   0   HC-CT-CT-HC          ==> HC-CT-CT-HC         
+ H18     C5      C6      H31       0.000   0.000   0.300   0.000    high   0   HC-CT-CT-HC          ==> HC-CT-CT-HC         
+ H30     C5      C6      C9        0.000   0.000   0.300   0.000    high   0   HC-CT-CT-CT          ==> HC-CT-CT-CT         
+ H30     C5      C6      H19       0.000   0.000   0.300   0.000    high   0   HC-CT-CT-HC          ==> HC-CT-CT-HC         
+ H30     C5      C6      H31       0.000   0.000   0.300   0.000    high   0   HC-CT-CT-HC          ==> HC-CT-CT-HC         
+ C5      C6      C9      C8        1.135  -0.151   0.400   0.000    high   0   CT-CT-CT-CT          ==> CT-CT-CT-CT         
+ C5      C6      C9      C10       7.941  -0.000   0.000   0.000    high   0   CT-CT-CT-CO          ==> CT-CT-CT-CO         
+ C5      C6      C9      H34       0.000   0.000   0.300   0.000    high   0   CT-CT-CT-HC          ==> HC-CT-CT-CT         
+ H19     C6      C9      C8        0.000   0.000   0.300   0.000    high   0   HC-CT-CT-CT          ==> HC-CT-CT-CT         
+ H19     C6      C9      C10       0.000   0.000   0.300   0.000    high   0   HC-CT-CT-CO          ==> HC-CT-CT-CT         
+ H19     C6      C9      H34       0.000   0.000   0.300   0.000    high   0   HC-CT-CT-HC          ==> HC-CT-CT-HC         
+ H31     C6      C9      C8        0.000   0.000   0.300   0.000    high   0   HC-CT-CT-CT          ==> HC-CT-CT-CT         
+ H31     C6      C9      C10       0.000   0.000   0.300   0.000    high   0   HC-CT-CT-CO          ==> HC-CT-CT-CT         
+ H31     C6      C9      H34       0.000   0.000   0.300   0.000    high   0   HC-CT-CT-HC          ==> HC-CT-CT-HC         
+ C4      C7      C8      C9        1.135  -0.151   0.400   0.000    high   0   CT-CT-CT-CT          ==> CT-CT-CT-CT         
+ C4      C7      C8      H21       0.000   0.000   0.300   0.000    high   0   CT-CT-CT-HC          ==> HC-CT-CT-CT         
+ C4      C7      C8      H33       0.000   0.000   0.300   0.000    high   0   CT-CT-CT-HC          ==> HC-CT-CT-CT         
+ H20     C7      C8      C9        0.000   0.000   0.300   0.000    high   0   HC-CT-CT-CT          ==> HC-CT-CT-CT         
+ H20     C7      C8      H21       0.000   0.000   0.300   0.000    high   0   HC-CT-CT-HC          ==> HC-CT-CT-HC         
+ H20     C7      C8      H33       0.000   0.000   0.300   0.000    high   0   HC-CT-CT-HC          ==> HC-CT-CT-HC         
+ H32     C7      C8      C9        0.000   0.000   0.300   0.000    high   0   HC-CT-CT-CT          ==> HC-CT-CT-CT         
+ H32     C7      C8      H21       0.000   0.000   0.300   0.000    high   0   HC-CT-CT-HC          ==> HC-CT-CT-HC         
+ H32     C7      C8      H33       0.000   0.000   0.300   0.000    high   0   HC-CT-CT-HC          ==> HC-CT-CT-HC         
+ C7      C8      C9      C6        1.135  -0.151   0.400   0.000    high   0   CT-CT-CT-CT          ==> CT-CT-CT-CT         
+ C7      C8      C9      C10       7.941  -0.000   0.000   0.000    high   0   CT-CT-CT-CO          ==> CT-CT-CT-CO         
+ C7      C8      C9      H34       0.000   0.000   0.300   0.000    high   0   CT-CT-CT-HC          ==> HC-CT-CT-CT         
+ H21     C8      C9      C6        0.000   0.000   0.300   0.000    high   0   HC-CT-CT-CT          ==> HC-CT-CT-CT         
+ H21     C8      C9      C10       0.000   0.000   0.300   0.000    high   0   HC-CT-CT-CO          ==> HC-CT-CT-CT         
+ H21     C8      C9      H34       0.000   0.000   0.300   0.000    high   0   HC-CT-CT-HC          ==> HC-CT-CT-HC         
+ H33     C8      C9      C6        0.000   0.000   0.300   0.000    high   0   HC-CT-CT-CT          ==> HC-CT-CT-CT         
+ H33     C8      C9      C10       0.000   0.000   0.300   0.000    high   0   HC-CT-CT-CO          ==> HC-CT-CT-CT         
+ H33     C8      C9      H34       0.000   0.000   0.300   0.000    high   0   HC-CT-CT-HC          ==> HC-CT-CT-HC         
+ C6      C9      C10     O11       1.730  -0.350   0.416   0.000    high   0   CT-CT-CO-OH          ==> OH-CT-CT-CT         
+ C6      C9      C10     O12       1.255  -0.619   0.546   0.000    high   0   CT-CT-CO-OS          ==> OS-CT-CT-CT         
+ C6      C9      C10     H35       0.000   0.000   0.300   0.000    high   0   CT-CT-CO-HC          ==> HC-CT-CT-CT         
+ C8      C9      C10     O11       1.730  -0.350   0.416   0.000    high   0   CT-CT-CO-OH          ==> OH-CT-CT-CT         
+ C8      C9      C10     O12       1.255  -0.619   0.546   0.000    high   0   CT-CT-CO-OS          ==> OS-CT-CT-CT         
+ C8      C9      C10     H35       0.000   0.000   0.300   0.000    high   0   CT-CT-CO-HC          ==> HC-CT-CT-CT         
+ H34     C9      C10     O11       0.000   0.000   0.468   0.000    high   0   HC-CT-CO-OH          ==> O?-CT-CT-HC         
+ H34     C9      C10     O12       0.000   0.000   0.468   0.000    high   0   HC-CT-CO-OS          ==> O?-CT-CT-HC         
+ H34     C9      C10     H35       0.000   0.000   0.300   0.000    high   0   HC-CT-CO-HC          ==> HC-CT-CT-HC         
+ C9      C10     O11     H36      -0.232  -0.189   0.425   0.000    high   0   CT-CO-OH-HO          ==> HO-OH-CT-CT         
+ O12     C10     O11     H36      -1.000  -1.479   0.343   0.000    high   0   OS-CO-OH-HO          ==> HO-OH-CT-OS         
+ H35     C10     O11     H36       0.000   0.000   0.389   0.000    high   0   HC-CO-OH-HO          ==> HO-OH-CT-HC         
+ C9      C10     O12     C13       0.125  -0.022   0.561   0.000    high   0   CT-CO-OS-CT          ==> CT-OS-CT-CT         
+ O11     C10     O12     C13      -1.418  -2.360   1.833   0.000    high   0   OH-CO-OS-CT          ==> CT-OS-CO-OH         
+ H35     C10     O12     C13       0.000   0.000   0.741   0.000    high   0   HC-CO-OS-CT          ==> CT-OS-CT-HC         
+ C10     O12     C13     C14       0.125  -0.022   0.561   0.000    high   0   CO-OS-CT-CT          ==> CT-OS-CT-CT         
+ C10     O12     C13     H22       0.000   0.000   0.741   0.000    high   0   CO-OS-CT-HC          ==> CT-OS-CT-HC         
+ C10     O12     C13     H23       0.000   0.000   0.741   0.000    high   0   CO-OS-CT-HC          ==> CT-OS-CT-HC         
+ O12     C13     C14     N15       6.376  -2.247   0.000   0.000    high   0   OS-CT-CT-NTH2        ==> OS-CT-CT-NTH2       
+ O12     C13     C14     C16       1.255  -0.619   0.546   0.000    high   0   OS-CT-CT-CT          ==> OS-CT-CT-CT         
+ O12     C13     C14     H25       0.000   0.000   0.468   0.000    high   0   OS-CT-CT-HC          ==> O?-CT-CT-HC         
+ H22     C13     C14     N15       0.000   0.000   0.300   0.000    high   0   HC-CT-CT-NTH2        ==> HC-CT-CT-??         
+ H22     C13     C14     C16       0.000   0.000   0.300   0.000    high   0   HC-CT-CT-CT          ==> HC-CT-CT-CT         
+ H22     C13     C14     H25       0.000   0.000   0.300   0.000    high   0   HC-CT-CT-HC          ==> HC-CT-CT-HC         
+ H23     C13     C14     N15       0.000   0.000   0.300   0.000    high   0   HC-CT-CT-NTH2        ==> HC-CT-CT-??         
+ H23     C13     C14     C16       0.000   0.000   0.300   0.000    high   0   HC-CT-CT-CT          ==> HC-CT-CT-CT         
+ H23     C13     C14     H25       0.000   0.000   0.300   0.000    high   0   HC-CT-CT-HC          ==> HC-CT-CT-HC         
+ C13     C14     N15     H24       0.433   0.525   0.249   0.000    high   0   CT-CT-NTH2-H         ==> H-NTH2-CT-CT        
+ C13     C14     N15     H37       0.433   0.525   0.249   0.000    high   0   CT-CT-NTH2-H         ==> H-NTH2-CT-CT        
+ C16     C14     N15     H24       0.433   0.525   0.249   0.000    high   0   CT-CT-NTH2-H         ==> H-NTH2-CT-CT        
+ C16     C14     N15     H37       0.433   0.525   0.249   0.000    high   0   CT-CT-NTH2-H         ==> H-NTH2-CT-CT        
+ H25     C14     N15     H24       0.000   0.000   0.400   0.000    high   0   HC-CT-NTH2-H         ==> H-NT-CT-HC          
+ H25     C14     N15     H37       0.000   0.000   0.400   0.000    high   0   HC-CT-NTH2-H         ==> H-NT-CT-HC          
+ C13     C14     C16     O17       1.730  -0.350   0.416   0.000    high   0   CT-CT-CT-OH          ==> OH-CT-CT-CT         
+ C13     C14     C16     H38       0.000   0.000   0.300   0.000    high   0   CT-CT-CT-HC          ==> HC-CT-CT-CT         
+ C13     C14     C16     H39       0.000   0.000   0.300   0.000    high   0   CT-CT-CT-HC          ==> HC-CT-CT-CT         
+ N15     C14     C16     O17      10.573   0.000   0.000   0.000    high   0   NTH2-CT-CT-OH        ==> OH-CT-CT-NTH2       
+ N15     C14     C16     H38       0.000   0.000   0.300   0.000    high   0   NTH2-CT-CT-HC        ==> HC-CT-CT-??         
+ N15     C14     C16     H39       0.000   0.000   0.300   0.000    high   0   NTH2-CT-CT-HC        ==> HC-CT-CT-??         
+ H25     C14     C16     O17       0.000   0.000   0.468   0.000    high   0   HC-CT-CT-OH          ==> O?-CT-CT-HC         
+ H25     C14     C16     H38       0.000   0.000   0.300   0.000    high   0   HC-CT-CT-HC          ==> HC-CT-CT-HC         
+ H25     C14     C16     H39       0.000   0.000   0.300   0.000    high   0   HC-CT-CT-HC          ==> HC-CT-CT-HC         
+ C14     C16     O17     H40      -0.232  -0.189   0.425   0.000    high   0   CT-CT-OH-HO          ==> HO-OH-CT-CT         
+ H38     C16     O17     H40       0.000   0.000   0.389   0.000    high   0   HC-CT-OH-HO          ==> HO-OH-CT-HC         
+ H39     C16     O17     H40       0.000   0.000   0.389   0.000    high   0   HC-CT-OH-HO          ==> HO-OH-CT-HC         
+
+

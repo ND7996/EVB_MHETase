@@ -1,0 +1,45 @@
+
+Clusters to optimize:
+    Cluster 1:
+        _:SMT 183: HO3
+        _:SMT 183: HO4
+    Cluster 2:
+        _:SMT 183: HO2
+    Cluster 3:
+        _:SMT 183: HO 
+
+Working on cluster #1...
+    _:SMT 183: HO3 : 5 states
+    _:SMT 183: HO4 : 5 states
+
+  Scoring exhaustively (25 potential combinations)...
+
+  Cluster results:
+    _:SMT 183: HO3 : Orientation 1/5
+    _:SMT 183: HO4 : Orientation 2/5
+
+Working on cluster #2...
+    _:SMT 183: HO2 : 3 states
+
+  Scoring exhaustively (3 potential combinations)...
+
+  Cluster results:
+    _:SMT 183: HO2 : Stagger 3 3/3
+
+Working on cluster #3...
+    _:SMT 183: HO  : 5 states
+
+  Scoring exhaustively (5 potential combinations)...
+
+  Cluster results:
+    _:SMT 183: HO  : Stagger 1 3/5
+
+
+Recalculating pKas to identify changes in protonation penalties...
+    No changes in protonation penalties found.
+
+Total score for structure: -0.2200670842925818
+Structure extracted from file: /home/nayanika/OneDrive/P3_MHETase/smt-proteinprep_1-protassign.maegz
+Output structure will be written to: smt-proteinprep_1-protassign-out.maegz
+
+Complete. Output file: smt-proteinprep_1-protassign-out.maegz
