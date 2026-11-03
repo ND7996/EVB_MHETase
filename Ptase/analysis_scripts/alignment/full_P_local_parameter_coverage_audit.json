@@ -1,0 +1,843 @@
+{
+  "schema": "full_mhetase_P_local_parameter_coverage_audit_v1",
+  "status": "PASS_MAPPING__P_PARAMETERS_ABSENT",
+  "scope": "Static AtomReference/mass/nonbonded provenance audit. R charge/LJ values are recorded only to identify the source reactant values; they are not assigned to P.",
+  "inputs": {
+    "R_PDB": "D:\\MHETase\\mhetase_paper_amber_R.pdb",
+    "P_PDB": "D:\\MHETase\\mhetase_product_geometry_candidate.pdb",
+    "R_System_XML": "D:\\MHETase\\mhetase_paper_amber_R_system.xml",
+    "full_map": "D:\\MHETase\\mhetase_full_atom_mapping.json.gz",
+    "TPA_input": "D:\\MHETase\\mhetase_openmm_inputs\\tpa_product_parameterization_input.json"
+  },
+  "full_inventory": {
+    "R_atoms": 73608,
+    "P_atoms": 73608,
+    "map_pairs": 73608,
+    "local_changed_product_atoms": 28,
+    "mapped_environment_atoms_outside_local_site": 73580
+  },
+  "local_site_contract": {
+    "TPA_P_reference": [
+      "P",
+      "Z",
+      1
+    ],
+    "Ser_P_reference": [
+      "P",
+      "1",
+      183
+    ],
+    "TPA_atoms": 17,
+    "Ser_atoms": 11,
+    "expected_total_charge_TPA_e": -1,
+    "Ser_expected_net_charge_e": 0
+  },
+  "reactive_pairs": [
+    {
+      "P_pair": [
+        [
+          "P",
+          "Z",
+          1,
+          "C1"
+        ],
+        [
+          "P",
+          "1",
+          183,
+          "OG"
+        ]
+      ],
+      "R_pair": [
+        [
+          "R",
+          "1",
+          183,
+          "C1"
+        ],
+        [
+          "R",
+          "1",
+          183,
+          "O1"
+        ]
+      ],
+      "meaning": "break acyl C1-Ser OG"
+    },
+    {
+      "P_pair": [
+        [
+          "P",
+          "Z",
+          1,
+          "OH"
+        ],
+        [
+          "P",
+          "1",
+          183,
+          "HG"
+        ]
+      ],
+      "R_pair": [
+        [
+          "R",
+          "1",
+          20616,
+          "O"
+        ],
+        [
+          "R",
+          "1",
+          20616,
+          "H2"
+        ]
+      ],
+      "meaning": "break attacking-water O-H2; mapped as product OH-HH and Ser HG"
+    },
+    {
+      "P_pair": [
+        [
+          "P",
+          "Z",
+          1,
+          "C1"
+        ],
+        [
+          "P",
+          "Z",
+          1,
+          "OH"
+        ]
+      ],
+      "R_pair": [
+        [
+          "R",
+          "1",
+          183,
+          "C1"
+        ],
+        [
+          "R",
+          "1",
+          20616,
+          "O"
+        ]
+      ],
+      "meaning": "form TPA C1-OH"
+    },
+    {
+      "P_pair": [
+        [
+          "P",
+          "1",
+          183,
+          "OG"
+        ],
+        [
+          "P",
+          "1",
+          183,
+          "HG"
+        ]
+      ],
+      "R_pair": [
+        [
+          "R",
+          "1",
+          183,
+          "O1"
+        ],
+        [
+          "R",
+          "1",
+          20616,
+          "H2"
+        ]
+      ],
+      "meaning": "form regenerated Ser OG-HG"
+    }
+  ],
+  "per_atom_provenance_records": [
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "C1"
+      ],
+      "P_PDB_serial": 2597,
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "C1"
+      ],
+      "element": "C",
+      "R_particle_index": 2596,
+      "R_mass_dalton": 12.01,
+      "R_charge_e": 0.663940002085357,
+      "R_sigma_nm": 0.33996695079448314,
+      "R_epsilon_kj_mol": 0.35982400053705343,
+      "P_parameter_source_needed": "new TPA RESP charges + GAFF2 bonded/LJ parameters; atom-mapped source not generated",
+      "role": "product TPA atom; parameterize as mapped TPA monoanion",
+      "R_parameters_are_product_assignments": false
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "O2"
+      ],
+      "P_PDB_serial": 2598,
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "O2"
+      ],
+      "element": "O",
+      "R_particle_index": 2597,
+      "R_mass_dalton": 16.0,
+      "R_charge_e": -0.5494309993798807,
+      "R_sigma_nm": 0.2959921901644687,
+      "R_epsilon_kj_mol": 0.8786399993381852,
+      "P_parameter_source_needed": "new TPA RESP charges + GAFF2 bonded/LJ parameters; atom-mapped source not generated",
+      "role": "product TPA atom; parameterize as mapped TPA monoanion",
+      "R_parameters_are_product_assignments": false
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "OH"
+      ],
+      "P_PDB_serial": 68233,
+      "R_reference": [
+        "R",
+        "1",
+        20616,
+        "O"
+      ],
+      "element": "O",
+      "R_particle_index": 68232,
+      "R_mass_dalton": 16.0,
+      "R_charge_e": -0.834,
+      "R_sigma_nm": 0.315075240713007,
+      "R_epsilon_kj_mol": 0.6359679988330078,
+      "P_parameter_source_needed": "new TPA RESP charges + GAFF2 bonded/LJ parameters; atom-mapped source not generated",
+      "role": "former attacking-water atom, now in product TPA acid",
+      "R_parameters_are_product_assignments": false
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "HH"
+      ],
+      "P_PDB_serial": 68234,
+      "R_reference": [
+        "R",
+        "1",
+        20616,
+        "H1"
+      ],
+      "element": "H",
+      "R_particle_index": 68233,
+      "R_mass_dalton": 1.008,
+      "R_charge_e": 0.417,
+      "R_sigma_nm": 0.08908987181403394,
+      "R_epsilon_kj_mol": 0.0,
+      "P_parameter_source_needed": "new TPA RESP charges + GAFF2 bonded/LJ parameters; atom-mapped source not generated",
+      "role": "former attacking-water atom, now in product TPA acid",
+      "R_parameters_are_product_assignments": false
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "C2"
+      ],
+      "P_PDB_serial": 2596,
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "C2"
+      ],
+      "element": "C",
+      "R_particle_index": 2595,
+      "R_mass_dalton": 12.01,
+      "R_charge_e": -0.11008100020304791,
+      "R_sigma_nm": 0.33996695079448314,
+      "R_epsilon_kj_mol": 0.35982400053705343,
+      "P_parameter_source_needed": "new TPA RESP charges + GAFF2 bonded/LJ parameters; atom-mapped source not generated",
+      "role": "product TPA atom; parameterize as mapped TPA monoanion",
+      "R_parameters_are_product_assignments": false
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "C3"
+      ],
+      "P_PDB_serial": 2594,
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "C3"
+      ],
+      "element": "C",
+      "R_particle_index": 2593,
+      "R_mass_dalton": 12.01,
+      "R_charge_e": -0.12037599973658648,
+      "R_sigma_nm": 0.33996695079448314,
+      "R_epsilon_kj_mol": 0.35982400053705343,
+      "P_parameter_source_needed": "new TPA RESP charges + GAFF2 bonded/LJ parameters; atom-mapped source not generated",
+      "role": "product TPA atom; parameterize as mapped TPA monoanion",
+      "R_parameters_are_product_assignments": false
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "H3"
+      ],
+      "P_PDB_serial": 2595,
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "H3"
+      ],
+      "element": "H",
+      "R_particle_index": 2594,
+      "R_mass_dalton": 1.008,
+      "R_charge_e": 0.13290700021402346,
+      "R_sigma_nm": 0.2599642458735085,
+      "R_epsilon_kj_mol": 0.06276000026869928,
+      "P_parameter_source_needed": "new TPA RESP charges + GAFF2 bonded/LJ parameters; atom-mapped source not generated",
+      "role": "product TPA atom; parameterize as mapped TPA monoanion",
+      "R_parameters_are_product_assignments": false
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "C4"
+      ],
+      "P_PDB_serial": 2592,
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "C4"
+      ],
+      "element": "C",
+      "R_particle_index": 2591,
+      "R_mass_dalton": 12.01,
+      "R_charge_e": -0.22737800003292669,
+      "R_sigma_nm": 0.33996695079448314,
+      "R_epsilon_kj_mol": 0.35982400053705343,
+      "P_parameter_source_needed": "new TPA RESP charges + GAFF2 bonded/LJ parameters; atom-mapped source not generated",
+      "role": "product TPA atom; parameterize as mapped TPA monoanion",
+      "R_parameters_are_product_assignments": false
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "H4"
+      ],
+      "P_PDB_serial": 2593,
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "H4"
+      ],
+      "element": "H",
+      "R_particle_index": 2592,
+      "R_mass_dalton": 1.008,
+      "R_charge_e": 0.15722500013719454,
+      "R_sigma_nm": 0.2599642458735085,
+      "R_epsilon_kj_mol": 0.06276000026869928,
+      "P_parameter_source_needed": "new TPA RESP charges + GAFF2 bonded/LJ parameters; atom-mapped source not generated",
+      "role": "product TPA atom; parameterize as mapped TPA monoanion",
+      "R_parameters_are_product_assignments": false
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "C5"
+      ],
+      "P_PDB_serial": 2587,
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "C5"
+      ],
+      "element": "C",
+      "R_particle_index": 2586,
+      "R_mass_dalton": 12.01,
+      "R_charge_e": 0.12042500013719452,
+      "R_sigma_nm": 0.33996695079448314,
+      "R_epsilon_kj_mol": 0.35982400053705343,
+      "P_parameter_source_needed": "new TPA RESP charges + GAFF2 bonded/LJ parameters; atom-mapped source not generated",
+      "role": "product TPA atom; parameterize as mapped TPA monoanion",
+      "R_parameters_are_product_assignments": false
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "C6"
+      ],
+      "P_PDB_serial": 2588,
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "C6"
+      ],
+      "element": "C",
+      "R_particle_index": 2587,
+      "R_mass_dalton": 12.01,
+      "R_charge_e": -0.22737800003292669,
+      "R_sigma_nm": 0.33996695079448314,
+      "R_epsilon_kj_mol": 0.35982400053705343,
+      "P_parameter_source_needed": "new TPA RESP charges + GAFF2 bonded/LJ parameters; atom-mapped source not generated",
+      "role": "product TPA atom; parameterize as mapped TPA monoanion",
+      "R_parameters_are_product_assignments": false
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "H6"
+      ],
+      "P_PDB_serial": 2589,
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "H6"
+      ],
+      "element": "H",
+      "R_particle_index": 2588,
+      "R_mass_dalton": 1.008,
+      "R_charge_e": 0.15722500013719454,
+      "R_sigma_nm": 0.2599642458735085,
+      "R_epsilon_kj_mol": 0.06276000026869928,
+      "P_parameter_source_needed": "new TPA RESP charges + GAFF2 bonded/LJ parameters; atom-mapped source not generated",
+      "role": "product TPA atom; parameterize as mapped TPA monoanion",
+      "R_parameters_are_product_assignments": false
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "C7"
+      ],
+      "P_PDB_serial": 2590,
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "C7"
+      ],
+      "element": "C",
+      "R_particle_index": 2589,
+      "R_mass_dalton": 12.01,
+      "R_charge_e": -0.12037599973658648,
+      "R_sigma_nm": 0.33996695079448314,
+      "R_epsilon_kj_mol": 0.35982400053705343,
+      "P_parameter_source_needed": "new TPA RESP charges + GAFF2 bonded/LJ parameters; atom-mapped source not generated",
+      "role": "product TPA atom; parameterize as mapped TPA monoanion",
+      "R_parameters_are_product_assignments": false
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "H7"
+      ],
+      "P_PDB_serial": 2591,
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "H7"
+      ],
+      "element": "H",
+      "R_particle_index": 2590,
+      "R_mass_dalton": 1.008,
+      "R_charge_e": 0.13290700021402346,
+      "R_sigma_nm": 0.2599642458735085,
+      "R_epsilon_kj_mol": 0.06276000026869928,
+      "P_parameter_source_needed": "new TPA RESP charges + GAFF2 bonded/LJ parameters; atom-mapped source not generated",
+      "role": "product TPA atom; parameterize as mapped TPA monoanion",
+      "R_parameters_are_product_assignments": false
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "C8"
+      ],
+      "P_PDB_serial": 2585,
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "C8"
+      ],
+      "element": "C",
+      "R_particle_index": 2584,
+      "R_mass_dalton": 12.01,
+      "R_charge_e": 0.7494390005652415,
+      "R_sigma_nm": 0.33996695079448314,
+      "R_epsilon_kj_mol": 0.35982400053705343,
+      "P_parameter_source_needed": "new TPA RESP charges + GAFF2 bonded/LJ parameters; atom-mapped source not generated",
+      "role": "product TPA atom; parameterize as mapped TPA monoanion",
+      "R_parameters_are_product_assignments": false
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "O3"
+      ],
+      "P_PDB_serial": 2584,
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "O3"
+      ],
+      "element": "O",
+      "R_particle_index": 2583,
+      "R_mass_dalton": 16.0,
+      "R_charge_e": -0.7878870010920684,
+      "R_sigma_nm": 0.2959921901644687,
+      "R_epsilon_kj_mol": 0.8786399993381852,
+      "P_parameter_source_needed": "new TPA RESP charges + GAFF2 bonded/LJ parameters; atom-mapped source not generated",
+      "role": "product TPA atom; parameterize as mapped TPA monoanion",
+      "R_parameters_are_product_assignments": false
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "O4"
+      ],
+      "P_PDB_serial": 2586,
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "O4"
+      ],
+      "element": "O",
+      "R_particle_index": 2585,
+      "R_mass_dalton": 16.0,
+      "R_charge_e": -0.7858439988365903,
+      "R_sigma_nm": 0.2959921901644687,
+      "R_epsilon_kj_mol": 0.8786399993381852,
+      "P_parameter_source_needed": "new TPA RESP charges + GAFF2 bonded/LJ parameters; atom-mapped source not generated",
+      "role": "product TPA atom; parameterize as mapped TPA monoanion",
+      "R_parameters_are_product_assignments": false
+    },
+    {
+      "P_reference": [
+        "P",
+        "1",
+        183,
+        "N"
+      ],
+      "P_PDB_serial": 2604,
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "N"
+      ],
+      "element": "N",
+      "R_particle_index": 2603,
+      "R_mass_dalton": 14.01,
+      "R_charge_e": -0.4157,
+      "R_sigma_nm": 0.3249998524031036,
+      "R_epsilon_kj_mol": 0.7112799996555186,
+      "P_parameter_source_needed": "standard compatible ff19SB Ser parameters; sourceable candidates need boundary/CMAP reconciliation",
+      "role": "regenerated Ser183 atom",
+      "R_parameters_are_product_assignments": false
+    },
+    {
+      "P_reference": [
+        "P",
+        "1",
+        183,
+        "H"
+      ],
+      "P_PDB_serial": 2605,
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "H"
+      ],
+      "element": "H",
+      "R_particle_index": 2604,
+      "R_mass_dalton": 1.008,
+      "R_charge_e": 0.27190000000000003,
+      "R_sigma_nm": 0.10690784617205229,
+      "R_epsilon_kj_mol": 0.06568880001765333,
+      "P_parameter_source_needed": "standard compatible ff19SB Ser parameters; sourceable candidates need boundary/CMAP reconciliation",
+      "role": "regenerated Ser183 atom",
+      "R_parameters_are_product_assignments": false
+    },
+    {
+      "P_reference": [
+        "P",
+        "1",
+        183,
+        "CA"
+      ],
+      "P_PDB_serial": 2603,
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "CA"
+      ],
+      "element": "C",
+      "R_particle_index": 2602,
+      "R_mass_dalton": 12.01,
+      "R_charge_e": -0.13466699977500096,
+      "R_sigma_nm": 0.33996695084507406,
+      "R_epsilon_kj_mol": 0.45772959964740484,
+      "P_parameter_source_needed": "standard compatible ff19SB Ser parameters; sourceable candidates need boundary/CMAP reconciliation",
+      "role": "regenerated Ser183 atom",
+      "R_parameters_are_product_assignments": false
+    },
+    {
+      "P_reference": [
+        "P",
+        "1",
+        183,
+        "HA"
+      ],
+      "P_PDB_serial": 2606,
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "HA"
+      ],
+      "element": "H",
+      "R_particle_index": 2605,
+      "R_mass_dalton": 1.008,
+      "R_charge_e": 0.15658200007682893,
+      "R_sigma_nm": 0.24713530426421654,
+      "R_epsilon_kj_mol": 0.0656888004119626,
+      "P_parameter_source_needed": "standard compatible ff19SB Ser parameters; sourceable candidates need boundary/CMAP reconciliation",
+      "role": "regenerated Ser183 atom",
+      "R_parameters_are_product_assignments": false
+    },
+    {
+      "P_reference": [
+        "P",
+        "1",
+        183,
+        "CB"
+      ],
+      "P_PDB_serial": 2600,
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "CB"
+      ],
+      "element": "C",
+      "R_particle_index": 2599,
+      "R_mass_dalton": 12.01,
+      "R_charge_e": 0.1859430000603656,
+      "R_sigma_nm": 0.33996695084507406,
+      "R_epsilon_kj_mol": 0.45772959964740484,
+      "P_parameter_source_needed": "standard compatible ff19SB Ser parameters; sourceable candidates need boundary/CMAP reconciliation",
+      "role": "regenerated Ser183 atom",
+      "R_parameters_are_product_assignments": false
+    },
+    {
+      "P_reference": [
+        "P",
+        "1",
+        183,
+        "HB2"
+      ],
+      "P_PDB_serial": 2601,
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "HB2"
+      ],
+      "element": "H",
+      "R_particle_index": 2600,
+      "R_mass_dalton": 1.008,
+      "R_charge_e": 0.06175600006585337,
+      "R_sigma_nm": 0.24713530426421654,
+      "R_epsilon_kj_mol": 0.0656888004119626,
+      "P_parameter_source_needed": "standard compatible ff19SB Ser parameters; sourceable candidates need boundary/CMAP reconciliation",
+      "role": "regenerated Ser183 atom",
+      "R_parameters_are_product_assignments": false
+    },
+    {
+      "P_reference": [
+        "P",
+        "1",
+        183,
+        "HB3"
+      ],
+      "P_PDB_serial": 2602,
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "HB3"
+      ],
+      "element": "H",
+      "R_particle_index": 2601,
+      "R_mass_dalton": 1.008,
+      "R_charge_e": 0.06175600006585337,
+      "R_sigma_nm": 0.24713530426421654,
+      "R_epsilon_kj_mol": 0.0656888004119626,
+      "P_parameter_source_needed": "standard compatible ff19SB Ser parameters; sourceable candidates need boundary/CMAP reconciliation",
+      "role": "regenerated Ser183 atom",
+      "R_parameters_are_product_assignments": false
+    },
+    {
+      "P_reference": [
+        "P",
+        "1",
+        183,
+        "OG"
+      ],
+      "P_PDB_serial": 2599,
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "O1"
+      ],
+      "element": "O",
+      "R_particle_index": 2598,
+      "R_mass_dalton": 16.0,
+      "R_charge_e": -0.4022869999945122,
+      "R_sigma_nm": 0.30000123432245224,
+      "R_epsilon_kj_mol": 0.7112800004413506,
+      "P_parameter_source_needed": "standard compatible ff19SB Ser parameters; sourceable candidates need boundary/CMAP reconciliation",
+      "role": "regenerated Ser183 atom",
+      "R_parameters_are_product_assignments": false
+    },
+    {
+      "P_reference": [
+        "P",
+        "1",
+        183,
+        "HG"
+      ],
+      "P_PDB_serial": 68235,
+      "R_reference": [
+        "R",
+        "1",
+        20616,
+        "H2"
+      ],
+      "element": "H",
+      "R_particle_index": 68234,
+      "R_mass_dalton": 1.008,
+      "R_charge_e": 0.417,
+      "R_sigma_nm": 0.08908987181403394,
+      "R_epsilon_kj_mol": 0.0,
+      "P_parameter_source_needed": "standard compatible ff19SB Ser parameters; sourceable candidates need boundary/CMAP reconciliation",
+      "role": "former water H2, now bonded to regenerated Ser OG",
+      "R_parameters_are_product_assignments": false
+    },
+    {
+      "P_reference": [
+        "P",
+        "1",
+        183,
+        "C"
+      ],
+      "P_PDB_serial": 2607,
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "C"
+      ],
+      "element": "C",
+      "R_particle_index": 2606,
+      "R_mass_dalton": 12.01,
+      "R_charge_e": 0.5973000005487781,
+      "R_sigma_nm": 0.33996695079448314,
+      "R_epsilon_kj_mol": 0.35982400053705343,
+      "P_parameter_source_needed": "standard compatible ff19SB Ser parameters; sourceable candidates need boundary/CMAP reconciliation",
+      "role": "regenerated Ser183 atom",
+      "R_parameters_are_product_assignments": false
+    },
+    {
+      "P_reference": [
+        "P",
+        "1",
+        183,
+        "O"
+      ],
+      "P_PDB_serial": 2608,
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "O"
+      ],
+      "element": "O",
+      "R_particle_index": 2607,
+      "R_mass_dalton": 16.0,
+      "R_charge_e": -0.5679000016463344,
+      "R_sigma_nm": 0.2959921901644687,
+      "R_epsilon_kj_mol": 0.8786399993381852,
+      "P_parameter_source_needed": "standard compatible ff19SB Ser parameters; sourceable candidates need boundary/CMAP reconciliation",
+      "role": "regenerated Ser183 atom",
+      "R_parameters_are_product_assignments": false
+    }
+  ],
+  "product_system_xml_exists": false,
+  "remaining_required": [
+    "Generate and review 17 TPA RESP partial charges (sum -1 e; O3/O4 equal) and GAFF2 terms.",
+    "Assign regenerated Ser183 and review CYS182-SER183-GLU184 peptide boundary and CMAP terms against the exact deposited R force records.",
+    "Reassign former water O/H atoms to product TPA/Ser chemistry; remove their TIP3P particle parameters.",
+    "Rebuild all affected bond/angle/torsion/CMAP records and 1-2/1-3/1-4 exceptions in P particle order.",
+    "Construct and audit the complete 73,608-particle P OpenMM System before EVB assembly."
+  ]
+}

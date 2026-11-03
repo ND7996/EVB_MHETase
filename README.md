@@ -29,4 +29,8 @@ The 1.6 GB raw Pedro-group MD archive remains on the local workstation and is ex
 
 ## GitHub notes
 
-The root `.gitignore` excludes only local software caches, Python caches, the named raw archive, and `timer.dat`. Review `git status --short` before committing; in particular, confirm the pending meeting-document replacement is intentional. No files are staged or pushed by this preparation.
+The root `.gitignore` excludes local software caches, Python caches, the named raw archive, and `timer.dat`. The GPX-style directory tree contains navigable copies of key MHETase inputs and documents. Review `git status --short` before committing. No files have been staged or pushed.
+
+## GPX-style working layout
+
+A navigable MHETase working-tree layout adapted from GPX6 is documented in [Ptase/README_GPX_STYLE_LAYOUT.md](Ptase/README_GPX_STYLE_LAYOUT.md). It preserves the P3/OpenMM scope and distinguishes candidate from production inputs.

@@ -1,0 +1,294 @@
+{
+  "schema": "mhetase_p3_R_I_P_reactive_geometry_audit_v1",
+  "status": "STRUCTURAL_GEOMETRY_ONLY_NO_ENERGY_OR_PARAMETER_VALIDATION",
+  "inputs": {
+    "atom_map": "D:\\MHETase\\mhetase_openmm_inputs\\p3_reactant_relay_product_atom_map.json.gz",
+    "atom_map_sha256": "0484645074b77966be92099bfbfe0a0ec918242845ec22d940e12fd02209f986",
+    "structures": {
+      "R": {
+        "path": "D:\\MHETase\\mhetase_P3_reactant_endpoint.pdb",
+        "sha256": "11bb88649b84612d3e1695ef5dd71d9e8376b87cd80a9b0d9bceb618f105ea83"
+      },
+      "I": {
+        "path": "D:\\MHETase\\P3_MHETase\\intermedia_structure.pdb",
+        "sha256": "40fb9a8d29f305755527b09c3c7ea3708dd9a391921086ee5684f5e100e77b8b"
+      },
+      "P": {
+        "path": "D:\\MHETase\\mhetase_P3_product_endpoint_candidate.pdb",
+        "sha256": "36f5b9e94a43a428e2be1b8fe48307f6e2cf867ce259b625f0130f6461ee915f"
+      }
+    }
+  },
+  "atom_mapping": {
+    "C1": {
+      "R": [
+        "R",
+        "1",
+        183,
+        "C1"
+      ],
+      "I": [
+        "I",
+        "",
+        183,
+        "C1"
+      ],
+      "P": [
+        "P",
+        "Z",
+        1,
+        "C1"
+      ]
+    },
+    "O1": {
+      "R": [
+        "R",
+        "1",
+        183,
+        "O1"
+      ],
+      "I": [
+        "I",
+        "",
+        183,
+        "O1"
+      ],
+      "P": [
+        "P",
+        "1",
+        183,
+        "OG"
+      ]
+    },
+    "O2": {
+      "R": [
+        "R",
+        "1",
+        183,
+        "O2"
+      ],
+      "I": [
+        "I",
+        "",
+        183,
+        "O2"
+      ],
+      "P": [
+        "P",
+        "Z",
+        1,
+        "O2"
+      ]
+    },
+    "C2": {
+      "R": [
+        "R",
+        "1",
+        183,
+        "C2"
+      ],
+      "I": [
+        "I",
+        "",
+        183,
+        "C2"
+      ],
+      "P": [
+        "P",
+        "Z",
+        1,
+        "C2"
+      ]
+    },
+    "water_O": {
+      "R": [
+        "R",
+        "1",
+        562,
+        "O"
+      ],
+      "I": [
+        "I",
+        "",
+        183,
+        "OH"
+      ],
+      "P": [
+        "P",
+        "Z",
+        1,
+        "OH"
+      ]
+    },
+    "water_H1": {
+      "R": [
+        "R",
+        "1",
+        562,
+        "H1"
+      ],
+      "I": [
+        "I",
+        "",
+        183,
+        "HH"
+      ],
+      "P": [
+        "P",
+        "Z",
+        1,
+        "HH"
+      ]
+    },
+    "water_H2": {
+      "R": [
+        "R",
+        "1",
+        562,
+        "H2"
+      ],
+      "I": [
+        "I",
+        "",
+        486,
+        "HE2"
+      ],
+      "P": [
+        "P",
+        "1",
+        183,
+        "HG"
+      ]
+    },
+    "His_NE2": {
+      "R": [
+        "R",
+        "1",
+        486,
+        "NE2"
+      ],
+      "I": [
+        "I",
+        "",
+        486,
+        "NE2"
+      ],
+      "P": [
+        "P",
+        "1",
+        486,
+        "NE2"
+      ]
+    }
+  },
+  "structure_metadata": {
+    "atom_records": {
+      "R": 8091,
+      "I": 8091,
+      "P": 8091
+    },
+    "CONECT_record_lines": {
+      "R": 37,
+      "I": 0,
+      "P": 27
+    },
+    "connectivity_note": "The I intermediate PDB contains no CONECT records; its covalent graph is not encoded in that file."
+  },
+  "distances_angstrom": {
+    "R": {
+      "C1_to_leaving_O1": 1.3647,
+      "C1_to_persistent_carbonyl_O2": 1.2249,
+      "C1_to_attacking_water_O": 3.3066,
+      "water_O_to_retained_H1": 0.975,
+      "water_O_to_relay_H2": 0.9504,
+      "His_NE2_to_relay_H2": 2.0475,
+      "leaving_O1_to_relay_H2": 3.4017
+    },
+    "I": {
+      "C1_to_leaving_O1": 1.7492,
+      "C1_to_persistent_carbonyl_O2": 1.2251,
+      "C1_to_attacking_water_O": 1.874,
+      "water_O_to_retained_H1": 0.9581,
+      "water_O_to_relay_H2": 1.9423,
+      "His_NE2_to_relay_H2": 1.0104,
+      "leaving_O1_to_relay_H2": 2.038
+    },
+    "P": {
+      "C1_to_leaving_O1": 2.5861,
+      "C1_to_persistent_carbonyl_O2": 1.2166,
+      "C1_to_attacking_water_O": 1.3458,
+      "water_O_to_retained_H1": 0.9748,
+      "water_O_to_relay_H2": 2.2284,
+      "His_NE2_to_relay_H2": 2.4149,
+      "leaving_O1_to_relay_H2": 0.9761
+    }
+  },
+  "C1_centered_angles_degrees": {
+    "R": {
+      "O1-C1-O2": 121.98,
+      "O1-C1-water_O": 92.12,
+      "O1-C1-C2": 113.86,
+      "O2-C1-water_O": 86.28,
+      "O2-C1-C2": 123.97,
+      "water_O-C1-C2": 96.35
+    },
+    "I": {
+      "O1-C1-O2": 113.81,
+      "O1-C1-water_O": 98.34,
+      "O1-C1-C2": 105.73,
+      "O2-C1-water_O": 107.44,
+      "O2-C1-C2": 126.44,
+      "water_O-C1-C2": 100.7
+    },
+    "P": {
+      "O1-C1-O2": 100.43,
+      "O1-C1-water_O": 84.21,
+      "O1-C1-C2": 92.78,
+      "O2-C1-water_O": 121.37,
+      "O2-C1-C2": 125.64,
+      "water_O-C1-C2": 112.24
+    }
+  },
+  "limitations": [
+    "PDB coordinates and atom names do not prove bond order, formal charge, force constants, energy, or a metastable intermediate/transition state.",
+    "The I structure is one supplied geometry, not a trajectory or a free-energy minimum/path validation.",
+    "A near-ideal His NE2-H2 distance in I supports the assigned proton identity but is not evidence for its energetic stability."
+  ],
+  "mapped_residue_names": {
+    "R": {
+      "C1": "SMT",
+      "O1": "SMT",
+      "O2": "SMT",
+      "C2": "SMT",
+      "water_O": "HOH",
+      "water_H1": "HOH",
+      "water_H2": "HOH",
+      "His_NE2": "HIS"
+    },
+    "I": {
+      "C1": "SMT",
+      "O1": "SMT",
+      "O2": "SMT",
+      "C2": "SMT",
+      "water_O": "SMT",
+      "water_H1": "SMT",
+      "water_H2": "HIP",
+      "His_NE2": "HIP"
+    },
+    "P": {
+      "C1": "TPA",
+      "O1": "SER",
+      "O2": "TPA",
+      "C2": "TPA",
+      "water_O": "TPA",
+      "water_H1": "TPA",
+      "water_H2": "SER",
+      "His_NE2": "HIS"
+    }
+  },
+  "interpretation": {
+    "relay_H_mapping": "R water H2 -> I His486 HE2 -> P Ser183 HG",
+    "intermediate_geometry_observation": "I has short His NE2-H2 and retained water O-H1 distances, while C1-water O and C1-Ser O1 are both intermediate in length. C1-O2 remains 1.225 \u00c5 in I, essentially carbonyl-like; the coordinate alone therefore does not establish an oxyanion/tetrahedral valence state.",
+    "evb_implication": "Use I as an atom-mapped structural checkpoint for the proposed His relay and heavy-atom progression, not as an energy reference or proof of an intermediate basin. The two-state R/P model must be checked along its path for these observables; if it cannot reproduce the relay and C1-O2 response, its mechanism claim is unsupported."
+  }
+}

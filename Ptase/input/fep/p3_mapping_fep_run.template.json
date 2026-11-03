@@ -1,0 +1,113 @@
+{
+  "schema": "mhetase_p3_mapping_fep_run_v1",
+  "status": "blocked_pending_validated_systems_and_reviewed_parameters",
+  "inputs": {
+    "r_pdb": "D:/MHETase/P3_outputs/relax/R/final.pdb",
+    "p_pdb": "D:/MHETase/P3_outputs/relax/P/final.pdb",
+    "r_system": "D:/MHETase/P3_outputs/relax/R/final_system.xml",
+    "p_system": "D:/MHETase/P3_outputs/relax/P/final_system.xml",
+    "mapping": "D:/MHETase/P3_outputs/solvation_candidate/mhetase_P3_R_to_P_solvated_coordinate_map.json.gz",
+    "qm_region": "D:/MHETase/mhetase_openmm_inputs/qm_region_P3_candidate.json",
+    "parameters": "D:/MHETase/mhetase_openmm_inputs/p3_evb_parameter_fit_record.json"
+  },
+  "sampling": {
+    "lambda_schedule": [
+      {
+        "R": 1.0,
+        "P": 0.0
+      },
+      {
+        "R": 0.9,
+        "P": 0.1
+      },
+      {
+        "R": 0.8,
+        "P": 0.2
+      },
+      {
+        "R": 0.7,
+        "P": 0.3
+      },
+      {
+        "R": 0.6,
+        "P": 0.4
+      },
+      {
+        "R": 0.5,
+        "P": 0.5
+      },
+      {
+        "R": 0.4,
+        "P": 0.6
+      },
+      {
+        "R": 0.3,
+        "P": 0.7
+      },
+      {
+        "R": 0.2,
+        "P": 0.8
+      },
+      {
+        "R": 0.1,
+        "P": 0.9
+      },
+      {
+        "R": 0.0,
+        "P": 1.0
+      }
+    ],
+    "temperature_kelvin": null,
+    "timestep_fs": null,
+    "friction_per_ps": null,
+    "equilibration_steps_per_window": null,
+    "production_steps_per_window": null,
+    "sample_interval_steps": null,
+    "n_gap_bins": 60,
+    "min_points_per_bin": 20,
+    "replica_seeds": [],
+    "platform_name": null,
+    "platform_properties": {}
+  },
+  "minimum_bulk_water_molecules": 100,
+  "water_residue_names": [
+    "HOH",
+    "WAT",
+    "SOL",
+    "TIP3",
+    "TIP3P"
+  ],
+  "output_directory": "D:/MHETase/P3_outputs/mapping_fep",
+  "scaffold_output": "D:/MHETase/mhetase_P3_evb_scaffold.xml",
+  "reaction_geometry_output": {
+    "enabled": true,
+    "file_name": "reaction_geometry_samples.csv",
+    "interval_steps": "same as sampling.sample_interval_steps",
+    "distance_units": "angstrom",
+    "records_equilibration_and_production": true,
+    "distances": [
+      "C1-water O",
+      "C1-Ser O1",
+      "water O-H2",
+      "His NE2-H2",
+      "Ser O1-H2",
+      "C1-O2"
+    ],
+    "purpose": "lambda-tagged mechanism/path-fidelity diagnostics; not a 2D free-energy surface"
+  },
+  "coordinate_trajectory_output": {
+    "enabled": true,
+    "trajectory_file_name": "mechanism_path_coordinates.dcd",
+    "topology_file_name": "mechanism_path_topology.pdb",
+    "interval_steps": "same as sampling.sample_interval_steps",
+    "expected_atom_count": 84699,
+    "periodic_imaging": true,
+    "alignment": "DCD frames align with reaction_geometry_samples.csv by cumulative simulation_step; first frame is at sample_interval_steps",
+    "purpose": "retain mapped configurations for later structure-level and QM/MM path review; no mechanism pass can be assigned from the geometry CSV alone"
+  },
+  "raw_energy_output": {
+    "enabled": true,
+    "file_name": "mapping_fep_raw_energy_records.json",
+    "contents": "Per-window raw diabatic energies and lambda values for post-hoc alpha/H12 calibration; no resampling needed."
+  }
+}

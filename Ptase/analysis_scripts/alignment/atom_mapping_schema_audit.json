@@ -1,0 +1,36 @@
+{
+  "audit_name": "MHETase full R/P atom map compatibility review",
+  "audit_type": "read-only source-data and EVBOpenMM schema inspection",
+  "status": "mapping references match EVBOpenMM AtomReference shape; do not pass full mapping without resetting QM atoms",
+  "source_atom_map": "C:/Users/Nayanika/OneDrive/Documents/New project/mhetase_full_atom_mapping.json.gz",
+  "source_pdbs": {
+    "R": "C:/Users/Nayanika/OneDrive/Documents/New project/mhetase_paper_amber_R.pdb",
+    "P": "C:/Users/Nayanika/OneDrive/Documents/New project/mhetase_product_geometry_candidate.pdb"
+  },
+  "evidence": {
+    "EVBOpenMM_AtomReference": "Tuple[str, str, int, str] = (state_name, chain_id, residue_id, atom_name), from src/evbopenmm/types.py",
+    "map_pair_shape": "Each of 73,608 pairs is [R_reference, P_reference], each reference containing state, chain, integer residue ID, atom name.",
+    "map_atom_count": 73608,
+    "R_atom_count_from_prior_PDB_audit": 73608,
+    "P_atom_count_from_prior_PDB_audit": 73608,
+    "element_identity_check_in_map_provenance": true,
+    "reactive_serial_to_reference_assertions": {
+      "2597": [["R", "1", 183, "C1"], ["P", "Z", 1, "C1"]],
+      "2598": [["R", "1", 183, "O2"], ["P", "Z", 1, "O2"]],
+      "2599": [["R", "1", 183, "O1"], ["P", "1", 183, "OG"]],
+      "68233": [["R", "1", 20616, "O"], ["P", "Z", 1, "OH"]],
+      "68234": [["R", "1", 20616, "H1"], ["P", "Z", 1, "HH"]],
+      "68235": [["R", "1", 20616, "H2"], ["P", "1", 183, "HG"]]
+    }
+  },
+  "critical_constructor_behavior": "EVBSystem.__init__ appends every supplied mapping endpoint to qm_seed_atoms and calls set_qm_atoms(qm_seed_atoms). Therefore passing the complete 73,608-atom mapping initially makes the entire system the QM set. After construction, explicitly replace the QM set with the intended, paper-audited active-site selection before building EVB reactive forces or creating a Context.",
+  "PDB_CIF_note": "The EVBOpenMM prepared-bundle writer uses mmCIF because large residue IDs do not survive ordinary PDB round-tripping. OpenMM 8.5.1 app.PDBFile in the project's quimica-echem environment parsed both current PDBs. All 73,608 AtomReferences per state were unique and matched the map's integer residue IDs, names, chains and elements. The R System XML was deserialized without creating a Context; exact mapped masses are recorded in r_mapped_particle_mass_reference.json.gz.",
+  "remaining_checks": [
+    "Before constructing EVBSystem, convert the compressed pair list into the constructor's tuple-keyed mapping object and confirm it preserves the exact OpenMM-parsed AtomReferences.",
+    "Immediately reset QM atoms to an explicit audited active-site set; the paper's deposited mask resolves 38 explicit atoms while the article reports 39 QM atoms, so first settle that one-atom discrepancy from source methodology.",
+    "Check if the stock prepare/run workflow should be customized to suppress full-map QM seeding and to load separately audited state systems."
+  ],
+  "prepared_but_unexecuted_converter": "mhetase_openmm_inputs/convert_atom_map.py reads the existing 73,608 reference-pair payload, checks unique endpoints and reactive identities, then writes AtomMappingRecord-style JSON. It intentionally has not been executed per the user's no-run instruction.",
+  "prior_incorrect_statement": "The previous version incorrectly described the compressed full map as serial-pair based and claimed high residue IDs made it impossible to express in AtomReference. The compressed pairs already store AtomReference-shaped integer residue identifiers; the schema incompatibility claim is withdrawn.",
+  "no_execution": true
+}

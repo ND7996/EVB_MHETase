@@ -1,0 +1,48 @@
+{
+  "status": "P3_coordinate_mapped_parameterization_handoff_only",
+  "source_pdb": "D:\\MHETase\\mhetase_P3_product_endpoint_candidate.pdb",
+  "atom_order": [
+    "C1",
+    "O2",
+    "OH",
+    "HH",
+    "C2",
+    "C3",
+    "H3",
+    "C4",
+    "H4",
+    "C5",
+    "C6",
+    "H6",
+    "C7",
+    "H7",
+    "C8",
+    "O3",
+    "O4"
+  ],
+  "states": {
+    "O3": {
+      "input_sdf": "D:\\MHETase\\mhetase_openmm_inputs\\tpa_product_O3_negative_3D.sdf",
+      "output_sdf": "D:\\MHETase\\mhetase_openmm_inputs\\p3_TPA_product_O3_negative_geometry.sdf",
+      "atoms": 17,
+      "formal_charge_e": -1,
+      "source_coordinate_rmsd_angstrom": 0.06250082352398634,
+      "source_coordinate_max_delta_angstrom": 0.06293647591023925,
+      "coordinate_replaced_from_p3_endpoint": true
+    },
+    "O4": {
+      "input_sdf": "D:\\MHETase\\mhetase_openmm_inputs\\tpa_product_O4_negative_3D.sdf",
+      "output_sdf": "D:\\MHETase\\mhetase_openmm_inputs\\p3_TPA_product_O4_negative_geometry.sdf",
+      "atoms": 17,
+      "formal_charge_e": -1,
+      "source_coordinate_rmsd_angstrom": 0.06250082352398634,
+      "source_coordinate_max_delta_angstrom": 0.06293647591023925,
+      "coordinate_replaced_from_p3_endpoint": true
+    }
+  },
+  "limitations": [
+    "This creates exact P3-frame ligand geometry inputs only.",
+    "No FFLD/GAFF/OpenFF parameters, bonded terms, OpenMM System, EVB fit, or reaction-reference energies are generated.",
+    "O3/O4 labels identify alternative localized carboxylate resonance inputs; compare parameter output and use a documented, validated choice."
+  ]
+}

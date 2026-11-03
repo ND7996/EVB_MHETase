@@ -1,0 +1,71 @@
+{
+  "schema": "p3_shared_solvent_coordinate_audit_v1",
+  "status": "PASS_COORDINATE_MAPPING_AND_BOX__NOT_PARAMETERIZED",
+  "source_checkout": "D:\\EVBOpenMM\\src",
+  "inputs": {
+    "R_pdb": "D:\\MHETase\\P3_outputs\\solvation_candidate\\mhetase_P3_R_solvated_coordinates_candidate.pdb",
+    "P_pdb": "D:\\MHETase\\P3_outputs\\solvation_candidate\\mhetase_P3_P_solvated_coordinates_candidate.pdb",
+    "extended_map": "D:\\MHETase\\P3_outputs\\solvation_candidate\\mhetase_P3_R_to_P_solvated_coordinate_map.json.gz",
+    "dry_map": "D:\\MHETase\\mhetase_P3_R_to_P_mapping.json.gz",
+    "R_ffld": "D:\\MHETase\\P3_MHETase\\SMT_param.log"
+  },
+  "counts": {
+    "R_atoms": 84699,
+    "P_atoms": 84699,
+    "mapped_atoms": 84699,
+    "dry_solute_atoms": 8091,
+    "added_water_residues": 25536,
+    "added_water_atoms": 76608
+  },
+  "mapping": {
+    "one_to_one_complete": true,
+    "dry_map_preserved_exactly": true,
+    "element_mismatches": 0,
+    "added_water_atoms_identity_mapped": true,
+    "solvent_reference_sets_equal": true
+  },
+  "histidine_readback": {
+    "source_residue_name_preserved_as_HIS": true,
+    "His486_HD1_present_HE2_absent_in_both_states": true,
+    "atom_inventory_corresponds_to_neutral_delta_protonated_HID": true,
+    "paper_reports_His528_HID": true,
+    "R_histidines": 7,
+    "P_histidines": 7,
+    "note": "The P3 PDB residue label is HIS, but the ring inventory (HD1 present, HE2 absent) corresponds to the neutral delta-protonated tautomer called HID in the paper. The PDB atom inventory is preserved; force-field template/parameter compatibility still needs audit."
+  },
+  "solvent_coordinates": {
+    "max_R_P_delta_nm": 0.0,
+    "exactly_identical_after_roundtrip": true
+  },
+  "periodic_box_nm": [
+    [
+      9.613,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      9.613,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      9.613
+    ]
+  ],
+  "R_vdw_clearance": {
+    "clashing_water_oxygen_count": 0,
+    "minimum_vdw_clearance_nm": 0.010009550231760755
+  },
+  "P_vdw_clearance": {
+    "clashing_water_oxygen_count": 0,
+    "minimum_vdw_clearance_nm": 0.010009550231760755
+  },
+  "limitations": [
+    "TIP3P coordinates were placed with a temporary FFLD-radius helper only; the temporary forcefield System was discarded.",
+    "No ions were added; settle the reconciled R/P charge and ion model before production System construction.",
+    "No production water/ion terms, solute-water cross interactions, or state Systems were built.",
+    "The report is not an energy/stability validation and authorizes no simulation."
+  ]
+}

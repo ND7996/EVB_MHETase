@@ -1,0 +1,435 @@
+{
+  "status": "BLOCKED_FORCE_TOPOLOGY_RECONCILIATION",
+  "inputs": {
+    "pdb": "D:\\MHETase\\P3_MHETase\\initial_structure.pdb",
+    "ffld_log": "D:\\MHETase\\P3_MHETase\\SMT_param.log"
+  },
+  "ffld_counts": {
+    "atoms": 8091,
+    "bonds": 8199,
+    "angles": 14731,
+    "propers": 21536,
+    "impropers": 1771,
+    "reported_total_charge_e": -20.0,
+    "summed_partial_charge_e": -20.0028
+  },
+  "pdb_counts": {
+    "atoms": 8091,
+    "bonds": 8178
+  },
+  "atom_count_match": true,
+  "element_mismatch_count": 0,
+  "element_mismatches": [],
+  "topology_bond_set_match": false,
+  "bond_difference_groups": {
+    "PDB_only": {
+      "CYS-CYS cross-residue link": 5
+    },
+    "FFLD_only": {
+      "CYS-SMT peptide-boundary bond": 1,
+      "within-SMT bond": 25
+    }
+  },
+  "pdb_disulfide_parameter_records": [
+    {
+      "atom_i": "CYS9:SG",
+      "atom_j": "CYS50:SG",
+      "ffld_i": {
+        "type_id": 417,
+        "vdw_symbol": "S1",
+        "partial_charge_e": -0.9,
+        "comment": "S in RS-"
+      },
+      "ffld_j": {
+        "type_id": 417,
+        "vdw_symbol": "S1",
+        "partial_charge_e": -0.9,
+        "comment": "S in RS-"
+      },
+      "ffld_charge_sum_e": -1.8
+    },
+    {
+      "atom_i": "CYS182:SG",
+      "atom_j": "CYS487:SG",
+      "ffld_i": {
+        "type_id": 417,
+        "vdw_symbol": "S1",
+        "partial_charge_e": -0.9,
+        "comment": "S in RS-"
+      },
+      "ffld_j": {
+        "type_id": 417,
+        "vdw_symbol": "S1",
+        "partial_charge_e": -0.9,
+        "comment": "S in RS-"
+      },
+      "ffld_charge_sum_e": -1.8
+    },
+    {
+      "atom_i": "CYS261:SG",
+      "atom_j": "CYS278:SG",
+      "ffld_i": {
+        "type_id": 417,
+        "vdw_symbol": "S1",
+        "partial_charge_e": -0.9,
+        "comment": "S in RS-"
+      },
+      "ffld_j": {
+        "type_id": 417,
+        "vdw_symbol": "S1",
+        "partial_charge_e": -0.9,
+        "comment": "S in RS-"
+      },
+      "ffld_charge_sum_e": -1.8
+    },
+    {
+      "atom_i": "CYS298:SG",
+      "atom_j": "CYS306:SG",
+      "ffld_i": {
+        "type_id": 417,
+        "vdw_symbol": "S1",
+        "partial_charge_e": -0.9,
+        "comment": "S in RS-"
+      },
+      "ffld_j": {
+        "type_id": 417,
+        "vdw_symbol": "S1",
+        "partial_charge_e": -0.9,
+        "comment": "S in RS-"
+      },
+      "ffld_charge_sum_e": -1.8
+    },
+    {
+      "atom_i": "CYS535:SG",
+      "atom_j": "CYS557:SG",
+      "ffld_i": {
+        "type_id": 417,
+        "vdw_symbol": "S1",
+        "partial_charge_e": -0.9,
+        "comment": "S in RS-"
+      },
+      "ffld_j": {
+        "type_id": 417,
+        "vdw_symbol": "S1",
+        "partial_charge_e": -0.9,
+        "comment": "S in RS-"
+      },
+      "ffld_charge_sum_e": -1.8
+    }
+  ],
+  "bonds_in_PDB_but_absent_FFLD": [
+    {
+      "i0": 123,
+      "atom_i": "SG",
+      "res_i": "CYS",
+      "resid_i": "9",
+      "j0": 687,
+      "atom_j": "SG",
+      "res_j": "CYS",
+      "resid_j": "50"
+    },
+    {
+      "i0": 2580,
+      "atom_i": "SG",
+      "res_i": "CYS",
+      "resid_i": "182",
+      "j0": 7014,
+      "atom_j": "SG",
+      "res_j": "CYS",
+      "resid_j": "487"
+    },
+    {
+      "i0": 3719,
+      "atom_i": "SG",
+      "res_i": "CYS",
+      "resid_i": "261",
+      "j0": 3953,
+      "atom_j": "SG",
+      "res_j": "CYS",
+      "resid_j": "278"
+    },
+    {
+      "i0": 4212,
+      "atom_i": "SG",
+      "res_i": "CYS",
+      "resid_i": "298",
+      "j0": 4313,
+      "atom_j": "SG",
+      "res_j": "CYS",
+      "resid_j": "306"
+    },
+    {
+      "i0": 7711,
+      "atom_i": "SG",
+      "res_i": "CYS",
+      "resid_i": "535",
+      "j0": 8036,
+      "atom_j": "SG",
+      "res_j": "CYS",
+      "resid_j": "557"
+    }
+  ],
+  "bonds_in_FFLD_but_absent_PDB": [
+    {
+      "i0": 2581,
+      "atom_i": "C",
+      "res_i": "CYS",
+      "resid_i": "182",
+      "j0": 2603,
+      "atom_j": "N",
+      "res_j": "SMT",
+      "resid_j": "183"
+    },
+    {
+      "i0": 2583,
+      "atom_i": "O3",
+      "res_i": "SMT",
+      "resid_i": "183",
+      "j0": 2584,
+      "atom_j": "C8",
+      "res_j": "SMT",
+      "resid_j": "183"
+    },
+    {
+      "i0": 2584,
+      "atom_i": "C8",
+      "res_i": "SMT",
+      "resid_i": "183",
+      "j0": 2585,
+      "atom_j": "O4",
+      "res_j": "SMT",
+      "resid_j": "183"
+    },
+    {
+      "i0": 2584,
+      "atom_i": "C8",
+      "res_i": "SMT",
+      "resid_i": "183",
+      "j0": 2586,
+      "atom_j": "C5",
+      "res_j": "SMT",
+      "resid_j": "183"
+    },
+    {
+      "i0": 2586,
+      "atom_i": "C5",
+      "res_i": "SMT",
+      "resid_i": "183",
+      "j0": 2587,
+      "atom_j": "C6",
+      "res_j": "SMT",
+      "resid_j": "183"
+    },
+    {
+      "i0": 2586,
+      "atom_i": "C5",
+      "res_i": "SMT",
+      "resid_i": "183",
+      "j0": 2591,
+      "atom_j": "C4",
+      "res_j": "SMT",
+      "resid_j": "183"
+    },
+    {
+      "i0": 2587,
+      "atom_i": "C6",
+      "res_i": "SMT",
+      "resid_i": "183",
+      "j0": 2588,
+      "atom_j": "H6",
+      "res_j": "SMT",
+      "resid_j": "183"
+    },
+    {
+      "i0": 2587,
+      "atom_i": "C6",
+      "res_i": "SMT",
+      "resid_i": "183",
+      "j0": 2589,
+      "atom_j": "C7",
+      "res_j": "SMT",
+      "resid_j": "183"
+    },
+    {
+      "i0": 2589,
+      "atom_i": "C7",
+      "res_i": "SMT",
+      "resid_i": "183",
+      "j0": 2590,
+      "atom_j": "H7",
+      "res_j": "SMT",
+      "resid_j": "183"
+    },
+    {
+      "i0": 2589,
+      "atom_i": "C7",
+      "res_i": "SMT",
+      "resid_i": "183",
+      "j0": 2595,
+      "atom_j": "C2",
+      "res_j": "SMT",
+      "resid_j": "183"
+    },
+    {
+      "i0": 2591,
+      "atom_i": "C4",
+      "res_i": "SMT",
+      "resid_i": "183",
+      "j0": 2592,
+      "atom_j": "H4",
+      "res_j": "SMT",
+      "resid_j": "183"
+    },
+    {
+      "i0": 2591,
+      "atom_i": "C4",
+      "res_i": "SMT",
+      "resid_i": "183",
+      "j0": 2593,
+      "atom_j": "C3",
+      "res_j": "SMT",
+      "resid_j": "183"
+    },
+    {
+      "i0": 2593,
+      "atom_i": "C3",
+      "res_i": "SMT",
+      "resid_i": "183",
+      "j0": 2594,
+      "atom_j": "H3",
+      "res_j": "SMT",
+      "resid_j": "183"
+    },
+    {
+      "i0": 2593,
+      "atom_i": "C3",
+      "res_i": "SMT",
+      "resid_i": "183",
+      "j0": 2595,
+      "atom_j": "C2",
+      "res_j": "SMT",
+      "resid_j": "183"
+    },
+    {
+      "i0": 2595,
+      "atom_i": "C2",
+      "res_i": "SMT",
+      "resid_i": "183",
+      "j0": 2596,
+      "atom_j": "C1",
+      "res_j": "SMT",
+      "resid_j": "183"
+    },
+    {
+      "i0": 2596,
+      "atom_i": "C1",
+      "res_i": "SMT",
+      "resid_i": "183",
+      "j0": 2597,
+      "atom_j": "O2",
+      "res_j": "SMT",
+      "resid_j": "183"
+    },
+    {
+      "i0": 2596,
+      "atom_i": "C1",
+      "res_i": "SMT",
+      "resid_i": "183",
+      "j0": 2598,
+      "atom_j": "O1",
+      "res_j": "SMT",
+      "resid_j": "183"
+    },
+    {
+      "i0": 2598,
+      "atom_i": "O1",
+      "res_i": "SMT",
+      "resid_i": "183",
+      "j0": 2599,
+      "atom_j": "CB",
+      "res_j": "SMT",
+      "resid_j": "183"
+    },
+    {
+      "i0": 2599,
+      "atom_i": "CB",
+      "res_i": "SMT",
+      "resid_i": "183",
+      "j0": 2600,
+      "atom_j": "HB2",
+      "res_j": "SMT",
+      "resid_j": "183"
+    },
+    {
+      "i0": 2599,
+      "atom_i": "CB",
+      "res_i": "SMT",
+      "resid_i": "183",
+      "j0": 2601,
+      "atom_j": "HB3",
+      "res_j": "SMT",
+      "resid_j": "183"
+    },
+    {
+      "i0": 2599,
+      "atom_i": "CB",
+      "res_i": "SMT",
+      "resid_i": "183",
+      "j0": 2602,
+      "atom_j": "CA",
+      "res_j": "SMT",
+      "resid_j": "183"
+    },
+    {
+      "i0": 2602,
+      "atom_i": "CA",
+      "res_i": "SMT",
+      "resid_i": "183",
+      "j0": 2603,
+      "atom_j": "N",
+      "res_j": "SMT",
+      "resid_j": "183"
+    },
+    {
+      "i0": 2602,
+      "atom_i": "CA",
+      "res_i": "SMT",
+      "resid_i": "183",
+      "j0": 2605,
+      "atom_j": "HA",
+      "res_j": "SMT",
+      "resid_j": "183"
+    },
+    {
+      "i0": 2602,
+      "atom_i": "CA",
+      "res_i": "SMT",
+      "resid_i": "183",
+      "j0": 2606,
+      "atom_j": "C",
+      "res_j": "SMT",
+      "resid_j": "183"
+    },
+    {
+      "i0": 2603,
+      "atom_i": "N",
+      "res_i": "SMT",
+      "resid_i": "183",
+      "j0": 2604,
+      "atom_j": "H",
+      "res_j": "SMT",
+      "resid_j": "183"
+    },
+    {
+      "i0": 2606,
+      "atom_i": "C",
+      "res_i": "SMT",
+      "resid_i": "183",
+      "j0": 2607,
+      "atom_j": "O",
+      "res_j": "SMT",
+      "resid_j": "183"
+    }
+  ],
+  "interpretation": "FFLD atom/parameter tables parse, but do not serialize an OpenMM System. Resolve all bond-topology differences and their force parameters before constructing the R System XML."
+}
