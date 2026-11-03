@@ -1,36 +1,11 @@
-# MHETase P3 deacylation EVB preparation
+# MHETase WT OpenMM / EVB project
 
-This repository contains structural audits, parameter-source inventories, OpenMM/EVBOpenMM input-preparation scripts, and handoff guides for modeling MHETase deacylation from the P3 structures.
+This repository is organized around one project folder: [`WT_OpenMM_Start`](WT_OpenMM_Start/README.md). It contains the P3-native shared-solvent reactant/product candidates, source coordinates, parameter-source evidence, OpenMM/EVBOpenMM input scripts, templates, the updated proposal and handoff documents.
 
-## Current status
+## Start here
 
-The P3 structural mapping and many parameter-source audits are prepared. The **production R/P OpenMM Systems and scientifically validated EVB model are not yet built**. Product TPA charges/parameters, a consistent disulfide parameter treatment, method-matched path evidence, and fitted EVB reactive terms remain open. Candidate parameters and audit-only Systems are labeled as such in the reports.
+Read [`WT_OpenMM_Start/README.md`](WT_OpenMM_Start/README.md). It explains the workflow and current readiness. The files are preparation materials; production R/P OpenMM Systems and a fitted, validated EVB model have **not** been built or run. OpenMM relaxation, FEP and EVB production have not been run.
 
-Start with:
+The project uses OpenMM with the separate EVBOpenMM checkout at `D:\EVBOpenMM`. Local parameterization tools are kept outside this GitHub project folder; their small setup manifests are copied into the project. Do not commit local environments, caches, author MD archives or unrelated Amber artifacts.
 
-- [`mhetase_openmm_inputs/current_status_and_next_steps.md`](mhetase_openmm_inputs/current_status_and_next_steps.md) — project status and remaining gates
-- [`mhetase_openmm_inputs/P3_OPENMM_BUILD_AND_RUN_GUIDE.md`](mhetase_openmm_inputs/P3_OPENMM_BUILD_AND_RUN_GUIDE.md) — staged OpenMM preparation workflow
-- [`mhetase_openmm_inputs/P3_TWO_STATE_MECHANISM_FEASIBILITY.md`](mhetase_openmm_inputs/P3_TWO_STATE_MECHANISM_FEASIBILITY.md) — paper scope, mechanism limits, and EVBOpenMM implementation audit
-- [`GITHUB_UPLOAD_READINESS.md`](GITHUB_UPLOAD_READINESS.md) — repository-size and large-file plan
-
-## Local software environment
-
-The environment definitions and setup scripts are in `parameterization_toolchain/`. After creating the local environment, activate it in PowerShell with:
-
-```powershell
-. .\parameterization_toolchain\use_mhetase_evb_tools.ps1
-```
-
-The installed environments and package caches under `parameterization_toolchain/.local_tools/` are intentionally excluded from Git and can be recreated from the included definitions.
-
-## Large author archive
-
-The 1.6 GB raw Pedro-group MD archive remains on the local workstation and is excluded from Git to keep the repository compact. Its provenance and checksum are recorded in `mhetase_openmm_inputs/external_reference/PLATERO_ROCHART_SMD_INPUT_AUDIT.md`. The author deposit is available at [Zenodo record 10.5281/zenodo.13149215](https://zenodo.org/records/13149215). The smaller reaction-input archive, extracted inputs, papers, audit reports, and project-generated structures remain in the repository.
-
-## GitHub notes
-
-The root `.gitignore` excludes local software caches, Python caches, the named raw archive, and `timer.dat`. The GPX-style directory tree contains navigable copies of key MHETase inputs and documents. Review `git status --short` before committing. No files have been staged or pushed.
-
-## GPX-style working layout
-
-A navigable MHETase working-tree layout adapted from GPX6 is documented in [Ptase/README_GPX_STYLE_LAYOUT.md](Ptase/README_GPX_STYLE_LAYOUT.md). It preserves the P3/OpenMM scope and distinguishes candidate from production inputs.
+The primary barrier comparison target is 18.22 kcal/mol. The reaction free-energy target (+2.6 ± 0.07 kcal/mol) is separate. Neither value directly determines the EVB coupling or should be forced into an off-diagonal parameter.
