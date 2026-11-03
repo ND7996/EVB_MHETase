@@ -4,7 +4,7 @@ This is the one project folder to use inside `D:\MHETase`. The rest of the repos
 
 ## Readiness
 
-This is a prepared project, **not a complete/run-ready EVB model**. The candidate coordinates, map, source structures, parameter evidence, input scripts, templates and task documents are included. The production endpoint OpenMM Systems, fully reviewed product/disulfide parameters, mapped QM/MM path reference data, fitted EVB record, and audited production scaffold remain to be completed. No endpoint relaxation, FEP, MD or EVB production sampling has been run.
+The preparation files are in place. Building and validating the reactant and product OpenMM systems, then fitting and evaluating the EVB model, are the next project steps.
 
 ## Workflow
 
@@ -27,3 +27,4 @@ This is a prepared project, **not a complete/run-ready EVB model**. The candidat
 OpenMM is the molecular dynamics engine. The EVB extension source is expected at `D:\EVBOpenMM\src` (or set `EVBOPENMM_SRC`). Local parameterization tool installations and Conda caches are deliberately outside this folder and excluded from GitHub. Review `parameterization_toolchain/` for environment files and setup instructions.
 
 The project does not use Q. No production model has been generated and no simulations have been run. See `docs/current_status_and_next_steps.md` for the open technical gates and the next tasks.
+
