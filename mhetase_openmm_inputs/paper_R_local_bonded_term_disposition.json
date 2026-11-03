@@ -1,0 +1,4003 @@
+{
+  "schema": "mhetase_R_local_bonded_term_disposition_audit_v1",
+  "status": "TOPOLOGY_DISPOSITION_CLASSIFIED__PARAMETER_TRANSFER_NOT_APPROVED",
+  "scope": "Classifies R records touching the 28-atom patch against mapped P PDB connectivity. \u201cPresent in P graph\u201d means connectivity is retained only; it does not approve R parameters for P. Product type/force-field comparison remains required.",
+  "counts": {
+    "bonds": {
+      "retained_path_candidate": 27,
+      "broken_reactive": 2,
+      "auxiliary": 1
+    },
+    "angles": {
+      "retained_path_candidate": 44,
+      "broken_path": 3
+    },
+    "torsions": {
+      "proper_path__retained_path_candidate": 88,
+      "proper_path__broken_pattern": 9,
+      "improper_star__retained_path_candidate": 9,
+      "improper_star__broken_pattern": 1
+    },
+    "cmap": {
+      "retained_R_boundary_CMAP": 2
+    }
+  },
+  "records": {
+    "bonds": [
+      {
+        "particles": [
+          68233,
+          68232
+        ],
+        "atoms": [
+          "1:20616:H1",
+          "1:20616:O"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph bond retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "length_nm": 0.09572000000000001,
+          "k_kj_mol_nm2": 462750.4
+        }
+      },
+      {
+        "particles": [
+          68234,
+          68232
+        ],
+        "atoms": [
+          "1:20616:H2",
+          "1:20616:O"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": false,
+        "disposition": "R-only chemical bond; omit from P harmonic topology and represent as an EVB reactive pair",
+        "R_parameters": {
+          "length_nm": 0.09572000000000001,
+          "k_kj_mol_nm2": 462750.4
+        }
+      },
+      {
+        "particles": [
+          68234,
+          68233
+        ],
+        "atoms": [
+          "1:20616:H2",
+          "1:20616:H1"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": false,
+        "disposition": "R-only auxiliary H1-H2 water geometry harmonic; preserve only in R; exclude from chemical Morse set",
+        "R_parameters": {
+          "length_nm": 0.15136000000000002,
+          "k_kj_mol_nm2": 462750.4
+        }
+      },
+      {
+        "particles": [
+          2581,
+          2603
+        ],
+        "atoms": [
+          "1:182:C",
+          "1:183:N"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph bond retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "length_nm": 0.1335,
+          "k_kj_mol_nm2": 410032.00000000006
+        }
+      },
+      {
+        "particles": [
+          2606,
+          2607
+        ],
+        "atoms": [
+          "1:183:C",
+          "1:183:O"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph bond retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "length_nm": 0.1218,
+          "k_kj_mol_nm2": 533627.3600000001
+        }
+      },
+      {
+        "particles": [
+          2606,
+          2608
+        ],
+        "atoms": [
+          "1:183:C",
+          "1:184:N"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph bond retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "length_nm": 0.1335,
+          "k_kj_mol_nm2": 410032.00000000006
+        }
+      },
+      {
+        "particles": [
+          2603,
+          2604
+        ],
+        "atoms": [
+          "1:183:N",
+          "1:183:H"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph bond retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "length_nm": 0.1013,
+          "k_kj_mol_nm2": 337397.76
+        }
+      },
+      {
+        "particles": [
+          2602,
+          2603
+        ],
+        "atoms": [
+          "1:183:CA",
+          "1:183:N"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph bond retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "length_nm": 0.1462,
+          "k_kj_mol_nm2": 275056.16000000003
+        }
+      },
+      {
+        "particles": [
+          2602,
+          2605
+        ],
+        "atoms": [
+          "1:183:CA",
+          "1:183:HA"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph bond retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "length_nm": 0.1097,
+          "k_kj_mol_nm2": 276646.08
+        }
+      },
+      {
+        "particles": [
+          2602,
+          2606
+        ],
+        "atoms": [
+          "1:183:CA",
+          "1:183:C"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph bond retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "length_nm": 0.1524,
+          "k_kj_mol_nm2": 261918.40000000002
+        }
+      },
+      {
+        "particles": [
+          2599,
+          2600
+        ],
+        "atoms": [
+          "1:183:CB",
+          "1:183:HB2"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph bond retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "length_nm": 0.1097,
+          "k_kj_mol_nm2": 276646.08
+        }
+      },
+      {
+        "particles": [
+          2599,
+          2601
+        ],
+        "atoms": [
+          "1:183:CB",
+          "1:183:HB3"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph bond retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "length_nm": 0.1097,
+          "k_kj_mol_nm2": 276646.08
+        }
+      },
+      {
+        "particles": [
+          2599,
+          2602
+        ],
+        "atoms": [
+          "1:183:CB",
+          "1:183:CA"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph bond retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "length_nm": 0.15380000000000002,
+          "k_kj_mol_nm2": 251793.12
+        }
+      },
+      {
+        "particles": [
+          2598,
+          2599
+        ],
+        "atoms": [
+          "1:183:O1",
+          "1:183:CB"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph bond retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "length_nm": 0.1432,
+          "k_kj_mol_nm2": 258236.48000000004
+        }
+      },
+      {
+        "particles": [
+          2596,
+          2597
+        ],
+        "atoms": [
+          "1:183:C1",
+          "1:183:O2"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph bond retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "length_nm": 0.1218,
+          "k_kj_mol_nm2": 533627.3600000001
+        }
+      },
+      {
+        "particles": [
+          2596,
+          2598
+        ],
+        "atoms": [
+          "1:183:C1",
+          "1:183:O1"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": false,
+        "disposition": "R-only chemical bond; omit from P harmonic topology and represent as an EVB reactive pair",
+        "R_parameters": {
+          "length_nm": 0.1358,
+          "k_kj_mol_nm2": 327021.44000000006
+        }
+      },
+      {
+        "particles": [
+          2595,
+          2596
+        ],
+        "atoms": [
+          "1:183:C2",
+          "1:183:C1"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph bond retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "length_nm": 0.1491,
+          "k_kj_mol_nm2": 289449.12
+        }
+      },
+      {
+        "particles": [
+          2593,
+          2594
+        ],
+        "atoms": [
+          "1:183:C3",
+          "1:183:H3"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph bond retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "length_nm": 0.10860000000000002,
+          "k_kj_mol_nm2": 289365.44000000006
+        }
+      },
+      {
+        "particles": [
+          2593,
+          2595
+        ],
+        "atoms": [
+          "1:183:C3",
+          "1:183:C2"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph bond retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "length_nm": 0.1398,
+          "k_kj_mol_nm2": 385848.48000000004
+        }
+      },
+      {
+        "particles": [
+          2591,
+          2592
+        ],
+        "atoms": [
+          "1:183:C4",
+          "1:183:H4"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph bond retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "length_nm": 0.10860000000000002,
+          "k_kj_mol_nm2": 289365.44000000006
+        }
+      },
+      {
+        "particles": [
+          2591,
+          2593
+        ],
+        "atoms": [
+          "1:183:C4",
+          "1:183:C3"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph bond retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "length_nm": 0.1398,
+          "k_kj_mol_nm2": 385848.48000000004
+        }
+      },
+      {
+        "particles": [
+          2589,
+          2590
+        ],
+        "atoms": [
+          "1:183:C7",
+          "1:183:H7"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph bond retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "length_nm": 0.10860000000000002,
+          "k_kj_mol_nm2": 289365.44000000006
+        }
+      },
+      {
+        "particles": [
+          2589,
+          2595
+        ],
+        "atoms": [
+          "1:183:C7",
+          "1:183:C2"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph bond retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "length_nm": 0.1398,
+          "k_kj_mol_nm2": 385848.48000000004
+        }
+      },
+      {
+        "particles": [
+          2587,
+          2588
+        ],
+        "atoms": [
+          "1:183:C6",
+          "1:183:H6"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph bond retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "length_nm": 0.10860000000000002,
+          "k_kj_mol_nm2": 289365.44000000006
+        }
+      },
+      {
+        "particles": [
+          2587,
+          2589
+        ],
+        "atoms": [
+          "1:183:C6",
+          "1:183:C7"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph bond retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "length_nm": 0.1398,
+          "k_kj_mol_nm2": 385848.48000000004
+        }
+      },
+      {
+        "particles": [
+          2586,
+          2587
+        ],
+        "atoms": [
+          "1:183:C5",
+          "1:183:C6"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph bond retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "length_nm": 0.1398,
+          "k_kj_mol_nm2": 385848.48000000004
+        }
+      },
+      {
+        "particles": [
+          2586,
+          2591
+        ],
+        "atoms": [
+          "1:183:C5",
+          "1:183:C4"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph bond retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "length_nm": 0.1398,
+          "k_kj_mol_nm2": 385848.48000000004
+        }
+      },
+      {
+        "particles": [
+          2584,
+          2585
+        ],
+        "atoms": [
+          "1:183:C8",
+          "1:183:O4"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph bond retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "length_nm": 0.1218,
+          "k_kj_mol_nm2": 533627.3600000001
+        }
+      },
+      {
+        "particles": [
+          2584,
+          2586
+        ],
+        "atoms": [
+          "1:183:C8",
+          "1:183:C5"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph bond retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "length_nm": 0.1491,
+          "k_kj_mol_nm2": 289449.12
+        }
+      },
+      {
+        "particles": [
+          2583,
+          2584
+        ],
+        "atoms": [
+          "1:183:O3",
+          "1:183:C8"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph bond retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "length_nm": 0.1218,
+          "k_kj_mol_nm2": 533627.3600000001
+        }
+      }
+    ],
+    "angles": [
+      {
+        "particles": [
+          2606,
+          2608,
+          2609
+        ],
+        "atoms": [
+          "1:183:C",
+          "1:184:N",
+          "1:184:H"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.094396,
+          "k_kj_mol_rad2": 418.40000000000003
+        }
+      },
+      {
+        "particles": [
+          2582,
+          2581,
+          2603
+        ],
+        "atoms": [
+          "1:182:O",
+          "1:182:C",
+          "1:183:N"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.14501057,
+          "k_kj_mol_rad2": 669.44
+        }
+      },
+      {
+        "particles": [
+          2581,
+          2603,
+          2602
+        ],
+        "atoms": [
+          "1:182:C",
+          "1:183:N",
+          "1:183:CA"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.12755727,
+          "k_kj_mol_rad2": 418.40000000000003
+        }
+      },
+      {
+        "particles": [
+          2581,
+          2603,
+          2604
+        ],
+        "atoms": [
+          "1:182:C",
+          "1:183:N",
+          "1:183:H"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.094396,
+          "k_kj_mol_rad2": 418.40000000000003
+        }
+      },
+      {
+        "particles": [
+          2575,
+          2581,
+          2603
+        ],
+        "atoms": [
+          "1:182:CA",
+          "1:182:C",
+          "1:183:N"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.03505478,
+          "k_kj_mol_rad2": 585.76
+        }
+      },
+      {
+        "particles": [
+          2607,
+          2606,
+          2608
+        ],
+        "atoms": [
+          "1:183:O",
+          "1:183:C",
+          "1:184:N"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.14501057,
+          "k_kj_mol_rad2": 669.44
+        }
+      },
+      {
+        "particles": [
+          2606,
+          2608,
+          2610
+        ],
+        "atoms": [
+          "1:183:C",
+          "1:184:N",
+          "1:184:CA"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.12755727,
+          "k_kj_mol_rad2": 418.40000000000003
+        }
+      },
+      {
+        "particles": [
+          2605,
+          2602,
+          2606
+        ],
+        "atoms": [
+          "1:183:HA",
+          "1:183:CA",
+          "1:183:C"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 1.88879613,
+          "k_kj_mol_rad2": 393.296
+        }
+      },
+      {
+        "particles": [
+          2603,
+          2602,
+          2605
+        ],
+        "atoms": [
+          "1:183:N",
+          "1:183:CA",
+          "1:183:HA"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 1.9003153,
+          "k_kj_mol_rad2": 416.7264
+        }
+      },
+      {
+        "particles": [
+          2603,
+          2602,
+          2606
+        ],
+        "atoms": [
+          "1:183:N",
+          "1:183:CA",
+          "1:183:C"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 1.9034569,
+          "k_kj_mol_rad2": 560.6560000000001
+        }
+      },
+      {
+        "particles": [
+          2602,
+          2603,
+          2604
+        ],
+        "atoms": [
+          "1:183:CA",
+          "1:183:N",
+          "1:183:H"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.05390434,
+          "k_kj_mol_rad2": 383.2544
+        }
+      },
+      {
+        "particles": [
+          2602,
+          2606,
+          2607
+        ],
+        "atoms": [
+          "1:183:CA",
+          "1:183:C",
+          "1:183:O"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.15024656,
+          "k_kj_mol_rad2": 564.0032000000001
+        }
+      },
+      {
+        "particles": [
+          2602,
+          2606,
+          2608
+        ],
+        "atoms": [
+          "1:183:CA",
+          "1:183:C",
+          "1:184:N"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.03505478,
+          "k_kj_mol_rad2": 585.76
+        }
+      },
+      {
+        "particles": [
+          2601,
+          2599,
+          2602
+        ],
+        "atoms": [
+          "1:183:HB3",
+          "1:183:CB",
+          "1:183:CA"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 1.91218355,
+          "k_kj_mol_rad2": 388.2752
+        }
+      },
+      {
+        "particles": [
+          2600,
+          2599,
+          2601
+        ],
+        "atoms": [
+          "1:183:HB2",
+          "1:183:CB",
+          "1:183:HB3"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 1.89298492,
+          "k_kj_mol_rad2": 328.02560000000005
+        }
+      },
+      {
+        "particles": [
+          2600,
+          2599,
+          2602
+        ],
+        "atoms": [
+          "1:183:HB2",
+          "1:183:CB",
+          "1:183:CA"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 1.91218355,
+          "k_kj_mol_rad2": 388.2752
+        }
+      },
+      {
+        "particles": [
+          2599,
+          2602,
+          2603
+        ],
+        "atoms": [
+          "1:183:CB",
+          "1:183:CA",
+          "1:183:N"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 1.94796281,
+          "k_kj_mol_rad2": 551.4512000000001
+        }
+      },
+      {
+        "particles": [
+          2599,
+          2602,
+          2605
+        ],
+        "atoms": [
+          "1:183:CB",
+          "1:183:CA",
+          "1:183:HA"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 1.91218355,
+          "k_kj_mol_rad2": 388.2752
+        }
+      },
+      {
+        "particles": [
+          2599,
+          2602,
+          2606
+        ],
+        "atoms": [
+          "1:183:CB",
+          "1:183:CA",
+          "1:183:C"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 1.93801443,
+          "k_kj_mol_rad2": 529.6944
+        }
+      },
+      {
+        "particles": [
+          2598,
+          2599,
+          2600
+        ],
+        "atoms": [
+          "1:183:O1",
+          "1:183:CB",
+          "1:183:HB2"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 1.91602327,
+          "k_kj_mol_rad2": 425.0944
+        }
+      },
+      {
+        "particles": [
+          2598,
+          2599,
+          2601
+        ],
+        "atoms": [
+          "1:183:O1",
+          "1:183:CB",
+          "1:183:HB3"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 1.91602327,
+          "k_kj_mol_rad2": 425.0944
+        }
+      },
+      {
+        "particles": [
+          2598,
+          2599,
+          2602
+        ],
+        "atoms": [
+          "1:183:O1",
+          "1:183:CB",
+          "1:183:CA"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 1.8844328,
+          "k_kj_mol_rad2": 569.024
+        }
+      },
+      {
+        "particles": [
+          2597,
+          2596,
+          2598
+        ],
+        "atoms": [
+          "1:183:O2",
+          "1:183:C1",
+          "1:183:O1"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": false,
+        "disposition": "P angle path broken; remove/rebuild from product force-field source",
+        "R_parameters": {
+          "theta_rad": 2.15111922,
+          "k_kj_mol_rad2": 630.1104
+        }
+      },
+      {
+        "particles": [
+          2596,
+          2598,
+          2599
+        ],
+        "atoms": [
+          "1:183:C1",
+          "1:183:O1",
+          "1:183:CB"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": false,
+        "disposition": "P angle path broken; remove/rebuild from product force-field source",
+        "R_parameters": {
+          "theta_rad": 2.02423373,
+          "k_kj_mol_rad2": 529.6944
+        }
+      },
+      {
+        "particles": [
+          2595,
+          2596,
+          2597
+        ],
+        "atoms": [
+          "1:183:C2",
+          "1:183:C1",
+          "1:183:O2"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.13977458,
+          "k_kj_mol_rad2": 574.8816
+        }
+      },
+      {
+        "particles": [
+          2595,
+          2596,
+          2598
+        ],
+        "atoms": [
+          "1:183:C2",
+          "1:183:C1",
+          "1:183:O1"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": false,
+        "disposition": "P angle path broken; remove/rebuild from product force-field source",
+        "R_parameters": {
+          "theta_rad": 1.96244905,
+          "k_kj_mol_rad2": 579.9024
+        }
+      },
+      {
+        "particles": [
+          2594,
+          2593,
+          2595
+        ],
+        "atoms": [
+          "1:183:H3",
+          "1:183:C3",
+          "1:183:C2"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.0923016,
+          "k_kj_mol_rad2": 403.33760000000007
+        }
+      },
+      {
+        "particles": [
+          2593,
+          2595,
+          2596
+        ],
+        "atoms": [
+          "1:183:C3",
+          "1:183:C2",
+          "1:183:C1"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.10015559,
+          "k_kj_mol_rad2": 538.0624
+        }
+      },
+      {
+        "particles": [
+          2592,
+          2591,
+          2593
+        ],
+        "atoms": [
+          "1:183:H4",
+          "1:183:C4",
+          "1:183:C3"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.0923016,
+          "k_kj_mol_rad2": 403.33760000000007
+        }
+      },
+      {
+        "particles": [
+          2591,
+          2593,
+          2594
+        ],
+        "atoms": [
+          "1:183:C4",
+          "1:183:C3",
+          "1:183:H3"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.0923016,
+          "k_kj_mol_rad2": 403.33760000000007
+        }
+      },
+      {
+        "particles": [
+          2591,
+          2593,
+          2595
+        ],
+        "atoms": [
+          "1:183:C4",
+          "1:183:C3",
+          "1:183:C2"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.09474507,
+          "k_kj_mol_rad2": 557.3088
+        }
+      },
+      {
+        "particles": [
+          2590,
+          2589,
+          2595
+        ],
+        "atoms": [
+          "1:183:H7",
+          "1:183:C7",
+          "1:183:C2"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.0923016,
+          "k_kj_mol_rad2": 403.33760000000007
+        }
+      },
+      {
+        "particles": [
+          2589,
+          2595,
+          2593
+        ],
+        "atoms": [
+          "1:183:C7",
+          "1:183:C2",
+          "1:183:C3"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.09474507,
+          "k_kj_mol_rad2": 557.3088
+        }
+      },
+      {
+        "particles": [
+          2589,
+          2595,
+          2596
+        ],
+        "atoms": [
+          "1:183:C7",
+          "1:183:C2",
+          "1:183:C1"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.10015559,
+          "k_kj_mol_rad2": 538.0624
+        }
+      },
+      {
+        "particles": [
+          2588,
+          2587,
+          2589
+        ],
+        "atoms": [
+          "1:183:H6",
+          "1:183:C6",
+          "1:183:C7"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.0923016,
+          "k_kj_mol_rad2": 403.33760000000007
+        }
+      },
+      {
+        "particles": [
+          2587,
+          2586,
+          2591
+        ],
+        "atoms": [
+          "1:183:C6",
+          "1:183:C5",
+          "1:183:C4"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.09474507,
+          "k_kj_mol_rad2": 557.3088
+        }
+      },
+      {
+        "particles": [
+          2587,
+          2589,
+          2590
+        ],
+        "atoms": [
+          "1:183:C6",
+          "1:183:C7",
+          "1:183:H7"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.0923016,
+          "k_kj_mol_rad2": 403.33760000000007
+        }
+      },
+      {
+        "particles": [
+          2587,
+          2589,
+          2595
+        ],
+        "atoms": [
+          "1:183:C6",
+          "1:183:C7",
+          "1:183:C2"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.09474507,
+          "k_kj_mol_rad2": 557.3088
+        }
+      },
+      {
+        "particles": [
+          2586,
+          2587,
+          2588
+        ],
+        "atoms": [
+          "1:183:C5",
+          "1:183:C6",
+          "1:183:H6"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.0923016,
+          "k_kj_mol_rad2": 403.33760000000007
+        }
+      },
+      {
+        "particles": [
+          2586,
+          2587,
+          2589
+        ],
+        "atoms": [
+          "1:183:C5",
+          "1:183:C6",
+          "1:183:C7"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.09474507,
+          "k_kj_mol_rad2": 557.3088
+        }
+      },
+      {
+        "particles": [
+          2586,
+          2591,
+          2592
+        ],
+        "atoms": [
+          "1:183:C5",
+          "1:183:C4",
+          "1:183:H4"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.0923016,
+          "k_kj_mol_rad2": 403.33760000000007
+        }
+      },
+      {
+        "particles": [
+          2586,
+          2591,
+          2593
+        ],
+        "atoms": [
+          "1:183:C5",
+          "1:183:C4",
+          "1:183:C3"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.09474507,
+          "k_kj_mol_rad2": 557.3088
+        }
+      },
+      {
+        "particles": [
+          2585,
+          2584,
+          2586
+        ],
+        "atoms": [
+          "1:183:O4",
+          "1:183:C8",
+          "1:183:C5"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.13977458,
+          "k_kj_mol_rad2": 574.8816
+        }
+      },
+      {
+        "particles": [
+          2584,
+          2586,
+          2587
+        ],
+        "atoms": [
+          "1:183:C8",
+          "1:183:C5",
+          "1:183:C6"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.10015559,
+          "k_kj_mol_rad2": 538.0624
+        }
+      },
+      {
+        "particles": [
+          2584,
+          2586,
+          2591
+        ],
+        "atoms": [
+          "1:183:C8",
+          "1:183:C5",
+          "1:183:C4"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.10015559,
+          "k_kj_mol_rad2": 538.0624
+        }
+      },
+      {
+        "particles": [
+          2583,
+          2584,
+          2585
+        ],
+        "atoms": [
+          "1:183:O3",
+          "1:183:C8",
+          "1:183:O4"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.27329233,
+          "k_kj_mol_rad2": 651.8672
+        }
+      },
+      {
+        "particles": [
+          2583,
+          2584,
+          2586
+        ],
+        "atoms": [
+          "1:183:O3",
+          "1:183:C8",
+          "1:183:C5"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P angle path retained; R parameter is reuse candidate pending product atom-type/source match",
+        "R_parameters": {
+          "theta_rad": 2.13977458,
+          "k_kj_mol_rad2": 574.8816
+        }
+      }
+    ],
+    "torsions": [
+      {
+        "torsion_index": 5596,
+        "classification": "proper_path",
+        "particles": [
+          2576,
+          2575,
+          2581,
+          2603
+        ],
+        "atoms": [
+          "1:182:HA",
+          "1:182:CA",
+          "1:182:C",
+          "1:183:N"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 5602,
+        "classification": "proper_path",
+        "particles": [
+          2607,
+          2606,
+          2608,
+          2609
+        ],
+        "atoms": [
+          "1:183:O",
+          "1:183:C",
+          "1:184:N",
+          "1:184:H"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 1,
+        "phase_rad": 0.0,
+        "k_kj_mol": 8.368
+      },
+      {
+        "torsion_index": 5603,
+        "classification": "proper_path",
+        "particles": [
+          2607,
+          2606,
+          2608,
+          2609
+        ],
+        "atoms": [
+          "1:183:O",
+          "1:183:C",
+          "1:184:N",
+          "1:184:H"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 10.46
+      },
+      {
+        "torsion_index": 5604,
+        "classification": "proper_path",
+        "particles": [
+          2606,
+          2608,
+          2610,
+          2611
+        ],
+        "atoms": [
+          "1:183:C",
+          "1:184:N",
+          "1:184:CA",
+          "1:184:HA"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 5605,
+        "classification": "proper_path",
+        "particles": [
+          2602,
+          2606,
+          2608,
+          2609
+        ],
+        "atoms": [
+          "1:183:CA",
+          "1:183:C",
+          "1:184:N",
+          "1:184:H"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 10.46
+      },
+      {
+        "torsion_index": 23883,
+        "classification": "proper_path",
+        "particles": [
+          2582,
+          2581,
+          2603,
+          2602
+        ],
+        "atoms": [
+          "1:182:O",
+          "1:182:C",
+          "1:183:N",
+          "1:183:CA"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 10.46
+      },
+      {
+        "torsion_index": 23884,
+        "classification": "proper_path",
+        "particles": [
+          2582,
+          2581,
+          2603,
+          2604
+        ],
+        "atoms": [
+          "1:182:O",
+          "1:182:C",
+          "1:183:N",
+          "1:183:H"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 1,
+        "phase_rad": 0.0,
+        "k_kj_mol": 8.368
+      },
+      {
+        "torsion_index": 23885,
+        "classification": "proper_path",
+        "particles": [
+          2582,
+          2581,
+          2603,
+          2604
+        ],
+        "atoms": [
+          "1:182:O",
+          "1:182:C",
+          "1:183:N",
+          "1:183:H"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 10.46
+      },
+      {
+        "torsion_index": 23886,
+        "classification": "proper_path",
+        "particles": [
+          2581,
+          2603,
+          2602,
+          2599
+        ],
+        "atoms": [
+          "1:182:C",
+          "1:183:N",
+          "1:183:CA",
+          "1:183:CB"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 1,
+        "phase_rad": 0.0,
+        "k_kj_mol": 8.368
+      },
+      {
+        "torsion_index": 23887,
+        "classification": "proper_path",
+        "particles": [
+          2581,
+          2603,
+          2602,
+          2599
+        ],
+        "atoms": [
+          "1:182:C",
+          "1:183:N",
+          "1:183:CA",
+          "1:183:CB"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 0.0,
+        "k_kj_mol": 8.368
+      },
+      {
+        "torsion_index": 23888,
+        "classification": "proper_path",
+        "particles": [
+          2581,
+          2603,
+          2602,
+          2599
+        ],
+        "atoms": [
+          "1:182:C",
+          "1:183:N",
+          "1:183:CA",
+          "1:183:CB"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 3,
+        "phase_rad": 0.0,
+        "k_kj_mol": 1.6736000000000002
+      },
+      {
+        "torsion_index": 23889,
+        "classification": "proper_path",
+        "particles": [
+          2581,
+          2603,
+          2602,
+          2599
+        ],
+        "atoms": [
+          "1:182:C",
+          "1:183:N",
+          "1:183:CA",
+          "1:183:CB"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 4,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 23890,
+        "classification": "proper_path",
+        "particles": [
+          2581,
+          2603,
+          2602,
+          2605
+        ],
+        "atoms": [
+          "1:182:C",
+          "1:183:N",
+          "1:183:CA",
+          "1:183:HA"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 23891,
+        "classification": "proper_path",
+        "particles": [
+          2581,
+          2603,
+          2602,
+          2606
+        ],
+        "atoms": [
+          "1:182:C",
+          "1:183:N",
+          "1:183:CA",
+          "1:183:C"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 23901,
+        "classification": "proper_path",
+        "particles": [
+          2577,
+          2575,
+          2581,
+          2603
+        ],
+        "atoms": [
+          "1:182:CB",
+          "1:182:CA",
+          "1:182:C",
+          "1:183:N"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 1,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 23902,
+        "classification": "proper_path",
+        "particles": [
+          2577,
+          2575,
+          2581,
+          2603
+        ],
+        "atoms": [
+          "1:182:CB",
+          "1:182:CA",
+          "1:182:C",
+          "1:183:N"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 23903,
+        "classification": "proper_path",
+        "particles": [
+          2577,
+          2575,
+          2581,
+          2603
+        ],
+        "atoms": [
+          "1:182:CB",
+          "1:182:CA",
+          "1:182:C",
+          "1:183:N"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 3,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 23904,
+        "classification": "proper_path",
+        "particles": [
+          2577,
+          2575,
+          2581,
+          2603
+        ],
+        "atoms": [
+          "1:182:CB",
+          "1:182:CA",
+          "1:182:C",
+          "1:183:N"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 4,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 23913,
+        "classification": "proper_path",
+        "particles": [
+          2575,
+          2581,
+          2603,
+          2602
+        ],
+        "atoms": [
+          "1:182:CA",
+          "1:182:C",
+          "1:183:N",
+          "1:183:CA"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 10.46
+      },
+      {
+        "torsion_index": 23914,
+        "classification": "proper_path",
+        "particles": [
+          2575,
+          2581,
+          2603,
+          2604
+        ],
+        "atoms": [
+          "1:182:CA",
+          "1:182:C",
+          "1:183:N",
+          "1:183:H"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 10.46
+      },
+      {
+        "torsion_index": 23920,
+        "classification": "proper_path",
+        "particles": [
+          2573,
+          2575,
+          2581,
+          2603
+        ],
+        "atoms": [
+          "1:182:N",
+          "1:182:CA",
+          "1:182:C",
+          "1:183:N"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 1,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 23921,
+        "classification": "proper_path",
+        "particles": [
+          2573,
+          2575,
+          2581,
+          2603
+        ],
+        "atoms": [
+          "1:182:N",
+          "1:182:CA",
+          "1:182:C",
+          "1:183:N"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 23922,
+        "classification": "proper_path",
+        "particles": [
+          2573,
+          2575,
+          2581,
+          2603
+        ],
+        "atoms": [
+          "1:182:N",
+          "1:182:CA",
+          "1:182:C",
+          "1:183:N"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 3,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 23923,
+        "classification": "proper_path",
+        "particles": [
+          2573,
+          2575,
+          2581,
+          2603
+        ],
+        "atoms": [
+          "1:182:N",
+          "1:182:CA",
+          "1:182:C",
+          "1:183:N"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 4,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 23924,
+        "classification": "proper_path",
+        "particles": [
+          2607,
+          2606,
+          2608,
+          2610
+        ],
+        "atoms": [
+          "1:183:O",
+          "1:183:C",
+          "1:184:N",
+          "1:184:CA"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 10.46
+      },
+      {
+        "torsion_index": 23925,
+        "classification": "proper_path",
+        "particles": [
+          2606,
+          2608,
+          2610,
+          2612
+        ],
+        "atoms": [
+          "1:183:C",
+          "1:184:N",
+          "1:184:CA",
+          "1:184:CB"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 1,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 23926,
+        "classification": "proper_path",
+        "particles": [
+          2606,
+          2608,
+          2610,
+          2612
+        ],
+        "atoms": [
+          "1:183:C",
+          "1:184:N",
+          "1:184:CA",
+          "1:184:CB"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 23927,
+        "classification": "proper_path",
+        "particles": [
+          2606,
+          2608,
+          2610,
+          2612
+        ],
+        "atoms": [
+          "1:183:C",
+          "1:184:N",
+          "1:184:CA",
+          "1:184:CB"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 3,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 23928,
+        "classification": "proper_path",
+        "particles": [
+          2606,
+          2608,
+          2610,
+          2612
+        ],
+        "atoms": [
+          "1:183:C",
+          "1:184:N",
+          "1:184:CA",
+          "1:184:CB"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 4,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 23929,
+        "classification": "proper_path",
+        "particles": [
+          2606,
+          2608,
+          2610,
+          2621
+        ],
+        "atoms": [
+          "1:183:C",
+          "1:184:N",
+          "1:184:CA",
+          "1:184:C"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 1,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 23930,
+        "classification": "proper_path",
+        "particles": [
+          2606,
+          2608,
+          2610,
+          2621
+        ],
+        "atoms": [
+          "1:183:C",
+          "1:184:N",
+          "1:184:CA",
+          "1:184:C"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 23931,
+        "classification": "proper_path",
+        "particles": [
+          2606,
+          2608,
+          2610,
+          2621
+        ],
+        "atoms": [
+          "1:183:C",
+          "1:184:N",
+          "1:184:CA",
+          "1:184:C"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 3,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 23932,
+        "classification": "proper_path",
+        "particles": [
+          2606,
+          2608,
+          2610,
+          2621
+        ],
+        "atoms": [
+          "1:183:C",
+          "1:184:N",
+          "1:184:CA",
+          "1:184:C"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 4,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 23933,
+        "classification": "proper_path",
+        "particles": [
+          2605,
+          2602,
+          2606,
+          2607
+        ],
+        "atoms": [
+          "1:183:HA",
+          "1:183:CA",
+          "1:183:C",
+          "1:183:O"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 1,
+        "phase_rad": 0.0,
+        "k_kj_mol": 3.3472000000000004
+      },
+      {
+        "torsion_index": 23934,
+        "classification": "proper_path",
+        "particles": [
+          2605,
+          2602,
+          2606,
+          2607
+        ],
+        "atoms": [
+          "1:183:HA",
+          "1:183:CA",
+          "1:183:C",
+          "1:183:O"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 23935,
+        "classification": "proper_path",
+        "particles": [
+          2605,
+          2602,
+          2606,
+          2607
+        ],
+        "atoms": [
+          "1:183:HA",
+          "1:183:CA",
+          "1:183:C",
+          "1:183:O"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 3,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 0.33472
+      },
+      {
+        "torsion_index": 23936,
+        "classification": "proper_path",
+        "particles": [
+          2605,
+          2602,
+          2606,
+          2608
+        ],
+        "atoms": [
+          "1:183:HA",
+          "1:183:CA",
+          "1:183:C",
+          "1:184:N"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 23937,
+        "classification": "proper_path",
+        "particles": [
+          2604,
+          2603,
+          2602,
+          2605
+        ],
+        "atoms": [
+          "1:183:H",
+          "1:183:N",
+          "1:183:CA",
+          "1:183:HA"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 23938,
+        "classification": "proper_path",
+        "particles": [
+          2604,
+          2603,
+          2602,
+          2606
+        ],
+        "atoms": [
+          "1:183:H",
+          "1:183:N",
+          "1:183:CA",
+          "1:183:C"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 23939,
+        "classification": "proper_path",
+        "particles": [
+          2603,
+          2602,
+          2606,
+          2607
+        ],
+        "atoms": [
+          "1:183:N",
+          "1:183:CA",
+          "1:183:C",
+          "1:183:O"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 23940,
+        "classification": "proper_path",
+        "particles": [
+          2603,
+          2602,
+          2606,
+          2608
+        ],
+        "atoms": [
+          "1:183:N",
+          "1:183:CA",
+          "1:183:C",
+          "1:184:N"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 23941,
+        "classification": "proper_path",
+        "particles": [
+          2602,
+          2606,
+          2608,
+          2610
+        ],
+        "atoms": [
+          "1:183:CA",
+          "1:183:C",
+          "1:184:N",
+          "1:184:CA"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 10.46
+      },
+      {
+        "torsion_index": 23942,
+        "classification": "proper_path",
+        "particles": [
+          2601,
+          2599,
+          2602,
+          2603
+        ],
+        "atoms": [
+          "1:183:HB3",
+          "1:183:CB",
+          "1:183:CA",
+          "1:183:N"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 3,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.6508444463040001
+      },
+      {
+        "torsion_index": 23943,
+        "classification": "proper_path",
+        "particles": [
+          2601,
+          2599,
+          2602,
+          2605
+        ],
+        "atoms": [
+          "1:183:HB3",
+          "1:183:CB",
+          "1:183:CA",
+          "1:183:HA"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 3,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.6508444463040001
+      },
+      {
+        "torsion_index": 23944,
+        "classification": "proper_path",
+        "particles": [
+          2601,
+          2599,
+          2602,
+          2606
+        ],
+        "atoms": [
+          "1:183:HB3",
+          "1:183:CB",
+          "1:183:CA",
+          "1:183:C"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 3,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.6508444463040001
+      },
+      {
+        "torsion_index": 23945,
+        "classification": "proper_path",
+        "particles": [
+          2600,
+          2599,
+          2602,
+          2603
+        ],
+        "atoms": [
+          "1:183:HB2",
+          "1:183:CB",
+          "1:183:CA",
+          "1:183:N"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 3,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.6508444463040001
+      },
+      {
+        "torsion_index": 23946,
+        "classification": "proper_path",
+        "particles": [
+          2600,
+          2599,
+          2602,
+          2605
+        ],
+        "atoms": [
+          "1:183:HB2",
+          "1:183:CB",
+          "1:183:CA",
+          "1:183:HA"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 3,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.6508444463040001
+      },
+      {
+        "torsion_index": 23947,
+        "classification": "proper_path",
+        "particles": [
+          2600,
+          2599,
+          2602,
+          2606
+        ],
+        "atoms": [
+          "1:183:HB2",
+          "1:183:CB",
+          "1:183:CA",
+          "1:183:C"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 3,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.6508444463040001
+      },
+      {
+        "torsion_index": 23948,
+        "classification": "proper_path",
+        "particles": [
+          2599,
+          2602,
+          2603,
+          2604
+        ],
+        "atoms": [
+          "1:183:CB",
+          "1:183:CA",
+          "1:183:N",
+          "1:183:H"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 23949,
+        "classification": "proper_path",
+        "particles": [
+          2599,
+          2602,
+          2606,
+          2607
+        ],
+        "atoms": [
+          "1:183:CB",
+          "1:183:CA",
+          "1:183:C",
+          "1:183:O"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 23950,
+        "classification": "proper_path",
+        "particles": [
+          2599,
+          2602,
+          2606,
+          2608
+        ],
+        "atoms": [
+          "1:183:CB",
+          "1:183:CA",
+          "1:183:C",
+          "1:184:N"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 1,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.8368000000000001
+      },
+      {
+        "torsion_index": 23951,
+        "classification": "proper_path",
+        "particles": [
+          2599,
+          2602,
+          2606,
+          2608
+        ],
+        "atoms": [
+          "1:183:CB",
+          "1:183:CA",
+          "1:183:C",
+          "1:184:N"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.8368000000000001
+      },
+      {
+        "torsion_index": 23952,
+        "classification": "proper_path",
+        "particles": [
+          2599,
+          2602,
+          2606,
+          2608
+        ],
+        "atoms": [
+          "1:183:CB",
+          "1:183:CA",
+          "1:183:C",
+          "1:184:N"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 3,
+        "phase_rad": 0.0,
+        "k_kj_mol": 1.6736000000000002
+      },
+      {
+        "torsion_index": 23953,
+        "classification": "proper_path",
+        "particles": [
+          2599,
+          2602,
+          2606,
+          2608
+        ],
+        "atoms": [
+          "1:183:CB",
+          "1:183:CA",
+          "1:183:C",
+          "1:184:N"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 4,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 23954,
+        "classification": "proper_path",
+        "particles": [
+          2598,
+          2599,
+          2602,
+          2603
+        ],
+        "atoms": [
+          "1:183:O1",
+          "1:183:CB",
+          "1:183:CA",
+          "1:183:N"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 3,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.6508444463040001
+      },
+      {
+        "torsion_index": 23955,
+        "classification": "proper_path",
+        "particles": [
+          2598,
+          2599,
+          2602,
+          2605
+        ],
+        "atoms": [
+          "1:183:O1",
+          "1:183:CB",
+          "1:183:CA",
+          "1:183:HA"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 1,
+        "phase_rad": 0.0,
+        "k_kj_mol": 1.046
+      },
+      {
+        "torsion_index": 23956,
+        "classification": "proper_path",
+        "particles": [
+          2598,
+          2599,
+          2602,
+          2605
+        ],
+        "atoms": [
+          "1:183:O1",
+          "1:183:CB",
+          "1:183:CA",
+          "1:183:HA"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 3,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "torsion_index": 23957,
+        "classification": "proper_path",
+        "particles": [
+          2598,
+          2599,
+          2602,
+          2606
+        ],
+        "atoms": [
+          "1:183:O1",
+          "1:183:CB",
+          "1:183:CA",
+          "1:183:C"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 3,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.6508444463040001
+      },
+      {
+        "torsion_index": 23958,
+        "classification": "proper_path",
+        "particles": [
+          2597,
+          2596,
+          2598,
+          2599
+        ],
+        "atoms": [
+          "1:183:O2",
+          "1:183:C1",
+          "1:183:O1",
+          "1:183:CB"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": false,
+        "disposition": "P graph pattern absent; remove from P and rebuild applicable product terms",
+        "periodicity": 1,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 5.8576
+      },
+      {
+        "torsion_index": 23959,
+        "classification": "proper_path",
+        "particles": [
+          2597,
+          2596,
+          2598,
+          2599
+        ],
+        "atoms": [
+          "1:183:O2",
+          "1:183:C1",
+          "1:183:O1",
+          "1:183:CB"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": false,
+        "disposition": "P graph pattern absent; remove from P and rebuild applicable product terms",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 11.296800000000001
+      },
+      {
+        "torsion_index": 23960,
+        "classification": "proper_path",
+        "particles": [
+          2596,
+          2598,
+          2599,
+          2600
+        ],
+        "atoms": [
+          "1:183:C1",
+          "1:183:O1",
+          "1:183:CB",
+          "1:183:HB2"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": false,
+        "disposition": "P graph pattern absent; remove from P and rebuild applicable product terms",
+        "periodicity": 3,
+        "phase_rad": 0.0,
+        "k_kj_mol": 1.603866665272
+      },
+      {
+        "torsion_index": 23961,
+        "classification": "proper_path",
+        "particles": [
+          2596,
+          2598,
+          2599,
+          2601
+        ],
+        "atoms": [
+          "1:183:C1",
+          "1:183:O1",
+          "1:183:CB",
+          "1:183:HB3"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": false,
+        "disposition": "P graph pattern absent; remove from P and rebuild applicable product terms",
+        "periodicity": 3,
+        "phase_rad": 0.0,
+        "k_kj_mol": 1.603866665272
+      },
+      {
+        "torsion_index": 23962,
+        "classification": "proper_path",
+        "particles": [
+          2596,
+          2598,
+          2599,
+          2602
+        ],
+        "atoms": [
+          "1:183:C1",
+          "1:183:O1",
+          "1:183:CB",
+          "1:183:CA"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": false,
+        "disposition": "P graph pattern absent; remove from P and rebuild applicable product terms",
+        "periodicity": 1,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 3.3472000000000004
+      },
+      {
+        "torsion_index": 23963,
+        "classification": "proper_path",
+        "particles": [
+          2596,
+          2598,
+          2599,
+          2602
+        ],
+        "atoms": [
+          "1:183:C1",
+          "1:183:O1",
+          "1:183:CB",
+          "1:183:CA"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": false,
+        "disposition": "P graph pattern absent; remove from P and rebuild applicable product terms",
+        "periodicity": 3,
+        "phase_rad": 0.0,
+        "k_kj_mol": 1.6024720000000001
+      },
+      {
+        "torsion_index": 23964,
+        "classification": "proper_path",
+        "particles": [
+          2595,
+          2596,
+          2598,
+          2599
+        ],
+        "atoms": [
+          "1:183:C2",
+          "1:183:C1",
+          "1:183:O1",
+          "1:183:CB"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": false,
+        "disposition": "P graph pattern absent; remove from P and rebuild applicable product terms",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 11.296800000000001
+      },
+      {
+        "torsion_index": 23965,
+        "classification": "proper_path",
+        "particles": [
+          2594,
+          2593,
+          2595,
+          2596
+        ],
+        "atoms": [
+          "1:183:H3",
+          "1:183:C3",
+          "1:183:C2",
+          "1:183:C1"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 15.167
+      },
+      {
+        "torsion_index": 23966,
+        "classification": "proper_path",
+        "particles": [
+          2593,
+          2595,
+          2596,
+          2597
+        ],
+        "atoms": [
+          "1:183:C3",
+          "1:183:C2",
+          "1:183:C1",
+          "1:183:O2"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 4.184
+      },
+      {
+        "torsion_index": 23967,
+        "classification": "proper_path",
+        "particles": [
+          2593,
+          2595,
+          2596,
+          2598
+        ],
+        "atoms": [
+          "1:183:C3",
+          "1:183:C2",
+          "1:183:C1",
+          "1:183:O1"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": false,
+        "disposition": "P graph pattern absent; remove from P and rebuild applicable product terms",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 4.184
+      },
+      {
+        "torsion_index": 23968,
+        "classification": "proper_path",
+        "particles": [
+          2592,
+          2591,
+          2593,
+          2594
+        ],
+        "atoms": [
+          "1:183:H4",
+          "1:183:C4",
+          "1:183:C3",
+          "1:183:H3"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 15.167
+      },
+      {
+        "torsion_index": 23969,
+        "classification": "proper_path",
+        "particles": [
+          2592,
+          2591,
+          2593,
+          2595
+        ],
+        "atoms": [
+          "1:183:H4",
+          "1:183:C4",
+          "1:183:C3",
+          "1:183:C2"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 15.167
+      },
+      {
+        "torsion_index": 23970,
+        "classification": "proper_path",
+        "particles": [
+          2591,
+          2593,
+          2595,
+          2596
+        ],
+        "atoms": [
+          "1:183:C4",
+          "1:183:C3",
+          "1:183:C2",
+          "1:183:C1"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 15.167
+      },
+      {
+        "torsion_index": 23971,
+        "classification": "proper_path",
+        "particles": [
+          2590,
+          2589,
+          2595,
+          2593
+        ],
+        "atoms": [
+          "1:183:H7",
+          "1:183:C7",
+          "1:183:C2",
+          "1:183:C3"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 15.167
+      },
+      {
+        "torsion_index": 23972,
+        "classification": "proper_path",
+        "particles": [
+          2590,
+          2589,
+          2595,
+          2596
+        ],
+        "atoms": [
+          "1:183:H7",
+          "1:183:C7",
+          "1:183:C2",
+          "1:183:C1"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 15.167
+      },
+      {
+        "torsion_index": 23973,
+        "classification": "proper_path",
+        "particles": [
+          2589,
+          2587,
+          2586,
+          2591
+        ],
+        "atoms": [
+          "1:183:C7",
+          "1:183:C6",
+          "1:183:C5",
+          "1:183:C4"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 15.167
+      },
+      {
+        "torsion_index": 23974,
+        "classification": "proper_path",
+        "particles": [
+          2589,
+          2595,
+          2593,
+          2591
+        ],
+        "atoms": [
+          "1:183:C7",
+          "1:183:C2",
+          "1:183:C3",
+          "1:183:C4"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 15.167
+      },
+      {
+        "torsion_index": 23975,
+        "classification": "proper_path",
+        "particles": [
+          2589,
+          2595,
+          2593,
+          2594
+        ],
+        "atoms": [
+          "1:183:C7",
+          "1:183:C2",
+          "1:183:C3",
+          "1:183:H3"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 15.167
+      },
+      {
+        "torsion_index": 23976,
+        "classification": "proper_path",
+        "particles": [
+          2589,
+          2595,
+          2596,
+          2597
+        ],
+        "atoms": [
+          "1:183:C7",
+          "1:183:C2",
+          "1:183:C1",
+          "1:183:O2"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 4.184
+      },
+      {
+        "torsion_index": 23977,
+        "classification": "proper_path",
+        "particles": [
+          2589,
+          2595,
+          2596,
+          2598
+        ],
+        "atoms": [
+          "1:183:C7",
+          "1:183:C2",
+          "1:183:C1",
+          "1:183:O1"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": false,
+        "disposition": "P graph pattern absent; remove from P and rebuild applicable product terms",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 4.184
+      },
+      {
+        "torsion_index": 23978,
+        "classification": "proper_path",
+        "particles": [
+          2588,
+          2587,
+          2586,
+          2591
+        ],
+        "atoms": [
+          "1:183:H6",
+          "1:183:C6",
+          "1:183:C5",
+          "1:183:C4"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 15.167
+      },
+      {
+        "torsion_index": 23979,
+        "classification": "proper_path",
+        "particles": [
+          2588,
+          2587,
+          2589,
+          2590
+        ],
+        "atoms": [
+          "1:183:H6",
+          "1:183:C6",
+          "1:183:C7",
+          "1:183:H7"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 15.167
+      },
+      {
+        "torsion_index": 23980,
+        "classification": "proper_path",
+        "particles": [
+          2588,
+          2587,
+          2589,
+          2595
+        ],
+        "atoms": [
+          "1:183:H6",
+          "1:183:C6",
+          "1:183:C7",
+          "1:183:C2"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 15.167
+      },
+      {
+        "torsion_index": 23981,
+        "classification": "proper_path",
+        "particles": [
+          2587,
+          2586,
+          2591,
+          2592
+        ],
+        "atoms": [
+          "1:183:C6",
+          "1:183:C5",
+          "1:183:C4",
+          "1:183:H4"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 15.167
+      },
+      {
+        "torsion_index": 23982,
+        "classification": "proper_path",
+        "particles": [
+          2587,
+          2586,
+          2591,
+          2593
+        ],
+        "atoms": [
+          "1:183:C6",
+          "1:183:C5",
+          "1:183:C4",
+          "1:183:C3"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 15.167
+      },
+      {
+        "torsion_index": 23983,
+        "classification": "proper_path",
+        "particles": [
+          2587,
+          2589,
+          2595,
+          2593
+        ],
+        "atoms": [
+          "1:183:C6",
+          "1:183:C7",
+          "1:183:C2",
+          "1:183:C3"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 15.167
+      },
+      {
+        "torsion_index": 23984,
+        "classification": "proper_path",
+        "particles": [
+          2587,
+          2589,
+          2595,
+          2596
+        ],
+        "atoms": [
+          "1:183:C6",
+          "1:183:C7",
+          "1:183:C2",
+          "1:183:C1"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 15.167
+      },
+      {
+        "torsion_index": 23985,
+        "classification": "proper_path",
+        "particles": [
+          2586,
+          2587,
+          2589,
+          2590
+        ],
+        "atoms": [
+          "1:183:C5",
+          "1:183:C6",
+          "1:183:C7",
+          "1:183:H7"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 15.167
+      },
+      {
+        "torsion_index": 23986,
+        "classification": "proper_path",
+        "particles": [
+          2586,
+          2587,
+          2589,
+          2595
+        ],
+        "atoms": [
+          "1:183:C5",
+          "1:183:C6",
+          "1:183:C7",
+          "1:183:C2"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 15.167
+      },
+      {
+        "torsion_index": 23987,
+        "classification": "proper_path",
+        "particles": [
+          2586,
+          2591,
+          2593,
+          2594
+        ],
+        "atoms": [
+          "1:183:C5",
+          "1:183:C4",
+          "1:183:C3",
+          "1:183:H3"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 15.167
+      },
+      {
+        "torsion_index": 23988,
+        "classification": "proper_path",
+        "particles": [
+          2586,
+          2591,
+          2593,
+          2595
+        ],
+        "atoms": [
+          "1:183:C5",
+          "1:183:C4",
+          "1:183:C3",
+          "1:183:C2"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 15.167
+      },
+      {
+        "torsion_index": 23989,
+        "classification": "proper_path",
+        "particles": [
+          2585,
+          2584,
+          2586,
+          2587
+        ],
+        "atoms": [
+          "1:183:O4",
+          "1:183:C8",
+          "1:183:C5",
+          "1:183:C6"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 4.184
+      },
+      {
+        "torsion_index": 23990,
+        "classification": "proper_path",
+        "particles": [
+          2585,
+          2584,
+          2586,
+          2591
+        ],
+        "atoms": [
+          "1:183:O4",
+          "1:183:C8",
+          "1:183:C5",
+          "1:183:C4"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 4.184
+      },
+      {
+        "torsion_index": 23991,
+        "classification": "proper_path",
+        "particles": [
+          2584,
+          2586,
+          2587,
+          2588
+        ],
+        "atoms": [
+          "1:183:C8",
+          "1:183:C5",
+          "1:183:C6",
+          "1:183:H6"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 15.167
+      },
+      {
+        "torsion_index": 23992,
+        "classification": "proper_path",
+        "particles": [
+          2584,
+          2586,
+          2587,
+          2589
+        ],
+        "atoms": [
+          "1:183:C8",
+          "1:183:C5",
+          "1:183:C6",
+          "1:183:C7"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 15.167
+      },
+      {
+        "torsion_index": 23993,
+        "classification": "proper_path",
+        "particles": [
+          2584,
+          2586,
+          2591,
+          2592
+        ],
+        "atoms": [
+          "1:183:C8",
+          "1:183:C5",
+          "1:183:C4",
+          "1:183:H4"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 15.167
+      },
+      {
+        "torsion_index": 23994,
+        "classification": "proper_path",
+        "particles": [
+          2584,
+          2586,
+          2591,
+          2593
+        ],
+        "atoms": [
+          "1:183:C8",
+          "1:183:C5",
+          "1:183:C4",
+          "1:183:C3"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 15.167
+      },
+      {
+        "torsion_index": 23995,
+        "classification": "proper_path",
+        "particles": [
+          2583,
+          2584,
+          2586,
+          2587
+        ],
+        "atoms": [
+          "1:183:O3",
+          "1:183:C8",
+          "1:183:C5",
+          "1:183:C6"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 4.184
+      },
+      {
+        "torsion_index": 23996,
+        "classification": "proper_path",
+        "particles": [
+          2583,
+          2584,
+          2586,
+          2591
+        ],
+        "atoms": [
+          "1:183:O3",
+          "1:183:C8",
+          "1:183:C5",
+          "1:183:C4"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 4.184
+      },
+      {
+        "torsion_index": 17782,
+        "classification": "improper_star",
+        "particles": [
+          2606,
+          2609,
+          2608,
+          2610
+        ],
+        "atoms": [
+          "1:183:C",
+          "1:184:H",
+          "1:184:N",
+          "1:184:CA"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 4.6024
+      },
+      {
+        "torsion_index": 36069,
+        "classification": "improper_star",
+        "particles": [
+          2575,
+          2603,
+          2581,
+          2582
+        ],
+        "atoms": [
+          "1:182:CA",
+          "1:183:N",
+          "1:182:C",
+          "1:182:O"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 43.932
+      },
+      {
+        "torsion_index": 36070,
+        "classification": "improper_star",
+        "particles": [
+          2602,
+          2608,
+          2606,
+          2607
+        ],
+        "atoms": [
+          "1:183:CA",
+          "1:184:N",
+          "1:183:C",
+          "1:183:O"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 43.932
+      },
+      {
+        "torsion_index": 36071,
+        "classification": "improper_star",
+        "particles": [
+          2581,
+          2602,
+          2603,
+          2604
+        ],
+        "atoms": [
+          "1:182:C",
+          "1:183:CA",
+          "1:183:N",
+          "1:183:H"
+        ],
+        "patch_boundary": true,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 4.6024
+      },
+      {
+        "torsion_index": 36072,
+        "classification": "improper_star",
+        "particles": [
+          2595,
+          2598,
+          2596,
+          2597
+        ],
+        "atoms": [
+          "1:183:C2",
+          "1:183:O1",
+          "1:183:C1",
+          "1:183:O2"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": false,
+        "disposition": "P graph pattern absent; remove from P and rebuild applicable product terms",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 43.932
+      },
+      {
+        "torsion_index": 36073,
+        "classification": "improper_star",
+        "particles": [
+          2591,
+          2595,
+          2593,
+          2594
+        ],
+        "atoms": [
+          "1:183:C4",
+          "1:183:C2",
+          "1:183:C3",
+          "1:183:H3"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 4.6024
+      },
+      {
+        "torsion_index": 36074,
+        "classification": "improper_star",
+        "particles": [
+          2586,
+          2593,
+          2591,
+          2592
+        ],
+        "atoms": [
+          "1:183:C5",
+          "1:183:C3",
+          "1:183:C4",
+          "1:183:H4"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 4.6024
+      },
+      {
+        "torsion_index": 36075,
+        "classification": "improper_star",
+        "particles": [
+          2587,
+          2595,
+          2589,
+          2590
+        ],
+        "atoms": [
+          "1:183:C6",
+          "1:183:C2",
+          "1:183:C7",
+          "1:183:H7"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 4.6024
+      },
+      {
+        "torsion_index": 36076,
+        "classification": "improper_star",
+        "particles": [
+          2586,
+          2589,
+          2587,
+          2588
+        ],
+        "atoms": [
+          "1:183:C5",
+          "1:183:C7",
+          "1:183:C6",
+          "1:183:H6"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 4.6024
+      },
+      {
+        "torsion_index": 36077,
+        "classification": "improper_star",
+        "particles": [
+          2586,
+          2583,
+          2584,
+          2585
+        ],
+        "atoms": [
+          "1:183:C5",
+          "1:183:O3",
+          "1:183:C8",
+          "1:183:O4"
+        ],
+        "patch_boundary": false,
+        "P_graph_supported": true,
+        "disposition": "P graph pattern retained; candidate R term only after GAFF/ff19SB type/source match",
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 43.932
+      }
+    ],
+    "cmap": [
+      {
+        "torsion_index": 180,
+        "map_index": 10,
+        "particles": [
+          2571,
+          2573,
+          2575,
+          2581,
+          2573,
+          2575,
+          2581,
+          2603
+        ],
+        "atoms": [
+          [
+            "1",
+            "181",
+            "C"
+          ],
+          [
+            "1",
+            "182",
+            "N"
+          ],
+          [
+            "1",
+            "182",
+            "CA"
+          ],
+          [
+            "1",
+            "182",
+            "C"
+          ],
+          [
+            "1",
+            "182",
+            "N"
+          ],
+          [
+            "1",
+            "182",
+            "CA"
+          ],
+          [
+            "1",
+            "182",
+            "C"
+          ],
+          [
+            "1",
+            "183",
+            "N"
+          ]
+        ],
+        "two_phi_psi_paths_supported_in_P_graph": [
+          true,
+          true
+        ],
+        "disposition": "R Cys182/Glu184 backbone CMAP paths remain; preserve candidate after map/index reconciliation"
+      },
+      {
+        "torsion_index": 181,
+        "map_index": 7,
+        "particles": [
+          2606,
+          2608,
+          2610,
+          2621,
+          2608,
+          2610,
+          2621,
+          2623
+        ],
+        "atoms": [
+          [
+            "1",
+            "183",
+            "C"
+          ],
+          [
+            "1",
+            "184",
+            "N"
+          ],
+          [
+            "1",
+            "184",
+            "CA"
+          ],
+          [
+            "1",
+            "184",
+            "C"
+          ],
+          [
+            "1",
+            "184",
+            "N"
+          ],
+          [
+            "1",
+            "184",
+            "CA"
+          ],
+          [
+            "1",
+            "184",
+            "C"
+          ],
+          [
+            "1",
+            "185",
+            "N"
+          ]
+        ],
+        "two_phi_psi_paths_supported_in_P_graph": [
+          true,
+          true
+        ],
+        "disposition": "R Cys182/Glu184 backbone CMAP paths remain; preserve candidate after map/index reconciliation"
+      }
+    ]
+  },
+  "interpretation": [
+    "R-only chemical bonds are removed from the regular P harmonic topology and replaced by state-specific EVB Morse terms after P-System construction.",
+    "The R-only H1-H2 water-shape harmonic is an auxiliary R-state term and must not be a fifth Morse pair.",
+    "R terms whose required P graph edges survive are candidates to retain only after product atom types/source are shown compatible.",
+    "P-only endpoint bond terms require product-source harmonic parameters in P and are then converted to EVB Morse terms.",
+    "R CMAP entries at Cys182 and Glu184 remain topologically present; standard Ser183 adds a product-side CMAP term from compatible ff19SB source."
+  ],
+  "reactive_graph_changes": {
+    "R_only": [
+      {
+        "R_atoms": [
+          [
+            "1",
+            "183",
+            "C1"
+          ],
+          [
+            "1",
+            "183",
+            "O1"
+          ]
+        ],
+        "R_particles": [
+          2596,
+          2598
+        ],
+        "touches_28_atom_patch": true
+      },
+      {
+        "R_atoms": [
+          [
+            "1",
+            "20616",
+            "O"
+          ],
+          [
+            "1",
+            "20616",
+            "H2"
+          ]
+        ],
+        "R_particles": [
+          68232,
+          68234
+        ],
+        "touches_28_atom_patch": true
+      }
+    ],
+    "P_only": [
+      {
+        "R_atoms": [
+          [
+            "1",
+            "183",
+            "C1"
+          ],
+          [
+            "1",
+            "20616",
+            "O"
+          ]
+        ],
+        "R_particles": [
+          2596,
+          68232
+        ],
+        "touches_28_atom_patch": true
+      },
+      {
+        "R_atoms": [
+          [
+            "1",
+            "183",
+            "O1"
+          ],
+          [
+            "1",
+            "20616",
+            "H2"
+          ]
+        ],
+        "R_particles": [
+          2598,
+          68234
+        ],
+        "touches_28_atom_patch": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,2372 @@
+{
+  "status": "R_EXCEPTION_PATH_CLASSIFICATION",
+  "scope": "Exact serialized R exceptions that touch the mapped 28-atom patch, classified by shortest path in the R harmonic-bond graph up to three bonds. R values are provenance; P exceptions must be rebuilt from P connectivity and approved parameters.",
+  "counts": {
+    "1-2": {
+      "total": 30,
+      "internal": 28,
+      "cross_boundary": 2
+    },
+    "1-3": {
+      "total": 47,
+      "internal": 39,
+      "cross_boundary": 8
+    },
+    "1-4": {
+      "total": 69,
+      "internal": 49,
+      "cross_boundary": 20
+    },
+    "other_or_unconnected": {
+      "total": 0,
+      "internal": 0,
+      "cross_boundary": 0
+    }
+  },
+  "records": {
+    "1-2": [
+      {
+        "exception_index": 28435,
+        "particles": [
+          2581,
+          2603
+        ],
+        "atoms": [
+          "1:182:C",
+          "1:183:N"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28438,
+        "particles": [
+          2583,
+          2584
+        ],
+        "atoms": [
+          "1:183:O3",
+          "1:183:C8"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28441,
+        "particles": [
+          2584,
+          2585
+        ],
+        "atoms": [
+          "1:183:C8",
+          "1:183:O4"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28442,
+        "particles": [
+          2584,
+          2586
+        ],
+        "atoms": [
+          "1:183:C8",
+          "1:183:C5"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28446,
+        "particles": [
+          2586,
+          2587
+        ],
+        "atoms": [
+          "1:183:C5",
+          "1:183:C6"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28449,
+        "particles": [
+          2586,
+          2591
+        ],
+        "atoms": [
+          "1:183:C5",
+          "1:183:C4"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28452,
+        "particles": [
+          2587,
+          2588
+        ],
+        "atoms": [
+          "1:183:C6",
+          "1:183:H6"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28453,
+        "particles": [
+          2587,
+          2589
+        ],
+        "atoms": [
+          "1:183:C6",
+          "1:183:C7"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28458,
+        "particles": [
+          2589,
+          2590
+        ],
+        "atoms": [
+          "1:183:C7",
+          "1:183:H7"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28460,
+        "particles": [
+          2589,
+          2595
+        ],
+        "atoms": [
+          "1:183:C7",
+          "1:183:C2"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28463,
+        "particles": [
+          2591,
+          2592
+        ],
+        "atoms": [
+          "1:183:C4",
+          "1:183:H4"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28464,
+        "particles": [
+          2591,
+          2593
+        ],
+        "atoms": [
+          "1:183:C4",
+          "1:183:C3"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28468,
+        "particles": [
+          2593,
+          2594
+        ],
+        "atoms": [
+          "1:183:C3",
+          "1:183:H3"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28469,
+        "particles": [
+          2593,
+          2595
+        ],
+        "atoms": [
+          "1:183:C3",
+          "1:183:C2"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28472,
+        "particles": [
+          2595,
+          2596
+        ],
+        "atoms": [
+          "1:183:C2",
+          "1:183:C1"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28475,
+        "particles": [
+          2596,
+          2597
+        ],
+        "atoms": [
+          "1:183:C1",
+          "1:183:O2"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28476,
+        "particles": [
+          2596,
+          2598
+        ],
+        "atoms": [
+          "1:183:C1",
+          "1:183:O1"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28479,
+        "particles": [
+          2598,
+          2599
+        ],
+        "atoms": [
+          "1:183:O1",
+          "1:183:CB"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28483,
+        "particles": [
+          2599,
+          2600
+        ],
+        "atoms": [
+          "1:183:CB",
+          "1:183:HB2"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28484,
+        "particles": [
+          2599,
+          2601
+        ],
+        "atoms": [
+          "1:183:CB",
+          "1:183:HB3"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28485,
+        "particles": [
+          2599,
+          2602
+        ],
+        "atoms": [
+          "1:183:CB",
+          "1:183:CA"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28492,
+        "particles": [
+          2602,
+          2603
+        ],
+        "atoms": [
+          "1:183:CA",
+          "1:183:N"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28494,
+        "particles": [
+          2602,
+          2605
+        ],
+        "atoms": [
+          "1:183:CA",
+          "1:183:HA"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28495,
+        "particles": [
+          2602,
+          2606
+        ],
+        "atoms": [
+          "1:183:CA",
+          "1:183:C"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28498,
+        "particles": [
+          2603,
+          2604
+        ],
+        "atoms": [
+          "1:183:N",
+          "1:183:H"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28502,
+        "particles": [
+          2606,
+          2607
+        ],
+        "atoms": [
+          "1:183:C",
+          "1:183:O"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28503,
+        "particles": [
+          2606,
+          2608
+        ],
+        "atoms": [
+          "1:183:C",
+          "1:184:N"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 104208,
+        "particles": [
+          68232,
+          68233
+        ],
+        "atoms": [
+          "1:20616:O",
+          "1:20616:H1"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 104209,
+        "particles": [
+          68232,
+          68234
+        ],
+        "atoms": [
+          "1:20616:O",
+          "1:20616:H2"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 104210,
+        "particles": [
+          68233,
+          68234
+        ],
+        "atoms": [
+          "1:20616:H1",
+          "1:20616:H2"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 1,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      }
+    ],
+    "1-3": [
+      {
+        "exception_index": 28420,
+        "particles": [
+          2575,
+          2603
+        ],
+        "atoms": [
+          "1:182:CA",
+          "1:183:N"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28434,
+        "particles": [
+          2581,
+          2602
+        ],
+        "atoms": [
+          "1:182:C",
+          "1:183:CA"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28436,
+        "particles": [
+          2581,
+          2604
+        ],
+        "atoms": [
+          "1:182:C",
+          "1:183:H"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28437,
+        "particles": [
+          2582,
+          2603
+        ],
+        "atoms": [
+          "1:182:O",
+          "1:183:N"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28439,
+        "particles": [
+          2583,
+          2585
+        ],
+        "atoms": [
+          "1:183:O3",
+          "1:183:O4"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28440,
+        "particles": [
+          2583,
+          2586
+        ],
+        "atoms": [
+          "1:183:O3",
+          "1:183:C5"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28443,
+        "particles": [
+          2584,
+          2587
+        ],
+        "atoms": [
+          "1:183:C8",
+          "1:183:C6"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28444,
+        "particles": [
+          2584,
+          2591
+        ],
+        "atoms": [
+          "1:183:C8",
+          "1:183:C4"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28445,
+        "particles": [
+          2585,
+          2586
+        ],
+        "atoms": [
+          "1:183:O4",
+          "1:183:C5"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28447,
+        "particles": [
+          2586,
+          2588
+        ],
+        "atoms": [
+          "1:183:C5",
+          "1:183:H6"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28448,
+        "particles": [
+          2586,
+          2589
+        ],
+        "atoms": [
+          "1:183:C5",
+          "1:183:C7"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28450,
+        "particles": [
+          2586,
+          2592
+        ],
+        "atoms": [
+          "1:183:C5",
+          "1:183:H4"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28451,
+        "particles": [
+          2586,
+          2593
+        ],
+        "atoms": [
+          "1:183:C5",
+          "1:183:C3"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28454,
+        "particles": [
+          2587,
+          2590
+        ],
+        "atoms": [
+          "1:183:C6",
+          "1:183:H7"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28455,
+        "particles": [
+          2587,
+          2591
+        ],
+        "atoms": [
+          "1:183:C6",
+          "1:183:C4"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28456,
+        "particles": [
+          2587,
+          2595
+        ],
+        "atoms": [
+          "1:183:C6",
+          "1:183:C2"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28457,
+        "particles": [
+          2588,
+          2589
+        ],
+        "atoms": [
+          "1:183:H6",
+          "1:183:C7"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28459,
+        "particles": [
+          2589,
+          2593
+        ],
+        "atoms": [
+          "1:183:C7",
+          "1:183:C3"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28461,
+        "particles": [
+          2589,
+          2596
+        ],
+        "atoms": [
+          "1:183:C7",
+          "1:183:C1"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28462,
+        "particles": [
+          2590,
+          2595
+        ],
+        "atoms": [
+          "1:183:H7",
+          "1:183:C2"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28465,
+        "particles": [
+          2591,
+          2594
+        ],
+        "atoms": [
+          "1:183:C4",
+          "1:183:H3"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28466,
+        "particles": [
+          2591,
+          2595
+        ],
+        "atoms": [
+          "1:183:C4",
+          "1:183:C2"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28467,
+        "particles": [
+          2592,
+          2593
+        ],
+        "atoms": [
+          "1:183:H4",
+          "1:183:C3"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28470,
+        "particles": [
+          2593,
+          2596
+        ],
+        "atoms": [
+          "1:183:C3",
+          "1:183:C1"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28471,
+        "particles": [
+          2594,
+          2595
+        ],
+        "atoms": [
+          "1:183:H3",
+          "1:183:C2"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28473,
+        "particles": [
+          2595,
+          2597
+        ],
+        "atoms": [
+          "1:183:C2",
+          "1:183:O2"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28474,
+        "particles": [
+          2595,
+          2598
+        ],
+        "atoms": [
+          "1:183:C2",
+          "1:183:O1"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28477,
+        "particles": [
+          2596,
+          2599
+        ],
+        "atoms": [
+          "1:183:C1",
+          "1:183:CB"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28478,
+        "particles": [
+          2597,
+          2598
+        ],
+        "atoms": [
+          "1:183:O2",
+          "1:183:O1"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28480,
+        "particles": [
+          2598,
+          2600
+        ],
+        "atoms": [
+          "1:183:O1",
+          "1:183:HB2"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28481,
+        "particles": [
+          2598,
+          2601
+        ],
+        "atoms": [
+          "1:183:O1",
+          "1:183:HB3"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28482,
+        "particles": [
+          2598,
+          2602
+        ],
+        "atoms": [
+          "1:183:O1",
+          "1:183:CA"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28486,
+        "particles": [
+          2599,
+          2603
+        ],
+        "atoms": [
+          "1:183:CB",
+          "1:183:N"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28487,
+        "particles": [
+          2599,
+          2605
+        ],
+        "atoms": [
+          "1:183:CB",
+          "1:183:HA"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28488,
+        "particles": [
+          2599,
+          2606
+        ],
+        "atoms": [
+          "1:183:CB",
+          "1:183:C"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28489,
+        "particles": [
+          2600,
+          2601
+        ],
+        "atoms": [
+          "1:183:HB2",
+          "1:183:HB3"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28490,
+        "particles": [
+          2600,
+          2602
+        ],
+        "atoms": [
+          "1:183:HB2",
+          "1:183:CA"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28491,
+        "particles": [
+          2601,
+          2602
+        ],
+        "atoms": [
+          "1:183:HB3",
+          "1:183:CA"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28493,
+        "particles": [
+          2602,
+          2604
+        ],
+        "atoms": [
+          "1:183:CA",
+          "1:183:H"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28496,
+        "particles": [
+          2602,
+          2607
+        ],
+        "atoms": [
+          "1:183:CA",
+          "1:183:O"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28497,
+        "particles": [
+          2602,
+          2608
+        ],
+        "atoms": [
+          "1:183:CA",
+          "1:184:N"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28499,
+        "particles": [
+          2603,
+          2605
+        ],
+        "atoms": [
+          "1:183:N",
+          "1:183:HA"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28500,
+        "particles": [
+          2603,
+          2606
+        ],
+        "atoms": [
+          "1:183:N",
+          "1:183:C"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28501,
+        "particles": [
+          2605,
+          2606
+        ],
+        "atoms": [
+          "1:183:HA",
+          "1:183:C"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28504,
+        "particles": [
+          2606,
+          2609
+        ],
+        "atoms": [
+          "1:183:C",
+          "1:184:H"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28505,
+        "particles": [
+          2606,
+          2610
+        ],
+        "atoms": [
+          "1:183:C",
+          "1:184:CA"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "exception_index": 28506,
+        "particles": [
+          2607,
+          2608
+        ],
+        "atoms": [
+          "1:183:O",
+          "1:184:N"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 2,
+        "chargeprod_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      }
+    ],
+    "1-4": [
+      {
+        "exception_index": 4669,
+        "particles": [
+          2576,
+          2603
+        ],
+        "atoms": [
+          "1:182:HA",
+          "1:183:N"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": -0.02653551666666667,
+        "sigma_nm": 0.2860675785498964,
+        "epsilon_kj_mol": 0.10807766765336524
+      },
+      {
+        "exception_index": 4675,
+        "particles": [
+          2607,
+          2609
+        ],
+        "atoms": [
+          "1:183:O",
+          "1:184:H"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": -0.13894620040280314,
+        "sigma_nm": 0.2014500181679387,
+        "epsilon_kj_mol": 0.12012161236147947
+      },
+      {
+        "exception_index": 4676,
+        "particles": [
+          2606,
+          2611
+        ],
+        "atoms": [
+          "1:183:C",
+          "1:184:HA"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.05500137505053331,
+        "sigma_nm": 0.2935511276152558,
+        "epsilon_kj_mol": 0.07687068167302685
+      },
+      {
+        "exception_index": 4677,
+        "particles": [
+          2602,
+          2609
+        ],
+        "atoms": [
+          "1:183:CA",
+          "1:184:H"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": -0.03294852594495024,
+        "sigma_nm": 0.2234373984981194,
+        "epsilon_kj_mol": 0.08670021370400392
+      },
+      {
+        "exception_index": 16669,
+        "particles": [
+          2582,
+          2602
+        ],
+        "atoms": [
+          "1:182:O",
+          "1:183:CA"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.06373115782827496,
+        "sigma_nm": 0.3179795704759482,
+        "epsilon_kj_mol": 0.3170881325752894
+      },
+      {
+        "exception_index": 16670,
+        "particles": [
+          2582,
+          2604
+        ],
+        "atoms": [
+          "1:182:O",
+          "1:183:H"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": -0.12867667537303196,
+        "sigma_nm": 0.2014500181679387,
+        "epsilon_kj_mol": 0.12012161236147947
+      },
+      {
+        "exception_index": 16671,
+        "particles": [
+          2581,
+          2599
+        ],
+        "atoms": [
+          "1:182:C",
+          "1:183:CB"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.09255312836508152,
+        "sigma_nm": 0.339966950874072,
+        "epsilon_kj_mol": 0.20291752963183554
+      },
+      {
+        "exception_index": 16672,
+        "particles": [
+          2581,
+          2605
+        ],
+        "atoms": [
+          "1:182:C",
+          "1:183:HA"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.07793869060984891,
+        "sigma_nm": 0.2935511276152558,
+        "epsilon_kj_mol": 0.07687068167302685
+      },
+      {
+        "exception_index": 16673,
+        "particles": [
+          2581,
+          2606
+        ],
+        "atoms": [
+          "1:182:C",
+          "1:183:C"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.29730607554630856,
+        "sigma_nm": 0.33996695079448314,
+        "epsilon_kj_mol": 0.17991200026852672
+      },
+      {
+        "exception_index": 16677,
+        "particles": [
+          2577,
+          2603
+        ],
+        "atoms": [
+          "1:182:CB",
+          "1:183:N"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.02736691666666667,
+        "sigma_nm": 0.3324834015979408,
+        "epsilon_kj_mol": 0.28529542142024006
+      },
+      {
+        "exception_index": 16680,
+        "particles": [
+          2575,
+          2602
+        ],
+        "atoms": [
+          "1:182:CA",
+          "1:183:CA"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": -0.004814345241956284,
+        "sigma_nm": 0.33996695084507406,
+        "epsilon_kj_mol": 0.22886479982370242
+      },
+      {
+        "exception_index": 16681,
+        "particles": [
+          2575,
+          2604
+        ],
+        "atoms": [
+          "1:182:CA",
+          "1:183:H"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.009720425000000001,
+        "sigma_nm": 0.2234373984981194,
+        "epsilon_kj_mol": 0.08670021370400392
+      },
+      {
+        "exception_index": 16684,
+        "particles": [
+          2573,
+          2603
+        ],
+        "atoms": [
+          "1:182:N",
+          "1:183:N"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.14400540833333333,
+        "sigma_nm": 0.3249998524031036,
+        "epsilon_kj_mol": 0.3556399998277593
+      },
+      {
+        "exception_index": 16685,
+        "particles": [
+          2607,
+          2610
+        ],
+        "atoms": [
+          "1:183:O",
+          "1:184:CA"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": -0.01878802505446623,
+        "sigma_nm": 0.3179795704759482,
+        "epsilon_kj_mol": 0.3170881325752894
+      },
+      {
+        "exception_index": 16686,
+        "particles": [
+          2606,
+          2612
+        ],
+        "atoms": [
+          "1:183:C",
+          "1:184:CB"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.027874000025609642,
+        "sigma_nm": 0.339966950874072,
+        "epsilon_kj_mol": 0.20291752963183554
+      },
+      {
+        "exception_index": 16687,
+        "particles": [
+          2606,
+          2621
+        ],
+        "atoms": [
+          "1:183:C",
+          "1:184:C"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.2670926502453953,
+        "sigma_nm": 0.33996695079448314,
+        "epsilon_kj_mol": 0.17991200026852672
+      },
+      {
+        "exception_index": 16688,
+        "particles": [
+          2605,
+          2607
+        ],
+        "atoms": [
+          "1:183:HA",
+          "1:183:O"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": -0.07410243175118124,
+        "sigma_nm": 0.2715637473023573,
+        "epsilon_kj_mol": 0.12012161250880975
+      },
+      {
+        "exception_index": 16689,
+        "particles": [
+          2605,
+          2608
+        ],
+        "atoms": [
+          "1:183:HA",
+          "1:184:N"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": -0.06736940553305565,
+        "sigma_nm": 0.2860675785498964,
+        "epsilon_kj_mol": 0.10807766765336524
+      },
+      {
+        "exception_index": 16690,
+        "particles": [
+          2604,
+          2605
+        ],
+        "atoms": [
+          "1:183:H",
+          "1:183:HA"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.03547887151740816,
+        "sigma_nm": 0.17702157530218376,
+        "epsilon_kj_mol": 0.03284439999242977
+      },
+      {
+        "exception_index": 16691,
+        "particles": [
+          2604,
+          2606
+        ],
+        "atoms": [
+          "1:183:H",
+          "1:183:C"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.13533822512434399,
+        "sigma_nm": 0.22343739851452188,
+        "epsilon_kj_mol": 0.07687068176814232
+      },
+      {
+        "exception_index": 16692,
+        "particles": [
+          2603,
+          2607
+        ],
+        "atoms": [
+          "1:183:N",
+          "1:183:O"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.19673002557031768,
+        "sigma_nm": 0.3104960212017101,
+        "epsilon_kj_mol": 0.395271761052768
+      },
+      {
+        "exception_index": 16693,
+        "particles": [
+          2603,
+          2608
+        ],
+        "atoms": [
+          "1:183:N",
+          "1:184:N"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.178854925,
+        "sigma_nm": 0.3249998524031036,
+        "epsilon_kj_mol": 0.3556399998277593
+      },
+      {
+        "exception_index": 16694,
+        "particles": [
+          2602,
+          2610
+        ],
+        "atoms": [
+          "1:183:CA",
+          "1:184:CA"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": -0.004455233242556282,
+        "sigma_nm": 0.33996695084507406,
+        "epsilon_kj_mol": 0.22886479982370242
+      },
+      {
+        "exception_index": 16695,
+        "particles": [
+          2601,
+          2603
+        ],
+        "atoms": [
+          "1:183:HB3",
+          "1:183:N"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": -0.021393307689479373,
+        "sigma_nm": 0.2860675785498964,
+        "epsilon_kj_mol": 0.10807766765336524
+      },
+      {
+        "exception_index": 16696,
+        "particles": [
+          2601,
+          2605
+        ],
+        "atoms": [
+          "1:183:HB3",
+          "1:183:HA"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.00805823167254675,
+        "sigma_nm": 0.24713530426421654,
+        "epsilon_kj_mol": 0.0328444002059813
+      },
+      {
+        "exception_index": 16697,
+        "particles": [
+          2601,
+          2606
+        ],
+        "atoms": [
+          "1:183:HB3",
+          "1:183:C"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.030739049061020464,
+        "sigma_nm": 0.2935511276152558,
+        "epsilon_kj_mol": 0.07687068167302685
+      },
+      {
+        "exception_index": 16698,
+        "particles": [
+          2600,
+          2603
+        ],
+        "atoms": [
+          "1:183:HB2",
+          "1:183:N"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": -0.021393307689479373,
+        "sigma_nm": 0.2860675785498964,
+        "epsilon_kj_mol": 0.10807766765336524
+      },
+      {
+        "exception_index": 16699,
+        "particles": [
+          2600,
+          2605
+        ],
+        "atoms": [
+          "1:183:HB2",
+          "1:183:HA"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.00805823167254675,
+        "sigma_nm": 0.24713530426421654,
+        "epsilon_kj_mol": 0.0328444002059813
+      },
+      {
+        "exception_index": 16700,
+        "particles": [
+          2600,
+          2606
+        ],
+        "atoms": [
+          "1:183:HB2",
+          "1:183:C"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.030739049061020464,
+        "sigma_nm": 0.2935511276152558,
+        "epsilon_kj_mol": 0.07687068167302685
+      },
+      {
+        "exception_index": 16701,
+        "particles": [
+          2599,
+          2604
+        ],
+        "atoms": [
+          "1:183:CB",
+          "1:183:H"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.04213158476367784,
+        "sigma_nm": 0.2234373984981194,
+        "epsilon_kj_mol": 0.08670021370400392
+      },
+      {
+        "exception_index": 16702,
+        "particles": [
+          2599,
+          2607
+        ],
+        "atoms": [
+          "1:183:CB",
+          "1:183:O"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": -0.08799752503367166,
+        "sigma_nm": 0.3179795704759482,
+        "epsilon_kj_mol": 0.3170881325752894
+      },
+      {
+        "exception_index": 16703,
+        "particles": [
+          2599,
+          2608
+        ],
+        "atoms": [
+          "1:183:CB",
+          "1:184:N"
+        ],
+        "crosses_local_patch": true,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": -0.0800019757759723,
+        "sigma_nm": 0.3324834015979408,
+        "epsilon_kj_mol": 0.28529542142024006
+      },
+      {
+        "exception_index": 16704,
+        "particles": [
+          2598,
+          2603
+        ],
+        "atoms": [
+          "1:183:O1",
+          "1:183:N"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.13935892158143226,
+        "sigma_nm": 0.31250054330941857,
+        "epsilon_kj_mol": 0.3556400005305189
+      },
+      {
+        "exception_index": 16705,
+        "particles": [
+          2598,
+          2605
+        ],
+        "atoms": [
+          "1:183:O1",
+          "1:183:HA"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": -0.05249241922003999,
+        "sigma_nm": 0.2735682693964084,
+        "epsilon_kj_mol": 0.1080776683967383
+      },
+      {
+        "exception_index": 16706,
+        "particles": [
+          2598,
+          2606
+        ],
+        "atoms": [
+          "1:183:O1",
+          "1:183:C"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": -0.20023835443124036,
+        "sigma_nm": 0.3199840925715855,
+        "epsilon_kj_mol": 0.25295039792154944
+      },
+      {
+        "exception_index": 16707,
+        "particles": [
+          2597,
+          2599
+        ],
+        "atoms": [
+          "1:183:O2",
+          "1:183:CB"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": -0.08513570695904991,
+        "sigma_nm": 0.3179795704759482,
+        "epsilon_kj_mol": 0.3170881325752894
+      },
+      {
+        "exception_index": 16708,
+        "particles": [
+          2596,
+          2600
+        ],
+        "atoms": [
+          "1:183:C1",
+          "1:183:HB2"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.03416856567708833,
+        "sigma_nm": 0.2935511276152558,
+        "epsilon_kj_mol": 0.07687068167302685
+      },
+      {
+        "exception_index": 16709,
+        "particles": [
+          2596,
+          2601
+        ],
+        "atoms": [
+          "1:183:C1",
+          "1:183:HB3"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.03416856567708833,
+        "sigma_nm": 0.2935511276152558,
+        "epsilon_kj_mol": 0.07687068167302685
+      },
+      {
+        "exception_index": 16710,
+        "particles": [
+          2596,
+          2602
+        ],
+        "atoms": [
+          "1:183:C1",
+          "1:183:CA"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": -0.07450900675953576,
+        "sigma_nm": 0.339966950874072,
+        "epsilon_kj_mol": 0.20291752963183554
+      },
+      {
+        "exception_index": 16711,
+        "particles": [
+          2595,
+          2599
+        ],
+        "atoms": [
+          "1:183:C2",
+          "1:183:CB"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": -0.017057326189500368,
+        "sigma_nm": 0.339966950874072,
+        "epsilon_kj_mol": 0.20291752963183554
+      },
+      {
+        "exception_index": 16712,
+        "particles": [
+          2594,
+          2596
+        ],
+        "atoms": [
+          "1:183:H3",
+          "1:183:C1"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.0735352283327144,
+        "sigma_nm": 0.2999655985156471,
+        "epsilon_kj_mol": 0.07513746404124386
+      },
+      {
+        "exception_index": 16713,
+        "particles": [
+          2593,
+          2597
+        ],
+        "atoms": [
+          "1:183:C3",
+          "1:183:O2"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.05511525486385414,
+        "sigma_nm": 0.3179795705375294,
+        "epsilon_kj_mol": 0.28113864825637674
+      },
+      {
+        "exception_index": 16714,
+        "particles": [
+          2593,
+          2598
+        ],
+        "atoms": [
+          "1:183:C3",
+          "1:183:O1"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.040354749837809636,
+        "sigma_nm": 0.3199840925715855,
+        "epsilon_kj_mol": 0.25295039792154944
+      },
+      {
+        "exception_index": 16715,
+        "particles": [
+          2592,
+          2594
+        ],
+        "atoms": [
+          "1:183:H4",
+          "1:183:H3"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.017413585939069963,
+        "sigma_nm": 0.2599642458735085,
+        "epsilon_kj_mol": 0.03138000013434964
+      },
+      {
+        "exception_index": 16716,
+        "particles": [
+          2592,
+          2595
+        ],
+        "atoms": [
+          "1:183:H4",
+          "1:183:C2"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": -0.014422904393355598,
+        "sigma_nm": 0.2999655985156471,
+        "epsilon_kj_mol": 0.07513746404124386
+      },
+      {
+        "exception_index": 16717,
+        "particles": [
+          2591,
+          2596
+        ],
+        "atoms": [
+          "1:183:C4",
+          "1:183:C1"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": -0.12580445818002137,
+        "sigma_nm": 0.33996695079448314,
+        "epsilon_kj_mol": 0.17991200026852672
+      },
+      {
+        "exception_index": 16718,
+        "particles": [
+          2590,
+          2593
+        ],
+        "atoms": [
+          "1:183:H7",
+          "1:183:C3"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": -0.013332344185628158,
+        "sigma_nm": 0.2999655985156471,
+        "epsilon_kj_mol": 0.07513746404124386
+      },
+      {
+        "exception_index": 16719,
+        "particles": [
+          2590,
+          2596
+        ],
+        "atoms": [
+          "1:183:H7",
+          "1:183:C1"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.0735352283327144,
+        "sigma_nm": 0.2999655985156471,
+        "epsilon_kj_mol": 0.07513746404124386
+      },
+      {
+        "exception_index": 16720,
+        "particles": [
+          2589,
+          2591
+        ],
+        "atoms": [
+          "1:183:C7",
+          "1:183:C4"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.022809045060057622,
+        "sigma_nm": 0.33996695079448314,
+        "epsilon_kj_mol": 0.17991200026852672
+      },
+      {
+        "exception_index": 16721,
+        "particles": [
+          2589,
+          2594
+        ],
+        "atoms": [
+          "1:183:C7",
+          "1:183:H3"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": -0.013332344185628158,
+        "sigma_nm": 0.2999655985156471,
+        "epsilon_kj_mol": 0.07513746404124386
+      },
+      {
+        "exception_index": 16722,
+        "particles": [
+          2589,
+          2597
+        ],
+        "atoms": [
+          "1:183:C7",
+          "1:183:O2"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.05511525486385414,
+        "sigma_nm": 0.3179795705375294,
+        "epsilon_kj_mol": 0.28113864825637674
+      },
+      {
+        "exception_index": 16723,
+        "particles": [
+          2589,
+          2598
+        ],
+        "atoms": [
+          "1:183:C7",
+          "1:183:O1"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.040354749837809636,
+        "sigma_nm": 0.3199840925715855,
+        "epsilon_kj_mol": 0.25295039792154944
+      },
+      {
+        "exception_index": 16724,
+        "particles": [
+          2588,
+          2591
+        ],
+        "atoms": [
+          "1:183:H6",
+          "1:183:C4"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": -0.029791255071976597,
+        "sigma_nm": 0.2999655985156471,
+        "epsilon_kj_mol": 0.07513746404124386
+      },
+      {
+        "exception_index": 16725,
+        "particles": [
+          2588,
+          2590
+        ],
+        "atoms": [
+          "1:183:H6",
+          "1:183:H7"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.017413585939069963,
+        "sigma_nm": 0.2599642458735085,
+        "epsilon_kj_mol": 0.03138000013434964
+      },
+      {
+        "exception_index": 16726,
+        "particles": [
+          2588,
+          2595
+        ],
+        "atoms": [
+          "1:183:H6",
+          "1:183:C2"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": -0.014422904393355598,
+        "sigma_nm": 0.2999655985156471,
+        "epsilon_kj_mol": 0.07513746404124386
+      },
+      {
+        "exception_index": 16727,
+        "particles": [
+          2587,
+          2592
+        ],
+        "atoms": [
+          "1:183:C6",
+          "1:183:H4"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": -0.029791255071976597,
+        "sigma_nm": 0.2999655985156471,
+        "epsilon_kj_mol": 0.07513746404124386
+      },
+      {
+        "exception_index": 16728,
+        "particles": [
+          2587,
+          2593
+        ],
+        "atoms": [
+          "1:183:C6",
+          "1:183:C3"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.022809045060057622,
+        "sigma_nm": 0.33996695079448314,
+        "epsilon_kj_mol": 0.17991200026852672
+      },
+      {
+        "exception_index": 16729,
+        "particles": [
+          2587,
+          2596
+        ],
+        "atoms": [
+          "1:183:C6",
+          "1:183:C1"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": -0.12580445818002137,
+        "sigma_nm": 0.33996695079448314,
+        "epsilon_kj_mol": 0.17991200026852672
+      },
+      {
+        "exception_index": 16730,
+        "particles": [
+          2586,
+          2590
+        ],
+        "atoms": [
+          "1:183:C5",
+          "1:183:H7"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.013337771265839909,
+        "sigma_nm": 0.2999655985156471,
+        "epsilon_kj_mol": 0.07513746404124386
+      },
+      {
+        "exception_index": 16731,
+        "particles": [
+          2586,
+          2595
+        ],
+        "atoms": [
+          "1:183:C5",
+          "1:183:C2"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": -0.011047087053795463,
+        "sigma_nm": 0.33996695079448314,
+        "epsilon_kj_mol": 0.17991200026852672
+      },
+      {
+        "exception_index": 16732,
+        "particles": [
+          2586,
+          2594
+        ],
+        "atoms": [
+          "1:183:C5",
+          "1:183:H3"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.013337771265839909,
+        "sigma_nm": 0.2999655985156471,
+        "epsilon_kj_mol": 0.07513746404124386
+      },
+      {
+        "exception_index": 16733,
+        "particles": [
+          2585,
+          2587
+        ],
+        "atoms": [
+          "1:183:O4",
+          "1:183:C6"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.14890303066111787,
+        "sigma_nm": 0.3179795705375294,
+        "epsilon_kj_mol": 0.28113864825637674
+      },
+      {
+        "exception_index": 16734,
+        "particles": [
+          2585,
+          2591
+        ],
+        "atoms": [
+          "1:183:O4",
+          "1:183:C4"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.14890303066111787,
+        "sigma_nm": 0.3179795705375294,
+        "epsilon_kj_mol": 0.28113864825637674
+      },
+      {
+        "exception_index": 16735,
+        "particles": [
+          2584,
+          2588
+        ],
+        "atoms": [
+          "1:183:C8",
+          "1:183:H6"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.09819212247224086,
+        "sigma_nm": 0.2999655985156471,
+        "epsilon_kj_mol": 0.07513746404124386
+      },
+      {
+        "exception_index": 16736,
+        "particles": [
+          2584,
+          2589
+        ],
+        "atoms": [
+          "1:183:C8",
+          "1:183:C7"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": -0.07517872411219095,
+        "sigma_nm": 0.33996695079448314,
+        "epsilon_kj_mol": 0.17991200026852672
+      },
+      {
+        "exception_index": 16737,
+        "particles": [
+          2584,
+          2592
+        ],
+        "atoms": [
+          "1:183:C8",
+          "1:183:H4"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.09819212247224086,
+        "sigma_nm": 0.2999655985156471,
+        "epsilon_kj_mol": 0.07513746404124386
+      },
+      {
+        "exception_index": 16738,
+        "particles": [
+          2584,
+          2593
+        ],
+        "atoms": [
+          "1:183:C8",
+          "1:183:C3"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": -0.07517872411219095,
+        "sigma_nm": 0.33996695079448314,
+        "epsilon_kj_mol": 0.17991200026852672
+      },
+      {
+        "exception_index": 16739,
+        "particles": [
+          2583,
+          2587
+        ],
+        "atoms": [
+          "1:183:O3",
+          "1:183:C6"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.14929014213354572,
+        "sigma_nm": 0.3179795705375294,
+        "epsilon_kj_mol": 0.28113864825637674
+      },
+      {
+        "exception_index": 16740,
+        "particles": [
+          2583,
+          2591
+        ],
+        "atoms": [
+          "1:183:O3",
+          "1:183:C4"
+        ],
+        "crosses_local_patch": false,
+        "shortest_bond_path": 3,
+        "chargeprod_e2": 0.14929014213354572,
+        "sigma_nm": 0.3179795705375294,
+        "epsilon_kj_mol": 0.28113864825637674
+      }
+    ],
+    "other_or_unconnected": []
+  },
+  "method": "Breadth-first search in harmonic-bond graph; distance 1=1-2, distance 2=1-3, distance 3=1-4. More distant/unconnected exceptions are reported separately."
+}

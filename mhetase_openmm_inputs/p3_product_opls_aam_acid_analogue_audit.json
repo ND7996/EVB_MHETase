@@ -1,0 +1,161 @@
+{
+  "schema": "mhetase_p3_product_opls_aam_acid_analogue_audit_v1",
+  "status": "PARTIAL_ALTERNATIVE_SOURCE_ANALOGUE__NOT_P3_PARAMETER_ASSIGNMENT",
+  "date": "2026-11-03",
+  "target_fragment": {
+    "P3_atoms": [
+      "C1",
+      "O2",
+      "OH",
+      "HH"
+    ],
+    "chemistry": "aryl carboxylic acid attached to the TPA ring"
+  },
+  "source": {
+    "force_field": "EVBOpenMM bundled OPLS-AA/M",
+    "residue_template": "GLUP protonated glutamate in D:\\EVBOpenMM\\src\\evbopenmm\\data\\opls_aam\\opls-aam-patches.xml",
+    "parameter_file": "D:\\EVBOpenMM\\src\\evbopenmm\\data\\opls_aam\\regenerate\\par_opls_aam.inp",
+    "builder_notes": "D:\\EVBOpenMM\\src\\evbopenmm\\data\\opls_aam\\regenerate\\README.md",
+    "P3_source": "Schrodinger FFLD 4.1.0 / OPLSAA in D:\\MHETase\\P3_MHETase\\SMT_param.log",
+    "cross_source_compatibility": "not established; existing standard-Ser comparison records LJ and torsion differences"
+  },
+  "atom_type_analogue": [
+    {
+      "role": "acid carbon",
+      "P3_atom": "C1",
+      "OPLS_AAM_class": "C267",
+      "GLUP_charge_e": 0.52,
+      "raw_LJ_Rmin_over_2_angstrom": 2.1046163,
+      "epsilon_kcal_mol": 0.105
+    },
+    {
+      "role": "carbonyl oxygen",
+      "P3_atom": "O2",
+      "OPLS_AAM_class": "O269",
+      "GLUP_charge_e": -0.44,
+      "raw_LJ_Rmin_over_2_angstrom": 1.6612438,
+      "epsilon_kcal_mol": 0.21
+    },
+    {
+      "role": "acid hydroxyl oxygen",
+      "P3_atom": "OH",
+      "OPLS_AAM_class": "O268",
+      "GLUP_charge_e": -0.53,
+      "raw_LJ_Rmin_over_2_angstrom": 1.6836931,
+      "epsilon_kcal_mol": 0.17
+    },
+    {
+      "role": "acid proton",
+      "P3_atom": "HH",
+      "OPLS_AAM_class": "H270",
+      "GLUP_charge_e": 0.45,
+      "raw_LJ_Rmin_over_2_angstrom": 0.0,
+      "epsilon_kcal_mol": 0.0
+    }
+  ],
+  "analogue_group_charge_e": 0.0,
+  "bonded_candidate_terms": {
+    "bond_source_units_as_stored": [
+      {
+        "classes": [
+          "C267",
+          "O268"
+        ],
+        "k": 450.0,
+        "r0_angstrom": 1.364
+      },
+      {
+        "classes": [
+          "C267",
+          "O269"
+        ],
+        "k": 570.0,
+        "r0_angstrom": 1.229
+      },
+      {
+        "classes": [
+          "O268",
+          "H270"
+        ],
+        "k": 553.0,
+        "r0_angstrom": 0.945
+      }
+    ],
+    "angle_source_units_as_stored": [
+      {
+        "classes": [
+          "O268",
+          "C267",
+          "O269"
+        ],
+        "k": 80.0,
+        "theta0_degrees": 121.0
+      },
+      {
+        "classes": [
+          "C267",
+          "O268",
+          "H270"
+        ],
+        "k": 35.0,
+        "theta0_degrees": 113.0
+      }
+    ],
+    "aliphatic_link_examples_not_aromatic_TPA": [
+      {
+        "classes": [
+          "C136",
+          "C267",
+          "O268"
+        ],
+        "k": 70.0,
+        "theta0_degrees": 108.0
+      },
+      {
+        "classes": [
+          "C136",
+          "C267",
+          "O269"
+        ],
+        "k": 80.0,
+        "theta0_degrees": 120.4
+      },
+      {
+        "classes": [
+          "C136",
+          "C267",
+          "O268",
+          "H270"
+        ],
+        "terms": [
+          {
+            "k": 0.75,
+            "periodicity": 1,
+            "phase_degrees": 0.0
+          },
+          {
+            "k": 2.75,
+            "periodicity": 2,
+            "phase_degrees": 180.0
+          }
+        ]
+      }
+    ],
+    "improper_and_other_torsions": "See source parameter file; exact aryl-acid cross terms are not present for C145-C267."
+  },
+  "missing_for_TPA": [
+    "No C145-C267 bond parameter found in OPLS-AA/M source.",
+    "No C145-C267-O268 or C145-C267-O269 angle parameter found.",
+    "No C145-C267-O268-H270 aryl-acid torsion parameter found.",
+    "GLUP RESP/OPLS charges describe an aliphatic glutamate acid fragment and are not validated for aromatic terephthalic acid.",
+    "No complete OPLS-AA/M R/P endpoint pair has been built; do not mix these terms into the P3 FFLD/OPLS R System."
+  ],
+  "p3_comparison": {
+    "P3_R_TPA_C1_source_type": 471,
+    "P3_R_TPA_O2_source_type": 281,
+    "P3_R_O1_water-derived_candidate_type": 133,
+    "P3_R_water_H_candidate_type": 134,
+    "meaning": "The R types describe the acyl-enzyme/water reactant environment, not product acid types. Shared number/class patterns elsewhere do not prove FFLD and OPLS-AA/M equivalence."
+  },
+  "disposition": "Potential input for a separately rebuilt, source-consistent OPLS-AA/M model after completing the missing aryl-acid parameters and validating charges. Not suitable as P3 FFLD product parameters as-is."
+}

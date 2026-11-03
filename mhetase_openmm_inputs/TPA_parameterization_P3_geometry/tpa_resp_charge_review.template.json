@@ -1,0 +1,16 @@
+{
+  "schema": "mhetase_tpa_resp_review_v1",
+  "charge_record": "qm_resp_run/TPA_product_O3_RHF_6-31Gstarstar_RESP_charges.json",
+  "review_status": "pending",
+  "reviewed_by": null,
+  "review_date": null,
+  "review_notes": null,
+  "checks": {
+    "product_microstate_and_atom_order": false,
+    "geometry_optimization_convergence_and_geometry": false,
+    "resp_fit_method_and_fit_quality": false,
+    "charge_sum_and_O3_O4_equivalence": false,
+    "planned_GAFF2_use_and_force_field_scope": false
+  },
+  "instructions": "Copy this template to qm_resp_run/tpa_resp_charge_review.json, inspect the actual Psi4 and VeloxChem outputs plus the charge table, then fill reviewer/date/notes and set every check true only if personally approved. The MOL2 helper refuses pending or incomplete review records."
+}

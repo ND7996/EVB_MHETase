@@ -1,0 +1,105 @@
+{
+  "schema": "mhetase_parameterization_toolchain_audit_v1",
+  "date_utc": "2026-11-03",
+  "status": "FREE_TOOLCHAIN_READY__PRODUCT_PARAMETERS_NOT_GENERATED",
+  "python_executable": "C:\\Users\\Nayanika\\miniconda3\\envs\\quimica-echem\\python.exe",
+  "python_modules": {
+    "openmm": true,
+    "rdkit": true,
+    "openff": false,
+    "openmmforcefields": false,
+    "parmed": false,
+    "openbabel": false,
+    "psi4": false,
+    "pyscf": false,
+    "numpy": true,
+    "scipy": true,
+    "veloxchem": true,
+    "gaff_2_11_xml": true
+  },
+  "executables_on_path": {
+    "antechamber": null,
+    "parmchk2": null,
+    "tleap": null,
+    "resp": null,
+    "g16": null,
+    "gaussian": null,
+    "psi4": null,
+    "ffld_server": null,
+    "ffld": null,
+    "ligpargen": null
+  },
+  "source_files": {
+    "P3_FFLD_log": true,
+    "P3_failed_product_ffld": true,
+    "P3_TPA_P3_geometry_gaussian_input": true,
+    "EVBOpenMM_source": true,
+    "bundled_OPLS_AAM_data": true
+  },
+  "conclusion": "Core free Windows tools are installed in a project-local environment and the EVBOpenMM source imports. OpenFF Recharge could not be installed natively after three isolated attempts. VeloxChem RESP API is available in the separate quimica-echem environment for a distinct Amber/GAFF route. WSL package environment definitions and installation steps are prepared, but WSL/Ubuntu is not installed. No product parameters or production EVB model have been generated.",
+  "not_run": [
+    "Gaussian or VeloxChem QM",
+    "RESP charge derivation",
+    "GAFF2 assignment",
+    "OpenMM Context, energy, minimization, MD, FEP or EVB"
+  ],
+  "bundled_tools": {
+    "chimera_ambertools_root": "C:\\Program Files\\Chimera 1.19\\bin\\amber18",
+    "found": ["antechamber.exe", "parmchk2.exe", "respgen.exe", "sqm.exe", "sleap.exe", "am1bcc.exe"],
+    "verified": {
+      "antechamber_help": "Yes; printed AmberTools 17.3 usage when AMBERHOME was set",
+      "parmchk2_respgen_sqm_sleap": "Executable files present; help/runtime not fully verified"
+    },
+    "important_limit": "The Chimera-bundled utilities are not a complete standalone AmberTools/LEaP/RESP distribution."
+  },
+  "veloxchem": {
+    "found_in_active_environment": true,
+    "features_static_source_inspection": ["RespChargesDriver", "MMForceFieldGenerator", "GAFF 2.11 XML database", "generate_residue_xml", "write_openmm_files"],
+    "computed_or_validated_product_parameters": false,
+    "note": "API and data availability only; no VeloxChem QM, RESP, force-field generation or OpenMM calculation was run.",
+    "version": "1.0rc4",
+    "resp_driver_import_verified": true
+  },
+  "environment_issues": [
+    "The original Conda launcher remains broken; the new environment uses project-local Micromamba.",
+    "No usable WSL distribution is installed.",
+    "Full AmberTools and native Windows OpenFF support are unavailable; the Chimera bundle is incomplete for standalone LEaP/RESP use."
+  ],
+  "isolated_environment": {
+    "root": "D:\\MHETase\\parameterization_toolchain\\.local_tools",
+    "python": "3.12.16",
+    "psi4": "1.11",
+    "openmm": "8.6.1",
+    "rdkit": "2026.09.1",
+    "scipy": "1.18.1",
+    "evbopenmm_source_import": "passed",
+    "verification": "Version and module import checks only; no QM, MD or parameter calculations."
+  },
+  "structure_tools_environment": {
+    "openbabel": "3.2.1",
+    "parmed": "4.3.1",
+    "verification": "Version and import checks only."
+  },
+  "openff_recharge_install_attempt": {
+    "version": "0.5.3",
+    "status": "not_installed",
+    "result": "Repeated extraction failure because openff-toolkit-base lacked a required package data file; partial packages were rolled back.",
+    "fresh_root_retry": "Failed on the same missing package data file; isolated retry root removed.",
+    "third_attempt": "Pinning openff-toolkit-base 0.18.0 failed on the same missing amino-acid JSON resource."
+  },
+  "wsl_install_preparation": {
+    "wsl_installed": false,
+    "env_files": ["parameterization_toolchain/wsl-mhetase-openmm-evb.environment.yml", "parameterization_toolchain/wsl-mhetase-qm-parameterization.environment.yml"],
+    "plan": "parameterization_toolchain/FREE_TOOLCHAIN_INSTALL_AND_SETUP_PLAN.md",
+    "note": "Windows feature installation requires administrator access and may require restart.",
+    "install_attempt": "wsl.exe --install --distribution Ubuntu --no-launch returned: The system cannot find the file specified; no distribution installed.",
+    "optional_feature_query": "Queries for Microsoft-Windows-Subsystem-Linux and VirtualMachinePlatform required elevation."
+  },
+  "ligpargen_3_local_app": {
+    "source": "https://jorgensenresearch.com/ligpargen/download",
+    "status": "identified_not_installed",
+    "installer": "LigParGen Setup 3.0.0.exe",
+    "sha256_recorded_previously": "6f8f7afaeedaf644de802a504dc908e81e7bc430b4b22e6175de3bdea34608dd",
+    "note": "A prior session observed a Cloudflare human-check. Latest direct request failed DNS resolution, so current download flow could not be confirmed. Any downloaded output is only a candidate pending compatibility audit against both P3 endpoints."
+  }
+}

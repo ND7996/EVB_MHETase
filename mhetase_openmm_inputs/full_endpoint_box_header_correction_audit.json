@@ -1,0 +1,57 @@
+{
+  "schema": "full_endpoint_box_header_correction_audit_v1",
+  "status": "CRYST1_HEADERS_SET_FROM_R_SYSTEM",
+  "source_system_xml": "D:\\MHETase\\mhetase_paper_amber_R_system.xml",
+  "source_box_vectors_nm": [
+    [
+      9.84696925,
+      0.0,
+      0.0
+    ],
+    [
+      -3.282322818491772,
+      9.283811734716178,
+      0.0
+    ],
+    [
+      -3.282322818491772,
+      -4.641905305544314,
+      8.040017130579596
+    ]
+  ],
+  "cell_lengths_angstrom": [
+    98.46969250000001,
+    98.46969250000001,
+    98.46969250000001
+  ],
+  "cell_angles_degrees": [
+    109.47121900000002,
+    109.471219,
+    109.471219
+  ],
+  "pdb_precision_note": "PDB CRYST1 rounds lengths to 0.001 angstrom and angles to 0.01 degree; exact periodic vectors remain in the OpenMM System XML.",
+  "files": [
+    {
+      "file": "D:\\MHETase\\mhetase_paper_amber_R.pdb",
+      "old_cryst1": "CRYST1  102.427  102.427  102.427 109.47 109.47 109.47 P 1           1 ",
+      "new_cryst1": "CRYST1   98.470   98.470   98.470 109.47 109.47 109.47 P 1           1",
+      "changed": true,
+      "sha256_before": "9e5ab657c5a7f78144a672e017aa5f38f9fe564ce81b37720b6b1546cac16431",
+      "sha256_after": "3468cfa31492d22f742c5b1c25b3b61d47bd8ac987ea3db2dfa59cdcc5e9a1c1",
+      "only_cryst1_changed": true,
+      "reconstructed_original_sha256": "9e5ab657c5a7f78144a672e017aa5f38f9fe564ce81b37720b6b1546cac16431"
+    },
+    {
+      "file": "D:\\MHETase\\mhetase_product_geometry_candidate.pdb",
+      "old_cryst1": "CRYST1  102.427  102.427  102.427 109.47 109.47 109.47 P 1           1 ",
+      "new_cryst1": "CRYST1   98.470   98.470   98.470 109.47 109.47 109.47 P 1           1",
+      "changed": true,
+      "sha256_before": "f9e87ed4c9c7ea863a44b60a2fb0681ca4b478486f4b5bc3d9a3730bc27057f6",
+      "sha256_after": "b0a0ce13c3650a0b2f45c679182a7764ae916ca657fa8bb164d2ceefc0370103",
+      "only_cryst1_changed": true,
+      "reconstructed_original_sha256": "f9e87ed4c9c7ea863a44b60a2fb0681ca4b478486f4b5bc3d9a3730bc27057f6"
+    }
+  ],
+  "execution_boundary": "Only CRYST1 header records were changed. No atom coordinates, topology, OpenMM Context, energy or simulation was changed or run.",
+  "verification_method": "For each corrected PDB, replaced the current CRYST1 line in memory with its recorded original line and confirmed the reconstructed SHA-256 equals the pre-edit SHA-256."
+}

@@ -1,0 +1,8578 @@
+{
+  "schema": "mapped_product_fragment_r_bonded_terms_v1",
+  "status": "R_reference_terms_extracted_for_mapped_product_fragment_atoms",
+  "source": {
+    "prmtop": "C:\\Users\\Nayanika\\OneDrive\\Documents\\New project\\pedro_paper_MD_inputs\\MD\\wtstep2.top",
+    "P_to_R_atom_inventory": "C:\\Users\\Nayanika\\OneDrive\\Documents\\New project\\mhetase_openmm_inputs\\mapped_product_fragments_R_atom_type_inventory.json",
+    "prmtop_version_stamp": "V0001.000, 2021-12-19"
+  },
+  "units": {
+    "bond_r0": "nm",
+    "bond_k": "kJ/mol/nm^2",
+    "angle_theta": "rad",
+    "angle_k": "kJ/mol/rad^2",
+    "torsion_periodicity": "integer",
+    "torsion_phase": "rad",
+    "torsion_k": "kJ/mol",
+    "onefour_qprod": "e^2",
+    "onefour_rmin": "nm",
+    "onefour_epsilon": "kJ/mol"
+  },
+  "atom_sets": {
+    "fragment_atoms": 28,
+    "distal_TPA_core_atoms": 13,
+    "direct_reactive_or_proton_transfer_names": [
+      "C1",
+      "HG",
+      "HH",
+      "O2",
+      "OG",
+      "OH"
+    ]
+  },
+  "topology_connectivity_audit": {
+    "R_core_bond_count": 13,
+    "P_core_bond_count": 13,
+    "same_connectivity": true,
+    "R_only": [],
+    "P_only": [],
+    "scope": "undirected connectivity only; PDB topology does not encode/check bond order"
+  },
+  "counts": {
+    "all_fragment_internal_bonds": 28,
+    "all_fragment_internal_angles": 39,
+    "all_fragment_internal_dihedral_entries": 63,
+    "all_fragment_internal_1_4_entries": 49,
+    "distal_core_bonds": 13,
+    "distal_core_angles": 19,
+    "distal_core_dihedral_entries": 29,
+    "distal_core_1_4_entries": 21
+  },
+  "terms": {
+    "all_fragment_internal_bonds": [
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "HH",
+            "element": "H",
+            "serial": 68234
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "OH",
+            "element": "O",
+            "serial": 68233
+          }
+        ],
+        "parameters": [
+          0.09572000000000001,
+          231375.2
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HG",
+            "element": "H",
+            "serial": 68235
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "OH",
+            "element": "O",
+            "serial": 68233
+          }
+        ],
+        "parameters": [
+          0.09572000000000001,
+          231375.2
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HG",
+            "element": "H",
+            "serial": 68235
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "HH",
+            "element": "H",
+            "serial": 68234
+          }
+        ],
+        "parameters": [
+          0.15136000000000002,
+          231375.2
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "C",
+            "element": "C",
+            "serial": 2607
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "O",
+            "element": "O",
+            "serial": 2608
+          }
+        ],
+        "parameters": [
+          0.1218,
+          266813.68000000005
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "N",
+            "element": "N",
+            "serial": 2604
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "H",
+            "element": "H",
+            "serial": 2605
+          }
+        ],
+        "parameters": [
+          0.1013,
+          168698.88
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "N",
+            "element": "N",
+            "serial": 2604
+          }
+        ],
+        "parameters": [
+          0.1462,
+          137528.08000000002
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HA",
+            "element": "H",
+            "serial": 2606
+          }
+        ],
+        "parameters": [
+          0.1097,
+          138323.04
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "C",
+            "element": "C",
+            "serial": 2607
+          }
+        ],
+        "parameters": [
+          0.1524,
+          130959.20000000001
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HB2",
+            "element": "H",
+            "serial": 2601
+          }
+        ],
+        "parameters": [
+          0.1097,
+          138323.04
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HB3",
+            "element": "H",
+            "serial": 2602
+          }
+        ],
+        "parameters": [
+          0.1097,
+          138323.04
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          }
+        ],
+        "parameters": [
+          0.15380000000000002,
+          125896.56
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "OG",
+            "element": "O",
+            "serial": 2599
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          }
+        ],
+        "parameters": [
+          0.1432,
+          129118.24000000002
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O2",
+            "element": "O",
+            "serial": 2598
+          }
+        ],
+        "parameters": [
+          0.1218,
+          266813.68000000005
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "OG",
+            "element": "O",
+            "serial": 2599
+          }
+        ],
+        "parameters": [
+          0.1358,
+          163510.72000000003
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          }
+        ],
+        "parameters": [
+          0.1491,
+          144724.56
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H3",
+            "element": "H",
+            "serial": 2595
+          }
+        ],
+        "parameters": [
+          0.10860000000000002,
+          144682.72000000003
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          }
+        ],
+        "parameters": [
+          0.1398,
+          192924.24000000002
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H4",
+            "element": "H",
+            "serial": 2593
+          }
+        ],
+        "parameters": [
+          0.10860000000000002,
+          144682.72000000003
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          }
+        ],
+        "parameters": [
+          0.1398,
+          192924.24000000002
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H7",
+            "element": "H",
+            "serial": 2591
+          }
+        ],
+        "parameters": [
+          0.10860000000000002,
+          144682.72000000003
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          }
+        ],
+        "parameters": [
+          0.1398,
+          192924.24000000002
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H6",
+            "element": "H",
+            "serial": 2589
+          }
+        ],
+        "parameters": [
+          0.10860000000000002,
+          144682.72000000003
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          }
+        ],
+        "parameters": [
+          0.1398,
+          192924.24000000002
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          }
+        ],
+        "parameters": [
+          0.1398,
+          192924.24000000002
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          }
+        ],
+        "parameters": [
+          0.1398,
+          192924.24000000002
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O4",
+            "element": "O",
+            "serial": 2586
+          }
+        ],
+        "parameters": [
+          0.1218,
+          266813.68000000005
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          }
+        ],
+        "parameters": [
+          0.1491,
+          144724.56
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O3",
+            "element": "O",
+            "serial": 2584
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          }
+        ],
+        "parameters": [
+          0.1218,
+          266813.68000000005
+        ]
+      }
+    ],
+    "all_fragment_internal_angles": [
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HA",
+            "element": "H",
+            "serial": 2606
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "C",
+            "element": "C",
+            "serial": 2607
+          }
+        ],
+        "parameters": [
+          1.88879613,
+          196.648
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "N",
+            "element": "N",
+            "serial": 2604
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HA",
+            "element": "H",
+            "serial": 2606
+          }
+        ],
+        "parameters": [
+          1.9003153,
+          208.3632
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "N",
+            "element": "N",
+            "serial": 2604
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "C",
+            "element": "C",
+            "serial": 2607
+          }
+        ],
+        "parameters": [
+          1.9034569,
+          280.32800000000003
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "N",
+            "element": "N",
+            "serial": 2604
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "H",
+            "element": "H",
+            "serial": 2605
+          }
+        ],
+        "parameters": [
+          2.05390434,
+          191.6272
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "C",
+            "element": "C",
+            "serial": 2607
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "O",
+            "element": "O",
+            "serial": 2608
+          }
+        ],
+        "parameters": [
+          2.15024656,
+          282.00160000000005
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HB3",
+            "element": "H",
+            "serial": 2602
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          }
+        ],
+        "parameters": [
+          1.91218355,
+          194.1376
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HB2",
+            "element": "H",
+            "serial": 2601
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HB3",
+            "element": "H",
+            "serial": 2602
+          }
+        ],
+        "parameters": [
+          1.89298492,
+          164.01280000000003
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HB2",
+            "element": "H",
+            "serial": 2601
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          }
+        ],
+        "parameters": [
+          1.91218355,
+          194.1376
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "N",
+            "element": "N",
+            "serial": 2604
+          }
+        ],
+        "parameters": [
+          1.94796281,
+          275.72560000000004
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HA",
+            "element": "H",
+            "serial": 2606
+          }
+        ],
+        "parameters": [
+          1.91218355,
+          194.1376
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "C",
+            "element": "C",
+            "serial": 2607
+          }
+        ],
+        "parameters": [
+          1.93801443,
+          264.8472
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "OG",
+            "element": "O",
+            "serial": 2599
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HB2",
+            "element": "H",
+            "serial": 2601
+          }
+        ],
+        "parameters": [
+          1.91602327,
+          212.5472
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "OG",
+            "element": "O",
+            "serial": 2599
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HB3",
+            "element": "H",
+            "serial": 2602
+          }
+        ],
+        "parameters": [
+          1.91602327,
+          212.5472
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "OG",
+            "element": "O",
+            "serial": 2599
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          }
+        ],
+        "parameters": [
+          1.8844328,
+          284.512
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O2",
+            "element": "O",
+            "serial": 2598
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "OG",
+            "element": "O",
+            "serial": 2599
+          }
+        ],
+        "parameters": [
+          2.15111922,
+          315.0552
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "OG",
+            "element": "O",
+            "serial": 2599
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          }
+        ],
+        "parameters": [
+          2.02423373,
+          264.8472
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O2",
+            "element": "O",
+            "serial": 2598
+          }
+        ],
+        "parameters": [
+          2.13977458,
+          287.4408
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "OG",
+            "element": "O",
+            "serial": 2599
+          }
+        ],
+        "parameters": [
+          1.96244905,
+          289.9512
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H3",
+            "element": "H",
+            "serial": 2595
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          }
+        ],
+        "parameters": [
+          2.0923016,
+          201.66880000000003
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          }
+        ],
+        "parameters": [
+          2.10015559,
+          269.0312
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H4",
+            "element": "H",
+            "serial": 2593
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          }
+        ],
+        "parameters": [
+          2.0923016,
+          201.66880000000003
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H3",
+            "element": "H",
+            "serial": 2595
+          }
+        ],
+        "parameters": [
+          2.0923016,
+          201.66880000000003
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          }
+        ],
+        "parameters": [
+          2.09474507,
+          278.6544
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H7",
+            "element": "H",
+            "serial": 2591
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          }
+        ],
+        "parameters": [
+          2.0923016,
+          201.66880000000003
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          }
+        ],
+        "parameters": [
+          2.09474507,
+          278.6544
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          }
+        ],
+        "parameters": [
+          2.10015559,
+          269.0312
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H6",
+            "element": "H",
+            "serial": 2589
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          }
+        ],
+        "parameters": [
+          2.0923016,
+          201.66880000000003
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          }
+        ],
+        "parameters": [
+          2.09474507,
+          278.6544
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H7",
+            "element": "H",
+            "serial": 2591
+          }
+        ],
+        "parameters": [
+          2.0923016,
+          201.66880000000003
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          }
+        ],
+        "parameters": [
+          2.09474507,
+          278.6544
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H6",
+            "element": "H",
+            "serial": 2589
+          }
+        ],
+        "parameters": [
+          2.0923016,
+          201.66880000000003
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          }
+        ],
+        "parameters": [
+          2.09474507,
+          278.6544
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H4",
+            "element": "H",
+            "serial": 2593
+          }
+        ],
+        "parameters": [
+          2.0923016,
+          201.66880000000003
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          }
+        ],
+        "parameters": [
+          2.09474507,
+          278.6544
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O4",
+            "element": "O",
+            "serial": 2586
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          }
+        ],
+        "parameters": [
+          2.13977458,
+          287.4408
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          }
+        ],
+        "parameters": [
+          2.10015559,
+          269.0312
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          }
+        ],
+        "parameters": [
+          2.10015559,
+          269.0312
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O3",
+            "element": "O",
+            "serial": 2584
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O4",
+            "element": "O",
+            "serial": 2586
+          }
+        ],
+        "parameters": [
+          2.27329233,
+          325.9336
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O3",
+            "element": "O",
+            "serial": 2584
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          }
+        ],
+        "parameters": [
+          2.13977458,
+          287.4408
+        ]
+      }
+    ],
+    "all_fragment_internal_dihedrals": [
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HA",
+            "element": "H",
+            "serial": 2606
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "C",
+            "element": "C",
+            "serial": 2607
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "O",
+            "element": "O",
+            "serial": 2608
+          }
+        ],
+        "parameters": [
+          1,
+          0.0,
+          3.3472000000000004
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HA",
+            "element": "H",
+            "serial": 2606
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "C",
+            "element": "C",
+            "serial": 2607
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "O",
+            "element": "O",
+            "serial": 2608
+          }
+        ],
+        "parameters": [
+          2,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HA",
+            "element": "H",
+            "serial": 2606
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "C",
+            "element": "C",
+            "serial": 2607
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "O",
+            "element": "O",
+            "serial": 2608
+          }
+        ],
+        "parameters": [
+          3,
+          3.141594,
+          0.33472
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "H",
+            "element": "H",
+            "serial": 2605
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "N",
+            "element": "N",
+            "serial": 2604
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HA",
+            "element": "H",
+            "serial": 2606
+          }
+        ],
+        "parameters": [
+          2,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "H",
+            "element": "H",
+            "serial": 2605
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "N",
+            "element": "N",
+            "serial": 2604
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "C",
+            "element": "C",
+            "serial": 2607
+          }
+        ],
+        "parameters": [
+          2,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "N",
+            "element": "N",
+            "serial": 2604
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "C",
+            "element": "C",
+            "serial": 2607
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "O",
+            "element": "O",
+            "serial": 2608
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          0.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HB3",
+            "element": "H",
+            "serial": 2602
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "N",
+            "element": "N",
+            "serial": 2604
+          }
+        ],
+        "parameters": [
+          3,
+          0.0,
+          0.6508444463040001
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HB3",
+            "element": "H",
+            "serial": 2602
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HA",
+            "element": "H",
+            "serial": 2606
+          }
+        ],
+        "parameters": [
+          3,
+          0.0,
+          0.6508444463040001
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HB3",
+            "element": "H",
+            "serial": 2602
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "C",
+            "element": "C",
+            "serial": 2607
+          }
+        ],
+        "parameters": [
+          3,
+          0.0,
+          0.6508444463040001
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HB2",
+            "element": "H",
+            "serial": 2601
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "N",
+            "element": "N",
+            "serial": 2604
+          }
+        ],
+        "parameters": [
+          3,
+          0.0,
+          0.6508444463040001
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HB2",
+            "element": "H",
+            "serial": 2601
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HA",
+            "element": "H",
+            "serial": 2606
+          }
+        ],
+        "parameters": [
+          3,
+          0.0,
+          0.6508444463040001
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HB2",
+            "element": "H",
+            "serial": 2601
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "C",
+            "element": "C",
+            "serial": 2607
+          }
+        ],
+        "parameters": [
+          3,
+          0.0,
+          0.6508444463040001
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "N",
+            "element": "N",
+            "serial": 2604
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "H",
+            "element": "H",
+            "serial": 2605
+          }
+        ],
+        "parameters": [
+          2,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "C",
+            "element": "C",
+            "serial": 2607
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "O",
+            "element": "O",
+            "serial": 2608
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          0.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "OG",
+            "element": "O",
+            "serial": 2599
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "N",
+            "element": "N",
+            "serial": 2604
+          }
+        ],
+        "parameters": [
+          3,
+          0.0,
+          0.6508444463040001
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "OG",
+            "element": "O",
+            "serial": 2599
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HA",
+            "element": "H",
+            "serial": 2606
+          }
+        ],
+        "parameters": [
+          1,
+          0.0,
+          1.046
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "OG",
+            "element": "O",
+            "serial": 2599
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HA",
+            "element": "H",
+            "serial": 2606
+          }
+        ],
+        "parameters": [
+          3,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "OG",
+            "element": "O",
+            "serial": 2599
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "C",
+            "element": "C",
+            "serial": 2607
+          }
+        ],
+        "parameters": [
+          3,
+          0.0,
+          0.6508444463040001
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O2",
+            "element": "O",
+            "serial": 2598
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "OG",
+            "element": "O",
+            "serial": 2599
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          }
+        ],
+        "parameters": [
+          1,
+          3.141594,
+          5.8576
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O2",
+            "element": "O",
+            "serial": 2598
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "OG",
+            "element": "O",
+            "serial": 2599
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          11.296800000000001
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "OG",
+            "element": "O",
+            "serial": 2599
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HB2",
+            "element": "H",
+            "serial": 2601
+          }
+        ],
+        "parameters": [
+          3,
+          0.0,
+          1.603866665272
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "OG",
+            "element": "O",
+            "serial": 2599
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HB3",
+            "element": "H",
+            "serial": 2602
+          }
+        ],
+        "parameters": [
+          3,
+          0.0,
+          1.603866665272
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "OG",
+            "element": "O",
+            "serial": 2599
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          }
+        ],
+        "parameters": [
+          1,
+          3.141594,
+          3.3472000000000004
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "OG",
+            "element": "O",
+            "serial": 2599
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          }
+        ],
+        "parameters": [
+          3,
+          0.0,
+          1.6024720000000001
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "OG",
+            "element": "O",
+            "serial": 2599
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          11.296800000000001
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H3",
+            "element": "H",
+            "serial": 2595
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O2",
+            "element": "O",
+            "serial": 2598
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          4.184
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "OG",
+            "element": "O",
+            "serial": 2599
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          4.184
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H4",
+            "element": "H",
+            "serial": 2593
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H3",
+            "element": "H",
+            "serial": 2595
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H4",
+            "element": "H",
+            "serial": 2593
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H7",
+            "element": "H",
+            "serial": 2591
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H7",
+            "element": "H",
+            "serial": 2591
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H3",
+            "element": "H",
+            "serial": 2595
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O2",
+            "element": "O",
+            "serial": 2598
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          4.184
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "OG",
+            "element": "O",
+            "serial": 2599
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          4.184
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H6",
+            "element": "H",
+            "serial": 2589
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H6",
+            "element": "H",
+            "serial": 2589
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H7",
+            "element": "H",
+            "serial": 2591
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H6",
+            "element": "H",
+            "serial": 2589
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H4",
+            "element": "H",
+            "serial": 2593
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H7",
+            "element": "H",
+            "serial": 2591
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H3",
+            "element": "H",
+            "serial": 2595
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O4",
+            "element": "O",
+            "serial": 2586
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          4.184
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O4",
+            "element": "O",
+            "serial": 2586
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          4.184
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H6",
+            "element": "H",
+            "serial": 2589
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H4",
+            "element": "H",
+            "serial": 2593
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O3",
+            "element": "O",
+            "serial": 2584
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          4.184
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O3",
+            "element": "O",
+            "serial": 2584
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          4.184
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "OG",
+            "element": "O",
+            "serial": 2599
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O2",
+            "element": "O",
+            "serial": 2598
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          43.932
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H3",
+            "element": "H",
+            "serial": 2595
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          4.6024
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H4",
+            "element": "H",
+            "serial": 2593
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          4.6024
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H7",
+            "element": "H",
+            "serial": 2591
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          4.6024
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H6",
+            "element": "H",
+            "serial": 2589
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          4.6024
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O3",
+            "element": "O",
+            "serial": 2584
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O4",
+            "element": "O",
+            "serial": 2586
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          43.932
+        ]
+      }
+    ],
+    "all_fragment_internal_1_4": [
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HA",
+            "element": "H",
+            "serial": 2606
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "O",
+            "element": "O",
+            "serial": 2608
+          }
+        ],
+        "parameters": [
+          -0.08892291810141748,
+          0.3048200000435729,
+          0.2402432250176195,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "H",
+            "element": "H",
+            "serial": 2605
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HA",
+            "element": "H",
+            "serial": 2606
+          }
+        ],
+        "parameters": [
+          0.04257464582088979,
+          0.1987000000086411,
+          0.06568879998485953,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "H",
+            "element": "H",
+            "serial": 2605
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "C",
+            "element": "C",
+            "serial": 2607
+          }
+        ],
+        "parameters": [
+          0.1624058701492128,
+          0.2508000000055279,
+          0.15374136353628465,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "N",
+            "element": "N",
+            "serial": 2604
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "O",
+            "element": "O",
+            "serial": 2608
+          }
+        ],
+        "parameters": [
+          0.2360760306843812,
+          0.348519999949982,
+          0.790543522105536,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HB3",
+            "element": "H",
+            "serial": 2602
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "N",
+            "element": "N",
+            "serial": 2604
+          }
+        ],
+        "parameters": [
+          -0.025671969227375246,
+          0.3211000001740192,
+          0.21615533530673048,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HB3",
+            "element": "H",
+            "serial": 2602
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HA",
+            "element": "H",
+            "serial": 2606
+          }
+        ],
+        "parameters": [
+          0.0096698780070561,
+          0.2773999998339726,
+          0.0656888004119626,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HB3",
+            "element": "H",
+            "serial": 2602
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "C",
+            "element": "C",
+            "serial": 2607
+          }
+        ],
+        "parameters": [
+          0.03688685887322456,
+          0.32949999998654617,
+          0.1537413633460537,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HB2",
+            "element": "H",
+            "serial": 2601
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "N",
+            "element": "N",
+            "serial": 2604
+          }
+        ],
+        "parameters": [
+          -0.025671969227375246,
+          0.3211000001740192,
+          0.21615533530673048,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HB2",
+            "element": "H",
+            "serial": 2601
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HA",
+            "element": "H",
+            "serial": 2606
+          }
+        ],
+        "parameters": [
+          0.0096698780070561,
+          0.2773999998339726,
+          0.0656888004119626,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HB2",
+            "element": "H",
+            "serial": 2601
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "C",
+            "element": "C",
+            "serial": 2607
+          }
+        ],
+        "parameters": [
+          0.03688685887322456,
+          0.32949999998654617,
+          0.1537413633460537,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "H",
+            "element": "H",
+            "serial": 2605
+          }
+        ],
+        "parameters": [
+          0.05055790171641341,
+          0.2507999999871167,
+          0.17340042740800785,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "O",
+            "element": "O",
+            "serial": 2608
+          }
+        ],
+        "parameters": [
+          -0.10559703004040598,
+          0.3569199999969675,
+          0.6341762651505788,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "OG",
+            "element": "O",
+            "serial": 2599
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "N",
+            "element": "N",
+            "serial": 2604
+          }
+        ],
+        "parameters": [
+          0.1672307058977187,
+          0.35076999994088187,
+          0.7112800010610378,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "OG",
+            "element": "O",
+            "serial": 2599
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HA",
+            "element": "H",
+            "serial": 2606
+          }
+        ],
+        "parameters": [
+          -0.06299090306404799,
+          0.3070700000191429,
+          0.2161553367934766,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "OG",
+            "element": "O",
+            "serial": 2599
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "C",
+            "element": "C",
+            "serial": 2607
+          }
+        ],
+        "parameters": [
+          -0.2402860253174884,
+          0.35916999997431787,
+          0.5059007958430989,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O2",
+            "element": "O",
+            "serial": 2598
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          }
+        ],
+        "parameters": [
+          -0.1021628483508599,
+          0.3569199999969675,
+          0.6341762651505788,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HB2",
+            "element": "H",
+            "serial": 2601
+          }
+        ],
+        "parameters": [
+          0.04100227881250599,
+          0.32949999998654617,
+          0.1537413633460537,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "HB3",
+            "element": "H",
+            "serial": 2602
+          }
+        ],
+        "parameters": [
+          0.04100227881250599,
+          0.32949999998654617,
+          0.1537413633460537,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CA",
+            "element": "C",
+            "serial": 2603
+          }
+        ],
+        "parameters": [
+          -0.0894108081114429,
+          0.3816000000356029,
+          0.4058350592636711,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "CB",
+            "element": "C",
+            "serial": 2600
+          }
+        ],
+        "parameters": [
+          -0.02046879142740044,
+          0.3816000000356029,
+          0.4058350592636711,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H3",
+            "element": "H",
+            "serial": 2595
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          }
+        ],
+        "parameters": [
+          0.08824227399925728,
+          0.33670000013222023,
+          0.1502749280824877,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O2",
+            "element": "O",
+            "serial": 2598
+          }
+        ],
+        "parameters": [
+          0.06613830583662497,
+          0.35692000006609,
+          0.5622772965127535,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "OG",
+            "element": "O",
+            "serial": 2599
+          }
+        ],
+        "parameters": [
+          0.048425699805371564,
+          0.35916999997431787,
+          0.5059007958430989,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H4",
+            "element": "H",
+            "serial": 2593
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H3",
+            "element": "H",
+            "serial": 2595
+          }
+        ],
+        "parameters": [
+          0.020896303126883953,
+          0.29179999991037986,
+          0.06276000026869928,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H4",
+            "element": "H",
+            "serial": 2593
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          }
+        ],
+        "parameters": [
+          -0.017307485272026718,
+          0.33670000013222023,
+          0.1502749280824877,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          }
+        ],
+        "parameters": [
+          -0.15096534981602563,
+          0.38159999994626737,
+          0.35982400053705343,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H7",
+            "element": "H",
+            "serial": 2591
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          }
+        ],
+        "parameters": [
+          -0.01599881302275379,
+          0.33670000013222023,
+          0.1502749280824877,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H7",
+            "element": "H",
+            "serial": 2591
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          }
+        ],
+        "parameters": [
+          0.08824227399925728,
+          0.33670000013222023,
+          0.1502749280824877,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          }
+        ],
+        "parameters": [
+          0.027370854072069146,
+          0.38159999994626737,
+          0.35982400053705343,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H3",
+            "element": "H",
+            "serial": 2595
+          }
+        ],
+        "parameters": [
+          -0.01599881302275379,
+          0.33670000013222023,
+          0.1502749280824877,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O2",
+            "element": "O",
+            "serial": 2598
+          }
+        ],
+        "parameters": [
+          0.06613830583662497,
+          0.35692000006609,
+          0.5622772965127535,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "1",
+            "resid": 183,
+            "resname": "SER",
+            "atom": "OG",
+            "element": "O",
+            "serial": 2599
+          }
+        ],
+        "parameters": [
+          0.048425699805371564,
+          0.35916999997431787,
+          0.5059007958430989,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H6",
+            "element": "H",
+            "serial": 2589
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          }
+        ],
+        "parameters": [
+          -0.03574950608637192,
+          0.33670000013222023,
+          0.1502749280824877,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H6",
+            "element": "H",
+            "serial": 2589
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H7",
+            "element": "H",
+            "serial": 2591
+          }
+        ],
+        "parameters": [
+          0.020896303126883953,
+          0.29179999991037986,
+          0.06276000026869928,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H6",
+            "element": "H",
+            "serial": 2589
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          }
+        ],
+        "parameters": [
+          -0.017307485272026718,
+          0.33670000013222023,
+          0.1502749280824877,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H4",
+            "element": "H",
+            "serial": 2593
+          }
+        ],
+        "parameters": [
+          -0.03574950608637192,
+          0.33670000013222023,
+          0.1502749280824877,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          }
+        ],
+        "parameters": [
+          0.027370854072069146,
+          0.38159999994626737,
+          0.35982400053705343,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C1",
+            "element": "C",
+            "serial": 2597
+          }
+        ],
+        "parameters": [
+          -0.15096534981602563,
+          0.38159999994626737,
+          0.35982400053705343,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H7",
+            "element": "H",
+            "serial": 2591
+          }
+        ],
+        "parameters": [
+          0.01600532551900789,
+          0.33670000013222023,
+          0.1502749280824877,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          }
+        ],
+        "parameters": [
+          -0.013256504464554555,
+          0.38159999994626737,
+          0.35982400053705343,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H3",
+            "element": "H",
+            "serial": 2595
+          }
+        ],
+        "parameters": [
+          0.01600532551900789,
+          0.33670000013222023,
+          0.1502749280824877,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O4",
+            "element": "O",
+            "serial": 2586
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          }
+        ],
+        "parameters": [
+          0.17868363679334145,
+          0.35692000006609,
+          0.5622772965127535,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O4",
+            "element": "O",
+            "serial": 2586
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          }
+        ],
+        "parameters": [
+          0.17868363679334145,
+          0.35692000006609,
+          0.5622772965127535,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H6",
+            "element": "H",
+            "serial": 2589
+          }
+        ],
+        "parameters": [
+          0.11783054696668903,
+          0.33670000013222023,
+          0.1502749280824877,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          }
+        ],
+        "parameters": [
+          -0.09021446893462914,
+          0.38159999994626737,
+          0.35982400053705343,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H4",
+            "element": "H",
+            "serial": 2593
+          }
+        ],
+        "parameters": [
+          0.11783054696668903,
+          0.33670000013222023,
+          0.1502749280824877,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          }
+        ],
+        "parameters": [
+          -0.09021446893462914,
+          0.38159999994626737,
+          0.35982400053705343,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O3",
+            "element": "O",
+            "serial": 2584
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          }
+        ],
+        "parameters": [
+          0.17914817056025484,
+          0.35692000006609,
+          0.5622772965127535,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O3",
+            "element": "O",
+            "serial": 2584
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          }
+        ],
+        "parameters": [
+          0.17914817056025484,
+          0.35692000006609,
+          0.5622772965127535,
+          1.2,
+          2.0
+        ]
+      }
+    ],
+    "distal_core_bonds": [
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H3",
+            "element": "H",
+            "serial": 2595
+          }
+        ],
+        "parameters": [
+          0.10860000000000002,
+          144682.72000000003
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          }
+        ],
+        "parameters": [
+          0.1398,
+          192924.24000000002
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H4",
+            "element": "H",
+            "serial": 2593
+          }
+        ],
+        "parameters": [
+          0.10860000000000002,
+          144682.72000000003
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          }
+        ],
+        "parameters": [
+          0.1398,
+          192924.24000000002
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H7",
+            "element": "H",
+            "serial": 2591
+          }
+        ],
+        "parameters": [
+          0.10860000000000002,
+          144682.72000000003
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          }
+        ],
+        "parameters": [
+          0.1398,
+          192924.24000000002
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H6",
+            "element": "H",
+            "serial": 2589
+          }
+        ],
+        "parameters": [
+          0.10860000000000002,
+          144682.72000000003
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          }
+        ],
+        "parameters": [
+          0.1398,
+          192924.24000000002
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          }
+        ],
+        "parameters": [
+          0.1398,
+          192924.24000000002
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          }
+        ],
+        "parameters": [
+          0.1398,
+          192924.24000000002
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O4",
+            "element": "O",
+            "serial": 2586
+          }
+        ],
+        "parameters": [
+          0.1218,
+          266813.68000000005
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          }
+        ],
+        "parameters": [
+          0.1491,
+          144724.56
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O3",
+            "element": "O",
+            "serial": 2584
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          }
+        ],
+        "parameters": [
+          0.1218,
+          266813.68000000005
+        ]
+      }
+    ],
+    "distal_core_angles": [
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H3",
+            "element": "H",
+            "serial": 2595
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          }
+        ],
+        "parameters": [
+          2.0923016,
+          201.66880000000003
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H4",
+            "element": "H",
+            "serial": 2593
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          }
+        ],
+        "parameters": [
+          2.0923016,
+          201.66880000000003
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H3",
+            "element": "H",
+            "serial": 2595
+          }
+        ],
+        "parameters": [
+          2.0923016,
+          201.66880000000003
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          }
+        ],
+        "parameters": [
+          2.09474507,
+          278.6544
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H7",
+            "element": "H",
+            "serial": 2591
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          }
+        ],
+        "parameters": [
+          2.0923016,
+          201.66880000000003
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          }
+        ],
+        "parameters": [
+          2.09474507,
+          278.6544
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H6",
+            "element": "H",
+            "serial": 2589
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          }
+        ],
+        "parameters": [
+          2.0923016,
+          201.66880000000003
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          }
+        ],
+        "parameters": [
+          2.09474507,
+          278.6544
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H7",
+            "element": "H",
+            "serial": 2591
+          }
+        ],
+        "parameters": [
+          2.0923016,
+          201.66880000000003
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          }
+        ],
+        "parameters": [
+          2.09474507,
+          278.6544
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H6",
+            "element": "H",
+            "serial": 2589
+          }
+        ],
+        "parameters": [
+          2.0923016,
+          201.66880000000003
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          }
+        ],
+        "parameters": [
+          2.09474507,
+          278.6544
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H4",
+            "element": "H",
+            "serial": 2593
+          }
+        ],
+        "parameters": [
+          2.0923016,
+          201.66880000000003
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          }
+        ],
+        "parameters": [
+          2.09474507,
+          278.6544
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O4",
+            "element": "O",
+            "serial": 2586
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          }
+        ],
+        "parameters": [
+          2.13977458,
+          287.4408
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          }
+        ],
+        "parameters": [
+          2.10015559,
+          269.0312
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          }
+        ],
+        "parameters": [
+          2.10015559,
+          269.0312
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O3",
+            "element": "O",
+            "serial": 2584
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O4",
+            "element": "O",
+            "serial": 2586
+          }
+        ],
+        "parameters": [
+          2.27329233,
+          325.9336
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O3",
+            "element": "O",
+            "serial": 2584
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          }
+        ],
+        "parameters": [
+          2.13977458,
+          287.4408
+        ]
+      }
+    ],
+    "distal_core_dihedrals": [
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H4",
+            "element": "H",
+            "serial": 2593
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H3",
+            "element": "H",
+            "serial": 2595
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H4",
+            "element": "H",
+            "serial": 2593
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H7",
+            "element": "H",
+            "serial": 2591
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H3",
+            "element": "H",
+            "serial": 2595
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H6",
+            "element": "H",
+            "serial": 2589
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H6",
+            "element": "H",
+            "serial": 2589
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H7",
+            "element": "H",
+            "serial": 2591
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H6",
+            "element": "H",
+            "serial": 2589
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H4",
+            "element": "H",
+            "serial": 2593
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H7",
+            "element": "H",
+            "serial": 2591
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H3",
+            "element": "H",
+            "serial": 2595
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O4",
+            "element": "O",
+            "serial": 2586
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          4.184
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O4",
+            "element": "O",
+            "serial": 2586
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          4.184
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H6",
+            "element": "H",
+            "serial": 2589
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H4",
+            "element": "H",
+            "serial": 2593
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          15.167
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O3",
+            "element": "O",
+            "serial": 2584
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          4.184
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O3",
+            "element": "O",
+            "serial": 2584
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          4.184
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H3",
+            "element": "H",
+            "serial": 2595
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          4.6024
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H4",
+            "element": "H",
+            "serial": 2593
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          4.6024
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H7",
+            "element": "H",
+            "serial": 2591
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          4.6024
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H6",
+            "element": "H",
+            "serial": 2589
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          4.6024
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O3",
+            "element": "O",
+            "serial": 2584
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O4",
+            "element": "O",
+            "serial": 2586
+          }
+        ],
+        "parameters": [
+          2,
+          3.141594,
+          43.932
+        ]
+      }
+    ],
+    "distal_core_1_4": [
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H4",
+            "element": "H",
+            "serial": 2593
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H3",
+            "element": "H",
+            "serial": 2595
+          }
+        ],
+        "parameters": [
+          0.020896303126883953,
+          0.29179999991037986,
+          0.06276000026869928,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H4",
+            "element": "H",
+            "serial": 2593
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          }
+        ],
+        "parameters": [
+          -0.017307485272026718,
+          0.33670000013222023,
+          0.1502749280824877,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H7",
+            "element": "H",
+            "serial": 2591
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          }
+        ],
+        "parameters": [
+          -0.01599881302275379,
+          0.33670000013222023,
+          0.1502749280824877,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          }
+        ],
+        "parameters": [
+          0.027370854072069146,
+          0.38159999994626737,
+          0.35982400053705343,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H3",
+            "element": "H",
+            "serial": 2595
+          }
+        ],
+        "parameters": [
+          -0.01599881302275379,
+          0.33670000013222023,
+          0.1502749280824877,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H6",
+            "element": "H",
+            "serial": 2589
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          }
+        ],
+        "parameters": [
+          -0.03574950608637192,
+          0.33670000013222023,
+          0.1502749280824877,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H6",
+            "element": "H",
+            "serial": 2589
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H7",
+            "element": "H",
+            "serial": 2591
+          }
+        ],
+        "parameters": [
+          0.020896303126883953,
+          0.29179999991037986,
+          0.06276000026869928,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H6",
+            "element": "H",
+            "serial": 2589
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          }
+        ],
+        "parameters": [
+          -0.017307485272026718,
+          0.33670000013222023,
+          0.1502749280824877,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H4",
+            "element": "H",
+            "serial": 2593
+          }
+        ],
+        "parameters": [
+          -0.03574950608637192,
+          0.33670000013222023,
+          0.1502749280824877,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          }
+        ],
+        "parameters": [
+          0.027370854072069146,
+          0.38159999994626737,
+          0.35982400053705343,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H7",
+            "element": "H",
+            "serial": 2591
+          }
+        ],
+        "parameters": [
+          0.01600532551900789,
+          0.33670000013222023,
+          0.1502749280824877,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C2",
+            "element": "C",
+            "serial": 2596
+          }
+        ],
+        "parameters": [
+          -0.013256504464554555,
+          0.38159999994626737,
+          0.35982400053705343,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C5",
+            "element": "C",
+            "serial": 2587
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H3",
+            "element": "H",
+            "serial": 2595
+          }
+        ],
+        "parameters": [
+          0.01600532551900789,
+          0.33670000013222023,
+          0.1502749280824877,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O4",
+            "element": "O",
+            "serial": 2586
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          }
+        ],
+        "parameters": [
+          0.17868363679334145,
+          0.35692000006609,
+          0.5622772965127535,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O4",
+            "element": "O",
+            "serial": 2586
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          }
+        ],
+        "parameters": [
+          0.17868363679334145,
+          0.35692000006609,
+          0.5622772965127535,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H6",
+            "element": "H",
+            "serial": 2589
+          }
+        ],
+        "parameters": [
+          0.11783054696668903,
+          0.33670000013222023,
+          0.1502749280824877,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C7",
+            "element": "C",
+            "serial": 2590
+          }
+        ],
+        "parameters": [
+          -0.09021446893462914,
+          0.38159999994626737,
+          0.35982400053705343,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "H4",
+            "element": "H",
+            "serial": 2593
+          }
+        ],
+        "parameters": [
+          0.11783054696668903,
+          0.33670000013222023,
+          0.1502749280824877,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C8",
+            "element": "C",
+            "serial": 2585
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C3",
+            "element": "C",
+            "serial": 2594
+          }
+        ],
+        "parameters": [
+          -0.09021446893462914,
+          0.38159999994626737,
+          0.35982400053705343,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O3",
+            "element": "O",
+            "serial": 2584
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C6",
+            "element": "C",
+            "serial": 2588
+          }
+        ],
+        "parameters": [
+          0.17914817056025484,
+          0.35692000006609,
+          0.5622772965127535,
+          1.2,
+          2.0
+        ]
+      },
+      {
+        "atoms": [
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "O3",
+            "element": "O",
+            "serial": 2584
+          },
+          {
+            "chain": "Z",
+            "resid": 1,
+            "resname": "TPA",
+            "atom": "C4",
+            "element": "C",
+            "serial": 2592
+          }
+        ],
+        "parameters": [
+          0.17914817056025484,
+          0.35692000006609,
+          0.5622772965127535,
+          1.2,
+          2.0
+        ]
+      }
+    ]
+  },
+  "interpretation": "Exact reactant-topology term inventory for mapped atoms. The distal TPA core contains only product atoms outside the directly changed/proton-transfer set. Its R bonded terms are candidates for preservation only after confirming the product graph/atom typing and a consistent product force-field scheme. Nonbonded charges remain reactant values and must not be copied as product RESP charges.",
+  "limitations": [
+    "This is an R-only extraction; it does not generate missing P terms.",
+    "Only terms fully internal to the 28 mapped atoms are included; peptide-boundary terms involving external protein atoms are excluded.",
+    "The R fragment is the acyl-enzyme and water, so C1/O2/O1/water parameters do not describe free product TPA/Ser chemistry.",
+    "No energy/force calculation, QM calculation, minimization, EVB construction, or simulation was performed."
+  ]
+}

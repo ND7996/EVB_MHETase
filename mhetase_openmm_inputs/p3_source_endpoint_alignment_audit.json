@@ -1,0 +1,84 @@
+{
+  "schema": "p3_source_endpoint_alignment_audit_v1",
+  "status": "PASS_STATIC_IDENTITY_AND_ORDER",
+  "inputs": {
+    "original_P3": "D:\\MHETase\\P3_MHETase\\initial_structure.pdb",
+    "filtered_R_endpoint": "D:\\MHETase\\mhetase_P3_reactant_endpoint.pdb",
+    "FFLD": "D:\\MHETase\\P3_MHETase\\SMT_param.log"
+  },
+  "atom_count": 8091,
+  "ordered_atom_names_and_elements_match": true,
+  "FFLD_row_order_element_check": "PASS",
+  "coordinate_displacement_A": {
+    "max": 0.0,
+    "rms": 0.0
+  },
+  "water_residue_alias": {
+    "original_P3": {
+      "chain": " ",
+      "resname": "HOH",
+      "resid": "616",
+      "atom": "O",
+      "element": "O"
+    },
+    "filtered_R_endpoint": {
+      "chain": "1",
+      "resname": "HOH",
+      "resid": "562",
+      "atom": "O",
+      "element": "O"
+    },
+    "identity_basis": "same ordered atom index, element, name and exactly identical coordinates"
+  },
+  "reactive_atom_indices_zero_based": {
+    "acyl_C1": 2596,
+    "ser_ester_O1": 2598,
+    "carbonyl_O2": 2597,
+    "attacking_water_O": 8088,
+    "attacking_water_H2": 8090
+  },
+  "reactive_geometry_A": {
+    "C1_O1": 1.364720484201804,
+    "C1_O2": 1.22493346758099,
+    "waterO_C1": 3.306626831077248,
+    "waterO_H2": 0.9503604579316208
+  },
+  "FFLD_harmonic_stretches_for_R_pairs": {
+    "C1_O1": [
+      {
+        "ffld_atom_names": [
+          "C2597",
+          "O2599"
+        ],
+        "k_kcal_mol_A2": 214.0,
+        "r0_A": 1.327
+      }
+    ],
+    "C1_O2": [
+      {
+        "ffld_atom_names": [
+          "C2597",
+          "O2598"
+        ],
+        "k_kcal_mol_A2": 570.0,
+        "r0_A": 1.229
+      }
+    ],
+    "waterO_C1": [],
+    "waterO_H2": [
+      {
+        "ffld_atom_names": [
+          "O8089",
+          "H8091"
+        ],
+        "k_kcal_mol_A2": 1000.0,
+        "r0_A": 1.0
+      }
+    ]
+  },
+  "limits": [
+    "This proves ordered coordinate identity, not chemical proton mapping beyond atom names.",
+    "It does not reconcile disulfide terms/charges or the modified SMT force field.",
+    "It does not validate product parameters, an EVB fit, energy, or a mechanism."
+  ]
+}

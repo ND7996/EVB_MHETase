@@ -1,0 +1,593 @@
+{
+  "schema": "mapped_product_fragments_R_atom_type_inventory_v1",
+  "status": "reactant_prmtop_atom_types_extracted_for_all_product_fragment_atoms",
+  "source": {
+    "prmtop": "C:\\Users\\Nayanika\\OneDrive\\Documents\\New project\\pedro_paper_MD_inputs\\MD\\wtstep2.top",
+    "prmtop_version_stamp": "V0001.000, 2021-12-19",
+    "R_structure": "C:\\Users\\Nayanika\\OneDrive\\Documents\\New project\\mhetase_paper_amber_R.pdb",
+    "P_structure": "C:\\Users\\Nayanika\\OneDrive\\Documents\\New project\\mhetase_product_geometry_candidate.pdb",
+    "mapping": "C:\\Users\\Nayanika\\OneDrive\\Documents\\New project\\mhetase_full_atom_mapping.json.gz"
+  },
+  "counts": {
+    "total": 28,
+    "P_TPA": 17,
+    "P_SER": 11
+  },
+  "charge_bookkeeping": {
+    "R_mapped_charge_sum_by_P_fragment_e": {
+      "TPA": -1.2316829955603847,
+      "SER": 0.23168299940183185
+    },
+    "R_mapped_combined_charge_sum_e": -0.9999999961585528,
+    "candidate_P_formal_charge_by_fragment_e": {
+      "TPA": -1.0,
+      "SER": 0.0
+    },
+    "candidate_P_combined_formal_charge_e": -1.0,
+    "net_charge_conserved_within_1e-6_e": true,
+    "scope_note": "This checks only total mapped-region charge bookkeeping; it does not make R partial charges valid for P."
+  },
+  "atoms": [
+    {
+      "P": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SER",
+        "atom": "N",
+        "element": "N",
+        "serial": 2604
+      },
+      "R": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SMT",
+        "atom": "N",
+        "serial": 2604,
+        "amber_atom_type": "N",
+        "mass_dalton": 14.01,
+        "charge_e": -0.4157
+      }
+    },
+    {
+      "P": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SER",
+        "atom": "H",
+        "element": "H",
+        "serial": 2605
+      },
+      "R": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SMT",
+        "atom": "H",
+        "serial": 2605,
+        "amber_atom_type": "H",
+        "mass_dalton": 1.008,
+        "charge_e": 0.27190000000000003
+      }
+    },
+    {
+      "P": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SER",
+        "atom": "CA",
+        "element": "C",
+        "serial": 2603
+      },
+      "R": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SMT",
+        "atom": "CA",
+        "serial": 2603,
+        "amber_atom_type": "CT",
+        "mass_dalton": 12.01,
+        "charge_e": -0.13466699977500096
+      }
+    },
+    {
+      "P": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SER",
+        "atom": "HA",
+        "element": "H",
+        "serial": 2606
+      },
+      "R": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SMT",
+        "atom": "HA",
+        "serial": 2606,
+        "amber_atom_type": "H1",
+        "mass_dalton": 1.008,
+        "charge_e": 0.15658200007682893
+      }
+    },
+    {
+      "P": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SER",
+        "atom": "CB",
+        "element": "C",
+        "serial": 2600
+      },
+      "R": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SMT",
+        "atom": "CB",
+        "serial": 2600,
+        "amber_atom_type": "CT",
+        "mass_dalton": 12.01,
+        "charge_e": 0.1859430000603656
+      }
+    },
+    {
+      "P": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SER",
+        "atom": "HB2",
+        "element": "H",
+        "serial": 2601
+      },
+      "R": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SMT",
+        "atom": "HB2",
+        "serial": 2601,
+        "amber_atom_type": "H1",
+        "mass_dalton": 1.008,
+        "charge_e": 0.06175600006585337
+      }
+    },
+    {
+      "P": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SER",
+        "atom": "HB3",
+        "element": "H",
+        "serial": 2602
+      },
+      "R": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SMT",
+        "atom": "HB3",
+        "serial": 2602,
+        "amber_atom_type": "H1",
+        "mass_dalton": 1.008,
+        "charge_e": 0.06175600006585337
+      }
+    },
+    {
+      "P": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SER",
+        "atom": "OG",
+        "element": "O",
+        "serial": 2599
+      },
+      "R": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SMT",
+        "atom": "O1",
+        "serial": 2599,
+        "amber_atom_type": "OS",
+        "mass_dalton": 16.0,
+        "charge_e": -0.4022869999945122
+      }
+    },
+    {
+      "P": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SER",
+        "atom": "C",
+        "element": "C",
+        "serial": 2607
+      },
+      "R": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SMT",
+        "atom": "C",
+        "serial": 2607,
+        "amber_atom_type": "C",
+        "mass_dalton": 12.01,
+        "charge_e": 0.5973000005487781
+      }
+    },
+    {
+      "P": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SER",
+        "atom": "O",
+        "element": "O",
+        "serial": 2608
+      },
+      "R": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SMT",
+        "atom": "O",
+        "serial": 2608,
+        "amber_atom_type": "O",
+        "mass_dalton": 16.0,
+        "charge_e": -0.5679000016463344
+      }
+    },
+    {
+      "P": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SER",
+        "atom": "HG",
+        "element": "H",
+        "serial": 68235
+      },
+      "R": {
+        "chain": "1",
+        "resid": 20616,
+        "resname": "HOH",
+        "atom": "H2",
+        "serial": 68235,
+        "amber_atom_type": "HW",
+        "mass_dalton": 1.008,
+        "charge_e": 0.417
+      }
+    },
+    {
+      "P": {
+        "chain": "Z",
+        "resid": 1,
+        "resname": "TPA",
+        "atom": "C1",
+        "element": "C",
+        "serial": 2597
+      },
+      "R": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SMT",
+        "atom": "C1",
+        "serial": 2597,
+        "amber_atom_type": "C",
+        "mass_dalton": 12.01,
+        "charge_e": 0.663940002085357
+      }
+    },
+    {
+      "P": {
+        "chain": "Z",
+        "resid": 1,
+        "resname": "TPA",
+        "atom": "O2",
+        "element": "O",
+        "serial": 2598
+      },
+      "R": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SMT",
+        "atom": "O2",
+        "serial": 2598,
+        "amber_atom_type": "O",
+        "mass_dalton": 16.0,
+        "charge_e": -0.5494309993798807
+      }
+    },
+    {
+      "P": {
+        "chain": "Z",
+        "resid": 1,
+        "resname": "TPA",
+        "atom": "C2",
+        "element": "C",
+        "serial": 2596
+      },
+      "R": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SMT",
+        "atom": "C2",
+        "serial": 2596,
+        "amber_atom_type": "CA",
+        "mass_dalton": 12.01,
+        "charge_e": -0.11008100020304791
+      }
+    },
+    {
+      "P": {
+        "chain": "Z",
+        "resid": 1,
+        "resname": "TPA",
+        "atom": "C3",
+        "element": "C",
+        "serial": 2594
+      },
+      "R": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SMT",
+        "atom": "C3",
+        "serial": 2594,
+        "amber_atom_type": "CA",
+        "mass_dalton": 12.01,
+        "charge_e": -0.12037599973658648
+      }
+    },
+    {
+      "P": {
+        "chain": "Z",
+        "resid": 1,
+        "resname": "TPA",
+        "atom": "H3",
+        "element": "H",
+        "serial": 2595
+      },
+      "R": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SMT",
+        "atom": "H3",
+        "serial": 2595,
+        "amber_atom_type": "HA",
+        "mass_dalton": 1.008,
+        "charge_e": 0.13290700021402346
+      }
+    },
+    {
+      "P": {
+        "chain": "Z",
+        "resid": 1,
+        "resname": "TPA",
+        "atom": "C4",
+        "element": "C",
+        "serial": 2592
+      },
+      "R": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SMT",
+        "atom": "C4",
+        "serial": 2592,
+        "amber_atom_type": "CA",
+        "mass_dalton": 12.01,
+        "charge_e": -0.22737800003292669
+      }
+    },
+    {
+      "P": {
+        "chain": "Z",
+        "resid": 1,
+        "resname": "TPA",
+        "atom": "H4",
+        "element": "H",
+        "serial": 2593
+      },
+      "R": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SMT",
+        "atom": "H4",
+        "serial": 2593,
+        "amber_atom_type": "HA",
+        "mass_dalton": 1.008,
+        "charge_e": 0.15722500013719454
+      }
+    },
+    {
+      "P": {
+        "chain": "Z",
+        "resid": 1,
+        "resname": "TPA",
+        "atom": "C5",
+        "element": "C",
+        "serial": 2587
+      },
+      "R": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SMT",
+        "atom": "C5",
+        "serial": 2587,
+        "amber_atom_type": "CA",
+        "mass_dalton": 12.01,
+        "charge_e": 0.12042500013719452
+      }
+    },
+    {
+      "P": {
+        "chain": "Z",
+        "resid": 1,
+        "resname": "TPA",
+        "atom": "C6",
+        "element": "C",
+        "serial": 2588
+      },
+      "R": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SMT",
+        "atom": "C6",
+        "serial": 2588,
+        "amber_atom_type": "CA",
+        "mass_dalton": 12.01,
+        "charge_e": -0.22737800003292669
+      }
+    },
+    {
+      "P": {
+        "chain": "Z",
+        "resid": 1,
+        "resname": "TPA",
+        "atom": "H6",
+        "element": "H",
+        "serial": 2589
+      },
+      "R": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SMT",
+        "atom": "H6",
+        "serial": 2589,
+        "amber_atom_type": "HA",
+        "mass_dalton": 1.008,
+        "charge_e": 0.15722500013719454
+      }
+    },
+    {
+      "P": {
+        "chain": "Z",
+        "resid": 1,
+        "resname": "TPA",
+        "atom": "C7",
+        "element": "C",
+        "serial": 2590
+      },
+      "R": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SMT",
+        "atom": "C7",
+        "serial": 2590,
+        "amber_atom_type": "CA",
+        "mass_dalton": 12.01,
+        "charge_e": -0.12037599973658648
+      }
+    },
+    {
+      "P": {
+        "chain": "Z",
+        "resid": 1,
+        "resname": "TPA",
+        "atom": "H7",
+        "element": "H",
+        "serial": 2591
+      },
+      "R": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SMT",
+        "atom": "H7",
+        "serial": 2591,
+        "amber_atom_type": "HA",
+        "mass_dalton": 1.008,
+        "charge_e": 0.13290700021402346
+      }
+    },
+    {
+      "P": {
+        "chain": "Z",
+        "resid": 1,
+        "resname": "TPA",
+        "atom": "C8",
+        "element": "C",
+        "serial": 2585
+      },
+      "R": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SMT",
+        "atom": "C8",
+        "serial": 2585,
+        "amber_atom_type": "C",
+        "mass_dalton": 12.01,
+        "charge_e": 0.7494390005652415
+      }
+    },
+    {
+      "P": {
+        "chain": "Z",
+        "resid": 1,
+        "resname": "TPA",
+        "atom": "O3",
+        "element": "O",
+        "serial": 2584
+      },
+      "R": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SMT",
+        "atom": "O3",
+        "serial": 2584,
+        "amber_atom_type": "O2",
+        "mass_dalton": 16.0,
+        "charge_e": -0.7878870010920684
+      }
+    },
+    {
+      "P": {
+        "chain": "Z",
+        "resid": 1,
+        "resname": "TPA",
+        "atom": "O4",
+        "element": "O",
+        "serial": 2586
+      },
+      "R": {
+        "chain": "1",
+        "resid": 183,
+        "resname": "SMT",
+        "atom": "O4",
+        "serial": 2586,
+        "amber_atom_type": "O2",
+        "mass_dalton": 16.0,
+        "charge_e": -0.7858439988365903
+      }
+    },
+    {
+      "P": {
+        "chain": "Z",
+        "resid": 1,
+        "resname": "TPA",
+        "atom": "OH",
+        "element": "O",
+        "serial": 68233
+      },
+      "R": {
+        "chain": "1",
+        "resid": 20616,
+        "resname": "HOH",
+        "atom": "O",
+        "serial": 68233,
+        "amber_atom_type": "OW",
+        "mass_dalton": 16.0,
+        "charge_e": -0.834
+      }
+    },
+    {
+      "P": {
+        "chain": "Z",
+        "resid": 1,
+        "resname": "TPA",
+        "atom": "HH",
+        "element": "H",
+        "serial": 68234
+      },
+      "R": {
+        "chain": "1",
+        "resid": 20616,
+        "resname": "HOH",
+        "atom": "H1",
+        "serial": 68234,
+        "amber_atom_type": "HW",
+        "mass_dalton": 1.008,
+        "charge_e": 0.417
+      }
+    }
+  ],
+  "interpretation": "The R AMBER atom types and charges are provenance references only. They are not assigned as P values where the chemical environment changes; P TPA/Ser charges and changed bonded terms require product-state derivation and audit. No full P System or EVB parameters are produced."
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "mhetase_p_state_chemistry_validation_v1",
+  "structural_status": "PASS",
+  "system_status": "NOT_READY",
+  "sources": {
+    "R_PDB": "D:\\MHETase\\mhetase_paper_amber_R.pdb",
+    "P_PDB": "D:\\MHETase\\mhetase_product_geometry_candidate.pdb",
+    "R_System_XML": "D:\\MHETase\\mhetase_paper_amber_R_system.xml",
+    "P_System_XML_expected": "D:\\MHETase\\mhetase_product_geometry_candidate_system.xml",
+    "mapping": "D:\\MHETase\\mhetase_full_atom_mapping.json.gz"
+  },
+  "structural_audit": {
+    "R_atom_count": 73608,
+    "P_atom_count": 73608,
+    "mapping_count": 73608,
+    "P_TPA_atoms": 17,
+    "P_SER183_atoms": 11,
+    "P_reactive_water_residue_absent": true,
+    "distal_TPA_core_R_bonds": 13,
+    "distal_TPA_core_P_bonds": 13,
+    "distal_TPA_core_connectivity_matches": true,
+    "product_PDB_reactive_edges": {
+      "C1_OH": true,
+      "OG_HG": true,
+      "OH_HH": true,
+      "broken_C1_OG_absent": true,
+      "broken_OH_HG_absent": true
+    }
+  },
+  "system_audit": null,
+  "limits": [
+    "PDB connectivity does not encode bond order or validate partial charges.",
+    "The R mapped-region net charge check is bookkeeping only; product atom charges must sum to formal fragment charges after parameterization.",
+    "This script does not evaluate energy/forces, create a Context, perform minimization, or validate an EVB surface."
+  ],
+  "reason": "Product-state OpenMM System XML is absent; no product charge or force-parameter audit can run."
+}

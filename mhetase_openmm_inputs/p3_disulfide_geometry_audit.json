@@ -1,0 +1,292 @@
+{
+  "schema": "p3_disulfide_geometry_audit_v1",
+  "status": "FIVE_DISULFIDES_RETAINED_WITH_COVALENT_LENGTH_GEOMETRY_IN_R_AND_P",
+  "inputs": {
+    "initial_structure": {
+      "path": "D:\\MHETase\\P3_MHETase\\initial_structure.pdb",
+      "sha256": "cc66fc8cbe7a3590d0a01cb5911cfa091f932ffadda923687f144b701ed1857e",
+      "atom_count": 8091,
+      "bond_count_from_openmm_pdb_parser": 8178,
+      "disulfides": [
+        {
+          "disulfide": "CYS9:SG-CYS50:SG",
+          "atom_indices_zero_based": {
+            "CB_a": 120,
+            "SG_a": 123,
+            "SG_b": 687,
+            "CB_b": 684
+          },
+          "SG_SG_distance_angstrom": 1.999441421997654,
+          "CB_a_SG_a_SG_b_angle_degrees": 101.39845767682486,
+          "SG_a_SG_b_CB_b_angle_degrees": 104.0261665149035,
+          "CB_a_SG_a_SG_b_CB_b_dihedral_degrees": 76.81008927910042
+        },
+        {
+          "disulfide": "CYS182:SG-CYS487:SG",
+          "atom_indices_zero_based": {
+            "CB_a": 2577,
+            "SG_a": 2580,
+            "SG_b": 7014,
+            "CB_b": 7011
+          },
+          "SG_SG_distance_angstrom": 2.0722572234160497,
+          "CB_a_SG_a_SG_b_angle_degrees": 107.10586863989992,
+          "SG_a_SG_b_CB_b_angle_degrees": 104.83708161775166,
+          "CB_a_SG_a_SG_b_CB_b_dihedral_degrees": -100.3617609884847
+        },
+        {
+          "disulfide": "CYS261:SG-CYS278:SG",
+          "atom_indices_zero_based": {
+            "CB_a": 3716,
+            "SG_a": 3719,
+            "SG_b": 3953,
+            "CB_b": 3950
+          },
+          "SG_SG_distance_angstrom": 2.0406229441030956,
+          "CB_a_SG_a_SG_b_angle_degrees": 105.11139058753331,
+          "SG_a_SG_b_CB_b_angle_degrees": 108.30602657417975,
+          "CB_a_SG_a_SG_b_CB_b_dihedral_degrees": 76.21435102736507
+        },
+        {
+          "disulfide": "CYS298:SG-CYS306:SG",
+          "atom_indices_zero_based": {
+            "CB_a": 4209,
+            "SG_a": 4212,
+            "SG_b": 4313,
+            "CB_b": 4310
+          },
+          "SG_SG_distance_angstrom": 2.090542752492762,
+          "CB_a_SG_a_SG_b_angle_degrees": 105.1119791700607,
+          "SG_a_SG_b_CB_b_angle_degrees": 105.65862327329475,
+          "CB_a_SG_a_SG_b_CB_b_dihedral_degrees": 89.28081768165627
+        },
+        {
+          "disulfide": "CYS535:SG-CYS557:SG",
+          "atom_indices_zero_based": {
+            "CB_a": 7708,
+            "SG_a": 7711,
+            "SG_b": 8036,
+            "CB_b": 8033
+          },
+          "SG_SG_distance_angstrom": 2.018412247287463,
+          "CB_a_SG_a_SG_b_angle_degrees": 108.59366742754764,
+          "SG_a_SG_b_CB_b_angle_degrees": 102.97169842768191,
+          "CB_a_SG_a_SG_b_CB_b_dihedral_degrees": -82.18438588539114
+        }
+      ]
+    },
+    "active_R_endpoint": {
+      "path": "D:\\MHETase\\mhetase_P3_reactant_endpoint.pdb",
+      "sha256": "11bb88649b84612d3e1695ef5dd71d9e8376b87cd80a9b0d9bceb618f105ea83",
+      "atom_count": 8091,
+      "bond_count_from_openmm_pdb_parser": 8204,
+      "disulfides": [
+        {
+          "disulfide": "CYS9:SG-CYS50:SG",
+          "atom_indices_zero_based": {
+            "CB_a": 120,
+            "SG_a": 123,
+            "SG_b": 687,
+            "CB_b": 684
+          },
+          "SG_SG_distance_angstrom": 1.999441421997654,
+          "CB_a_SG_a_SG_b_angle_degrees": 101.39845767682486,
+          "SG_a_SG_b_CB_b_angle_degrees": 104.0261665149035,
+          "CB_a_SG_a_SG_b_CB_b_dihedral_degrees": 76.81008927910042
+        },
+        {
+          "disulfide": "CYS182:SG-CYS487:SG",
+          "atom_indices_zero_based": {
+            "CB_a": 2577,
+            "SG_a": 2580,
+            "SG_b": 7014,
+            "CB_b": 7011
+          },
+          "SG_SG_distance_angstrom": 2.0722572234160497,
+          "CB_a_SG_a_SG_b_angle_degrees": 107.10586863989992,
+          "SG_a_SG_b_CB_b_angle_degrees": 104.83708161775166,
+          "CB_a_SG_a_SG_b_CB_b_dihedral_degrees": -100.3617609884847
+        },
+        {
+          "disulfide": "CYS261:SG-CYS278:SG",
+          "atom_indices_zero_based": {
+            "CB_a": 3716,
+            "SG_a": 3719,
+            "SG_b": 3953,
+            "CB_b": 3950
+          },
+          "SG_SG_distance_angstrom": 2.0406229441030956,
+          "CB_a_SG_a_SG_b_angle_degrees": 105.11139058753331,
+          "SG_a_SG_b_CB_b_angle_degrees": 108.30602657417975,
+          "CB_a_SG_a_SG_b_CB_b_dihedral_degrees": 76.21435102736507
+        },
+        {
+          "disulfide": "CYS298:SG-CYS306:SG",
+          "atom_indices_zero_based": {
+            "CB_a": 4209,
+            "SG_a": 4212,
+            "SG_b": 4313,
+            "CB_b": 4310
+          },
+          "SG_SG_distance_angstrom": 2.090542752492762,
+          "CB_a_SG_a_SG_b_angle_degrees": 105.1119791700607,
+          "SG_a_SG_b_CB_b_angle_degrees": 105.65862327329475,
+          "CB_a_SG_a_SG_b_CB_b_dihedral_degrees": 89.28081768165627
+        },
+        {
+          "disulfide": "CYS535:SG-CYS557:SG",
+          "atom_indices_zero_based": {
+            "CB_a": 7708,
+            "SG_a": 7711,
+            "SG_b": 8036,
+            "CB_b": 8033
+          },
+          "SG_SG_distance_angstrom": 2.018412247287463,
+          "CB_a_SG_a_SG_b_angle_degrees": 108.59366742754764,
+          "SG_a_SG_b_CB_b_angle_degrees": 102.97169842768191,
+          "CB_a_SG_a_SG_b_CB_b_dihedral_degrees": -82.18438588539114
+        }
+      ]
+    },
+    "active_P_endpoint": {
+      "path": "D:\\MHETase\\mhetase_P3_product_endpoint_candidate.pdb",
+      "sha256": "36f5b9e94a43a428e2be1b8fe48307f6e2cf867ce259b625f0130f6461ee915f",
+      "atom_count": 8091,
+      "bond_count_from_openmm_pdb_parser": 8204,
+      "disulfides": [
+        {
+          "disulfide": "CYS9:SG-CYS50:SG",
+          "atom_indices_zero_based": {
+            "CB_a": 120,
+            "SG_a": 123,
+            "SG_b": 687,
+            "CB_b": 684
+          },
+          "SG_SG_distance_angstrom": 1.999441421997654,
+          "CB_a_SG_a_SG_b_angle_degrees": 101.39845767682486,
+          "SG_a_SG_b_CB_b_angle_degrees": 104.0261665149035,
+          "CB_a_SG_a_SG_b_CB_b_dihedral_degrees": 76.81008927910042
+        },
+        {
+          "disulfide": "CYS182:SG-CYS487:SG",
+          "atom_indices_zero_based": {
+            "CB_a": 2577,
+            "SG_a": 2580,
+            "SG_b": 7000,
+            "CB_b": 6997
+          },
+          "SG_SG_distance_angstrom": 2.0722572234160497,
+          "CB_a_SG_a_SG_b_angle_degrees": 107.10586863989992,
+          "SG_a_SG_b_CB_b_angle_degrees": 104.83708161775166,
+          "CB_a_SG_a_SG_b_CB_b_dihedral_degrees": -100.3617609884847
+        },
+        {
+          "disulfide": "CYS261:SG-CYS278:SG",
+          "atom_indices_zero_based": {
+            "CB_a": 3702,
+            "SG_a": 3705,
+            "SG_b": 3939,
+            "CB_b": 3936
+          },
+          "SG_SG_distance_angstrom": 2.0406229441030956,
+          "CB_a_SG_a_SG_b_angle_degrees": 105.11139058753331,
+          "SG_a_SG_b_CB_b_angle_degrees": 108.30602657417975,
+          "CB_a_SG_a_SG_b_CB_b_dihedral_degrees": 76.21435102736507
+        },
+        {
+          "disulfide": "CYS298:SG-CYS306:SG",
+          "atom_indices_zero_based": {
+            "CB_a": 4195,
+            "SG_a": 4198,
+            "SG_b": 4299,
+            "CB_b": 4296
+          },
+          "SG_SG_distance_angstrom": 2.090542752492762,
+          "CB_a_SG_a_SG_b_angle_degrees": 105.1119791700607,
+          "SG_a_SG_b_CB_b_angle_degrees": 105.65862327329475,
+          "CB_a_SG_a_SG_b_CB_b_dihedral_degrees": 89.28081768165627
+        },
+        {
+          "disulfide": "CYS535:SG-CYS557:SG",
+          "atom_indices_zero_based": {
+            "CB_a": 7694,
+            "SG_a": 7697,
+            "SG_b": 8022,
+            "CB_b": 8019
+          },
+          "SG_SG_distance_angstrom": 2.018412247287463,
+          "CB_a_SG_a_SG_b_angle_degrees": 108.59366742754764,
+          "SG_a_SG_b_CB_b_angle_degrees": 102.97169842768191,
+          "CB_a_SG_a_SG_b_CB_b_dihedral_degrees": -82.18438588539114
+        }
+      ]
+    }
+  },
+  "active_endpoint_summary": {
+    "disulfide_count": 5,
+    "R_endpoint_SG_SG_distance_range_angstrom": [
+      1.999441421997654,
+      2.090542752492762
+    ],
+    "P_endpoint_SG_SG_distance_range_angstrom": [
+      1.999441421997654,
+      2.090542752492762
+    ],
+    "all_R_and_P_below_2_2_angstrom": true
+  },
+  "initial_to_active_R_endpoint_coordinates": {
+    "maximum_displacement_angstrom_for_disulfide_CB_SG_atoms": 0.0,
+    "per_atom_displacements_angstrom": {
+      "CYS9:CB": 0.0,
+      "CYS9:SG": 0.0,
+      "CYS50:SG": 0.0,
+      "CYS50:CB": 0.0,
+      "CYS182:CB": 0.0,
+      "CYS182:SG": 0.0,
+      "CYS487:SG": 0.0,
+      "CYS487:CB": 0.0,
+      "CYS261:CB": 0.0,
+      "CYS261:SG": 0.0,
+      "CYS278:SG": 0.0,
+      "CYS278:CB": 0.0,
+      "CYS298:CB": 0.0,
+      "CYS298:SG": 0.0,
+      "CYS306:SG": 0.0,
+      "CYS306:CB": 0.0,
+      "CYS535:CB": 0.0,
+      "CYS535:SG": 0.0,
+      "CYS557:SG": 0.0,
+      "CYS557:CB": 0.0
+    }
+  },
+  "R_to_P_endpoint_coordinates": {
+    "maximum_displacement_angstrom_for_disulfide_CB_SG_atoms": 0.0,
+    "per_atom_displacements_angstrom": {
+      "CYS9:CB": 0.0,
+      "CYS9:SG": 0.0,
+      "CYS50:SG": 0.0,
+      "CYS50:CB": 0.0,
+      "CYS182:CB": 0.0,
+      "CYS182:SG": 0.0,
+      "CYS487:SG": 0.0,
+      "CYS487:CB": 0.0,
+      "CYS261:CB": 0.0,
+      "CYS261:SG": 0.0,
+      "CYS278:SG": 0.0,
+      "CYS278:CB": 0.0,
+      "CYS298:CB": 0.0,
+      "CYS298:SG": 0.0,
+      "CYS306:SG": 0.0,
+      "CYS306:CB": 0.0,
+      "CYS535:CB": 0.0,
+      "CYS535:SG": 0.0,
+      "CYS557:SG": 0.0,
+      "CYS557:CB": 0.0
+    }
+  },
+  "interpretation": [
+    "All five linked SG-SG distances are in the short covalent-bond range in the active R and P endpoint structures; the mapped R and P endpoints preserve identical disulfide-site coordinates.",
+    "This supports keeping the five disulfide links in the structural model. Geometry does not validate any force-field parameters, charges, angles, torsions, or 1-4/exclusion treatment."
+  ],
+  "execution_boundary": "Static coordinate geometry only. No energy, force, parameterization, minimization, QM, MD, FEP, or EVB calculation was performed."
+}

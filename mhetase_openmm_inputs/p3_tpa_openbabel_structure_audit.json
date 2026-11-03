@@ -1,0 +1,73 @@
+{
+  "schema": "mhetase_p3_tpa_openbabel_independent_structure_audit_v1",
+  "status": "PASS_STRUCTURE_ONLY_NO_PARAMETERIZATION",
+  "openbabel_version": "Open Babel 3.2.1 -- Aug 19 2026 -- 17:09:32",
+  "scope": "Read SDF V2000 atom/bond/formal-charge records and compare Open Babel canonical SMILES for the O3/O4 localized carboxylate alternatives. No partial charges or force-field values are accepted from Open Babel.",
+  "forms": {
+    "O3_negative": {
+      "file": "tpa_product_O3_negative_3D.sdf",
+      "atom_count": 17,
+      "bond_count": 17,
+      "atom_names_in_order": [
+        "C1",
+        "O2",
+        "OH",
+        "HH",
+        "C2",
+        "C3",
+        "H3",
+        "C4",
+        "H4",
+        "C5",
+        "C6",
+        "H6",
+        "C7",
+        "H7",
+        "C8",
+        "O3",
+        "O4"
+      ],
+      "explicit_formal_charge_e": -1,
+      "localized_negative_atom": "O3",
+      "C1_O2_order": 2,
+      "C1_OH_order": 1,
+      "OH_HH_order": 1,
+      "C8_O3_order": 1,
+      "C8_O4_order": 2,
+      "openbabel_canonical_smiles": "[O-]C(=O)c1ccc(cc1)C(=O)O"
+    },
+    "O4_negative": {
+      "file": "tpa_product_O4_negative_3D.sdf",
+      "atom_count": 17,
+      "bond_count": 17,
+      "atom_names_in_order": [
+        "C1",
+        "O2",
+        "OH",
+        "HH",
+        "C2",
+        "C3",
+        "H3",
+        "C4",
+        "H4",
+        "C5",
+        "C6",
+        "H6",
+        "C7",
+        "H7",
+        "C8",
+        "O3",
+        "O4"
+      ],
+      "explicit_formal_charge_e": -1,
+      "localized_negative_atom": "O4",
+      "C1_O2_order": 2,
+      "C1_OH_order": 1,
+      "OH_HH_order": 1,
+      "C8_O3_order": 2,
+      "C8_O4_order": 1,
+      "openbabel_canonical_smiles": "[O-]C(=O)c1ccc(cc1)C(=O)O"
+    }
+  },
+  "conclusion": "Both 17-atom/17-bond TPA monoanion representations preserve the same mapped product graph and formal charge -1. The O3/O4 alternatives differ only in the localized formal charge and C8-O3/C8-O4 bond-order representation; Open Babel canonicalizes them to the same molecular graph. This does not determine a partial-charge model or force-field parameters."
+}

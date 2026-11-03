@@ -1,0 +1,44 @@
+{
+  "schema": "mhetase_p3_local_endpoint_charge_conservation_audit_v1",
+  "status": "PASS_LOCAL_NET_CHARGE_CONSERVATION__PRODUCT_PARTIAL_CHARGES_UNASSIGNED",
+  "inputs": {
+    "reactant_pdb": "D:\\MHETase\\P3_MHETase\\initial_structure.pdb",
+    "reactant_ffld_log": "D:\\MHETase\\P3_MHETase\\SMT_param.log",
+    "product_tpa_sdf": "D:\\MHETase\\mhetase_openmm_inputs\\tpa_product_O3_negative_3D.sdf",
+    "product_ser_candidate": "D:\\MHETase\\mhetase_openmm_inputs\\p3_product_ser_same_source_parameter_candidate.json"
+  },
+  "reactant_local_group": {
+    "SMT183_acyl_Ser_TPA": {
+      "atom_count": 25,
+      "FFLD_partial_charge_sum_e": -1.0
+    },
+    "HOH616_attacking_water": {
+      "atom_count": 3,
+      "FFLD_partial_charge_sum_e": 0.0
+    },
+    "combined_atom_count": 28,
+    "combined_charge_e": -1.0
+  },
+  "product_local_group": {
+    "TPA_monoanion": {
+      "atom_count": 17,
+      "explicit_SDF_formal_charge_e": -1,
+      "partial_charges_assigned": false
+    },
+    "regenerated_Ser183": {
+      "atom_count": 11,
+      "same_source_candidate_partial_charge_sum_e": -0.0,
+      "candidate_approved_for_P": false
+    },
+    "combined_atom_count": 28,
+    "combined_charge_e": -1.0
+  },
+  "atom_count_match": true,
+  "local_net_charge_conserved": true,
+  "limitations": [
+    "This is local fragment charge arithmetic only; it does not establish product atom partial charges.",
+    "TPA has only an explicit formal charge in the SDF; it has no RESP/OPLS partial-charge set.",
+    "The Ser parameters are a same-source standard-residue candidate, not an approved P-site record; peptide-boundary interactions remain unaudited.",
+    "The audit does not resolve the whole-system disulfide charge correction or production endpoint System construction."
+  ]
+}

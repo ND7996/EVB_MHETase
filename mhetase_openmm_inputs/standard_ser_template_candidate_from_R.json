@@ -1,0 +1,2779 @@
+{
+  "schema": "mhetase_standard_ser_template_candidate_v1",
+  "status": "static_R_system_extraction_candidate_not_P_system",
+  "source": {
+    "pdb": "mhetase_paper_amber_R.pdb",
+    "system_xml": "mhetase_paper_amber_R_system.xml",
+    "pdb_sha256": "9e5ab657c5a7f78144a672e017aa5f38f9fe564ce81b37720b6b1546cac16431",
+    "system_xml_sha256": "1caa2d683e79be1d35e3b64e61deaec8ba569226b047730f5b7ee3c55d07cf4d",
+    "openmm_version": "8.5.1.dev-f7fa0c2",
+    "reference_residue": {
+      "state": "R",
+      "chain": "1",
+      "residue_id": 89,
+      "residue_name": "SER",
+      "correspondence_note": "P3 SER89; the group-meeting sequence alignment maps it to paper SER131."
+    },
+    "product_candidate_target": {
+      "state": "P",
+      "chain": "1",
+      "residue_id": 183,
+      "residue_name": "SER",
+      "atom_inventory_matches_reference": true,
+      "atom_count": 11
+    }
+  },
+  "comparison": {
+    "standard_serine_residues_with_expected_11_atoms": 39,
+    "reference_profile_exact_matches": {
+      "particles": 39,
+      "bonds": 39,
+      "angles": 39,
+      "torsions": 39,
+      "exceptions": 39
+    },
+    "parameter_precision_digits": 12
+  },
+  "units": {
+    "mass": "dalton",
+    "partial_charge": "elementary_charge",
+    "sigma": "nm",
+    "epsilon": "kJ/mol",
+    "bond_length": "nm",
+    "bond_k": "kJ/mol/nm^2",
+    "angle": "rad",
+    "angle_k": "kJ/mol/rad^2",
+    "torsion_phase": "rad",
+    "torsion_k": "kJ/mol",
+    "exception_charge_product": "elementary_charge^2"
+  },
+  "template_atoms": [
+    {
+      "name": "N",
+      "serial": 1294,
+      "particle_index": 1293,
+      "element": "N"
+    },
+    {
+      "name": "H",
+      "serial": 1295,
+      "particle_index": 1294,
+      "element": "H"
+    },
+    {
+      "name": "CA",
+      "serial": 1296,
+      "particle_index": 1295,
+      "element": "C"
+    },
+    {
+      "name": "HA",
+      "serial": 1297,
+      "particle_index": 1296,
+      "element": "H"
+    },
+    {
+      "name": "CB",
+      "serial": 1298,
+      "particle_index": 1297,
+      "element": "C"
+    },
+    {
+      "name": "HB2",
+      "serial": 1299,
+      "particle_index": 1298,
+      "element": "H"
+    },
+    {
+      "name": "HB3",
+      "serial": 1300,
+      "particle_index": 1299,
+      "element": "H"
+    },
+    {
+      "name": "OG",
+      "serial": 1301,
+      "particle_index": 1300,
+      "element": "O"
+    },
+    {
+      "name": "HG",
+      "serial": 1302,
+      "particle_index": 1301,
+      "element": "H"
+    },
+    {
+      "name": "C",
+      "serial": 1303,
+      "particle_index": 1302,
+      "element": "C"
+    },
+    {
+      "name": "O",
+      "serial": 1304,
+      "particle_index": 1303,
+      "element": "O"
+    }
+  ],
+  "product_candidate_ser_atoms": [
+    {
+      "name": "N",
+      "element": "N"
+    },
+    {
+      "name": "H",
+      "element": "H"
+    },
+    {
+      "name": "CA",
+      "element": "C"
+    },
+    {
+      "name": "HA",
+      "element": "H"
+    },
+    {
+      "name": "CB",
+      "element": "C"
+    },
+    {
+      "name": "HB2",
+      "element": "H"
+    },
+    {
+      "name": "HB3",
+      "element": "H"
+    },
+    {
+      "name": "OG",
+      "element": "O"
+    },
+    {
+      "name": "C",
+      "element": "C"
+    },
+    {
+      "name": "O",
+      "element": "O"
+    },
+    {
+      "name": "HG",
+      "element": "H"
+    }
+  ],
+  "template_within_residue_terms": {
+    "particles": {
+      "N": {
+        "mass_dalton": 14.01,
+        "charge_e": -0.4157,
+        "sigma_nm": 0.324999852403,
+        "epsilon_kj_mol": 0.711279999656
+      },
+      "H": {
+        "mass_dalton": 1.008,
+        "charge_e": 0.2719,
+        "sigma_nm": 0.106907846172,
+        "epsilon_kj_mol": 0.065688800018
+      },
+      "CA": {
+        "mass_dalton": 12.01,
+        "charge_e": -0.0249,
+        "sigma_nm": 0.339966950845,
+        "epsilon_kj_mol": 0.457729599647
+      },
+      "HA": {
+        "mass_dalton": 1.008,
+        "charge_e": 0.0843,
+        "sigma_nm": 0.247135304264,
+        "epsilon_kj_mol": 0.065688800412
+      },
+      "CB": {
+        "mass_dalton": 12.01,
+        "charge_e": 0.2117,
+        "sigma_nm": 0.339966950845,
+        "epsilon_kj_mol": 0.457729599647
+      },
+      "HB2": {
+        "mass_dalton": 1.008,
+        "charge_e": 0.0352,
+        "sigma_nm": 0.247135304264,
+        "epsilon_kj_mol": 0.065688800412
+      },
+      "HB3": {
+        "mass_dalton": 1.008,
+        "charge_e": 0.0352,
+        "sigma_nm": 0.247135304264,
+        "epsilon_kj_mol": 0.065688800412
+      },
+      "OG": {
+        "mass_dalton": 16.0,
+        "charge_e": -0.654600001098,
+        "sigma_nm": 0.306647338746,
+        "epsilon_kj_mol": 0.880313601041
+      },
+      "HG": {
+        "mass_dalton": 1.008,
+        "charge_e": 0.4275,
+        "sigma_nm": 0.089089871814,
+        "epsilon_kj_mol": 0.0
+      },
+      "C": {
+        "mass_dalton": 12.01,
+        "charge_e": 0.597300000549,
+        "sigma_nm": 0.339966950794,
+        "epsilon_kj_mol": 0.359824000537
+      },
+      "O": {
+        "mass_dalton": 16.0,
+        "charge_e": -0.567900001646,
+        "sigma_nm": 0.295992190164,
+        "epsilon_kj_mol": 0.878639999338
+      }
+    },
+    "bonds": [
+      {
+        "atoms": [
+          "C",
+          "CA"
+        ],
+        "r0_nm": 0.1522,
+        "k_kj_mol_nm2": 265265.60000000003
+      },
+      {
+        "atoms": [
+          "C",
+          "O"
+        ],
+        "r0_nm": 0.1218,
+        "k_kj_mol_nm2": 533627.3600000001
+      },
+      {
+        "atoms": [
+          "CA",
+          "CB"
+        ],
+        "r0_nm": 0.1526,
+        "k_kj_mol_nm2": 259408.00000000003
+      },
+      {
+        "atoms": [
+          "CA",
+          "HA"
+        ],
+        "r0_nm": 0.109,
+        "k_kj_mol_nm2": 284512.0
+      },
+      {
+        "atoms": [
+          "CA",
+          "N"
+        ],
+        "r0_nm": 0.1449,
+        "k_kj_mol_nm2": 282001.60000000003
+      },
+      {
+        "atoms": [
+          "CB",
+          "HB2"
+        ],
+        "r0_nm": 0.109,
+        "k_kj_mol_nm2": 284512.0
+      },
+      {
+        "atoms": [
+          "CB",
+          "HB3"
+        ],
+        "r0_nm": 0.109,
+        "k_kj_mol_nm2": 284512.0
+      },
+      {
+        "atoms": [
+          "CB",
+          "OG"
+        ],
+        "r0_nm": 0.141,
+        "k_kj_mol_nm2": 267776.0
+      },
+      {
+        "atoms": [
+          "H",
+          "N"
+        ],
+        "r0_nm": 0.1013,
+        "k_kj_mol_nm2": 337397.76
+      },
+      {
+        "atoms": [
+          "HG",
+          "OG"
+        ],
+        "r0_nm": 0.096,
+        "k_kj_mol_nm2": 462750.4
+      }
+    ],
+    "angles": [
+      {
+        "atoms": [
+          "CA",
+          "C",
+          "O"
+        ],
+        "theta0_rad": 2.10137732,
+        "k_kj_mol_rad2": 669.44
+      },
+      {
+        "atoms": [
+          "CA",
+          "CB",
+          "HB2"
+        ],
+        "theta0_rad": 1.91113635,
+        "k_kj_mol_rad2": 418.4
+      },
+      {
+        "atoms": [
+          "CA",
+          "CB",
+          "HB3"
+        ],
+        "theta0_rad": 1.91113635,
+        "k_kj_mol_rad2": 418.4
+      },
+      {
+        "atoms": [
+          "CA",
+          "CB",
+          "OG"
+        ],
+        "theta0_rad": 1.91113635,
+        "k_kj_mol_rad2": 418.4
+      },
+      {
+        "atoms": [
+          "CB",
+          "CA",
+          "C"
+        ],
+        "theta0_rad": 1.93906163,
+        "k_kj_mol_rad2": 527.184
+      },
+      {
+        "atoms": [
+          "CB",
+          "OG",
+          "HG"
+        ],
+        "theta0_rad": 1.89368305,
+        "k_kj_mol_rad2": 460.24
+      },
+      {
+        "atoms": [
+          "H",
+          "N",
+          "CA"
+        ],
+        "theta0_rad": 2.06018753,
+        "k_kj_mol_rad2": 418.4
+      },
+      {
+        "atoms": [
+          "HA",
+          "CA",
+          "C"
+        ],
+        "theta0_rad": 1.91113635,
+        "k_kj_mol_rad2": 418.4
+      },
+      {
+        "atoms": [
+          "HA",
+          "CA",
+          "CB"
+        ],
+        "theta0_rad": 1.91113635,
+        "k_kj_mol_rad2": 418.4
+      },
+      {
+        "atoms": [
+          "HB2",
+          "CB",
+          "HB3"
+        ],
+        "theta0_rad": 1.91113635,
+        "k_kj_mol_rad2": 292.88
+      },
+      {
+        "atoms": [
+          "HB2",
+          "CB",
+          "OG"
+        ],
+        "theta0_rad": 1.91113635,
+        "k_kj_mol_rad2": 418.4
+      },
+      {
+        "atoms": [
+          "HB3",
+          "CB",
+          "OG"
+        ],
+        "theta0_rad": 1.91113635,
+        "k_kj_mol_rad2": 418.4
+      },
+      {
+        "atoms": [
+          "N",
+          "CA",
+          "C"
+        ],
+        "theta0_rad": 1.92160833,
+        "k_kj_mol_rad2": 527.184
+      },
+      {
+        "atoms": [
+          "N",
+          "CA",
+          "CB"
+        ],
+        "theta0_rad": 1.91462701,
+        "k_kj_mol_rad2": 669.44
+      },
+      {
+        "atoms": [
+          "N",
+          "CA",
+          "HA"
+        ],
+        "theta0_rad": 1.91113635,
+        "k_kj_mol_rad2": 418.4
+      }
+    ],
+    "torsions": [
+      {
+        "atoms": [
+          "CA",
+          "CB",
+          "OG",
+          "HG"
+        ],
+        "periodicity": 1,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.882824
+      },
+      {
+        "atoms": [
+          "CA",
+          "CB",
+          "OG",
+          "HG"
+        ],
+        "periodicity": 2,
+        "phase_rad": 0.0,
+        "k_kj_mol": 1.857696
+      },
+      {
+        "atoms": [
+          "CA",
+          "CB",
+          "OG",
+          "HG"
+        ],
+        "periodicity": 3,
+        "phase_rad": 0.0,
+        "k_kj_mol": 1.117128
+      },
+      {
+        "atoms": [
+          "CA",
+          "CB",
+          "OG",
+          "HG"
+        ],
+        "periodicity": 4,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.029288
+      },
+      {
+        "atoms": [
+          "CB",
+          "CA",
+          "C",
+          "O"
+        ],
+        "periodicity": 2,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "H",
+          "N",
+          "CA",
+          "C"
+        ],
+        "periodicity": 2,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "H",
+          "N",
+          "CA",
+          "CB"
+        ],
+        "periodicity": 2,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "H",
+          "N",
+          "CA",
+          "HA"
+        ],
+        "periodicity": 2,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "HA",
+          "CA",
+          "C",
+          "O"
+        ],
+        "periodicity": 1,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "HA",
+          "CA",
+          "C",
+          "O"
+        ],
+        "periodicity": 2,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "HA",
+          "CA",
+          "C",
+          "O"
+        ],
+        "periodicity": 3,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "HA",
+          "CA",
+          "CB",
+          "HB2"
+        ],
+        "periodicity": 3,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.650844446304
+      },
+      {
+        "atoms": [
+          "HA",
+          "CA",
+          "CB",
+          "HB3"
+        ],
+        "periodicity": 3,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.650844446304
+      },
+      {
+        "atoms": [
+          "HA",
+          "CA",
+          "CB",
+          "OG"
+        ],
+        "periodicity": 1,
+        "phase_rad": 0.0,
+        "k_kj_mol": 1.046
+      },
+      {
+        "atoms": [
+          "HA",
+          "CA",
+          "CB",
+          "OG"
+        ],
+        "periodicity": 3,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "HB2",
+          "CB",
+          "CA",
+          "C"
+        ],
+        "periodicity": 3,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.650844446304
+      },
+      {
+        "atoms": [
+          "HB2",
+          "CB",
+          "OG",
+          "HG"
+        ],
+        "periodicity": 3,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.697333334728
+      },
+      {
+        "atoms": [
+          "HB3",
+          "CB",
+          "CA",
+          "C"
+        ],
+        "periodicity": 3,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.650844446304
+      },
+      {
+        "atoms": [
+          "HB3",
+          "CB",
+          "OG",
+          "HG"
+        ],
+        "periodicity": 3,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.697333334728
+      },
+      {
+        "atoms": [
+          "N",
+          "CA",
+          "C",
+          "O"
+        ],
+        "periodicity": 2,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "N",
+          "CA",
+          "CB",
+          "HB2"
+        ],
+        "periodicity": 3,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.650844446304
+      },
+      {
+        "atoms": [
+          "N",
+          "CA",
+          "CB",
+          "HB3"
+        ],
+        "periodicity": 3,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.650844446304
+      },
+      {
+        "atoms": [
+          "N",
+          "CA",
+          "CB",
+          "OG"
+        ],
+        "periodicity": 1,
+        "phase_rad": 0.0,
+        "k_kj_mol": 2.786544
+      },
+      {
+        "atoms": [
+          "N",
+          "CA",
+          "CB",
+          "OG"
+        ],
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 1.029264
+      },
+      {
+        "atoms": [
+          "N",
+          "CA",
+          "CB",
+          "OG"
+        ],
+        "periodicity": 3,
+        "phase_rad": 0.0,
+        "k_kj_mol": 1.677784
+      },
+      {
+        "atoms": [
+          "N",
+          "CA",
+          "CB",
+          "OG"
+        ],
+        "periodicity": 4,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.66944
+      },
+      {
+        "atoms": [
+          "OG",
+          "CB",
+          "CA",
+          "C"
+        ],
+        "periodicity": 1,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 2.765624
+      },
+      {
+        "atoms": [
+          "OG",
+          "CB",
+          "CA",
+          "C"
+        ],
+        "periodicity": 2,
+        "phase_rad": 3.141594,
+        "k_kj_mol": 0.912112
+      },
+      {
+        "atoms": [
+          "OG",
+          "CB",
+          "CA",
+          "C"
+        ],
+        "periodicity": 3,
+        "phase_rad": 0.0,
+        "k_kj_mol": 1.677784
+      },
+      {
+        "atoms": [
+          "OG",
+          "CB",
+          "CA",
+          "C"
+        ],
+        "periodicity": 4,
+        "phase_rad": 0.0,
+        "k_kj_mol": 0.539736
+      }
+    ],
+    "exceptions": [
+      {
+        "atoms": [
+          "C",
+          "CA"
+        ],
+        "charge_product_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "C",
+          "CB"
+        ],
+        "charge_product_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "C",
+          "H"
+        ],
+        "charge_product_e2": 0.135338225124,
+        "sigma_nm": 0.223437398515,
+        "epsilon_kj_mol": 0.076870681768
+      },
+      {
+        "atoms": [
+          "C",
+          "HA"
+        ],
+        "charge_product_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "C",
+          "HB2"
+        ],
+        "charge_product_e2": 0.017520800016,
+        "sigma_nm": 0.293551127615,
+        "epsilon_kj_mol": 0.076870681673
+      },
+      {
+        "atoms": [
+          "C",
+          "HB3"
+        ],
+        "charge_product_e2": 0.017520800016,
+        "sigma_nm": 0.293551127615,
+        "epsilon_kj_mol": 0.076870681673
+      },
+      {
+        "atoms": [
+          "C",
+          "N"
+        ],
+        "charge_product_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "C",
+          "O"
+        ],
+        "charge_product_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "C",
+          "OG"
+        ],
+        "charge_product_e2": -0.325827150846,
+        "sigma_nm": 0.323307144846,
+        "epsilon_kj_mol": 0.281406272116
+      },
+      {
+        "atoms": [
+          "CA",
+          "CB"
+        ],
+        "charge_product_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "CA",
+          "H"
+        ],
+        "charge_product_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "CA",
+          "HA"
+        ],
+        "charge_product_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "CA",
+          "HB2"
+        ],
+        "charge_product_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "CA",
+          "HB3"
+        ],
+        "charge_product_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "CA",
+          "HG"
+        ],
+        "charge_product_e2": -0.008870625,
+        "sigma_nm": 0.89089871814,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "CA",
+          "N"
+        ],
+        "charge_product_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "CA",
+          "O"
+        ],
+        "charge_product_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "CA",
+          "OG"
+        ],
+        "charge_product_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "CB",
+          "H"
+        ],
+        "charge_product_e2": 0.047967691667,
+        "sigma_nm": 0.223437398498,
+        "epsilon_kj_mol": 0.086700213704
+      },
+      {
+        "atoms": [
+          "CB",
+          "HA"
+        ],
+        "charge_product_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "CB",
+          "HB2"
+        ],
+        "charge_product_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "CB",
+          "HB3"
+        ],
+        "charge_product_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "CB",
+          "HG"
+        ],
+        "charge_product_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "CB",
+          "N"
+        ],
+        "charge_product_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "CB",
+          "O"
+        ],
+        "charge_product_e2": -0.10018702529,
+        "sigma_nm": 0.317979570476,
+        "epsilon_kj_mol": 0.317088132575
+      },
+      {
+        "atoms": [
+          "CB",
+          "OG"
+        ],
+        "charge_product_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "H",
+          "HA"
+        ],
+        "charge_product_e2": 0.019100975,
+        "sigma_nm": 0.177021575302,
+        "epsilon_kj_mol": 0.032844399992
+      },
+      {
+        "atoms": [
+          "H",
+          "N"
+        ],
+        "charge_product_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "HA",
+          "HB2"
+        ],
+        "charge_product_e2": 0.0024728,
+        "sigma_nm": 0.247135304264,
+        "epsilon_kj_mol": 0.032844400206
+      },
+      {
+        "atoms": [
+          "HA",
+          "HB3"
+        ],
+        "charge_product_e2": 0.0024728,
+        "sigma_nm": 0.247135304264,
+        "epsilon_kj_mol": 0.032844400206
+      },
+      {
+        "atoms": [
+          "HA",
+          "N"
+        ],
+        "charge_product_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "HA",
+          "O"
+        ],
+        "charge_product_e2": -0.039894975116,
+        "sigma_nm": 0.271563747302,
+        "epsilon_kj_mol": 0.120121612509
+      },
+      {
+        "atoms": [
+          "HA",
+          "OG"
+        ],
+        "charge_product_e2": -0.045985650077,
+        "sigma_nm": 0.276891321529,
+        "epsilon_kj_mol": 0.120235959962
+      },
+      {
+        "atoms": [
+          "HB2",
+          "HB3"
+        ],
+        "charge_product_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "HB2",
+          "HG"
+        ],
+        "charge_product_e2": 0.01254,
+        "sigma_nm": 0.89089871814,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "HB2",
+          "N"
+        ],
+        "charge_product_e2": -0.012193866667,
+        "sigma_nm": 0.28606757855,
+        "epsilon_kj_mol": 0.108077667653
+      },
+      {
+        "atoms": [
+          "HB2",
+          "OG"
+        ],
+        "charge_product_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "HB3",
+          "HG"
+        ],
+        "charge_product_e2": 0.01254,
+        "sigma_nm": 0.89089871814,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "HB3",
+          "N"
+        ],
+        "charge_product_e2": -0.012193866667,
+        "sigma_nm": 0.28606757855,
+        "epsilon_kj_mol": 0.108077667653
+      },
+      {
+        "atoms": [
+          "HB3",
+          "OG"
+        ],
+        "charge_product_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "HG",
+          "OG"
+        ],
+        "charge_product_e2": 0.0,
+        "sigma_nm": 0.1,
+        "epsilon_kj_mol": 0.0
+      },
+      {
+        "atoms": [
+          "N",
+          "O"
+        ],
+        "charge_product_e2": 0.19673002557,
+        "sigma_nm": 0.310496021202,
+        "epsilon_kj_mol": 0.395271761053
+      },
+      {
+        "atoms": [
+          "N",
+          "OG"
+        ],
+        "charge_product_e2": 0.22676435038,
+        "sigma_nm": 0.315823595601,
+        "epsilon_kj_mol": 0.395648030489
+      }
+    ]
+  },
+  "cross_boundary_term_counts_by_type": {
+    "bond": 2,
+    "angle": 8,
+    "torsion": 44
+  },
+  "cross_boundary_bonded_references": {
+    "bond": [
+      [
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        }
+      ],
+      [
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        }
+      ]
+    ],
+    "angle": [
+      [
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        },
+        {
+          "name": "H",
+          "serial": 1295,
+          "particle_index": 1294,
+          "element": "H"
+        }
+      ],
+      [
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        },
+        {
+          "name": "H",
+          "serial": 1306,
+          "particle_index": 1305,
+          "element": "H"
+        }
+      ],
+      [
+        {
+          "name": "O",
+          "serial": 1293,
+          "particle_index": 1292,
+          "element": "O"
+        },
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        }
+      ],
+      [
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1296,
+          "particle_index": 1295,
+          "element": "C"
+        }
+      ],
+      [
+        {
+          "name": "CA",
+          "serial": 1289,
+          "particle_index": 1288,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        }
+      ],
+      [
+        {
+          "name": "O",
+          "serial": 1304,
+          "particle_index": 1303,
+          "element": "O"
+        },
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        }
+      ],
+      [
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1307,
+          "particle_index": 1306,
+          "element": "C"
+        }
+      ],
+      [
+        {
+          "name": "CA",
+          "serial": 1296,
+          "particle_index": 1295,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        }
+      ]
+    ],
+    "torsion": [
+      [
+        {
+          "name": "O",
+          "serial": 1293,
+          "particle_index": 1292,
+          "element": "O"
+        },
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        },
+        {
+          "name": "H",
+          "serial": 1295,
+          "particle_index": 1294,
+          "element": "H"
+        }
+      ],
+      [
+        {
+          "name": "O",
+          "serial": 1293,
+          "particle_index": 1292,
+          "element": "O"
+        },
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        },
+        {
+          "name": "H",
+          "serial": 1295,
+          "particle_index": 1294,
+          "element": "H"
+        }
+      ],
+      [
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1296,
+          "particle_index": 1295,
+          "element": "C"
+        },
+        {
+          "name": "HA",
+          "serial": 1297,
+          "particle_index": 1296,
+          "element": "H"
+        }
+      ],
+      [
+        {
+          "name": "HA3",
+          "serial": 1291,
+          "particle_index": 1290,
+          "element": "H"
+        },
+        {
+          "name": "CA",
+          "serial": 1289,
+          "particle_index": 1288,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        }
+      ],
+      [
+        {
+          "name": "HA2",
+          "serial": 1290,
+          "particle_index": 1289,
+          "element": "H"
+        },
+        {
+          "name": "CA",
+          "serial": 1289,
+          "particle_index": 1288,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        }
+      ],
+      [
+        {
+          "name": "CA",
+          "serial": 1289,
+          "particle_index": 1288,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        },
+        {
+          "name": "H",
+          "serial": 1295,
+          "particle_index": 1294,
+          "element": "H"
+        }
+      ],
+      [
+        {
+          "name": "O",
+          "serial": 1304,
+          "particle_index": 1303,
+          "element": "O"
+        },
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        },
+        {
+          "name": "H",
+          "serial": 1306,
+          "particle_index": 1305,
+          "element": "H"
+        }
+      ],
+      [
+        {
+          "name": "O",
+          "serial": 1304,
+          "particle_index": 1303,
+          "element": "O"
+        },
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        },
+        {
+          "name": "H",
+          "serial": 1306,
+          "particle_index": 1305,
+          "element": "H"
+        }
+      ],
+      [
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1307,
+          "particle_index": 1306,
+          "element": "C"
+        },
+        {
+          "name": "HA2",
+          "serial": 1308,
+          "particle_index": 1307,
+          "element": "H"
+        }
+      ],
+      [
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1307,
+          "particle_index": 1306,
+          "element": "C"
+        },
+        {
+          "name": "HA3",
+          "serial": 1309,
+          "particle_index": 1308,
+          "element": "H"
+        }
+      ],
+      [
+        {
+          "name": "HA",
+          "serial": 1297,
+          "particle_index": 1296,
+          "element": "H"
+        },
+        {
+          "name": "CA",
+          "serial": 1296,
+          "particle_index": 1295,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        }
+      ],
+      [
+        {
+          "name": "CA",
+          "serial": 1296,
+          "particle_index": 1295,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        },
+        {
+          "name": "H",
+          "serial": 1306,
+          "particle_index": 1305,
+          "element": "H"
+        }
+      ],
+      [
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "H",
+          "serial": 1295,
+          "particle_index": 1294,
+          "element": "H"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1296,
+          "particle_index": 1295,
+          "element": "C"
+        }
+      ],
+      [
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "H",
+          "serial": 1306,
+          "particle_index": 1305,
+          "element": "H"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1307,
+          "particle_index": 1306,
+          "element": "C"
+        }
+      ],
+      [
+        {
+          "name": "O",
+          "serial": 1293,
+          "particle_index": 1292,
+          "element": "O"
+        },
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1296,
+          "particle_index": 1295,
+          "element": "C"
+        }
+      ],
+      [
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1296,
+          "particle_index": 1295,
+          "element": "C"
+        },
+        {
+          "name": "CB",
+          "serial": 1298,
+          "particle_index": 1297,
+          "element": "C"
+        }
+      ],
+      [
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1296,
+          "particle_index": 1295,
+          "element": "C"
+        },
+        {
+          "name": "CB",
+          "serial": 1298,
+          "particle_index": 1297,
+          "element": "C"
+        }
+      ],
+      [
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1296,
+          "particle_index": 1295,
+          "element": "C"
+        },
+        {
+          "name": "CB",
+          "serial": 1298,
+          "particle_index": 1297,
+          "element": "C"
+        }
+      ],
+      [
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1296,
+          "particle_index": 1295,
+          "element": "C"
+        },
+        {
+          "name": "CB",
+          "serial": 1298,
+          "particle_index": 1297,
+          "element": "C"
+        }
+      ],
+      [
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1296,
+          "particle_index": 1295,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        }
+      ],
+      [
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1296,
+          "particle_index": 1295,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        }
+      ],
+      [
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1296,
+          "particle_index": 1295,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        }
+      ],
+      [
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1296,
+          "particle_index": 1295,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        }
+      ],
+      [
+        {
+          "name": "CA",
+          "serial": 1289,
+          "particle_index": 1288,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1296,
+          "particle_index": 1295,
+          "element": "C"
+        }
+      ],
+      [
+        {
+          "name": "N",
+          "serial": 1287,
+          "particle_index": 1286,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1289,
+          "particle_index": 1288,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        }
+      ],
+      [
+        {
+          "name": "N",
+          "serial": 1287,
+          "particle_index": 1286,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1289,
+          "particle_index": 1288,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        }
+      ],
+      [
+        {
+          "name": "N",
+          "serial": 1287,
+          "particle_index": 1286,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1289,
+          "particle_index": 1288,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        }
+      ],
+      [
+        {
+          "name": "N",
+          "serial": 1287,
+          "particle_index": 1286,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1289,
+          "particle_index": 1288,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        }
+      ],
+      [
+        {
+          "name": "O",
+          "serial": 1304,
+          "particle_index": 1303,
+          "element": "O"
+        },
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1307,
+          "particle_index": 1306,
+          "element": "C"
+        }
+      ],
+      [
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1307,
+          "particle_index": 1306,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1310,
+          "particle_index": 1309,
+          "element": "C"
+        }
+      ],
+      [
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1307,
+          "particle_index": 1306,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1310,
+          "particle_index": 1309,
+          "element": "C"
+        }
+      ],
+      [
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1307,
+          "particle_index": 1306,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1310,
+          "particle_index": 1309,
+          "element": "C"
+        }
+      ],
+      [
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1307,
+          "particle_index": 1306,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1310,
+          "particle_index": 1309,
+          "element": "C"
+        }
+      ],
+      [
+        {
+          "name": "CB",
+          "serial": 1298,
+          "particle_index": 1297,
+          "element": "C"
+        },
+        {
+          "name": "CA",
+          "serial": 1296,
+          "particle_index": 1295,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        }
+      ],
+      [
+        {
+          "name": "CB",
+          "serial": 1298,
+          "particle_index": 1297,
+          "element": "C"
+        },
+        {
+          "name": "CA",
+          "serial": 1296,
+          "particle_index": 1295,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        }
+      ],
+      [
+        {
+          "name": "CB",
+          "serial": 1298,
+          "particle_index": 1297,
+          "element": "C"
+        },
+        {
+          "name": "CA",
+          "serial": 1296,
+          "particle_index": 1295,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        }
+      ],
+      [
+        {
+          "name": "CB",
+          "serial": 1298,
+          "particle_index": 1297,
+          "element": "C"
+        },
+        {
+          "name": "CA",
+          "serial": 1296,
+          "particle_index": 1295,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        }
+      ],
+      [
+        {
+          "name": "CA",
+          "serial": 1296,
+          "particle_index": 1295,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1307,
+          "particle_index": 1306,
+          "element": "C"
+        }
+      ],
+      [
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1296,
+          "particle_index": 1295,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        }
+      ],
+      [
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1296,
+          "particle_index": 1295,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        }
+      ],
+      [
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1296,
+          "particle_index": 1295,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        }
+      ],
+      [
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1296,
+          "particle_index": 1295,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        }
+      ],
+      [
+        {
+          "name": "CA",
+          "serial": 1289,
+          "particle_index": 1288,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        },
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "O",
+          "serial": 1293,
+          "particle_index": 1292,
+          "element": "O"
+        }
+      ],
+      [
+        {
+          "name": "CA",
+          "serial": 1296,
+          "particle_index": 1295,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        },
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "O",
+          "serial": 1304,
+          "particle_index": 1303,
+          "element": "O"
+        }
+      ]
+    ]
+  },
+  "backbone_cmap_terms_referencing_template": [
+    {
+      "map_index": 0,
+      "atoms": [
+        {
+          "name": "C",
+          "serial": 1285,
+          "particle_index": 1284,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1287,
+          "particle_index": 1286,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1289,
+          "particle_index": 1288,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1287,
+          "particle_index": 1286,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1289,
+          "particle_index": 1288,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        }
+      ]
+    },
+    {
+      "map_index": 2,
+      "atoms": [
+        {
+          "name": "C",
+          "serial": 1292,
+          "particle_index": 1291,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1296,
+          "particle_index": 1295,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1294,
+          "particle_index": 1293,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1296,
+          "particle_index": 1295,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        }
+      ]
+    },
+    {
+      "map_index": 0,
+      "atoms": [
+        {
+          "name": "C",
+          "serial": 1303,
+          "particle_index": 1302,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1307,
+          "particle_index": 1306,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1310,
+          "particle_index": 1309,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1305,
+          "particle_index": 1304,
+          "element": "N"
+        },
+        {
+          "name": "CA",
+          "serial": 1307,
+          "particle_index": 1306,
+          "element": "C"
+        },
+        {
+          "name": "C",
+          "serial": 1310,
+          "particle_index": 1309,
+          "element": "C"
+        },
+        {
+          "name": "N",
+          "serial": 1312,
+          "particle_index": 1311,
+          "element": "N"
+        }
+      ]
+    }
+  ],
+  "R_modified_SMT_vs_standard_SER_common_atom_nonbonded_comparison": [
+    {
+      "atom_name": "N",
+      "R_SMT_charge_e": -0.4157,
+      "standard_SER_charge_e": -0.4157,
+      "charge_delta_e": 0.0,
+      "R_SMT_sigma_nm": 0.324999852403,
+      "standard_SER_sigma_nm": 0.324999852403,
+      "R_SMT_epsilon_kj_mol": 0.711279999656,
+      "standard_SER_epsilon_kj_mol": 0.711279999656
+    },
+    {
+      "atom_name": "H",
+      "R_SMT_charge_e": 0.2719,
+      "standard_SER_charge_e": 0.2719,
+      "charge_delta_e": 0.0,
+      "R_SMT_sigma_nm": 0.106907846172,
+      "standard_SER_sigma_nm": 0.106907846172,
+      "R_SMT_epsilon_kj_mol": 0.065688800018,
+      "standard_SER_epsilon_kj_mol": 0.065688800018
+    },
+    {
+      "atom_name": "CA",
+      "R_SMT_charge_e": -0.134666999775,
+      "standard_SER_charge_e": -0.0249,
+      "charge_delta_e": -0.109766999775,
+      "R_SMT_sigma_nm": 0.339966950845,
+      "standard_SER_sigma_nm": 0.339966950845,
+      "R_SMT_epsilon_kj_mol": 0.457729599647,
+      "standard_SER_epsilon_kj_mol": 0.457729599647
+    },
+    {
+      "atom_name": "HA",
+      "R_SMT_charge_e": 0.156582000077,
+      "standard_SER_charge_e": 0.0843,
+      "charge_delta_e": 0.072282000077,
+      "R_SMT_sigma_nm": 0.247135304264,
+      "standard_SER_sigma_nm": 0.247135304264,
+      "R_SMT_epsilon_kj_mol": 0.065688800412,
+      "standard_SER_epsilon_kj_mol": 0.065688800412
+    },
+    {
+      "atom_name": "CB",
+      "R_SMT_charge_e": 0.18594300006,
+      "standard_SER_charge_e": 0.2117,
+      "charge_delta_e": -0.02575699994,
+      "R_SMT_sigma_nm": 0.339966950845,
+      "standard_SER_sigma_nm": 0.339966950845,
+      "R_SMT_epsilon_kj_mol": 0.457729599647,
+      "standard_SER_epsilon_kj_mol": 0.457729599647
+    },
+    {
+      "atom_name": "HB2",
+      "R_SMT_charge_e": 0.061756000066,
+      "standard_SER_charge_e": 0.0352,
+      "charge_delta_e": 0.026556000066,
+      "R_SMT_sigma_nm": 0.247135304264,
+      "standard_SER_sigma_nm": 0.247135304264,
+      "R_SMT_epsilon_kj_mol": 0.065688800412,
+      "standard_SER_epsilon_kj_mol": 0.065688800412
+    },
+    {
+      "atom_name": "HB3",
+      "R_SMT_charge_e": 0.061756000066,
+      "standard_SER_charge_e": 0.0352,
+      "charge_delta_e": 0.026556000066,
+      "R_SMT_sigma_nm": 0.247135304264,
+      "standard_SER_sigma_nm": 0.247135304264,
+      "R_SMT_epsilon_kj_mol": 0.065688800412,
+      "standard_SER_epsilon_kj_mol": 0.065688800412
+    },
+    {
+      "atom_name": "C",
+      "R_SMT_charge_e": 0.597300000549,
+      "standard_SER_charge_e": 0.597300000549,
+      "charge_delta_e": 0.0,
+      "R_SMT_sigma_nm": 0.339966950794,
+      "standard_SER_sigma_nm": 0.339966950794,
+      "R_SMT_epsilon_kj_mol": 0.359824000537,
+      "standard_SER_epsilon_kj_mol": 0.359824000537
+    },
+    {
+      "atom_name": "O",
+      "R_SMT_charge_e": -0.567900001646,
+      "standard_SER_charge_e": -0.567900001646,
+      "charge_delta_e": 0.0,
+      "R_SMT_sigma_nm": 0.295992190164,
+      "standard_SER_sigma_nm": 0.295992190164,
+      "R_SMT_epsilon_kj_mol": 0.878639999338,
+      "standard_SER_epsilon_kj_mol": 0.878639999338
+    }
+  ],
+  "limitations": [
+    "This extracts standard SER parameters from the existing R System; it does not create or validate a product-state OpenMM System.",
+    "All 39 standard SER residues match the reference exactly for particle mass/charge/LJ, within-residue bonds, angles, torsions, and nonbonded exceptions at the recorded precision.",
+    "Peptide-boundary bonded terms and CMAP terms depend on neighboring residues and require separate site-specific transfer/rebuild and audit.",
+    "The custom acylated SMT183 charges/types cannot be copied wholesale to product Ser; the listed common-atom comparison documents the difference.",
+    "No Context, force evaluation, energy calculation, parameter fit, or simulation was performed."
+  ]
+}

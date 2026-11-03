@@ -1,0 +1,7355 @@
+{
+  "schema": "mhetase_p3_product_parameter_recovery_audit_v1",
+  "status": "PARTIAL_SOURCE_CANDIDATES_ONLY__NO_PRODUCT_PARAMETERS_APPROVED",
+  "date": "2026-11-03",
+  "force_field_lineage": "P3 FFLD 4.1.0 / OPLSAA log; compatibility with EVBOpenMM OPLS-AA/M is unverified.",
+  "source_files": {
+    "reactant_ffld_log": "D:\\MHETase\\P3_MHETase\\SMT_param.log",
+    "tpa_transfer_inventory": "D:\\MHETase\\mhetase_openmm_inputs\\p3_tpa_parameter_transfer_candidate.json",
+    "same_source_ser_template": "D:\\MHETase\\mhetase_openmm_inputs\\p3_product_ser_same_source_parameter_candidate.json",
+    "coverage_audit": "D:\\MHETase\\mhetase_openmm_inputs\\p3_product_reactive_site_parameter_coverage.json",
+    "product_endpoint_coordinates": "D:\\MHETase\\mhetase_P3_product_endpoint_candidate.pdb"
+  },
+  "summary": {
+    "local_product_reactive_atoms": 28,
+    "tpa_atoms": 17,
+    "regenerated_ser_atoms": 11,
+    "tpa_atom_type_lj_transfer_candidates": 13,
+    "tpa_atoms_requiring_new_product_group_assignment": [
+      "C1",
+      "HH",
+      "O2",
+      "OH"
+    ],
+    "same_source_standard_ser_atom_candidates": 11,
+    "unique_standard_ser_internal_parameter_signatures": 1,
+    "approved_product_atom_parameter_records": 0,
+    "production_product_system_exists": false
+  },
+  "tpa_transfer_candidates": {
+    "state": "R-source candidate values only; no values are assigned as approved P parameters.",
+    "remote_or_less_changed_atoms": [
+      {
+        "P_atom": [
+          "P",
+          "Z",
+          "1",
+          "C2"
+        ],
+        "element": "C",
+        "R_source_atom": [
+          "R",
+          "1",
+          "183",
+          "C2"
+        ],
+        "R_ffld_atom_name": "C2596",
+        "R_opls_type": 145,
+        "R_charge_e": -0.115,
+        "R_sigma_angstrom": 3.55,
+        "R_epsilon_kcal_mol": 0.07,
+        "transfer_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required",
+        "reason": "Mapped TPA ring / remote carboxylate atom; local atom type and bonded values may transfer, but product-wide partial charges are not approved from R."
+      },
+      {
+        "P_atom": [
+          "P",
+          "Z",
+          "1",
+          "C3"
+        ],
+        "element": "C",
+        "R_source_atom": [
+          "R",
+          "1",
+          "183",
+          "C3"
+        ],
+        "R_ffld_atom_name": "C2594",
+        "R_opls_type": 145,
+        "R_charge_e": -0.115,
+        "R_sigma_angstrom": 3.55,
+        "R_epsilon_kcal_mol": 0.07,
+        "transfer_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required",
+        "reason": "Mapped TPA ring / remote carboxylate atom; local atom type and bonded values may transfer, but product-wide partial charges are not approved from R."
+      },
+      {
+        "P_atom": [
+          "P",
+          "Z",
+          "1",
+          "H3"
+        ],
+        "element": "H",
+        "R_source_atom": [
+          "R",
+          "1",
+          "183",
+          "H3"
+        ],
+        "R_ffld_atom_name": "H2595",
+        "R_opls_type": 146,
+        "R_charge_e": 0.115,
+        "R_sigma_angstrom": 2.42,
+        "R_epsilon_kcal_mol": 0.03,
+        "transfer_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required",
+        "reason": "Mapped TPA ring / remote carboxylate atom; local atom type and bonded values may transfer, but product-wide partial charges are not approved from R."
+      },
+      {
+        "P_atom": [
+          "P",
+          "Z",
+          "1",
+          "C4"
+        ],
+        "element": "C",
+        "R_source_atom": [
+          "R",
+          "1",
+          "183",
+          "C4"
+        ],
+        "R_ffld_atom_name": "C2592",
+        "R_opls_type": 145,
+        "R_charge_e": -0.115,
+        "R_sigma_angstrom": 3.55,
+        "R_epsilon_kcal_mol": 0.07,
+        "transfer_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required",
+        "reason": "Mapped TPA ring / remote carboxylate atom; local atom type and bonded values may transfer, but product-wide partial charges are not approved from R."
+      },
+      {
+        "P_atom": [
+          "P",
+          "Z",
+          "1",
+          "H4"
+        ],
+        "element": "H",
+        "R_source_atom": [
+          "R",
+          "1",
+          "183",
+          "H4"
+        ],
+        "R_ffld_atom_name": "H2593",
+        "R_opls_type": 146,
+        "R_charge_e": 0.115,
+        "R_sigma_angstrom": 2.42,
+        "R_epsilon_kcal_mol": 0.03,
+        "transfer_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required",
+        "reason": "Mapped TPA ring / remote carboxylate atom; local atom type and bonded values may transfer, but product-wide partial charges are not approved from R."
+      },
+      {
+        "P_atom": [
+          "P",
+          "Z",
+          "1",
+          "C5"
+        ],
+        "element": "C",
+        "R_source_atom": [
+          "R",
+          "1",
+          "183",
+          "C5"
+        ],
+        "R_ffld_atom_name": "C2587",
+        "R_opls_type": 145,
+        "R_charge_e": -0.115,
+        "R_sigma_angstrom": 3.55,
+        "R_epsilon_kcal_mol": 0.07,
+        "transfer_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required",
+        "reason": "Mapped TPA ring / remote carboxylate atom; local atom type and bonded values may transfer, but product-wide partial charges are not approved from R."
+      },
+      {
+        "P_atom": [
+          "P",
+          "Z",
+          "1",
+          "C6"
+        ],
+        "element": "C",
+        "R_source_atom": [
+          "R",
+          "1",
+          "183",
+          "C6"
+        ],
+        "R_ffld_atom_name": "C2588",
+        "R_opls_type": 145,
+        "R_charge_e": -0.115,
+        "R_sigma_angstrom": 3.55,
+        "R_epsilon_kcal_mol": 0.07,
+        "transfer_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required",
+        "reason": "Mapped TPA ring / remote carboxylate atom; local atom type and bonded values may transfer, but product-wide partial charges are not approved from R."
+      },
+      {
+        "P_atom": [
+          "P",
+          "Z",
+          "1",
+          "H6"
+        ],
+        "element": "H",
+        "R_source_atom": [
+          "R",
+          "1",
+          "183",
+          "H6"
+        ],
+        "R_ffld_atom_name": "H2589",
+        "R_opls_type": 146,
+        "R_charge_e": 0.115,
+        "R_sigma_angstrom": 2.42,
+        "R_epsilon_kcal_mol": 0.03,
+        "transfer_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required",
+        "reason": "Mapped TPA ring / remote carboxylate atom; local atom type and bonded values may transfer, but product-wide partial charges are not approved from R."
+      },
+      {
+        "P_atom": [
+          "P",
+          "Z",
+          "1",
+          "C7"
+        ],
+        "element": "C",
+        "R_source_atom": [
+          "R",
+          "1",
+          "183",
+          "C7"
+        ],
+        "R_ffld_atom_name": "C2590",
+        "R_opls_type": 145,
+        "R_charge_e": -0.115,
+        "R_sigma_angstrom": 3.55,
+        "R_epsilon_kcal_mol": 0.07,
+        "transfer_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required",
+        "reason": "Mapped TPA ring / remote carboxylate atom; local atom type and bonded values may transfer, but product-wide partial charges are not approved from R."
+      },
+      {
+        "P_atom": [
+          "P",
+          "Z",
+          "1",
+          "H7"
+        ],
+        "element": "H",
+        "R_source_atom": [
+          "R",
+          "1",
+          "183",
+          "H7"
+        ],
+        "R_ffld_atom_name": "H2591",
+        "R_opls_type": 146,
+        "R_charge_e": 0.115,
+        "R_sigma_angstrom": 2.42,
+        "R_epsilon_kcal_mol": 0.03,
+        "transfer_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required",
+        "reason": "Mapped TPA ring / remote carboxylate atom; local atom type and bonded values may transfer, but product-wide partial charges are not approved from R."
+      },
+      {
+        "P_atom": [
+          "P",
+          "Z",
+          "1",
+          "C8"
+        ],
+        "element": "C",
+        "R_source_atom": [
+          "R",
+          "1",
+          "183",
+          "C8"
+        ],
+        "R_ffld_atom_name": "C2585",
+        "R_opls_type": 271,
+        "R_charge_e": 0.715,
+        "R_sigma_angstrom": 3.75,
+        "R_epsilon_kcal_mol": 0.105,
+        "transfer_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required",
+        "reason": "Mapped TPA ring / remote carboxylate atom; local atom type and bonded values may transfer, but product-wide partial charges are not approved from R."
+      },
+      {
+        "P_atom": [
+          "P",
+          "Z",
+          "1",
+          "O3"
+        ],
+        "element": "O",
+        "R_source_atom": [
+          "R",
+          "1",
+          "183",
+          "O3"
+        ],
+        "R_ffld_atom_name": "O2584",
+        "R_opls_type": 272,
+        "R_charge_e": -0.8,
+        "R_sigma_angstrom": 2.96,
+        "R_epsilon_kcal_mol": 0.21,
+        "transfer_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required",
+        "reason": "Mapped TPA ring / remote carboxylate atom; local atom type and bonded values may transfer, but product-wide partial charges are not approved from R."
+      },
+      {
+        "P_atom": [
+          "P",
+          "Z",
+          "1",
+          "O4"
+        ],
+        "element": "O",
+        "R_source_atom": [
+          "R",
+          "1",
+          "183",
+          "O4"
+        ],
+        "R_ffld_atom_name": "O2586",
+        "R_opls_type": 272,
+        "R_charge_e": -0.8,
+        "R_sigma_angstrom": 2.96,
+        "R_epsilon_kcal_mol": 0.21,
+        "transfer_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required",
+        "reason": "Mapped TPA ring / remote carboxylate atom; local atom type and bonded values may transfer, but product-wide partial charges are not approved from R."
+      }
+    ],
+    "new_product_group_atoms": [
+      {
+        "P_atom": [
+          "P",
+          "Z",
+          "1",
+          "C1"
+        ],
+        "element": "C",
+        "R_source_atom": [
+          "R",
+          "1",
+          "183",
+          "C1"
+        ],
+        "source_values": {
+          "R_opls_type": 471,
+          "R_charge_e": 0.625,
+          "R_sigma_angstrom": 3.75,
+          "R_epsilon_kcal_mol": 0.105
+        },
+        "required_product_work": "P-state C1 carboxylic acid differs from R acyl ester or R water; product O-H/H parameters and charge distribution must be reassigned.",
+        "approved_for_P": false
+      },
+      {
+        "P_atom": [
+          "P",
+          "Z",
+          "1",
+          "O2"
+        ],
+        "element": "O",
+        "R_source_atom": [
+          "R",
+          "1",
+          "183",
+          "O2"
+        ],
+        "source_values": {
+          "R_opls_type": 281,
+          "R_charge_e": -0.43,
+          "R_sigma_angstrom": 2.96,
+          "R_epsilon_kcal_mol": 0.21
+        },
+        "required_product_work": "P-state C1 carboxylic acid differs from R acyl ester or R water; product O-H/H parameters and charge distribution must be reassigned.",
+        "approved_for_P": false
+      },
+      {
+        "P_atom": [
+          "P",
+          "Z",
+          "1",
+          "OH"
+        ],
+        "element": "O",
+        "R_source_atom": [
+          "R",
+          "1",
+          "562",
+          "O"
+        ],
+        "source_values": {
+          "R_opls_type": 133,
+          "R_charge_e": -0.82,
+          "R_sigma_angstrom": 3.1656,
+          "R_epsilon_kcal_mol": 0.1554
+        },
+        "required_product_work": "P-state C1 carboxylic acid differs from R acyl ester or R water; product O-H/H parameters and charge distribution must be reassigned.",
+        "approved_for_P": false
+      },
+      {
+        "P_atom": [
+          "P",
+          "Z",
+          "1",
+          "HH"
+        ],
+        "element": "H",
+        "R_source_atom": [
+          "R",
+          "1",
+          "562",
+          "H1"
+        ],
+        "source_values": {
+          "R_opls_type": 134,
+          "R_charge_e": 0.41,
+          "R_sigma_angstrom": 0.0,
+          "R_epsilon_kcal_mol": 0.0
+        },
+        "required_product_work": "P-state C1 carboxylic acid differs from R acyl ester or R water; product O-H/H parameters and charge distribution must be reassigned.",
+        "approved_for_P": false
+      }
+    ],
+    "source_bonded_terms_touching_TPA_or_leaving_O1": {
+      "bond": [
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "O3"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C8"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            656.0,
+            1.25
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C8"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "O4"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            656.0,
+            1.25
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C8"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            400.0,
+            1.49
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C6"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            469.0,
+            1.4
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C4"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            469.0,
+            1.4
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C6"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "H6"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            367.0,
+            1.08
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C6"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C7"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            469.0,
+            1.4
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C7"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "H7"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            367.0,
+            1.08
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C7"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            469.0,
+            1.4
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C4"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "H4"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            367.0,
+            1.08
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C4"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C3"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            469.0,
+            1.4
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C3"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "H3"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            367.0,
+            1.08
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C3"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            469.0,
+            1.4
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C1"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            310.0,
+            1.47
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "O2"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            570.0,
+            1.229
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "O1"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            214.0,
+            1.327
+          ],
+          "all_atoms_map_to_P_TPA": false,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "O1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "CB"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            320.0,
+            1.41
+          ],
+          "all_atoms_map_to_P_TPA": false,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "562",
+              "O"
+            ],
+            [
+              "R",
+              "1",
+              "562",
+              "H1"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            1000.0,
+            1.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "562",
+              "O"
+            ],
+            [
+              "R",
+              "1",
+              "562",
+              "H2"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            1000.0,
+            1.0
+          ],
+          "all_atoms_map_to_P_TPA": false,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        }
+      ],
+      "angle": [
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "O3"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C8"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "O4"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            80.0,
+            126.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "O3"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C8"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            80.0,
+            120.4
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "O4"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C8"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            80.0,
+            120.4
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C8"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C6"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            85.0,
+            120.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C8"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C4"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            85.0,
+            120.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C6"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C4"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            63.0,
+            120.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C6"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "H6"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            35.0,
+            120.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C6"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C7"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            63.0,
+            120.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "H6"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C6"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C7"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            35.0,
+            120.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C6"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C7"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "H7"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            35.0,
+            120.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C6"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C7"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            63.0,
+            120.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "H7"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C7"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            35.0,
+            120.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C4"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "H4"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            35.0,
+            120.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C4"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C3"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            63.0,
+            120.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "H4"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C4"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C3"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            35.0,
+            120.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C4"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C3"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "H3"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            35.0,
+            120.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C4"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C3"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            63.0,
+            120.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "H3"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C3"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            35.0,
+            120.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C7"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C3"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            63.0,
+            120.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C7"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C1"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            60.0,
+            119.526
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C3"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C1"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            60.0,
+            119.526
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "O2"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            75.0,
+            123.784
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "O1"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            81.0,
+            111.4
+          ],
+          "all_atoms_map_to_P_TPA": false,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "O2"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "O1"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            83.0,
+            123.4
+          ],
+          "all_atoms_map_to_P_TPA": false,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "O1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "CB"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            83.0,
+            116.9
+          ],
+          "all_atoms_map_to_P_TPA": false,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "O1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "CB"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "HB2"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            35.0,
+            109.5
+          ],
+          "all_atoms_map_to_P_TPA": false,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "O1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "CB"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "HB3"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            35.0,
+            109.5
+          ],
+          "all_atoms_map_to_P_TPA": false,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "O1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "CB"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "CA"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            50.0,
+            109.5
+          ],
+          "all_atoms_map_to_P_TPA": false,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "562",
+              "H1"
+            ],
+            [
+              "R",
+              "1",
+              "562",
+              "O"
+            ],
+            [
+              "R",
+              "1",
+              "562",
+              "H2"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            200.0,
+            109.47
+          ],
+          "all_atoms_map_to_P_TPA": false,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        }
+      ],
+      "proper": [
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "O3"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C8"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C6"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            2.1,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "O3"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C8"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C4"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            2.1,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "O4"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C8"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C6"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            2.1,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "O4"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C8"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C4"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            2.1,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C8"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C6"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "H6"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            7.25,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C8"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C6"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C7"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            7.25,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C4"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C6"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "H6"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            7.25,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C4"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C6"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C7"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            7.25,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C8"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C4"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "H4"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            7.25,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C8"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C4"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C3"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            7.25,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C6"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C4"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "H4"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            7.25,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C6"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C4"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C3"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            7.25,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C6"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C7"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "H7"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            7.25,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C6"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C7"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            7.25,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "H6"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C6"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C7"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "H7"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            7.25,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "H6"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C6"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C7"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            7.25,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C6"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C7"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C3"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            7.25,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C6"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C7"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C1"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            7.25,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "H7"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C7"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C3"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            7.25,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "H7"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C7"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C1"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            7.25,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C4"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C3"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "H3"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            7.25,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C4"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C3"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            7.25,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "H4"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C4"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C3"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "H3"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            7.25,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "H4"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C4"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C3"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            7.25,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C4"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C3"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C7"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            7.25,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C4"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C3"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C1"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            7.25,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "H3"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C3"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C7"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            7.25,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "H3"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C3"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C1"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            7.25,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C7"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "O2"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            2.1,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C7"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "O1"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            1.975,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": false,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C3"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "O2"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            2.1,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C3"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "O1"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            1.975,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": false,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "O1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "CB"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            1.199,
+            6.497,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": false,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "O2"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "O1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "CB"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            6.0,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": false,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "O1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "CB"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "HB2"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            0.0,
+            0.161,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": false,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "O1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "CB"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "HB3"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            0.0,
+            0.161,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": false,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "O1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "CB"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "CA"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            -0.518,
+            -0.94,
+            0.235,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": false,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "O1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "CB"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "CA"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "N"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            2.242,
+            -0.33,
+            0.0,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": false,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "O1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "CB"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "CA"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "HA"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            0.0,
+            0.468,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": false,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "O1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "CB"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "CA"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            -0.189,
+            -2.259,
+            1.08,
+            0.0
+          ],
+          "all_atoms_map_to_P_TPA": false,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        }
+      ],
+      "improper": [
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "O3"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C8"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "O4"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            21.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C6"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C4"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C8"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            8.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "H6"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C7"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C6"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            2.2
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "H7"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C7"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C6"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            2.2
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "H4"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C3"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C4"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C5"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            2.2
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "H3"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C3"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C4"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            2.2
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": false,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C3"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C7"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            8.0
+          ],
+          "all_atoms_map_to_P_TPA": true,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        },
+        {
+          "R_atoms": [
+            [
+              "R",
+              "1",
+              "183",
+              "C2"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "O1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "C1"
+            ],
+            [
+              "R",
+              "1",
+              "183",
+              "O2"
+            ]
+          ],
+          "parameters_ffld_native_units": [
+            21.0
+          ],
+          "all_atoms_map_to_P_TPA": false,
+          "touches_changed_acid_or_leaving_ester_O": true,
+          "disposition": "review_and_rebuild_for_P_connectivity"
+        }
+      ]
+    },
+    "interpretation": "Thirteen remote/ring/carboxylate atoms have R-derived type/LJ and local-term transfer candidates only. Product charges must be reassessed for the TPA monoanion; terms at/near C1 and all connectivity/exclusion changes require P-specific review. The four listed atoms C1, O2, OH and HH change chemical group context and cannot be accepted from their R values."
+  },
+  "ser_template_candidate": {
+    "state": "Same-source standard Ser template extracted from the P3 FFLD log; not yet assembled in the full P System.",
+    "template": {
+      "source_R_residue_id": "5",
+      "atoms": [
+        {
+          "atom_name": "N",
+          "ffld_name": "N62",
+          "opls_type": 238,
+          "element": "N1",
+          "charge_e": -0.5,
+          "sigma_angstrom": 3.25,
+          "epsilon_kcal_mol": 0.17
+        },
+        {
+          "atom_name": "H",
+          "ffld_name": "H63",
+          "opls_type": 240,
+          "element": "H8",
+          "charge_e": 0.3,
+          "sigma_angstrom": 0.5,
+          "epsilon_kcal_mol": 0.03
+        },
+        {
+          "atom_name": "CA",
+          "ffld_name": "C64",
+          "opls_type": 224,
+          "element": "C1",
+          "charge_e": 0.14,
+          "sigma_angstrom": 3.5,
+          "epsilon_kcal_mol": 0.066
+        },
+        {
+          "atom_name": "HA",
+          "ffld_name": "H65",
+          "opls_type": 140,
+          "element": "H1",
+          "charge_e": 0.06,
+          "sigma_angstrom": 2.5,
+          "epsilon_kcal_mol": 0.03
+        },
+        {
+          "atom_name": "CB",
+          "ffld_name": "C66",
+          "opls_type": 135,
+          "element": "C1",
+          "charge_e": 0.145,
+          "sigma_angstrom": 3.5,
+          "epsilon_kcal_mol": 0.066
+        },
+        {
+          "atom_name": "HB2",
+          "ffld_name": "H67",
+          "opls_type": 140,
+          "element": "H1",
+          "charge_e": 0.06,
+          "sigma_angstrom": 2.5,
+          "epsilon_kcal_mol": 0.03
+        },
+        {
+          "atom_name": "HB3",
+          "ffld_name": "H68",
+          "opls_type": 140,
+          "element": "H1",
+          "charge_e": 0.06,
+          "sigma_angstrom": 2.5,
+          "epsilon_kcal_mol": 0.03
+        },
+        {
+          "atom_name": "OG",
+          "ffld_name": "O69",
+          "opls_type": 154,
+          "element": "O3",
+          "charge_e": -0.683,
+          "sigma_angstrom": 3.12,
+          "epsilon_kcal_mol": 0.17
+        },
+        {
+          "atom_name": "HG",
+          "ffld_name": "H70",
+          "opls_type": 240,
+          "element": "H8",
+          "charge_e": 0.418,
+          "sigma_angstrom": 0.5,
+          "epsilon_kcal_mol": 0.03
+        },
+        {
+          "atom_name": "C",
+          "ffld_name": "C71",
+          "opls_type": 235,
+          "element": "C2",
+          "charge_e": 0.5,
+          "sigma_angstrom": 3.75,
+          "epsilon_kcal_mol": 0.105
+        },
+        {
+          "atom_name": "O",
+          "ffld_name": "O72",
+          "opls_type": 233,
+          "element": "O2",
+          "charge_e": -0.5,
+          "sigma_angstrom": 2.96,
+          "epsilon_kcal_mol": 0.21
+        }
+      ],
+      "internal_bonded_terms": {
+        "bond": {
+          "internal": [
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "H",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                434.0,
+                1.01
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                337.0,
+                1.449
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "HA",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                340.0,
+                1.09
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                268.0,
+                1.529
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                317.0,
+                1.522
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "HB2",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                340.0,
+                1.09
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "HB3",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                340.0,
+                1.09
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "OG",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                320.0,
+                1.41
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "OG",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "HG",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                553.0,
+                0.945
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "O",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                570.0,
+                1.229
+              ]
+            }
+          ],
+          "cross_boundary": [
+            {
+              "atoms": [
+                {
+                  "residue": "ALA",
+                  "atom": "C",
+                  "resid": "4"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                490.0,
+                1.335
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "N",
+                  "resid": "6"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                490.0,
+                1.335
+              ]
+            }
+          ]
+        },
+        "angle": {
+          "internal": [
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "H",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                38.0,
+                118.4
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "HA",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                35.0,
+                109.5
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                80.0,
+                109.7
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                63.0,
+                110.1
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "HA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                37.5,
+                110.7
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "HA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                35.0,
+                109.5
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                63.0,
+                111.1
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "HB2",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                37.5,
+                110.7
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "HB3",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                37.5,
+                110.7
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "OG",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                50.0,
+                109.5
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "HB2",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "HB3",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                33.0,
+                107.8
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "HB2",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "OG",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                35.0,
+                109.5
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "HB3",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "OG",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                35.0,
+                109.5
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "OG",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "HG",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                55.0,
+                108.5
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "O",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                80.0,
+                120.4
+              ]
+            }
+          ],
+          "cross_boundary": [
+            {
+              "atoms": [
+                {
+                  "residue": "ALA",
+                  "atom": "CA",
+                  "resid": "4"
+                },
+                {
+                  "residue": "ALA",
+                  "atom": "C",
+                  "resid": "4"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                70.0,
+                116.6
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "ALA",
+                  "atom": "O",
+                  "resid": "4"
+                },
+                {
+                  "residue": "ALA",
+                  "atom": "C",
+                  "resid": "4"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                80.0,
+                122.9
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "ALA",
+                  "atom": "C",
+                  "resid": "4"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "H",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                35.0,
+                119.8
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "ALA",
+                  "atom": "C",
+                  "resid": "4"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                50.0,
+                121.9
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "N",
+                  "resid": "6"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                70.0,
+                116.6
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "O",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "N",
+                  "resid": "6"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                80.0,
+                122.9
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "N",
+                  "resid": "6"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "H",
+                  "resid": "6"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                35.0,
+                119.8
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "N",
+                  "resid": "6"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "CA",
+                  "resid": "6"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                50.0,
+                121.9
+              ]
+            }
+          ]
+        },
+        "proper": {
+          "internal": [
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "H",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "HA",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "H",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "H",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "HB2",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                0.0,
+                0.0,
+                0.464,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "HB3",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                0.0,
+                0.0,
+                0.464,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "OG",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                5.429,
+                -0.879,
+                1.058,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "HA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "HB2",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                0.0,
+                0.0,
+                0.3,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "HA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "HB3",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                0.0,
+                0.0,
+                0.3,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "HA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "OG",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                0.0,
+                0.0,
+                0.468,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "HB2",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                0.0,
+                0.0,
+                -0.076,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "HB3",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                0.0,
+                0.0,
+                -0.076,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "OG",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                -5.654,
+                -0.872,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "O",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "HA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "O",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "O",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "OG",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "HG",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                -0.991,
+                -0.869,
+                0.739,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "HB2",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "OG",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "HG",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                0.0,
+                0.0,
+                0.45,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "HB3",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "OG",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "HG",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                0.0,
+                0.0,
+                0.45,
+                0.0
+              ]
+            }
+          ],
+          "cross_boundary": [
+            {
+              "atoms": [
+                {
+                  "residue": "ALA",
+                  "atom": "N",
+                  "resid": "4"
+                },
+                {
+                  "residue": "ALA",
+                  "atom": "CA",
+                  "resid": "4"
+                },
+                {
+                  "residue": "ALA",
+                  "atom": "C",
+                  "resid": "4"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                0.743,
+                2.508,
+                -0.805,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "ALA",
+                  "atom": "HA",
+                  "resid": "4"
+                },
+                {
+                  "residue": "ALA",
+                  "atom": "CA",
+                  "resid": "4"
+                },
+                {
+                  "residue": "ALA",
+                  "atom": "C",
+                  "resid": "4"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "ALA",
+                  "atom": "CB",
+                  "resid": "4"
+                },
+                {
+                  "residue": "ALA",
+                  "atom": "CA",
+                  "resid": "4"
+                },
+                {
+                  "residue": "ALA",
+                  "atom": "C",
+                  "resid": "4"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                1.865,
+                0.089,
+                0.351,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "ALA",
+                  "atom": "CA",
+                  "resid": "4"
+                },
+                {
+                  "residue": "ALA",
+                  "atom": "C",
+                  "resid": "4"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "H",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                0.0,
+                4.9,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "ALA",
+                  "atom": "CA",
+                  "resid": "4"
+                },
+                {
+                  "residue": "ALA",
+                  "atom": "C",
+                  "resid": "4"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                2.3,
+                6.089,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "ALA",
+                  "atom": "O",
+                  "resid": "4"
+                },
+                {
+                  "residue": "ALA",
+                  "atom": "C",
+                  "resid": "4"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "H",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                0.0,
+                4.9,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "ALA",
+                  "atom": "O",
+                  "resid": "4"
+                },
+                {
+                  "residue": "ALA",
+                  "atom": "C",
+                  "resid": "4"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                0.0,
+                6.089,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "ALA",
+                  "atom": "C",
+                  "resid": "4"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "HA",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "ALA",
+                  "atom": "C",
+                  "resid": "4"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                0.519,
+                0.877,
+                5.233,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "ALA",
+                  "atom": "C",
+                  "resid": "4"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                -0.596,
+                0.279,
+                -4.913,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "N",
+                  "resid": "6"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                0.743,
+                2.508,
+                -0.805,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "HA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "N",
+                  "resid": "6"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "CB",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "N",
+                  "resid": "6"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                1.865,
+                0.089,
+                0.351,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "N",
+                  "resid": "6"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "H",
+                  "resid": "6"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                0.0,
+                4.9,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "N",
+                  "resid": "6"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "CA",
+                  "resid": "6"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                2.3,
+                6.089,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "O",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "N",
+                  "resid": "6"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "H",
+                  "resid": "6"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                0.0,
+                4.9,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "O",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "N",
+                  "resid": "6"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "CA",
+                  "resid": "6"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                0.0,
+                6.089,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "N",
+                  "resid": "6"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "CA",
+                  "resid": "6"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "HA",
+                  "resid": "6"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "N",
+                  "resid": "6"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "CA",
+                  "resid": "6"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "CB",
+                  "resid": "6"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                0.519,
+                0.877,
+                5.233,
+                0.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "N",
+                  "resid": "6"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "CA",
+                  "resid": "6"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "C",
+                  "resid": "6"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                -0.596,
+                0.279,
+                -4.913,
+                0.0
+              ]
+            }
+          ]
+        },
+        "improper": {
+          "internal": [],
+          "cross_boundary": [
+            {
+              "atoms": [
+                {
+                  "residue": "ALA",
+                  "atom": "CA",
+                  "resid": "4"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                },
+                {
+                  "residue": "ALA",
+                  "atom": "C",
+                  "resid": "4"
+                },
+                {
+                  "residue": "ALA",
+                  "atom": "O",
+                  "resid": "4"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                21.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "ALA",
+                  "atom": "C",
+                  "resid": "4"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "N",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "H",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                2.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "SER",
+                  "atom": "CA",
+                  "resid": "5"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "N",
+                  "resid": "6"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "O",
+                  "resid": "5"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                21.0
+              ]
+            },
+            {
+              "atoms": [
+                {
+                  "residue": "ARG",
+                  "atom": "CA",
+                  "resid": "6"
+                },
+                {
+                  "residue": "SER",
+                  "atom": "C",
+                  "resid": "5"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "N",
+                  "resid": "6"
+                },
+                {
+                  "residue": "ARG",
+                  "atom": "H",
+                  "resid": "6"
+                }
+              ],
+              "parameters_ffld_native_units": [
+                2.0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "site_boundary_terms_for_review": {
+      "bonds": [
+        {
+          "source_row": 2612,
+          "atoms": [
+            {
+              "ffld_atom_name": "C2582",
+              "R_particle_index": 2581,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "C"
+              ],
+              "R_residue_name": "CYS"
+            },
+            {
+              "ffld_atom_name": "N2604",
+              "R_particle_index": 2603,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "N"
+              ],
+              "R_residue_name": "SMT"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            490.0,
+            1.335
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 2638,
+          "atoms": [
+            {
+              "ffld_atom_name": "C2607",
+              "R_particle_index": 2606,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "C"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "N2609",
+              "R_particle_index": 2608,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "N"
+              ],
+              "R_residue_name": "GLU"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            490.0,
+            1.335
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        }
+      ],
+      "angles": [
+        {
+          "source_row": 4686,
+          "atoms": [
+            {
+              "ffld_atom_name": "C2576",
+              "R_particle_index": 2575,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "CA"
+              ],
+              "R_residue_name": "CYS"
+            },
+            {
+              "ffld_atom_name": "C2582",
+              "R_particle_index": 2581,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "C"
+              ],
+              "R_residue_name": "CYS"
+            },
+            {
+              "ffld_atom_name": "N2604",
+              "R_particle_index": 2603,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "N"
+              ],
+              "R_residue_name": "SMT"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            70.0,
+            116.6
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 4687,
+          "atoms": [
+            {
+              "ffld_atom_name": "O2583",
+              "R_particle_index": 2582,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "O"
+              ],
+              "R_residue_name": "CYS"
+            },
+            {
+              "ffld_atom_name": "C2582",
+              "R_particle_index": 2581,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "C"
+              ],
+              "R_residue_name": "CYS"
+            },
+            {
+              "ffld_atom_name": "N2604",
+              "R_particle_index": 2603,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "N"
+              ],
+              "R_residue_name": "SMT"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            80.0,
+            122.9
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 4725,
+          "atoms": [
+            {
+              "ffld_atom_name": "C2582",
+              "R_particle_index": 2581,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "C"
+              ],
+              "R_residue_name": "CYS"
+            },
+            {
+              "ffld_atom_name": "N2604",
+              "R_particle_index": 2603,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "N"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "C2603",
+              "R_particle_index": 2602,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "CA"
+              ],
+              "R_residue_name": "SMT"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            50.0,
+            121.9
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 4726,
+          "atoms": [
+            {
+              "ffld_atom_name": "C2582",
+              "R_particle_index": 2581,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "C"
+              ],
+              "R_residue_name": "CYS"
+            },
+            {
+              "ffld_atom_name": "N2604",
+              "R_particle_index": 2603,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "N"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "H2605",
+              "R_particle_index": 2604,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "H"
+              ],
+              "R_residue_name": "SMT"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            35.0,
+            119.8
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 4729,
+          "atoms": [
+            {
+              "ffld_atom_name": "C2603",
+              "R_particle_index": 2602,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "CA"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "C2607",
+              "R_particle_index": 2606,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "C"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "N2609",
+              "R_particle_index": 2608,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "N"
+              ],
+              "R_residue_name": "GLU"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            70.0,
+            116.6
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 4730,
+          "atoms": [
+            {
+              "ffld_atom_name": "O2608",
+              "R_particle_index": 2607,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "O"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "C2607",
+              "R_particle_index": 2606,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "C"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "N2609",
+              "R_particle_index": 2608,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "N"
+              ],
+              "R_residue_name": "GLU"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            80.0,
+            122.9
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 4731,
+          "atoms": [
+            {
+              "ffld_atom_name": "C2607",
+              "R_particle_index": 2606,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "C"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "N2609",
+              "R_particle_index": 2608,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "N"
+              ],
+              "R_residue_name": "GLU"
+            },
+            {
+              "ffld_atom_name": "H2610",
+              "R_particle_index": 2609,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "H"
+              ],
+              "R_residue_name": "GLU"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            35.0,
+            119.8
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 4732,
+          "atoms": [
+            {
+              "ffld_atom_name": "C2607",
+              "R_particle_index": 2606,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "C"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "N2609",
+              "R_particle_index": 2608,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "N"
+              ],
+              "R_residue_name": "GLU"
+            },
+            {
+              "ffld_atom_name": "C2611",
+              "R_particle_index": 2610,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "CA"
+              ],
+              "R_residue_name": "GLU"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            50.0,
+            121.9
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        }
+      ],
+      "propers": [
+        {
+          "source_row": 6823,
+          "atoms": [
+            {
+              "ffld_atom_name": "N2574",
+              "R_particle_index": 2573,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "N"
+              ],
+              "R_residue_name": "CYS"
+            },
+            {
+              "ffld_atom_name": "C2576",
+              "R_particle_index": 2575,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "CA"
+              ],
+              "R_residue_name": "CYS"
+            },
+            {
+              "ffld_atom_name": "C2582",
+              "R_particle_index": 2581,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "C"
+              ],
+              "R_residue_name": "CYS"
+            },
+            {
+              "ffld_atom_name": "N2604",
+              "R_particle_index": 2603,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "N"
+              ],
+              "R_residue_name": "SMT"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            0.743,
+            2.508,
+            -0.805,
+            0.0
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 6825,
+          "atoms": [
+            {
+              "ffld_atom_name": "H2577",
+              "R_particle_index": 2576,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "HA"
+              ],
+              "R_residue_name": "CYS"
+            },
+            {
+              "ffld_atom_name": "C2576",
+              "R_particle_index": 2575,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "CA"
+              ],
+              "R_residue_name": "CYS"
+            },
+            {
+              "ffld_atom_name": "C2582",
+              "R_particle_index": 2581,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "C"
+              ],
+              "R_residue_name": "CYS"
+            },
+            {
+              "ffld_atom_name": "N2604",
+              "R_particle_index": 2603,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "N"
+              ],
+              "R_residue_name": "SMT"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 6827,
+          "atoms": [
+            {
+              "ffld_atom_name": "C2578",
+              "R_particle_index": 2577,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "CB"
+              ],
+              "R_residue_name": "CYS"
+            },
+            {
+              "ffld_atom_name": "C2576",
+              "R_particle_index": 2575,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "CA"
+              ],
+              "R_residue_name": "CYS"
+            },
+            {
+              "ffld_atom_name": "C2582",
+              "R_particle_index": 2581,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "C"
+              ],
+              "R_residue_name": "CYS"
+            },
+            {
+              "ffld_atom_name": "N2604",
+              "R_particle_index": 2603,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "N"
+              ],
+              "R_residue_name": "SMT"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            1.865,
+            0.089,
+            0.351,
+            0.0
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 6828,
+          "atoms": [
+            {
+              "ffld_atom_name": "C2576",
+              "R_particle_index": 2575,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "CA"
+              ],
+              "R_residue_name": "CYS"
+            },
+            {
+              "ffld_atom_name": "C2582",
+              "R_particle_index": 2581,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "C"
+              ],
+              "R_residue_name": "CYS"
+            },
+            {
+              "ffld_atom_name": "N2604",
+              "R_particle_index": 2603,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "N"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "C2603",
+              "R_particle_index": 2602,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "CA"
+              ],
+              "R_residue_name": "SMT"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            2.3,
+            6.089,
+            0.0,
+            0.0
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 6829,
+          "atoms": [
+            {
+              "ffld_atom_name": "C2576",
+              "R_particle_index": 2575,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "CA"
+              ],
+              "R_residue_name": "CYS"
+            },
+            {
+              "ffld_atom_name": "C2582",
+              "R_particle_index": 2581,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "C"
+              ],
+              "R_residue_name": "CYS"
+            },
+            {
+              "ffld_atom_name": "N2604",
+              "R_particle_index": 2603,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "N"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "H2605",
+              "R_particle_index": 2604,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "H"
+              ],
+              "R_residue_name": "SMT"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            4.9,
+            0.0,
+            0.0
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 6830,
+          "atoms": [
+            {
+              "ffld_atom_name": "O2583",
+              "R_particle_index": 2582,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "O"
+              ],
+              "R_residue_name": "CYS"
+            },
+            {
+              "ffld_atom_name": "C2582",
+              "R_particle_index": 2581,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "C"
+              ],
+              "R_residue_name": "CYS"
+            },
+            {
+              "ffld_atom_name": "N2604",
+              "R_particle_index": 2603,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "N"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "C2603",
+              "R_particle_index": 2602,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "CA"
+              ],
+              "R_residue_name": "SMT"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            6.089,
+            0.0,
+            0.0
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 6831,
+          "atoms": [
+            {
+              "ffld_atom_name": "O2583",
+              "R_particle_index": 2582,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "O"
+              ],
+              "R_residue_name": "CYS"
+            },
+            {
+              "ffld_atom_name": "C2582",
+              "R_particle_index": 2581,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "C"
+              ],
+              "R_residue_name": "CYS"
+            },
+            {
+              "ffld_atom_name": "N2604",
+              "R_particle_index": 2603,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "N"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "H2605",
+              "R_particle_index": 2604,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "H"
+              ],
+              "R_residue_name": "SMT"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            4.9,
+            0.0,
+            0.0
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 6878,
+          "atoms": [
+            {
+              "ffld_atom_name": "C2600",
+              "R_particle_index": 2599,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "CB"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "C2603",
+              "R_particle_index": 2602,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "CA"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "N2604",
+              "R_particle_index": 2603,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "N"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "C2582",
+              "R_particle_index": 2581,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "C"
+              ],
+              "R_residue_name": "CYS"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            0.519,
+            0.877,
+            5.233,
+            0.0
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 6880,
+          "atoms": [
+            {
+              "ffld_atom_name": "H2606",
+              "R_particle_index": 2605,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "HA"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "C2603",
+              "R_particle_index": 2602,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "CA"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "N2604",
+              "R_particle_index": 2603,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "N"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "C2582",
+              "R_particle_index": 2581,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "C"
+              ],
+              "R_residue_name": "CYS"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 6882,
+          "atoms": [
+            {
+              "ffld_atom_name": "C2607",
+              "R_particle_index": 2606,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "C"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "C2603",
+              "R_particle_index": 2602,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "CA"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "N2604",
+              "R_particle_index": 2603,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "N"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "C2582",
+              "R_particle_index": 2581,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "C"
+              ],
+              "R_residue_name": "CYS"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            -0.596,
+            0.279,
+            -4.913,
+            0.0
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 6885,
+          "atoms": [
+            {
+              "ffld_atom_name": "C2600",
+              "R_particle_index": 2599,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "CB"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "C2603",
+              "R_particle_index": 2602,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "CA"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "C2607",
+              "R_particle_index": 2606,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "C"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "N2609",
+              "R_particle_index": 2608,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "N"
+              ],
+              "R_residue_name": "GLU"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            1.865,
+            0.089,
+            0.351,
+            0.0
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 6887,
+          "atoms": [
+            {
+              "ffld_atom_name": "N2604",
+              "R_particle_index": 2603,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "N"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "C2603",
+              "R_particle_index": 2602,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "CA"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "C2607",
+              "R_particle_index": 2606,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "C"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "N2609",
+              "R_particle_index": 2608,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "N"
+              ],
+              "R_residue_name": "GLU"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            0.743,
+            2.508,
+            -0.805,
+            0.0
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 6889,
+          "atoms": [
+            {
+              "ffld_atom_name": "H2606",
+              "R_particle_index": 2605,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "HA"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "C2603",
+              "R_particle_index": 2602,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "CA"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "C2607",
+              "R_particle_index": 2606,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "C"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "N2609",
+              "R_particle_index": 2608,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "N"
+              ],
+              "R_residue_name": "GLU"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 6890,
+          "atoms": [
+            {
+              "ffld_atom_name": "C2603",
+              "R_particle_index": 2602,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "CA"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "C2607",
+              "R_particle_index": 2606,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "C"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "N2609",
+              "R_particle_index": 2608,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "N"
+              ],
+              "R_residue_name": "GLU"
+            },
+            {
+              "ffld_atom_name": "H2610",
+              "R_particle_index": 2609,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "H"
+              ],
+              "R_residue_name": "GLU"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            4.9,
+            0.0,
+            0.0
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 6891,
+          "atoms": [
+            {
+              "ffld_atom_name": "C2603",
+              "R_particle_index": 2602,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "CA"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "C2607",
+              "R_particle_index": 2606,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "C"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "N2609",
+              "R_particle_index": 2608,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "N"
+              ],
+              "R_residue_name": "GLU"
+            },
+            {
+              "ffld_atom_name": "C2611",
+              "R_particle_index": 2610,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "CA"
+              ],
+              "R_residue_name": "GLU"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            2.3,
+            6.089,
+            0.0,
+            0.0
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 6892,
+          "atoms": [
+            {
+              "ffld_atom_name": "O2608",
+              "R_particle_index": 2607,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "O"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "C2607",
+              "R_particle_index": 2606,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "C"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "N2609",
+              "R_particle_index": 2608,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "N"
+              ],
+              "R_residue_name": "GLU"
+            },
+            {
+              "ffld_atom_name": "H2610",
+              "R_particle_index": 2609,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "H"
+              ],
+              "R_residue_name": "GLU"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            4.9,
+            0.0,
+            0.0
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 6893,
+          "atoms": [
+            {
+              "ffld_atom_name": "O2608",
+              "R_particle_index": 2607,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "O"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "C2607",
+              "R_particle_index": 2606,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "C"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "N2609",
+              "R_particle_index": 2608,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "N"
+              ],
+              "R_residue_name": "GLU"
+            },
+            {
+              "ffld_atom_name": "C2611",
+              "R_particle_index": 2610,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "CA"
+              ],
+              "R_residue_name": "GLU"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            6.089,
+            0.0,
+            0.0
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 6894,
+          "atoms": [
+            {
+              "ffld_atom_name": "C2607",
+              "R_particle_index": 2606,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "C"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "N2609",
+              "R_particle_index": 2608,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "N"
+              ],
+              "R_residue_name": "GLU"
+            },
+            {
+              "ffld_atom_name": "C2611",
+              "R_particle_index": 2610,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "CA"
+              ],
+              "R_residue_name": "GLU"
+            },
+            {
+              "ffld_atom_name": "H2612",
+              "R_particle_index": 2611,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "HA"
+              ],
+              "R_residue_name": "GLU"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 6895,
+          "atoms": [
+            {
+              "ffld_atom_name": "C2607",
+              "R_particle_index": 2606,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "C"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "N2609",
+              "R_particle_index": 2608,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "N"
+              ],
+              "R_residue_name": "GLU"
+            },
+            {
+              "ffld_atom_name": "C2611",
+              "R_particle_index": 2610,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "CA"
+              ],
+              "R_residue_name": "GLU"
+            },
+            {
+              "ffld_atom_name": "C2613",
+              "R_particle_index": 2612,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "CB"
+              ],
+              "R_residue_name": "GLU"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            0.519,
+            0.877,
+            5.233,
+            0.0
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 6896,
+          "atoms": [
+            {
+              "ffld_atom_name": "C2607",
+              "R_particle_index": 2606,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "C"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "N2609",
+              "R_particle_index": 2608,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "N"
+              ],
+              "R_residue_name": "GLU"
+            },
+            {
+              "ffld_atom_name": "C2611",
+              "R_particle_index": 2610,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "CA"
+              ],
+              "R_residue_name": "GLU"
+            },
+            {
+              "ffld_atom_name": "C2622",
+              "R_particle_index": 2621,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "C"
+              ],
+              "R_residue_name": "GLU"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            -0.596,
+            0.279,
+            -4.913,
+            0.0
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        }
+      ],
+      "impropers": [
+        {
+          "source_row": 562,
+          "atoms": [
+            {
+              "ffld_atom_name": "C2576",
+              "R_particle_index": 2575,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "CA"
+              ],
+              "R_residue_name": "CYS"
+            },
+            {
+              "ffld_atom_name": "N2604",
+              "R_particle_index": 2603,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "N"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "C2582",
+              "R_particle_index": 2581,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "C"
+              ],
+              "R_residue_name": "CYS"
+            },
+            {
+              "ffld_atom_name": "O2583",
+              "R_particle_index": 2582,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "O"
+              ],
+              "R_residue_name": "CYS"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            21.0
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 571,
+          "atoms": [
+            {
+              "ffld_atom_name": "H2605",
+              "R_particle_index": 2604,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "H"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "C2582",
+              "R_particle_index": 2581,
+              "R_reference": [
+                "R",
+                "1",
+                "182",
+                "C"
+              ],
+              "R_residue_name": "CYS"
+            },
+            {
+              "ffld_atom_name": "N2604",
+              "R_particle_index": 2603,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "N"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "C2603",
+              "R_particle_index": 2602,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "CA"
+              ],
+              "R_residue_name": "SMT"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            2.0
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 572,
+          "atoms": [
+            {
+              "ffld_atom_name": "C2603",
+              "R_particle_index": 2602,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "CA"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "N2609",
+              "R_particle_index": 2608,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "N"
+              ],
+              "R_residue_name": "GLU"
+            },
+            {
+              "ffld_atom_name": "C2607",
+              "R_particle_index": 2606,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "C"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "O2608",
+              "R_particle_index": 2607,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "O"
+              ],
+              "R_residue_name": "SMT"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            21.0
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        },
+        {
+          "source_row": 573,
+          "atoms": [
+            {
+              "ffld_atom_name": "C2611",
+              "R_particle_index": 2610,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "CA"
+              ],
+              "R_residue_name": "GLU"
+            },
+            {
+              "ffld_atom_name": "C2607",
+              "R_particle_index": 2606,
+              "R_reference": [
+                "R",
+                "1",
+                "183",
+                "C"
+              ],
+              "R_residue_name": "SMT"
+            },
+            {
+              "ffld_atom_name": "N2609",
+              "R_particle_index": 2608,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "N"
+              ],
+              "R_residue_name": "GLU"
+            },
+            {
+              "ffld_atom_name": "H2610",
+              "R_particle_index": 2609,
+              "R_reference": [
+                "R",
+                "1",
+                "184",
+                "H"
+              ],
+              "R_residue_name": "GLU"
+            }
+          ],
+          "parameters_ffld_native_units": [
+            2.0
+          ],
+          "fragment_scope": "crosses_product_fragment_boundary"
+        }
+      ]
+    },
+    "checks": {
+      "pdb_ffld_atom_count": 8091,
+      "pdb_ffld_element_order": "pass",
+      "canonical_ser_residues_found": 39,
+      "unique_internal_ser_signatures": 1,
+      "all_canonical_ser_internal_parameters_identical": true
+    },
+    "limitations": [
+      "This is a static extraction of standard Ser terms already present in the same P3 FFLD 4.1.0 assignment, not a product OpenMM System.",
+      "The Ser183 peptide-boundary terms must be matched to its CYS182 and GLU184 environment and checked against the P3 topology.",
+      "This does not parameterize the 17-atom TPA fragment, assign its product charges, or validate the FFLD-to-EVBOpenMM force-field compatibility.",
+      "No OpenMM Context or energy calculation was created."
+    ]
+  },
+  "unresolved_gates": [
+    "Validate the product TPA monoanion microstate and charge closure.",
+    "Obtain product-state partial charges, including justified equivalent O3/O4 carboxylate treatment.",
+    "Assign and review product bonded, torsion, improper, LJ, 1-4 and exclusion terms for the C1 acid group and TPA/Ser connectivity.",
+    "Resolve the P3 R FFLD graph and CYX/disulfide charge/term discrepancies before promoting any endpoint.",
+    "Establish exact FFLD/OPLS source compatibility and construct matched R/P OpenMM Systems with identical mapped particles/environment.",
+    "Fit EVB reactive Morse/soft-pair terms from reaction reference data; then fit state offset/coupling from actual mapping-FEP samples.",
+    "Validate proton relay through His528 and C1-O2 valence response against path-level evidence."
+  ],
+  "hard_disposition": "Do not serialize this candidate inventory as a production P-state force field. It is a parameter recovery index, not a parameter set or OpenMM System.",
+  "alternative_analogue_audit": "D:\\MHETase\\mhetase_openmm_inputs\\p3_product_opls_aam_acid_analogue_audit.json",
+  "alternative_analogue_disposition": "OPLS-AA/M supplies candidate internal carboxylic-acid terms, but misses aryl-C(carboxyl) link terms and is not approved for the P3 FFLD/OPLS endpoint route."
+}

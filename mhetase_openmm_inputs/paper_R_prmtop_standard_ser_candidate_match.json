@@ -1,0 +1,338 @@
+{
+  "schema": "mhetase_product_standard_ser_prmtop_source_match_v1",
+  "status": "PASS_11_ATOM_SAME_SOURCE_SER_PARTICLE_TEMPLATE_MATCH__BOUNDARY_REMAINS",
+  "source": {
+    "topology": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top",
+    "sha256": "4073f3279ef5d643cbb2a616030e54fbec01e26af37754fc97492b0c7d31e3d1",
+    "reference_template_json": "D:\\MHETase\\mhetase_openmm_inputs\\standard_ser_template_candidate_from_R.json",
+    "reference_residue": [
+      "R",
+      "1",
+      89,
+      "SER"
+    ]
+  },
+  "target": [
+    "P",
+    "1",
+    183,
+    "SER"
+  ],
+  "atom_count": 11,
+  "candidate_charge_sum_e": -2.195112560471335e-09,
+  "atoms": [
+    {
+      "P_candidate_reference": [
+        "P",
+        "1",
+        183,
+        "N"
+      ],
+      "source_R_reference": [
+        "R",
+        "1",
+        89,
+        "N"
+      ],
+      "source_particle_index": 1293,
+      "element": "N",
+      "Amber_atom_type": "N",
+      "candidate_mass_dalton": 14.01,
+      "candidate_charge_e": -0.4157,
+      "candidate_sigma_nm": 0.324999852403,
+      "candidate_epsilon_kj_mol": 0.711279999656,
+      "source_template_match_checks": {
+        "mass": true,
+        "charge": true,
+        "epsilon": true,
+        "sigma": true
+      },
+      "approval": "same_source_candidate_only_boundary_terms_unreviewed"
+    },
+    {
+      "P_candidate_reference": [
+        "P",
+        "1",
+        183,
+        "H"
+      ],
+      "source_R_reference": [
+        "R",
+        "1",
+        89,
+        "H"
+      ],
+      "source_particle_index": 1294,
+      "element": "H",
+      "Amber_atom_type": "H",
+      "candidate_mass_dalton": 1.008,
+      "candidate_charge_e": 0.27190000000000003,
+      "candidate_sigma_nm": 0.106907846172,
+      "candidate_epsilon_kj_mol": 0.065688800018,
+      "source_template_match_checks": {
+        "mass": true,
+        "charge": true,
+        "epsilon": true,
+        "sigma": true
+      },
+      "approval": "same_source_candidate_only_boundary_terms_unreviewed"
+    },
+    {
+      "P_candidate_reference": [
+        "P",
+        "1",
+        183,
+        "CA"
+      ],
+      "source_R_reference": [
+        "R",
+        "1",
+        89,
+        "CA"
+      ],
+      "source_particle_index": 1295,
+      "element": "C",
+      "Amber_atom_type": "XC",
+      "candidate_mass_dalton": 12.01,
+      "candidate_charge_e": -0.024900000000000002,
+      "candidate_sigma_nm": 0.339966950845,
+      "candidate_epsilon_kj_mol": 0.457729599647,
+      "source_template_match_checks": {
+        "mass": true,
+        "charge": true,
+        "epsilon": true,
+        "sigma": true
+      },
+      "approval": "same_source_candidate_only_boundary_terms_unreviewed"
+    },
+    {
+      "P_candidate_reference": [
+        "P",
+        "1",
+        183,
+        "HA"
+      ],
+      "source_R_reference": [
+        "R",
+        "1",
+        89,
+        "HA"
+      ],
+      "source_particle_index": 1296,
+      "element": "H",
+      "Amber_atom_type": "H1",
+      "candidate_mass_dalton": 1.008,
+      "candidate_charge_e": 0.0843,
+      "candidate_sigma_nm": 0.247135304264,
+      "candidate_epsilon_kj_mol": 0.065688800412,
+      "source_template_match_checks": {
+        "mass": true,
+        "charge": true,
+        "epsilon": true,
+        "sigma": true
+      },
+      "approval": "same_source_candidate_only_boundary_terms_unreviewed"
+    },
+    {
+      "P_candidate_reference": [
+        "P",
+        "1",
+        183,
+        "CB"
+      ],
+      "source_R_reference": [
+        "R",
+        "1",
+        89,
+        "CB"
+      ],
+      "source_particle_index": 1297,
+      "element": "C",
+      "Amber_atom_type": "2C",
+      "candidate_mass_dalton": 12.01,
+      "candidate_charge_e": 0.2117,
+      "candidate_sigma_nm": 0.339966950845,
+      "candidate_epsilon_kj_mol": 0.457729599647,
+      "source_template_match_checks": {
+        "mass": true,
+        "charge": true,
+        "epsilon": true,
+        "sigma": true
+      },
+      "approval": "same_source_candidate_only_boundary_terms_unreviewed"
+    },
+    {
+      "P_candidate_reference": [
+        "P",
+        "1",
+        183,
+        "HB2"
+      ],
+      "source_R_reference": [
+        "R",
+        "1",
+        89,
+        "HB2"
+      ],
+      "source_particle_index": 1298,
+      "element": "H",
+      "Amber_atom_type": "H1",
+      "candidate_mass_dalton": 1.008,
+      "candidate_charge_e": 0.0352,
+      "candidate_sigma_nm": 0.247135304264,
+      "candidate_epsilon_kj_mol": 0.065688800412,
+      "source_template_match_checks": {
+        "mass": true,
+        "charge": true,
+        "epsilon": true,
+        "sigma": true
+      },
+      "approval": "same_source_candidate_only_boundary_terms_unreviewed"
+    },
+    {
+      "P_candidate_reference": [
+        "P",
+        "1",
+        183,
+        "HB3"
+      ],
+      "source_R_reference": [
+        "R",
+        "1",
+        89,
+        "HB3"
+      ],
+      "source_particle_index": 1299,
+      "element": "H",
+      "Amber_atom_type": "H1",
+      "candidate_mass_dalton": 1.008,
+      "candidate_charge_e": 0.0352,
+      "candidate_sigma_nm": 0.247135304264,
+      "candidate_epsilon_kj_mol": 0.065688800412,
+      "source_template_match_checks": {
+        "mass": true,
+        "charge": true,
+        "epsilon": true,
+        "sigma": true
+      },
+      "approval": "same_source_candidate_only_boundary_terms_unreviewed"
+    },
+    {
+      "P_candidate_reference": [
+        "P",
+        "1",
+        183,
+        "OG"
+      ],
+      "source_R_reference": [
+        "R",
+        "1",
+        89,
+        "OG"
+      ],
+      "source_particle_index": 1300,
+      "element": "O",
+      "Amber_atom_type": "OH",
+      "candidate_mass_dalton": 16.0,
+      "candidate_charge_e": -0.6546000010975562,
+      "candidate_sigma_nm": 0.306647338746,
+      "candidate_epsilon_kj_mol": 0.880313601041,
+      "source_template_match_checks": {
+        "mass": true,
+        "charge": true,
+        "epsilon": true,
+        "sigma": true
+      },
+      "approval": "same_source_candidate_only_boundary_terms_unreviewed"
+    },
+    {
+      "P_candidate_reference": [
+        "P",
+        "1",
+        183,
+        "HG"
+      ],
+      "source_R_reference": [
+        "R",
+        "1",
+        89,
+        "HG"
+      ],
+      "source_particle_index": 1301,
+      "element": "H",
+      "Amber_atom_type": "HO",
+      "candidate_mass_dalton": 1.008,
+      "candidate_charge_e": 0.42749999999999994,
+      "candidate_sigma_nm": 0.089089871814,
+      "candidate_epsilon_kj_mol": 0.0,
+      "source_template_match_checks": {
+        "mass": true,
+        "charge": true,
+        "epsilon": true
+      },
+      "approval": "same_source_candidate_only_boundary_terms_unreviewed"
+    },
+    {
+      "P_candidate_reference": [
+        "P",
+        "1",
+        183,
+        "C"
+      ],
+      "source_R_reference": [
+        "R",
+        "1",
+        89,
+        "C"
+      ],
+      "source_particle_index": 1302,
+      "element": "C",
+      "Amber_atom_type": "C",
+      "candidate_mass_dalton": 12.01,
+      "candidate_charge_e": 0.5973000005487781,
+      "candidate_sigma_nm": 0.339966950794,
+      "candidate_epsilon_kj_mol": 0.359824000537,
+      "source_template_match_checks": {
+        "mass": true,
+        "charge": true,
+        "epsilon": true,
+        "sigma": true
+      },
+      "approval": "same_source_candidate_only_boundary_terms_unreviewed"
+    },
+    {
+      "P_candidate_reference": [
+        "P",
+        "1",
+        183,
+        "O"
+      ],
+      "source_R_reference": [
+        "R",
+        "1",
+        89,
+        "O"
+      ],
+      "source_particle_index": 1303,
+      "element": "O",
+      "Amber_atom_type": "O",
+      "candidate_mass_dalton": 16.0,
+      "candidate_charge_e": -0.5679000016463344,
+      "candidate_sigma_nm": 0.295992190164,
+      "candidate_epsilon_kj_mol": 0.878639999338,
+      "source_template_match_checks": {
+        "mass": true,
+        "charge": true,
+        "epsilon": true,
+        "sigma": true
+      },
+      "approval": "same_source_candidate_only_boundary_terms_unreviewed"
+    }
+  ],
+  "interpretation": [
+    "The exact deposited R prmtop contains the same 11-atom ordinary SER force-field template represented by the existing R System candidate. These particle terms are defensible P Ser atom-wise source candidates.",
+    "R Ser183 in the reactant is acylated; its local charges and side-chain bond terms are not used for P.",
+    "Use the ordinary-SER atom entries as candidates for product SER183 after checking the target residue and all site boundary terms.",
+    "This report does not construct or approve the Cys182\u2013Ser183\u2013Glu184 boundary bonded terms, CMAP addition, P exceptions, or the full P System."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "manifest_type": "prepare",
+  "project": {
+    "workflow_name": "mhetase-water-driven-deacylation",
+    "project_root": "C:/Users/Nayanika/OneDrive/Documents/New project",
+    "output_root": "outputs",
+    "manifest_version": "evb_workflow_v1",
+    "description": "NON-EXECUTABLE blueprint only. The stock prepare workflow does not honor the required externally audited state-system/custom force contract.",
+    "tags": ["MHETase", "R-to-P", "template-not-run-ready"]
+  },
+  "spec": {
+    "state_inputs": [
+      {"state_name": "R", "pdb_path": "C:/Users/Nayanika/OneDrive/Documents/New project/mhetase_paper_amber_R.pdb"},
+      {"state_name": "P", "pdb_path": "C:/Users/Nayanika/OneDrive/Documents/New project/mhetase_product_geometry_candidate.pdb"}
+    ],
+    "output_directory": "prepare/mhetase_RP",
+    "force_field": "amber14",
+    "atom_mapping": [],
+    "ligand_charges": {},
+    "ligand_sdf_inputs": [],
+    "ligand_smiles": {},
+    "smirnoff_forcefield": "openff-2.2.0.offxml",
+    "charge_method": "am1bcc",
+    "verbose": false,
+    "evb_initial_state": "R",
+    "auto_build_forces": false,
+    "reference_state": "R",
+    "force_field_files": [],
+    "parameterizer": null,
+    "parameterizer_inputs": [],
+    "water_model": null,
+    "solvent_padding_nm": null,
+    "box_size_nm": null,
+    "ionic_strength_molar": null,
+    "neutralize": false,
+    "positive_ion": "Na+",
+    "negative_ion": "Cl-",
+    "num_added": null,
+    "solvent_sphere_radius_angstrom": null,
+    "solvent_residue_names": [],
+    "scaas_enabled": false,
+    "scaas_radius_angstrom": null,
+    "scaas_polarisation": false,
+    "scaas_backend": "cpp"
+  }
+}

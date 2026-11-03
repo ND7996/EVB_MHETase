@@ -1,0 +1,97 @@
+{
+  "status": "PASS_MAPPED_PDB_COVALENT_GRAPH_COMPARISON",
+  "scope": "PDB covalent edges parsed by OpenMM and mapped to R particle identity. This check cannot compare bond orders or force constants; those remain parameter-system audits.",
+  "atoms_each": 73608,
+  "R_pdb_graph_bonds": 51876,
+  "P_pdb_graph_bonds": 51876,
+  "mapped_P_graph_bonds": 51876,
+  "map_pairs": 73608,
+  "R_only_edges": [
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C1"
+        ],
+        [
+          "1",
+          "183",
+          "O1"
+        ]
+      ],
+      "R_particles": [
+        2596,
+        2598
+      ],
+      "touches_28_atom_patch": true
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "20616",
+          "O"
+        ],
+        [
+          "1",
+          "20616",
+          "H2"
+        ]
+      ],
+      "R_particles": [
+        68232,
+        68234
+      ],
+      "touches_28_atom_patch": true
+    }
+  ],
+  "P_only_edges_mapped_to_R": [
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C1"
+        ],
+        [
+          "1",
+          "20616",
+          "O"
+        ]
+      ],
+      "R_particles": [
+        2596,
+        68232
+      ],
+      "touches_28_atom_patch": true
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "O1"
+        ],
+        [
+          "1",
+          "20616",
+          "H2"
+        ]
+      ],
+      "R_particles": [
+        2598,
+        68234
+      ],
+      "touches_28_atom_patch": true
+    }
+  ],
+  "nonlocal_edge_changes": 0,
+  "local_site_atom_count": 28,
+  "note": "R XML additionally has an H1-H2 TIP3P water-shape harmonic distance term; PDB covalent graph does not include it. Keep it as an R-only auxiliary harmonic contribution, not a fifth chemical Morse pair. The four chemical edge changes are precisely two broken and two formed bonds.",
+  "inputs": {
+    "R_PDB": "D:\\MHETase\\mhetase_paper_amber_R.pdb",
+    "P_PDB": "D:\\MHETase\\mhetase_product_geometry_candidate.pdb",
+    "full_map": "D:\\MHETase\\mhetase_full_atom_mapping.json.gz"
+  }
+}

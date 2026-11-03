@@ -1,0 +1,729 @@
+{
+  "schema": "mhetase_p3_reactive_site_charge_transfer_ledger_v1",
+  "status": "R_CHARGES_MAPPED__P_TPA_CHARGES_MISSING__SER_CANDIDATE_ONLY",
+  "source_files": {
+    "R_PDB": "D:\\MHETase\\P3_MHETase\\initial_structure.pdb",
+    "R_FFLD": "D:\\MHETase\\P3_MHETase\\SMT_param.log",
+    "TPA_transfer_candidates": "D:\\MHETase\\mhetase_openmm_inputs\\p3_tpa_parameter_transfer_candidate.json",
+    "standard_Ser_candidate": "D:\\MHETase\\mhetase_openmm_inputs\\p3_product_ser_same_source_parameter_candidate.json",
+    "TPA_O3_form": "D:\\MHETase\\mhetase_openmm_inputs\\tpa_product_O3_negative_3D.sdf",
+    "TPA_O4_form": "D:\\MHETase\\mhetase_openmm_inputs\\tpa_product_O4_negative_3D.sdf"
+  },
+  "atom_count": 28,
+  "R_local_FFLD_charge_sum_e": -1.0,
+  "P_TPA_formal_charge_target_e": -1,
+  "P_TPA_partial_charge_sum_e": null,
+  "P_standard_Ser_candidate_partial_charge_sum_e": -0.0,
+  "P_local_partial_charge_sum_e": null,
+  "P_local_net_charge_target_e": -1,
+  "resonance_form_note": "O3- and O4-localized SDF formal-charge assignments are recorded separately; neither is an atom-wise partial-charge model.",
+  "atom_records": [
+    {
+      "fragment": "TPA",
+      "P_reference": [
+        "P",
+        "Z",
+        "1",
+        "C1"
+      ],
+      "atom_name": "C1",
+      "element": "C",
+      "R_source_reference": [
+        "R",
+        "1",
+        "183",
+        "C1"
+      ],
+      "R_FFLD_partial_charge_e": 0.625,
+      "R_FFLD_type": 471,
+      "P_formal_charge_O3_negative_e": 0,
+      "P_formal_charge_O4_negative_e": 0,
+      "P_partial_charge_candidate_e": null,
+      "P_partial_charge_status": "missing_product_TPA_charge_fit",
+      "P_parameter_approval": "not_assigned",
+      "existing_R_atom_parameter_disposition": "reparameterize_changed_product_group"
+    },
+    {
+      "fragment": "TPA",
+      "P_reference": [
+        "P",
+        "Z",
+        "1",
+        "O2"
+      ],
+      "atom_name": "O2",
+      "element": "O",
+      "R_source_reference": [
+        "R",
+        "1",
+        "183",
+        "O2"
+      ],
+      "R_FFLD_partial_charge_e": -0.43,
+      "R_FFLD_type": 281,
+      "P_formal_charge_O3_negative_e": 0,
+      "P_formal_charge_O4_negative_e": 0,
+      "P_partial_charge_candidate_e": null,
+      "P_partial_charge_status": "missing_product_TPA_charge_fit",
+      "P_parameter_approval": "not_assigned",
+      "existing_R_atom_parameter_disposition": "reparameterize_changed_product_group"
+    },
+    {
+      "fragment": "TPA",
+      "P_reference": [
+        "P",
+        "Z",
+        "1",
+        "C2"
+      ],
+      "atom_name": "C2",
+      "element": "C",
+      "R_source_reference": [
+        "R",
+        "1",
+        "183",
+        "C2"
+      ],
+      "R_FFLD_partial_charge_e": -0.115,
+      "R_FFLD_type": 145,
+      "P_formal_charge_O3_negative_e": 0,
+      "P_formal_charge_O4_negative_e": 0,
+      "P_partial_charge_candidate_e": null,
+      "P_partial_charge_status": "missing_product_TPA_charge_fit",
+      "P_parameter_approval": "not_assigned",
+      "existing_R_atom_parameter_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required"
+    },
+    {
+      "fragment": "TPA",
+      "P_reference": [
+        "P",
+        "Z",
+        "1",
+        "C3"
+      ],
+      "atom_name": "C3",
+      "element": "C",
+      "R_source_reference": [
+        "R",
+        "1",
+        "183",
+        "C3"
+      ],
+      "R_FFLD_partial_charge_e": -0.115,
+      "R_FFLD_type": 145,
+      "P_formal_charge_O3_negative_e": 0,
+      "P_formal_charge_O4_negative_e": 0,
+      "P_partial_charge_candidate_e": null,
+      "P_partial_charge_status": "missing_product_TPA_charge_fit",
+      "P_parameter_approval": "not_assigned",
+      "existing_R_atom_parameter_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required"
+    },
+    {
+      "fragment": "TPA",
+      "P_reference": [
+        "P",
+        "Z",
+        "1",
+        "H3"
+      ],
+      "atom_name": "H3",
+      "element": "H",
+      "R_source_reference": [
+        "R",
+        "1",
+        "183",
+        "H3"
+      ],
+      "R_FFLD_partial_charge_e": 0.115,
+      "R_FFLD_type": 146,
+      "P_formal_charge_O3_negative_e": 0,
+      "P_formal_charge_O4_negative_e": 0,
+      "P_partial_charge_candidate_e": null,
+      "P_partial_charge_status": "missing_product_TPA_charge_fit",
+      "P_parameter_approval": "not_assigned",
+      "existing_R_atom_parameter_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required"
+    },
+    {
+      "fragment": "TPA",
+      "P_reference": [
+        "P",
+        "Z",
+        "1",
+        "C4"
+      ],
+      "atom_name": "C4",
+      "element": "C",
+      "R_source_reference": [
+        "R",
+        "1",
+        "183",
+        "C4"
+      ],
+      "R_FFLD_partial_charge_e": -0.115,
+      "R_FFLD_type": 145,
+      "P_formal_charge_O3_negative_e": 0,
+      "P_formal_charge_O4_negative_e": 0,
+      "P_partial_charge_candidate_e": null,
+      "P_partial_charge_status": "missing_product_TPA_charge_fit",
+      "P_parameter_approval": "not_assigned",
+      "existing_R_atom_parameter_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required"
+    },
+    {
+      "fragment": "TPA",
+      "P_reference": [
+        "P",
+        "Z",
+        "1",
+        "H4"
+      ],
+      "atom_name": "H4",
+      "element": "H",
+      "R_source_reference": [
+        "R",
+        "1",
+        "183",
+        "H4"
+      ],
+      "R_FFLD_partial_charge_e": 0.115,
+      "R_FFLD_type": 146,
+      "P_formal_charge_O3_negative_e": 0,
+      "P_formal_charge_O4_negative_e": 0,
+      "P_partial_charge_candidate_e": null,
+      "P_partial_charge_status": "missing_product_TPA_charge_fit",
+      "P_parameter_approval": "not_assigned",
+      "existing_R_atom_parameter_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required"
+    },
+    {
+      "fragment": "TPA",
+      "P_reference": [
+        "P",
+        "Z",
+        "1",
+        "C5"
+      ],
+      "atom_name": "C5",
+      "element": "C",
+      "R_source_reference": [
+        "R",
+        "1",
+        "183",
+        "C5"
+      ],
+      "R_FFLD_partial_charge_e": -0.115,
+      "R_FFLD_type": 145,
+      "P_formal_charge_O3_negative_e": 0,
+      "P_formal_charge_O4_negative_e": 0,
+      "P_partial_charge_candidate_e": null,
+      "P_partial_charge_status": "missing_product_TPA_charge_fit",
+      "P_parameter_approval": "not_assigned",
+      "existing_R_atom_parameter_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required"
+    },
+    {
+      "fragment": "TPA",
+      "P_reference": [
+        "P",
+        "Z",
+        "1",
+        "C6"
+      ],
+      "atom_name": "C6",
+      "element": "C",
+      "R_source_reference": [
+        "R",
+        "1",
+        "183",
+        "C6"
+      ],
+      "R_FFLD_partial_charge_e": -0.115,
+      "R_FFLD_type": 145,
+      "P_formal_charge_O3_negative_e": 0,
+      "P_formal_charge_O4_negative_e": 0,
+      "P_partial_charge_candidate_e": null,
+      "P_partial_charge_status": "missing_product_TPA_charge_fit",
+      "P_parameter_approval": "not_assigned",
+      "existing_R_atom_parameter_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required"
+    },
+    {
+      "fragment": "TPA",
+      "P_reference": [
+        "P",
+        "Z",
+        "1",
+        "H6"
+      ],
+      "atom_name": "H6",
+      "element": "H",
+      "R_source_reference": [
+        "R",
+        "1",
+        "183",
+        "H6"
+      ],
+      "R_FFLD_partial_charge_e": 0.115,
+      "R_FFLD_type": 146,
+      "P_formal_charge_O3_negative_e": 0,
+      "P_formal_charge_O4_negative_e": 0,
+      "P_partial_charge_candidate_e": null,
+      "P_partial_charge_status": "missing_product_TPA_charge_fit",
+      "P_parameter_approval": "not_assigned",
+      "existing_R_atom_parameter_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required"
+    },
+    {
+      "fragment": "TPA",
+      "P_reference": [
+        "P",
+        "Z",
+        "1",
+        "C7"
+      ],
+      "atom_name": "C7",
+      "element": "C",
+      "R_source_reference": [
+        "R",
+        "1",
+        "183",
+        "C7"
+      ],
+      "R_FFLD_partial_charge_e": -0.115,
+      "R_FFLD_type": 145,
+      "P_formal_charge_O3_negative_e": 0,
+      "P_formal_charge_O4_negative_e": 0,
+      "P_partial_charge_candidate_e": null,
+      "P_partial_charge_status": "missing_product_TPA_charge_fit",
+      "P_parameter_approval": "not_assigned",
+      "existing_R_atom_parameter_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required"
+    },
+    {
+      "fragment": "TPA",
+      "P_reference": [
+        "P",
+        "Z",
+        "1",
+        "H7"
+      ],
+      "atom_name": "H7",
+      "element": "H",
+      "R_source_reference": [
+        "R",
+        "1",
+        "183",
+        "H7"
+      ],
+      "R_FFLD_partial_charge_e": 0.115,
+      "R_FFLD_type": 146,
+      "P_formal_charge_O3_negative_e": 0,
+      "P_formal_charge_O4_negative_e": 0,
+      "P_partial_charge_candidate_e": null,
+      "P_partial_charge_status": "missing_product_TPA_charge_fit",
+      "P_parameter_approval": "not_assigned",
+      "existing_R_atom_parameter_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required"
+    },
+    {
+      "fragment": "TPA",
+      "P_reference": [
+        "P",
+        "Z",
+        "1",
+        "C8"
+      ],
+      "atom_name": "C8",
+      "element": "C",
+      "R_source_reference": [
+        "R",
+        "1",
+        "183",
+        "C8"
+      ],
+      "R_FFLD_partial_charge_e": 0.715,
+      "R_FFLD_type": 271,
+      "P_formal_charge_O3_negative_e": 0,
+      "P_formal_charge_O4_negative_e": 0,
+      "P_partial_charge_candidate_e": null,
+      "P_partial_charge_status": "missing_product_TPA_charge_fit",
+      "P_parameter_approval": "not_assigned",
+      "existing_R_atom_parameter_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required"
+    },
+    {
+      "fragment": "TPA",
+      "P_reference": [
+        "P",
+        "Z",
+        "1",
+        "O3"
+      ],
+      "atom_name": "O3",
+      "element": "O",
+      "R_source_reference": [
+        "R",
+        "1",
+        "183",
+        "O3"
+      ],
+      "R_FFLD_partial_charge_e": -0.8,
+      "R_FFLD_type": 272,
+      "P_formal_charge_O3_negative_e": -1,
+      "P_formal_charge_O4_negative_e": 0,
+      "P_partial_charge_candidate_e": null,
+      "P_partial_charge_status": "missing_product_TPA_charge_fit",
+      "P_parameter_approval": "not_assigned",
+      "existing_R_atom_parameter_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required"
+    },
+    {
+      "fragment": "TPA",
+      "P_reference": [
+        "P",
+        "Z",
+        "1",
+        "O4"
+      ],
+      "atom_name": "O4",
+      "element": "O",
+      "R_source_reference": [
+        "R",
+        "1",
+        "183",
+        "O4"
+      ],
+      "R_FFLD_partial_charge_e": -0.8,
+      "R_FFLD_type": 272,
+      "P_formal_charge_O3_negative_e": 0,
+      "P_formal_charge_O4_negative_e": -1,
+      "P_partial_charge_candidate_e": null,
+      "P_partial_charge_status": "missing_product_TPA_charge_fit",
+      "P_parameter_approval": "not_assigned",
+      "existing_R_atom_parameter_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required"
+    },
+    {
+      "fragment": "TPA",
+      "P_reference": [
+        "P",
+        "Z",
+        "1",
+        "OH"
+      ],
+      "atom_name": "OH",
+      "element": "O",
+      "R_source_reference": [
+        "R",
+        "1",
+        "562",
+        "O"
+      ],
+      "R_FFLD_partial_charge_e": -0.82,
+      "R_FFLD_type": 133,
+      "P_formal_charge_O3_negative_e": 0,
+      "P_formal_charge_O4_negative_e": 0,
+      "P_partial_charge_candidate_e": null,
+      "P_partial_charge_status": "missing_product_TPA_charge_fit",
+      "P_parameter_approval": "not_assigned",
+      "existing_R_atom_parameter_disposition": "reparameterize_changed_product_group"
+    },
+    {
+      "fragment": "TPA",
+      "P_reference": [
+        "P",
+        "Z",
+        "1",
+        "HH"
+      ],
+      "atom_name": "HH",
+      "element": "H",
+      "R_source_reference": [
+        "R",
+        "1",
+        "562",
+        "H1"
+      ],
+      "R_FFLD_partial_charge_e": 0.41,
+      "R_FFLD_type": 134,
+      "P_formal_charge_O3_negative_e": 0,
+      "P_formal_charge_O4_negative_e": 0,
+      "P_partial_charge_candidate_e": null,
+      "P_partial_charge_status": "missing_product_TPA_charge_fit",
+      "P_parameter_approval": "not_assigned",
+      "existing_R_atom_parameter_disposition": "reparameterize_changed_product_group"
+    },
+    {
+      "fragment": "SER183",
+      "P_reference": [
+        "P",
+        "1",
+        "183",
+        "N"
+      ],
+      "atom_name": "N",
+      "element": "N1",
+      "R_source_reference": [
+        "R",
+        "1",
+        "183",
+        "N"
+      ],
+      "R_FFLD_partial_charge_e": -0.5,
+      "R_FFLD_type": 238,
+      "P_formal_charge_O3_negative_e": 0,
+      "P_formal_charge_O4_negative_e": 0,
+      "P_partial_charge_candidate_e": -0.5,
+      "P_partial_charge_status": "same_source_standard_Ser_candidate",
+      "P_parameter_approval": "candidate_only_site_boundary_and_full_system_review_pending",
+      "charge_difference_candidate_minus_R_e": 0.0
+    },
+    {
+      "fragment": "SER183",
+      "P_reference": [
+        "P",
+        "1",
+        "183",
+        "H"
+      ],
+      "atom_name": "H",
+      "element": "H8",
+      "R_source_reference": [
+        "R",
+        "1",
+        "183",
+        "H"
+      ],
+      "R_FFLD_partial_charge_e": 0.3,
+      "R_FFLD_type": 240,
+      "P_formal_charge_O3_negative_e": 0,
+      "P_formal_charge_O4_negative_e": 0,
+      "P_partial_charge_candidate_e": 0.3,
+      "P_partial_charge_status": "same_source_standard_Ser_candidate",
+      "P_parameter_approval": "candidate_only_site_boundary_and_full_system_review_pending",
+      "charge_difference_candidate_minus_R_e": 0.0
+    },
+    {
+      "fragment": "SER183",
+      "P_reference": [
+        "P",
+        "1",
+        "183",
+        "CA"
+      ],
+      "atom_name": "CA",
+      "element": "C1",
+      "R_source_reference": [
+        "R",
+        "1",
+        "183",
+        "CA"
+      ],
+      "R_FFLD_partial_charge_e": 0.14,
+      "R_FFLD_type": 224,
+      "P_formal_charge_O3_negative_e": 0,
+      "P_formal_charge_O4_negative_e": 0,
+      "P_partial_charge_candidate_e": 0.14,
+      "P_partial_charge_status": "same_source_standard_Ser_candidate",
+      "P_parameter_approval": "candidate_only_site_boundary_and_full_system_review_pending",
+      "charge_difference_candidate_minus_R_e": 0.0
+    },
+    {
+      "fragment": "SER183",
+      "P_reference": [
+        "P",
+        "1",
+        "183",
+        "HA"
+      ],
+      "atom_name": "HA",
+      "element": "H1",
+      "R_source_reference": [
+        "R",
+        "1",
+        "183",
+        "HA"
+      ],
+      "R_FFLD_partial_charge_e": 0.06,
+      "R_FFLD_type": 140,
+      "P_formal_charge_O3_negative_e": 0,
+      "P_formal_charge_O4_negative_e": 0,
+      "P_partial_charge_candidate_e": 0.06,
+      "P_partial_charge_status": "same_source_standard_Ser_candidate",
+      "P_parameter_approval": "candidate_only_site_boundary_and_full_system_review_pending",
+      "charge_difference_candidate_minus_R_e": 0.0
+    },
+    {
+      "fragment": "SER183",
+      "P_reference": [
+        "P",
+        "1",
+        "183",
+        "CB"
+      ],
+      "atom_name": "CB",
+      "element": "C1",
+      "R_source_reference": [
+        "R",
+        "1",
+        "183",
+        "CB"
+      ],
+      "R_FFLD_partial_charge_e": 0.19,
+      "R_FFLD_type": 181,
+      "P_formal_charge_O3_negative_e": 0,
+      "P_formal_charge_O4_negative_e": 0,
+      "P_partial_charge_candidate_e": 0.145,
+      "P_partial_charge_status": "same_source_standard_Ser_candidate",
+      "P_parameter_approval": "candidate_only_site_boundary_and_full_system_review_pending",
+      "charge_difference_candidate_minus_R_e": -0.045
+    },
+    {
+      "fragment": "SER183",
+      "P_reference": [
+        "P",
+        "1",
+        "183",
+        "HB2"
+      ],
+      "atom_name": "HB2",
+      "element": "H1",
+      "R_source_reference": [
+        "R",
+        "1",
+        "183",
+        "HB2"
+      ],
+      "R_FFLD_partial_charge_e": 0.03,
+      "R_FFLD_type": 140,
+      "P_formal_charge_O3_negative_e": 0,
+      "P_formal_charge_O4_negative_e": 0,
+      "P_partial_charge_candidate_e": 0.06,
+      "P_partial_charge_status": "same_source_standard_Ser_candidate",
+      "P_parameter_approval": "candidate_only_site_boundary_and_full_system_review_pending",
+      "charge_difference_candidate_minus_R_e": 0.03
+    },
+    {
+      "fragment": "SER183",
+      "P_reference": [
+        "P",
+        "1",
+        "183",
+        "HB3"
+      ],
+      "atom_name": "HB3",
+      "element": "H1",
+      "R_source_reference": [
+        "R",
+        "1",
+        "183",
+        "HB3"
+      ],
+      "R_FFLD_partial_charge_e": 0.03,
+      "R_FFLD_type": 140,
+      "P_formal_charge_O3_negative_e": 0,
+      "P_formal_charge_O4_negative_e": 0,
+      "P_partial_charge_candidate_e": 0.06,
+      "P_partial_charge_status": "same_source_standard_Ser_candidate",
+      "P_parameter_approval": "candidate_only_site_boundary_and_full_system_review_pending",
+      "charge_difference_candidate_minus_R_e": 0.03
+    },
+    {
+      "fragment": "SER183",
+      "P_reference": [
+        "P",
+        "1",
+        "183",
+        "OG"
+      ],
+      "atom_name": "OG",
+      "element": "O3",
+      "R_source_reference": [
+        "R",
+        "1",
+        "183",
+        "O1"
+      ],
+      "R_FFLD_partial_charge_e": -0.33,
+      "R_FFLD_type": 467,
+      "P_formal_charge_O3_negative_e": 0,
+      "P_formal_charge_O4_negative_e": 0,
+      "P_partial_charge_candidate_e": -0.683,
+      "P_partial_charge_status": "same_source_standard_Ser_candidate",
+      "P_parameter_approval": "candidate_only_site_boundary_and_full_system_review_pending",
+      "charge_difference_candidate_minus_R_e": -0.353
+    },
+    {
+      "fragment": "SER183",
+      "P_reference": [
+        "P",
+        "1",
+        "183",
+        "HG"
+      ],
+      "atom_name": "HG",
+      "element": "H8",
+      "R_source_reference": [
+        "R",
+        "1",
+        "562",
+        "H2"
+      ],
+      "R_FFLD_partial_charge_e": 0.41,
+      "R_FFLD_type": 134,
+      "P_formal_charge_O3_negative_e": 0,
+      "P_formal_charge_O4_negative_e": 0,
+      "P_partial_charge_candidate_e": 0.418,
+      "P_partial_charge_status": "same_source_standard_Ser_candidate",
+      "P_parameter_approval": "candidate_only_site_boundary_and_full_system_review_pending",
+      "charge_difference_candidate_minus_R_e": 0.008
+    },
+    {
+      "fragment": "SER183",
+      "P_reference": [
+        "P",
+        "1",
+        "183",
+        "C"
+      ],
+      "atom_name": "C",
+      "element": "C2",
+      "R_source_reference": [
+        "R",
+        "1",
+        "183",
+        "C"
+      ],
+      "R_FFLD_partial_charge_e": 0.5,
+      "R_FFLD_type": 235,
+      "P_formal_charge_O3_negative_e": 0,
+      "P_formal_charge_O4_negative_e": 0,
+      "P_partial_charge_candidate_e": 0.5,
+      "P_partial_charge_status": "same_source_standard_Ser_candidate",
+      "P_parameter_approval": "candidate_only_site_boundary_and_full_system_review_pending",
+      "charge_difference_candidate_minus_R_e": 0.0
+    },
+    {
+      "fragment": "SER183",
+      "P_reference": [
+        "P",
+        "1",
+        "183",
+        "O"
+      ],
+      "atom_name": "O",
+      "element": "O2",
+      "R_source_reference": [
+        "R",
+        "1",
+        "183",
+        "O"
+      ],
+      "R_FFLD_partial_charge_e": -0.5,
+      "R_FFLD_type": 233,
+      "P_formal_charge_O3_negative_e": 0,
+      "P_formal_charge_O4_negative_e": 0,
+      "P_partial_charge_candidate_e": -0.5,
+      "P_partial_charge_status": "same_source_standard_Ser_candidate",
+      "P_parameter_approval": "candidate_only_site_boundary_and_full_system_review_pending",
+      "charge_difference_candidate_minus_R_e": 0.0
+    }
+  ],
+  "required_next_input": "A reviewed 17-value product TPA partial-charge set, atom order C1,O2,OH,HH,C2,C3,H3,C4,H4,C5,C6,H6,C7,H7,C8,O3,O4, summing to -1 e. Then review the 11 same-source Ser candidates and all Cys182-Ser183-Glu184 boundary terms before P System construction.",
+  "limitations": [
+    "R charges are source FFLD charges, not validated P charges.",
+    "All 17 P TPA partial charges are intentionally null; formal charges are kept in separate columns.",
+    "P Ser entries are same-source candidates only; they are not approved at this site.",
+    "The ledger does not provide bonded/LJ parameters, exceptions, or any EVB reactive parameters."
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "p3_tpa_gaussian_input_handoff_v1",
+  "status": "INPUT_PREPARED_NOT_RUN",
+  "input_file": "D:\\MHETase\\mhetase_openmm_inputs\\TPA_parameterization_P3_geometry\\TPA_product_P3_geometry_RHF_RESP.gjf",
+  "atom_map_file": "D:\\MHETase\\mhetase_openmm_inputs\\TPA_parameterization_P3_geometry\\TPA_product_P3_geometry_atom_map.csv",
+  "source_sdf": "D:\\MHETase\\mhetase_openmm_inputs\\p3_TPA_product_O3_negative_geometry.sdf",
+  "source_sdf_sha256": "bd61a4d266f126f74986f4d66452ffea99440f997af5eb5ea3416cda659cfa59",
+  "molecular_formula": "C8H5O4-",
+  "atoms": 17,
+  "formal_charge_e": -1,
+  "multiplicity": 1,
+  "geometry_source": "P3 product endpoint geometry; rigidly translated to centroid at origin",
+  "atom_order": [
+    "C1",
+    "O2",
+    "OH",
+    "HH",
+    "C2",
+    "C3",
+    "H3",
+    "C4",
+    "H4",
+    "C5",
+    "C6",
+    "H6",
+    "C7",
+    "H7",
+    "C8",
+    "O3",
+    "O4"
+  ],
+  "qm_steps": [
+    {
+      "step": 1,
+      "method": "B3LYP/6-31+G(d)",
+      "purpose": "candidate product-fragment geometry optimization",
+      "status": "input only"
+    },
+    {
+      "step": 2,
+      "method": "HF/6-31G(d,p)",
+      "purpose": "Merz-Kollman ESP output for subsequent RESP fitting",
+      "status": "input only"
+    }
+  ],
+  "limitations": [
+    "No Gaussian calculation was run.",
+    "Pop=MK provides an electrostatic-potential grid; it does not itself perform RESP fitting.",
+    "The QM fragment is isolated gas phase, not the embedded QM/MM protein region or the paper model.",
+    "A RESP fit and GAFF2 typing still require a reviewed AmberTools workflow and inspection of all missing/guessed terms.",
+    "The localized O3/O4 bond-order SDF variants are alternative graph encodings of the same delocalized monoanion; this is a single charge -1 QM input, with carboxylate equivalence to be handled in later RESP constraints."
+  ],
+  "static_input_validation": {
+    "status": "PASS",
+    "checks": [
+      "17 atom coordinates agree with explicit atom-map CSV",
+      "element order matches P3 SDF atom order",
+      "charge -1 and multiplicity 1 are recorded",
+      "B3LYP optimization and HF/MK ESP Link1 route records are present",
+      "coordinates are centered by rigid translation only"
+    ],
+    "calculation_executed": false
+  },
+  "final_PDB_serial_map": {
+    "status": "verified_corrected",
+    "source_PDB": "D:\\MHETase\\mhetase_P3_product_endpoint_candidate.pdb",
+    "audit": "D:\\MHETase\\mhetase_openmm_inputs\\TPA_parameterization_P3_geometry\\p3_TPA_product_geometry_atom_map_serial_audit.json",
+    "atom_count": 17,
+    "coordinate_max_abs_delta_angstrom": 0.0,
+    "old_serial_mismatches_corrected": 17
+  },
+  "additional_static_geometry_audit": {
+    "script": "D:\\MHETase\\mhetase_openmm_inputs\\audit_tpa_resp_input_geometry.py",
+    "report": "D:\\MHETase\\mhetase_openmm_inputs\\tpa_resp_geometry_mapping_audit.json",
+    "status": "PASS",
+    "summary": "The 17-atom SDF candidates match the mapped atom order, formula, charge and graph; GJF initial coordinates match the P3 endpoint after translation and the full P candidate within 0.002 angstrom. No QM/RESP calculation was run."
+  }
+}

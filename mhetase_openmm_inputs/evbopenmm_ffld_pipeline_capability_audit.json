@@ -1,0 +1,43 @@
+{
+  "schema": "evbopenmm_ffld_pipeline_capability_audit_v1",
+  "status": "PARSER_AVAILABLE_GENERATOR_NOT_PROVIDED__PRODUCT_FFLD_INPUT_INVALID",
+  "source_checkout": "D:\\EVBOpenMM\\src\\evbopenmm\\parameterizer",
+  "source_files_sha256": {
+    "D:\\EVBOpenMM\\src\\evbopenmm\\parameterizer\\opls.py": "1c971ae6a4c069a6caa98b495509e6855b5ec464ededbfee52b081afefcc1a40",
+    "D:\\EVBOpenMM\\src\\evbopenmm\\parameterizer\\__init__.py": "5041f7b50a74e2477c568a7ebce2c8c6745499f8860c491bbfecd0e2500c7ca9"
+  },
+  "existing_R_FFLD_parse": {
+    "path": "D:\\MHETase\\P3_MHETase\\SMT_param.log",
+    "sha256": "e5f1c076bc324900adaab7bd53668ee50f7dd350872e1614dbebfa28f697cdfb",
+    "parsed": true,
+    "molecule": "initial_structure",
+    "total_charge_e": -20.0,
+    "atoms": 8091,
+    "bonds": 8199,
+    "angles": 14731,
+    "propers": 21536,
+    "impropers": 1771
+  },
+  "legacy_product_FFLD_parse": {
+    "path": "D:\\MHETase\\P3_MHETase\\SMT2param.ffld11",
+    "sha256": "a073a9d1f7c0d9b7fbf52f62f3b21cf4cb408252bda88f3cac7c63759b5c36a3",
+    "parsed": false,
+    "error": "ValueError: D:\\MHETase\\P3_MHETase\\SMT2param.ffld11: no 'OPLSAA FORCE FIELD TYPE ASSIGNED' block found",
+    "correct_product_atom_inventory_expected": 28
+  },
+  "EVBOpenMM_API": {
+    "parse_ffld": "parses an already-generated FFLD text file into an FfldFF record",
+    "apply_opls_ligand": "applies a parsed FfldFF record to an existing OpenMM System; it does not assign atom types or generate FFLD output",
+    "parameterizer_source_mentions": [
+      "ffld_server"
+    ],
+    "external_process_call_found_in_parameterizer_python": false
+  },
+  "ffld_server_on_PATH": null,
+  "interpretation": [
+    "EVBOpenMM provides FFLD ingestion and OpenMM System patching, not an FFLD atom-typing/parameter-generation engine.",
+    "The R assignment parses successfully. The legacy SMT2param.ffld11 product-side attempt does not parse because it has no assigned force-field block; separate structural audit shows it is not the mapped 28-atom product.",
+    "A valid product FFLD log must be generated externally from the exact mapped product graph, or the project must select and reconcile a different common parameterization route for both endpoints."
+  ],
+  "execution_boundary": "Static source/API inspection and FFLD text parsing only; no assignment, OpenMM System construction, energy, QM, or simulation was run."
+}

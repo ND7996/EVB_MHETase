@@ -1,0 +1,109 @@
+{
+  "schema": "p3_dry_system_shared_tip3p_extension_v1",
+  "status": "STATIC_AUDIT_CANDIDATE_NOT_PRODUCTION_NOT_FOR_EVBSAMPLING",
+  "source_checkout": "D:\\EVBOpenMM\\src",
+  "tip3p_source": "D:\\EVBOpenMM\\src\\evbopenmm\\data\\opls_aam\\tip3p.xml",
+  "dry_system": "D:\\MHETase\\mhetase_openmm_inputs\\p3_unhydrated_R_candidate\\mhetase_P3_unhydrated_R_audit_system.xml",
+  "solvated_pdb": "D:\\MHETase\\P3_outputs\\solvation_candidate\\mhetase_P3_R_solvated_coordinates_candidate.pdb",
+  "dry_reference_pdb": "D:\\MHETase\\mhetase_P3_reactant_endpoint.pdb",
+  "output_system": "D:\\MHETase\\P3_outputs\\solvation_candidate\\mhetase_P3_R_shared_solvent_AUDIT_ONLY_system.xml",
+  "particles": {
+    "dry": 8091,
+    "waters": 25536,
+    "water_atoms": 76608,
+    "total": 84699
+  },
+  "readback_audit": {
+    "particle_count_matches": true,
+    "particle_masses_and_order_match_PDB_elements": true,
+    "dry_atom_references_match_R_endpoint": true,
+    "max_dry_coordinate_delta_nm": 0.0,
+    "water_charges_and_geometric_LJ_match_bundled_TIP3P": true,
+    "intrawater_exclusions_present": true,
+    "periodic_box_matches_PDB": true,
+    "EVBOpenMM_geometric_LJ_flattening_preserves_all_particles_and_exceptions": true,
+    "system_bond_angle_term_counts": {
+      "bonds": 59276,
+      "angles": 40277
+    }
+  },
+  "water_model": {
+    "name": "EVBOpenMM bundled OPLS-AA/M TIP3P",
+    "bond_terms": 51072,
+    "angle_terms": 25536,
+    "intrawater_exceptions": 76608,
+    "water_net_charge_e": 0.0
+  },
+  "charges": {
+    "dry_charge_e": -10.002800000000011,
+    "extended_charge_e": -10.002800000000011,
+    "ions_added": 0
+  },
+  "periodic_box_change": {
+    "dry_system_nm": [
+      [
+        9.8397,
+        0.0,
+        0.0
+      ],
+      [
+        -3.2797023620971846,
+        9.277027999637285,
+        0.0
+      ],
+      [
+        -3.2797023620971846,
+        -4.638094755988214,
+        8.034383955259344
+      ]
+    ],
+    "solvated_coordinate_nm": [
+      [
+        9.613,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        9.613,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        9.613
+      ]
+    ]
+  },
+  "box_vectors_nm": [
+    [
+      9.613,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      9.613,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      9.613
+    ]
+  ],
+  "force_classes": [
+    "NonbondedForce",
+    "CustomNonbondedForce",
+    "HarmonicBondForce",
+    "HarmonicAngleForce",
+    "PeriodicTorsionForce"
+  ],
+  "limitations": [
+    "The input dry P3 R System is an audit-only mixed-source candidate, not a production diabat.",
+    "No ions were added; reconcile formal charge and ion placement before production use.",
+    "The shared-solvent coordinate map must be used to extend and audit the P endpoint identically after its validated dry System exists.",
+    "Water/solute LJ uses the input geometric-LJ force convention and bundled OPLS-AA/M TIP3P values; compatibility with the FFLD source still requires independent force-field review.",
+    "No Context, energy, minimization, MD, FEP, or EVB sampling was performed."
+  ]
+}

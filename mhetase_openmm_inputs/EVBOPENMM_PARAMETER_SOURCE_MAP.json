@@ -1,0 +1,109 @@
+{
+  "schema": "mhetase_evbopenmm_parameter_source_map_v1",
+  "status": "IMPLEMENTATION_MAPPED__PARAMETER_VALUES_PARTLY_MISSING__NOT_RUNNABLE",
+  "source_checkout": "D:\\EVBOpenMM\\src",
+  "adapter": "D:\\MHETase\\mhetase_openmm_inputs\\build_p3_mhetase_evb.py",
+  "fit_record": "D:\\MHETase\\mhetase_openmm_inputs\\p3_evb_parameter_fit_record.json",
+  "runner": "D:\\MHETase\\mhetase_openmm_inputs\\p3_mapping_fep_run.json",
+  "parameters": {
+    "reactive_Morse": {
+      "required_per_pair": {
+        "r0_nm": "bond minimum from matched QM dissociation curve or Q6 .fep",
+        "de_kj_mol": "dissociation energy from same curve/reference",
+        "alpha_per_nm": "curve width fitted to same dissociation profile"
+      },
+      "pair_count": 4,
+      "pairs": [
+        "R SMT183:C1-O1 (break)",
+        "R HOH562:O-H2 (break)",
+        "R SMT183:C1-HOH562:O (form)",
+        "R SMT183:O1-HOH562:H2 (form)"
+      ],
+      "source_code": "D:\\EVBOpenMM\\src\\evbopenmm\\models.py:MorseBondParameter and forces/reactive.py:build_reactive_morse_bond_force",
+      "required_evidence": "QM bond dissociation curves per reactive bond or traceable Q6 .fep parameters; the 18.22 kcal/mol global barrier cannot determine these 12 values.",
+      "current_status": "all 12 values null; no matched dissociation curves/.fep source identified"
+    },
+    "soft_pair": {
+      "equation": "V(r)=lambda_state*(A*exp(-B*r)+k_coul*q_i*q_j/r), applied only when that reactive pair is not bonded in the current state",
+      "input_form": "per-element C_i (kcal/mol per atom) and a_i (angstrom^-1 per atom); cross A=C_i*C_j converted to kJ/mol and B=a_i*a_j converted to nm^-1",
+      "elements": [
+        "C",
+        "O",
+        "H"
+      ],
+      "code_default_candidate": {
+        "C_kcal_mol_per_atom": 90.0,
+        "a_angstrom_inverse_per_atom": 2.5,
+        "source": "EVBOpenMM system.py add_reactive_softpair_vdw_forces defaults; documented as conventional Q6 values, not P3-fitted values"
+      },
+      "current_status": "C/O/H values null in P3 record; defaults are recorded as candidate provenance only, not silently adopted",
+      "validation_needed": "choose a source-supported per-element or per-pair set and sensitivity-test its effect on the sampled path/profile"
+    },
+    "state_offset_alpha_H12": {
+      "H12_unit": "kcal/mol; constant off-diagonal coupling",
+      "fit_scope": "these two only, after endpoints and Morse/soft-pair/cutoffs are fixed",
+      "targets": {
+        "activation_barrier_kcal_mol": {
+          "value": 18.22,
+          "source": "Platero-Rochart et al. 2023 sMD/Jarzynski",
+          "limitation": "pulling-work estimator; uncertainty not supplied in current record"
+        },
+        "reaction_free_energy_kcal_mol": {
+          "value": 2.6,
+          "source": "Knott et al. 2020 SCC-DFTB3/3OB QM/MM 2D umbrella",
+          "uncertainty_kcal_mol": 0.07
+        }
+      },
+      "target_pair_note": "mixed-study/mixed-estimator calibration pair; do not present as a single matched QM/MM surface",
+      "implementation": "fit_p3_alpha_h12_from_two_targets.py scans alpha/H12 against raw per-window diabatic samples; alpha and H12 are not fitted by EVBOpenMM scaffold construction itself",
+      "current_status": "values and search grids null; no raw FEP replicas",
+      "state_offset_alpha_unit": "kcal/mol; P diabat offset relative to R"
+    },
+    "nonbonded_cutoffs": {
+      "mm_cutoff_nm": "finite cutoff for MM-MM van der Waals channel",
+      "qm_cutoff_nm": "finite cutoff for QM-containing van der Waals channel; periodic electrostatics use per-state PME in this EVBOpenMM implementation",
+      "P3_periodic_box_nm": [
+        9.613,
+        9.613,
+        9.613
+      ],
+      "periodic_upper_bound_nm": 4.8065,
+      "bound_basis": "EVBOpenMM _validate_periodic_cutoff requires cutoff no greater than half the minimum-image box width; choose a margin below the equality boundary",
+      "source_signature_defaults_nm": {
+        "mm": 2.0,
+        "qm": 9.9
+      },
+      "conflict": "9.9 nm QM cutoff cannot be used in the current 9.613 nm periodic box. The system.py docstring also incorrectly says both cutoffs default to 2.0 nm, while the actual signature is MM=2.0/QM=9.9 nm.",
+      "current_status": "P3 record requires explicit finite values; both remain null; no cutoff selected"
+    }
+  },
+  "FEP_inputs": {
+    "lambda_schedule": "11 staged R/P Hamiltonian mixing windows from (1,0) to (0,1) in 0.1 increments in current candidate JSON; lambda is not a chemical reaction coordinate",
+    "analysis": "energy-gap binning and EVB profile postprocessing; fit script requires at least 2 independent raw replicas, >=3 windows, and matched temperature/bin/state metadata",
+    "n_gap_bins": 60,
+    "min_points_per_bin": 20,
+    "currently_null": [
+      "temperature_kelvin",
+      "timestep_fs",
+      "friction_per_ps",
+      "equilibration_steps_per_window",
+      "production_steps_per_window",
+      "sample_interval_steps",
+      "replica_seeds",
+      "platform_name"
+    ],
+    "raw_samples_exist": false
+  },
+  "other_open_input_gates": [
+    "R/P production OpenMM Systems and one consistent force-field lineage are missing.",
+    "P3 explicit QM region candidate has 38 atoms while the paper states 39; the deposited mask shows 38. Link-atom convention remains unresolved.",
+    "Published papers provide comparison/calibration observables but not the per-bond dissociation curves or raw method-matched path samples needed for all reactive terms and mechanism validation.",
+    "The two-state/four-pair representation still lacks an explicit transient HIP528 diabat; final path-fidelity gates remain untested."
+  ],
+  "execution_boundary": "Source-code and configuration audit only. No parameter values fitted, QM executed, OpenMM System/Context created, energy evaluated, or FEP/EVB sampled.",
+  "P3_Morse_scan_input_plan": {
+    "json": "D:\\MHETase\\mhetase_openmm_inputs\\p3_morse_dissociation_scan_plan.template.json",
+    "report": "D:\\MHETase\\mhetase_openmm_inputs\\p3_morse_dissociation_scan_plan.md",
+    "status": "ATOM_MAPPED_SCAN_PLAN__NOT_A_RUNNABLE_QM_DECK"
+  }
+}

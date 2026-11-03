@@ -1,0 +1,3442 @@
+{
+  "schema": "p3_tpa_R_to_P_parameter_transfer_candidate_v1",
+  "status": "R_PARAMETER_SOURCE_INVENTORIED_P_TPA_ASSIGNMENT_NOT_GENERATED",
+  "source": {
+    "R_pdb": "D:\\MHETase\\mhetase_P3_reactant_endpoint.pdb",
+    "P_pdb": "D:\\MHETase\\mhetase_P3_product_endpoint_candidate.pdb",
+    "ffld_log": "D:\\MHETase\\P3_MHETase\\SMT_param.log",
+    "ffld_source": "FFLD 4.1.0 / OPLSAA",
+    "mapping": "D:\\MHETase\\mhetase_P3_R_to_P_mapping.json.gz"
+  },
+  "checks": {
+    "R_particle_count": 8091,
+    "FFLD_particle_count": 8091,
+    "P_TPA_atom_count": 17,
+    "P_TPA_atom_map_complete": true,
+    "formal_charge_target_e": -1
+  },
+  "chemistry_note": "The product TPA candidate is one COOH group at C1 (O2 plus OH-HH) and one COO- group at C8 (O3/O4), net formal charge -1. In R, C1 is an acyl ester and OH/HH are water atoms; O1 leaves TPA and maps to product Ser OG.",
+  "atom_parameter_transfer_candidates": [
+    {
+      "P_atom": [
+        "P",
+        "Z",
+        "1",
+        "C1"
+      ],
+      "element": "C",
+      "R_source_atom": [
+        "R",
+        "1",
+        "183",
+        "C1"
+      ],
+      "R_ffld_atom_name": "C2597",
+      "R_opls_type": 471,
+      "R_charge_e": 0.625,
+      "R_sigma_angstrom": 3.75,
+      "R_epsilon_kcal_mol": 0.105,
+      "transfer_disposition": "reparameterize_changed_product_group",
+      "reason": "P-state C1 carboxylic acid differs from R acyl ester or R water; product O-H/H parameters and charge distribution must be reassigned."
+    },
+    {
+      "P_atom": [
+        "P",
+        "Z",
+        "1",
+        "O2"
+      ],
+      "element": "O",
+      "R_source_atom": [
+        "R",
+        "1",
+        "183",
+        "O2"
+      ],
+      "R_ffld_atom_name": "O2598",
+      "R_opls_type": 281,
+      "R_charge_e": -0.43,
+      "R_sigma_angstrom": 2.96,
+      "R_epsilon_kcal_mol": 0.21,
+      "transfer_disposition": "reparameterize_changed_product_group",
+      "reason": "P-state C1 carboxylic acid differs from R acyl ester or R water; product O-H/H parameters and charge distribution must be reassigned."
+    },
+    {
+      "P_atom": [
+        "P",
+        "Z",
+        "1",
+        "C2"
+      ],
+      "element": "C",
+      "R_source_atom": [
+        "R",
+        "1",
+        "183",
+        "C2"
+      ],
+      "R_ffld_atom_name": "C2596",
+      "R_opls_type": 145,
+      "R_charge_e": -0.115,
+      "R_sigma_angstrom": 3.55,
+      "R_epsilon_kcal_mol": 0.07,
+      "transfer_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required",
+      "reason": "Mapped TPA ring / remote carboxylate atom; local atom type and bonded values may transfer, but product-wide partial charges are not approved from R."
+    },
+    {
+      "P_atom": [
+        "P",
+        "Z",
+        "1",
+        "C3"
+      ],
+      "element": "C",
+      "R_source_atom": [
+        "R",
+        "1",
+        "183",
+        "C3"
+      ],
+      "R_ffld_atom_name": "C2594",
+      "R_opls_type": 145,
+      "R_charge_e": -0.115,
+      "R_sigma_angstrom": 3.55,
+      "R_epsilon_kcal_mol": 0.07,
+      "transfer_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required",
+      "reason": "Mapped TPA ring / remote carboxylate atom; local atom type and bonded values may transfer, but product-wide partial charges are not approved from R."
+    },
+    {
+      "P_atom": [
+        "P",
+        "Z",
+        "1",
+        "H3"
+      ],
+      "element": "H",
+      "R_source_atom": [
+        "R",
+        "1",
+        "183",
+        "H3"
+      ],
+      "R_ffld_atom_name": "H2595",
+      "R_opls_type": 146,
+      "R_charge_e": 0.115,
+      "R_sigma_angstrom": 2.42,
+      "R_epsilon_kcal_mol": 0.03,
+      "transfer_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required",
+      "reason": "Mapped TPA ring / remote carboxylate atom; local atom type and bonded values may transfer, but product-wide partial charges are not approved from R."
+    },
+    {
+      "P_atom": [
+        "P",
+        "Z",
+        "1",
+        "C4"
+      ],
+      "element": "C",
+      "R_source_atom": [
+        "R",
+        "1",
+        "183",
+        "C4"
+      ],
+      "R_ffld_atom_name": "C2592",
+      "R_opls_type": 145,
+      "R_charge_e": -0.115,
+      "R_sigma_angstrom": 3.55,
+      "R_epsilon_kcal_mol": 0.07,
+      "transfer_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required",
+      "reason": "Mapped TPA ring / remote carboxylate atom; local atom type and bonded values may transfer, but product-wide partial charges are not approved from R."
+    },
+    {
+      "P_atom": [
+        "P",
+        "Z",
+        "1",
+        "H4"
+      ],
+      "element": "H",
+      "R_source_atom": [
+        "R",
+        "1",
+        "183",
+        "H4"
+      ],
+      "R_ffld_atom_name": "H2593",
+      "R_opls_type": 146,
+      "R_charge_e": 0.115,
+      "R_sigma_angstrom": 2.42,
+      "R_epsilon_kcal_mol": 0.03,
+      "transfer_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required",
+      "reason": "Mapped TPA ring / remote carboxylate atom; local atom type and bonded values may transfer, but product-wide partial charges are not approved from R."
+    },
+    {
+      "P_atom": [
+        "P",
+        "Z",
+        "1",
+        "C5"
+      ],
+      "element": "C",
+      "R_source_atom": [
+        "R",
+        "1",
+        "183",
+        "C5"
+      ],
+      "R_ffld_atom_name": "C2587",
+      "R_opls_type": 145,
+      "R_charge_e": -0.115,
+      "R_sigma_angstrom": 3.55,
+      "R_epsilon_kcal_mol": 0.07,
+      "transfer_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required",
+      "reason": "Mapped TPA ring / remote carboxylate atom; local atom type and bonded values may transfer, but product-wide partial charges are not approved from R."
+    },
+    {
+      "P_atom": [
+        "P",
+        "Z",
+        "1",
+        "C6"
+      ],
+      "element": "C",
+      "R_source_atom": [
+        "R",
+        "1",
+        "183",
+        "C6"
+      ],
+      "R_ffld_atom_name": "C2588",
+      "R_opls_type": 145,
+      "R_charge_e": -0.115,
+      "R_sigma_angstrom": 3.55,
+      "R_epsilon_kcal_mol": 0.07,
+      "transfer_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required",
+      "reason": "Mapped TPA ring / remote carboxylate atom; local atom type and bonded values may transfer, but product-wide partial charges are not approved from R."
+    },
+    {
+      "P_atom": [
+        "P",
+        "Z",
+        "1",
+        "H6"
+      ],
+      "element": "H",
+      "R_source_atom": [
+        "R",
+        "1",
+        "183",
+        "H6"
+      ],
+      "R_ffld_atom_name": "H2589",
+      "R_opls_type": 146,
+      "R_charge_e": 0.115,
+      "R_sigma_angstrom": 2.42,
+      "R_epsilon_kcal_mol": 0.03,
+      "transfer_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required",
+      "reason": "Mapped TPA ring / remote carboxylate atom; local atom type and bonded values may transfer, but product-wide partial charges are not approved from R."
+    },
+    {
+      "P_atom": [
+        "P",
+        "Z",
+        "1",
+        "C7"
+      ],
+      "element": "C",
+      "R_source_atom": [
+        "R",
+        "1",
+        "183",
+        "C7"
+      ],
+      "R_ffld_atom_name": "C2590",
+      "R_opls_type": 145,
+      "R_charge_e": -0.115,
+      "R_sigma_angstrom": 3.55,
+      "R_epsilon_kcal_mol": 0.07,
+      "transfer_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required",
+      "reason": "Mapped TPA ring / remote carboxylate atom; local atom type and bonded values may transfer, but product-wide partial charges are not approved from R."
+    },
+    {
+      "P_atom": [
+        "P",
+        "Z",
+        "1",
+        "H7"
+      ],
+      "element": "H",
+      "R_source_atom": [
+        "R",
+        "1",
+        "183",
+        "H7"
+      ],
+      "R_ffld_atom_name": "H2591",
+      "R_opls_type": 146,
+      "R_charge_e": 0.115,
+      "R_sigma_angstrom": 2.42,
+      "R_epsilon_kcal_mol": 0.03,
+      "transfer_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required",
+      "reason": "Mapped TPA ring / remote carboxylate atom; local atom type and bonded values may transfer, but product-wide partial charges are not approved from R."
+    },
+    {
+      "P_atom": [
+        "P",
+        "Z",
+        "1",
+        "C8"
+      ],
+      "element": "C",
+      "R_source_atom": [
+        "R",
+        "1",
+        "183",
+        "C8"
+      ],
+      "R_ffld_atom_name": "C2585",
+      "R_opls_type": 271,
+      "R_charge_e": 0.715,
+      "R_sigma_angstrom": 3.75,
+      "R_epsilon_kcal_mol": 0.105,
+      "transfer_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required",
+      "reason": "Mapped TPA ring / remote carboxylate atom; local atom type and bonded values may transfer, but product-wide partial charges are not approved from R."
+    },
+    {
+      "P_atom": [
+        "P",
+        "Z",
+        "1",
+        "O3"
+      ],
+      "element": "O",
+      "R_source_atom": [
+        "R",
+        "1",
+        "183",
+        "O3"
+      ],
+      "R_ffld_atom_name": "O2584",
+      "R_opls_type": 272,
+      "R_charge_e": -0.8,
+      "R_sigma_angstrom": 2.96,
+      "R_epsilon_kcal_mol": 0.21,
+      "transfer_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required",
+      "reason": "Mapped TPA ring / remote carboxylate atom; local atom type and bonded values may transfer, but product-wide partial charges are not approved from R."
+    },
+    {
+      "P_atom": [
+        "P",
+        "Z",
+        "1",
+        "O4"
+      ],
+      "element": "O",
+      "R_source_atom": [
+        "R",
+        "1",
+        "183",
+        "O4"
+      ],
+      "R_ffld_atom_name": "O2586",
+      "R_opls_type": 272,
+      "R_charge_e": -0.8,
+      "R_sigma_angstrom": 2.96,
+      "R_epsilon_kcal_mol": 0.21,
+      "transfer_disposition": "atom_type_LJ_and_local_term_transfer_candidate__charge_reassessment_required",
+      "reason": "Mapped TPA ring / remote carboxylate atom; local atom type and bonded values may transfer, but product-wide partial charges are not approved from R."
+    },
+    {
+      "P_atom": [
+        "P",
+        "Z",
+        "1",
+        "OH"
+      ],
+      "element": "O",
+      "R_source_atom": [
+        "R",
+        "1",
+        "562",
+        "O"
+      ],
+      "R_ffld_atom_name": "O8089",
+      "R_opls_type": 133,
+      "R_charge_e": -0.82,
+      "R_sigma_angstrom": 3.1656,
+      "R_epsilon_kcal_mol": 0.1554,
+      "transfer_disposition": "reparameterize_changed_product_group",
+      "reason": "P-state C1 carboxylic acid differs from R acyl ester or R water; product O-H/H parameters and charge distribution must be reassigned."
+    },
+    {
+      "P_atom": [
+        "P",
+        "Z",
+        "1",
+        "HH"
+      ],
+      "element": "H",
+      "R_source_atom": [
+        "R",
+        "1",
+        "562",
+        "H1"
+      ],
+      "R_ffld_atom_name": "H8090",
+      "R_opls_type": 134,
+      "R_charge_e": 0.41,
+      "R_sigma_angstrom": 0.0,
+      "R_epsilon_kcal_mol": 0.0,
+      "transfer_disposition": "reparameterize_changed_product_group",
+      "reason": "P-state C1 carboxylic acid differs from R acyl ester or R water; product O-H/H parameters and charge distribution must be reassigned."
+    }
+  ],
+  "reactant_FFLD_terms_touching_TPA_or_leaving_O1": {
+    "bond": [
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "O3"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C8"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          656.0,
+          1.25
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C8"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "O4"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          656.0,
+          1.25
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C8"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          400.0,
+          1.49
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C6"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          469.0,
+          1.4
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C4"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          469.0,
+          1.4
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C6"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "H6"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          367.0,
+          1.08
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C6"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C7"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          469.0,
+          1.4
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C7"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "H7"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          367.0,
+          1.08
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C7"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          469.0,
+          1.4
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C4"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "H4"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          367.0,
+          1.08
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C4"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C3"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          469.0,
+          1.4
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C3"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "H3"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          367.0,
+          1.08
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C3"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          469.0,
+          1.4
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C1"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          310.0,
+          1.47
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "O2"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          570.0,
+          1.229
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "O1"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          214.0,
+          1.327
+        ],
+        "all_atoms_map_to_P_TPA": false,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "O1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "CB"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          320.0,
+          1.41
+        ],
+        "all_atoms_map_to_P_TPA": false,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "562",
+            "O"
+          ],
+          [
+            "R",
+            "1",
+            "562",
+            "H1"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          1000.0,
+          1.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "562",
+            "O"
+          ],
+          [
+            "R",
+            "1",
+            "562",
+            "H2"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          1000.0,
+          1.0
+        ],
+        "all_atoms_map_to_P_TPA": false,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      }
+    ],
+    "angle": [
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "O3"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C8"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "O4"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          80.0,
+          126.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "O3"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C8"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          80.0,
+          120.4
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "O4"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C8"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          80.0,
+          120.4
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C8"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C6"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          85.0,
+          120.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C8"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C4"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          85.0,
+          120.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C6"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C4"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          63.0,
+          120.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C6"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "H6"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          35.0,
+          120.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C6"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C7"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          63.0,
+          120.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "H6"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C6"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C7"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          35.0,
+          120.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C6"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C7"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "H7"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          35.0,
+          120.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C6"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C7"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          63.0,
+          120.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "H7"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C7"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          35.0,
+          120.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C4"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "H4"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          35.0,
+          120.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C4"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C3"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          63.0,
+          120.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "H4"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C4"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C3"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          35.0,
+          120.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C4"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C3"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "H3"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          35.0,
+          120.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C4"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C3"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          63.0,
+          120.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "H3"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C3"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          35.0,
+          120.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C7"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C3"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          63.0,
+          120.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C7"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C1"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          60.0,
+          119.526
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C3"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C1"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          60.0,
+          119.526
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "O2"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          75.0,
+          123.784
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "O1"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          81.0,
+          111.4
+        ],
+        "all_atoms_map_to_P_TPA": false,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "O2"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "O1"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          83.0,
+          123.4
+        ],
+        "all_atoms_map_to_P_TPA": false,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "O1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "CB"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          83.0,
+          116.9
+        ],
+        "all_atoms_map_to_P_TPA": false,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "O1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "CB"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "HB2"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          35.0,
+          109.5
+        ],
+        "all_atoms_map_to_P_TPA": false,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "O1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "CB"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "HB3"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          35.0,
+          109.5
+        ],
+        "all_atoms_map_to_P_TPA": false,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "O1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "CB"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "CA"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          50.0,
+          109.5
+        ],
+        "all_atoms_map_to_P_TPA": false,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "562",
+            "H1"
+          ],
+          [
+            "R",
+            "1",
+            "562",
+            "O"
+          ],
+          [
+            "R",
+            "1",
+            "562",
+            "H2"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          200.0,
+          109.47
+        ],
+        "all_atoms_map_to_P_TPA": false,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      }
+    ],
+    "proper": [
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "O3"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C8"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C6"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          2.1,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "O3"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C8"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C4"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          2.1,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "O4"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C8"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C6"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          2.1,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "O4"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C8"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C4"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          2.1,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C8"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C6"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "H6"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          7.25,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C8"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C6"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C7"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          7.25,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C4"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C6"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "H6"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          7.25,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C4"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C6"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C7"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          7.25,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C8"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C4"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "H4"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          7.25,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C8"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C4"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C3"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          7.25,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C6"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C4"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "H4"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          7.25,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C6"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C4"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C3"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          7.25,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C6"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C7"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "H7"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          7.25,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C6"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C7"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          7.25,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "H6"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C6"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C7"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "H7"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          7.25,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "H6"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C6"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C7"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          7.25,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C6"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C7"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C3"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          7.25,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C6"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C7"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C1"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          7.25,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "H7"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C7"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C3"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          7.25,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "H7"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C7"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C1"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          7.25,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C4"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C3"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "H3"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          7.25,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C4"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C3"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          7.25,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "H4"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C4"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C3"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "H3"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          7.25,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "H4"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C4"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C3"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          7.25,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C4"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C3"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C7"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          7.25,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C4"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C3"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C1"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          7.25,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "H3"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C3"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C7"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          7.25,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "H3"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C3"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C1"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          7.25,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C7"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "O2"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          2.1,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C7"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "O1"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          1.975,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": false,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C3"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "O2"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          2.1,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C3"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "O1"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          1.975,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": false,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "O1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "CB"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          1.199,
+          6.497,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": false,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "O2"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "O1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "CB"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          6.0,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": false,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "O1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "CB"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "HB2"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          0.0,
+          0.161,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": false,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "O1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "CB"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "HB3"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          0.0,
+          0.161,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": false,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "O1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "CB"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "CA"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          -0.518,
+          -0.94,
+          0.235,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": false,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "O1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "CB"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "CA"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "N"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          2.242,
+          -0.33,
+          0.0,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": false,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "O1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "CB"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "CA"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "HA"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          0.0,
+          0.0,
+          0.468,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": false,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "O1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "CB"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "CA"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          -0.189,
+          -2.259,
+          1.08,
+          0.0
+        ],
+        "all_atoms_map_to_P_TPA": false,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      }
+    ],
+    "improper": [
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "O3"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C8"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "O4"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          21.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C6"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C4"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C8"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          8.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "H6"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C7"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C6"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          2.2
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "H7"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C7"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C6"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          2.2
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "H4"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C3"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C4"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C5"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          2.2
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "H3"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C3"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C4"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          2.2
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": false,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C3"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C7"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          8.0
+        ],
+        "all_atoms_map_to_P_TPA": true,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      },
+      {
+        "R_atoms": [
+          [
+            "R",
+            "1",
+            "183",
+            "C2"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "O1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "C1"
+          ],
+          [
+            "R",
+            "1",
+            "183",
+            "O2"
+          ]
+        ],
+        "parameters_ffld_native_units": [
+          21.0
+        ],
+        "all_atoms_map_to_P_TPA": false,
+        "touches_changed_acid_or_leaving_ester_O": true,
+        "disposition": "review_and_rebuild_for_P_connectivity"
+      }
+    ]
+  },
+  "limitations": [
+    "R atom charges and terms are recorded as source evidence, not approved P-state parameters.",
+    "Product atomtyping, product RESP/partial charges and TPA bonded/LJ parameters have not been generated.",
+    "The four changed-group atoms require a valid product assignment; the remote ring/carboxylate candidates still require full molecular charge and resonance validation.",
+    "FFLD source compatibility with the exact EVBOpenMM endpoint force-field convention remains to be reconciled.",
+    "No OpenMM System, Context, energy, minimization or simulation was created."
+  ]
+}

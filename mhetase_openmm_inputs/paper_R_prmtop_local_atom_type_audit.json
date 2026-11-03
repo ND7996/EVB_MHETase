@@ -1,0 +1,765 @@
+{
+  "schema": "mhetase_paper_amber_local_atom_type_audit_v1",
+  "status": "PASS_PRMTOP_TO_OPENMM_LOCAL_NONBONDED_RECONCILIATION",
+  "scope": "Reads deposited wtstep2.top with ParmEd and cross-checks all 28 mapped local atom mass, charge, sigma and epsilon against the prior serialized-R-System audit. Atom-type names are retained from the prmtop. No values are assigned to P.",
+  "source": {
+    "prmtop": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top",
+    "sha256": "4073f3279ef5d643cbb2a616030e54fbec01e26af37754fc97492b0c7d31e3d1",
+    "atom_count": 73608,
+    "residue_count": 22407,
+    "bond_count": 73713,
+    "angle_count": 14740,
+    "dihedral_count": 36637
+  },
+  "local_atom_count": 28,
+  "R_atom_type_counts": {
+    "C": 3,
+    "O": 2,
+    "OW": 1,
+    "HW": 2,
+    "CA": 6,
+    "HA": 4,
+    "O2": 2,
+    "N": 1,
+    "H": 1,
+    "CT": 2,
+    "H1": 3,
+    "OS": 1
+  },
+  "per_atom_records": [
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "C1"
+      ],
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "C1"
+      ],
+      "R_particle_index": 2596,
+      "R_residue_name": "SMT",
+      "R_atom_type": "C",
+      "R_mass_dalton": 12.01,
+      "R_charge_e": 0.663940002085357,
+      "R_sigma_angstrom_prmtop": 3.399669507944831,
+      "R_sigma_nm_openmm_audit": 0.33996695079448314,
+      "sigma_reconciliation": "exact",
+      "R_epsilon_kcal_mol": 0.08600000012835884,
+      "P_disposition": "C1 carbonyl group; R type/LJ may match GAFF2 carbonyl types but verify from product Antechamber output",
+      "R_charge_is_P_charge": false,
+      "source_topology": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top"
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "O2"
+      ],
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "O2"
+      ],
+      "R_particle_index": 2597,
+      "R_residue_name": "SMT",
+      "R_atom_type": "O",
+      "R_mass_dalton": 16.0,
+      "R_charge_e": -0.5494309993798807,
+      "R_sigma_angstrom_prmtop": 2.959921901644687,
+      "R_sigma_nm_openmm_audit": 0.2959921901644687,
+      "sigma_reconciliation": "exact",
+      "R_epsilon_kcal_mol": 0.20999999984182244,
+      "P_disposition": "C1 carbonyl group; R type/LJ may match GAFF2 carbonyl types but verify from product Antechamber output",
+      "R_charge_is_P_charge": false,
+      "source_topology": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top"
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "OH"
+      ],
+      "R_reference": [
+        "R",
+        "1",
+        20616,
+        "O"
+      ],
+      "R_particle_index": 68232,
+      "R_residue_name": "WAT",
+      "R_atom_type": "OW",
+      "R_mass_dalton": 16.0,
+      "R_charge_e": -0.834,
+      "R_sigma_angstrom_prmtop": 3.1507524071300703,
+      "R_sigma_nm_openmm_audit": 0.315075240713007,
+      "sigma_reconciliation": "exact",
+      "R_epsilon_kcal_mol": 0.15199999972108216,
+      "P_disposition": "water-derived TPA OH/HH; new GAFF2 type/connectivity required; do not retain water type/LJ",
+      "R_charge_is_P_charge": false,
+      "source_topology": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top"
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "HH"
+      ],
+      "R_reference": [
+        "R",
+        "1",
+        20616,
+        "H1"
+      ],
+      "R_particle_index": 68233,
+      "R_residue_name": "WAT",
+      "R_atom_type": "HW",
+      "R_mass_dalton": 1.008,
+      "R_charge_e": 0.417,
+      "R_sigma_angstrom_prmtop": 0.0,
+      "R_sigma_nm_openmm_audit": 0.08908987181403394,
+      "sigma_reconciliation": "sigma_irrelevant_epsilon_zero",
+      "R_epsilon_kcal_mol": 0.0,
+      "P_disposition": "water-derived TPA OH/HH; new GAFF2 type/connectivity required; do not retain water type/LJ",
+      "R_charge_is_P_charge": false,
+      "source_topology": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top"
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "C2"
+      ],
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "C2"
+      ],
+      "R_particle_index": 2595,
+      "R_residue_name": "SMT",
+      "R_atom_type": "CA",
+      "R_mass_dalton": 12.01,
+      "R_charge_e": -0.11008100020304791,
+      "R_sigma_angstrom_prmtop": 3.399669507944831,
+      "R_sigma_nm_openmm_audit": 0.33996695079448314,
+      "sigma_reconciliation": "exact",
+      "R_epsilon_kcal_mol": 0.08600000012835884,
+      "P_disposition": "unchanged TPA subgraph; R GAFF type/LJ candidate only; recompute TPA RESP charges",
+      "R_charge_is_P_charge": false,
+      "source_topology": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top"
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "C3"
+      ],
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "C3"
+      ],
+      "R_particle_index": 2593,
+      "R_residue_name": "SMT",
+      "R_atom_type": "CA",
+      "R_mass_dalton": 12.01,
+      "R_charge_e": -0.12037599973658648,
+      "R_sigma_angstrom_prmtop": 3.399669507944831,
+      "R_sigma_nm_openmm_audit": 0.33996695079448314,
+      "sigma_reconciliation": "exact",
+      "R_epsilon_kcal_mol": 0.08600000012835884,
+      "P_disposition": "unchanged TPA subgraph; R GAFF type/LJ candidate only; recompute TPA RESP charges",
+      "R_charge_is_P_charge": false,
+      "source_topology": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top"
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "H3"
+      ],
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "H3"
+      ],
+      "R_particle_index": 2594,
+      "R_residue_name": "SMT",
+      "R_atom_type": "HA",
+      "R_mass_dalton": 1.008,
+      "R_charge_e": 0.13290700021402346,
+      "R_sigma_angstrom_prmtop": 2.5996424587350853,
+      "R_sigma_nm_openmm_audit": 0.2599642458735085,
+      "sigma_reconciliation": "exact",
+      "R_epsilon_kcal_mol": 0.015000000064220666,
+      "P_disposition": "unchanged TPA subgraph; R GAFF type/LJ candidate only; recompute TPA RESP charges",
+      "R_charge_is_P_charge": false,
+      "source_topology": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top"
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "C4"
+      ],
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "C4"
+      ],
+      "R_particle_index": 2591,
+      "R_residue_name": "SMT",
+      "R_atom_type": "CA",
+      "R_mass_dalton": 12.01,
+      "R_charge_e": -0.22737800003292669,
+      "R_sigma_angstrom_prmtop": 3.399669507944831,
+      "R_sigma_nm_openmm_audit": 0.33996695079448314,
+      "sigma_reconciliation": "exact",
+      "R_epsilon_kcal_mol": 0.08600000012835884,
+      "P_disposition": "unchanged TPA subgraph; R GAFF type/LJ candidate only; recompute TPA RESP charges",
+      "R_charge_is_P_charge": false,
+      "source_topology": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top"
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "H4"
+      ],
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "H4"
+      ],
+      "R_particle_index": 2592,
+      "R_residue_name": "SMT",
+      "R_atom_type": "HA",
+      "R_mass_dalton": 1.008,
+      "R_charge_e": 0.15722500013719454,
+      "R_sigma_angstrom_prmtop": 2.5996424587350853,
+      "R_sigma_nm_openmm_audit": 0.2599642458735085,
+      "sigma_reconciliation": "exact",
+      "R_epsilon_kcal_mol": 0.015000000064220666,
+      "P_disposition": "unchanged TPA subgraph; R GAFF type/LJ candidate only; recompute TPA RESP charges",
+      "R_charge_is_P_charge": false,
+      "source_topology": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top"
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "C5"
+      ],
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "C5"
+      ],
+      "R_particle_index": 2586,
+      "R_residue_name": "SMT",
+      "R_atom_type": "CA",
+      "R_mass_dalton": 12.01,
+      "R_charge_e": 0.12042500013719452,
+      "R_sigma_angstrom_prmtop": 3.399669507944831,
+      "R_sigma_nm_openmm_audit": 0.33996695079448314,
+      "sigma_reconciliation": "exact",
+      "R_epsilon_kcal_mol": 0.08600000012835884,
+      "P_disposition": "unchanged TPA subgraph; R GAFF type/LJ candidate only; recompute TPA RESP charges",
+      "R_charge_is_P_charge": false,
+      "source_topology": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top"
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "C6"
+      ],
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "C6"
+      ],
+      "R_particle_index": 2587,
+      "R_residue_name": "SMT",
+      "R_atom_type": "CA",
+      "R_mass_dalton": 12.01,
+      "R_charge_e": -0.22737800003292669,
+      "R_sigma_angstrom_prmtop": 3.399669507944831,
+      "R_sigma_nm_openmm_audit": 0.33996695079448314,
+      "sigma_reconciliation": "exact",
+      "R_epsilon_kcal_mol": 0.08600000012835884,
+      "P_disposition": "unchanged TPA subgraph; R GAFF type/LJ candidate only; recompute TPA RESP charges",
+      "R_charge_is_P_charge": false,
+      "source_topology": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top"
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "H6"
+      ],
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "H6"
+      ],
+      "R_particle_index": 2588,
+      "R_residue_name": "SMT",
+      "R_atom_type": "HA",
+      "R_mass_dalton": 1.008,
+      "R_charge_e": 0.15722500013719454,
+      "R_sigma_angstrom_prmtop": 2.5996424587350853,
+      "R_sigma_nm_openmm_audit": 0.2599642458735085,
+      "sigma_reconciliation": "exact",
+      "R_epsilon_kcal_mol": 0.015000000064220666,
+      "P_disposition": "unchanged TPA subgraph; R GAFF type/LJ candidate only; recompute TPA RESP charges",
+      "R_charge_is_P_charge": false,
+      "source_topology": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top"
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "C7"
+      ],
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "C7"
+      ],
+      "R_particle_index": 2589,
+      "R_residue_name": "SMT",
+      "R_atom_type": "CA",
+      "R_mass_dalton": 12.01,
+      "R_charge_e": -0.12037599973658648,
+      "R_sigma_angstrom_prmtop": 3.399669507944831,
+      "R_sigma_nm_openmm_audit": 0.33996695079448314,
+      "sigma_reconciliation": "exact",
+      "R_epsilon_kcal_mol": 0.08600000012835884,
+      "P_disposition": "unchanged TPA subgraph; R GAFF type/LJ candidate only; recompute TPA RESP charges",
+      "R_charge_is_P_charge": false,
+      "source_topology": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top"
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "H7"
+      ],
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "H7"
+      ],
+      "R_particle_index": 2590,
+      "R_residue_name": "SMT",
+      "R_atom_type": "HA",
+      "R_mass_dalton": 1.008,
+      "R_charge_e": 0.13290700021402346,
+      "R_sigma_angstrom_prmtop": 2.5996424587350853,
+      "R_sigma_nm_openmm_audit": 0.2599642458735085,
+      "sigma_reconciliation": "exact",
+      "R_epsilon_kcal_mol": 0.015000000064220666,
+      "P_disposition": "unchanged TPA subgraph; R GAFF type/LJ candidate only; recompute TPA RESP charges",
+      "R_charge_is_P_charge": false,
+      "source_topology": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top"
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "C8"
+      ],
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "C8"
+      ],
+      "R_particle_index": 2584,
+      "R_residue_name": "SMT",
+      "R_atom_type": "C",
+      "R_mass_dalton": 12.01,
+      "R_charge_e": 0.7494390005652415,
+      "R_sigma_angstrom_prmtop": 3.399669507944831,
+      "R_sigma_nm_openmm_audit": 0.33996695079448314,
+      "sigma_reconciliation": "exact",
+      "R_epsilon_kcal_mol": 0.08600000012835884,
+      "P_disposition": "unchanged TPA subgraph; R GAFF type/LJ candidate only; recompute TPA RESP charges",
+      "R_charge_is_P_charge": false,
+      "source_topology": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top"
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "O3"
+      ],
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "O3"
+      ],
+      "R_particle_index": 2583,
+      "R_residue_name": "SMT",
+      "R_atom_type": "O2",
+      "R_mass_dalton": 16.0,
+      "R_charge_e": -0.7878870010920684,
+      "R_sigma_angstrom_prmtop": 2.959921901644687,
+      "R_sigma_nm_openmm_audit": 0.2959921901644687,
+      "sigma_reconciliation": "exact",
+      "R_epsilon_kcal_mol": 0.20999999984182244,
+      "P_disposition": "unchanged TPA subgraph; R GAFF type/LJ candidate only; recompute TPA RESP charges",
+      "R_charge_is_P_charge": false,
+      "source_topology": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top"
+    },
+    {
+      "P_reference": [
+        "P",
+        "Z",
+        1,
+        "O4"
+      ],
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "O4"
+      ],
+      "R_particle_index": 2585,
+      "R_residue_name": "SMT",
+      "R_atom_type": "O2",
+      "R_mass_dalton": 16.0,
+      "R_charge_e": -0.7858439988365903,
+      "R_sigma_angstrom_prmtop": 2.959921901644687,
+      "R_sigma_nm_openmm_audit": 0.2959921901644687,
+      "sigma_reconciliation": "exact",
+      "R_epsilon_kcal_mol": 0.20999999984182244,
+      "P_disposition": "unchanged TPA subgraph; R GAFF type/LJ candidate only; recompute TPA RESP charges",
+      "R_charge_is_P_charge": false,
+      "source_topology": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top"
+    },
+    {
+      "P_reference": [
+        "P",
+        "1",
+        183,
+        "N"
+      ],
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "N"
+      ],
+      "R_particle_index": 2603,
+      "R_residue_name": "SMT",
+      "R_atom_type": "N",
+      "R_mass_dalton": 14.01,
+      "R_charge_e": -0.4157,
+      "R_sigma_angstrom_prmtop": 3.2499985240310356,
+      "R_sigma_nm_openmm_audit": 0.3249998524031036,
+      "sigma_reconciliation": "exact",
+      "R_epsilon_kcal_mol": 0.16999999991766696,
+      "P_disposition": "standard Ser atom; matching source Ser candidate exists, but audit local boundary/CMAP separately",
+      "R_charge_is_P_charge": false,
+      "source_topology": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top"
+    },
+    {
+      "P_reference": [
+        "P",
+        "1",
+        183,
+        "H"
+      ],
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "H"
+      ],
+      "R_particle_index": 2604,
+      "R_residue_name": "SMT",
+      "R_atom_type": "H",
+      "R_mass_dalton": 1.008,
+      "R_charge_e": 0.27190000000000003,
+      "R_sigma_angstrom_prmtop": 1.0690784617205227,
+      "R_sigma_nm_openmm_audit": 0.10690784617205229,
+      "sigma_reconciliation": "exact",
+      "R_epsilon_kcal_mol": 0.015700000004219245,
+      "P_disposition": "standard Ser atom; matching source Ser candidate exists, but audit local boundary/CMAP separately",
+      "R_charge_is_P_charge": false,
+      "source_topology": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top"
+    },
+    {
+      "P_reference": [
+        "P",
+        "1",
+        183,
+        "CA"
+      ],
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "CA"
+      ],
+      "R_particle_index": 2602,
+      "R_residue_name": "SMT",
+      "R_atom_type": "CT",
+      "R_mass_dalton": 12.01,
+      "R_charge_e": -0.13466699977500096,
+      "R_sigma_angstrom_prmtop": 3.3996695084507405,
+      "R_sigma_nm_openmm_audit": 0.33996695084507406,
+      "sigma_reconciliation": "exact",
+      "R_epsilon_kcal_mol": 0.10939999991572774,
+      "P_disposition": "standard Ser atom; matching source Ser candidate exists, but audit local boundary/CMAP separately",
+      "R_charge_is_P_charge": false,
+      "source_topology": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top"
+    },
+    {
+      "P_reference": [
+        "P",
+        "1",
+        183,
+        "HA"
+      ],
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "HA"
+      ],
+      "R_particle_index": 2605,
+      "R_residue_name": "SMT",
+      "R_atom_type": "H1",
+      "R_mass_dalton": 1.008,
+      "R_charge_e": 0.15658200007682893,
+      "R_sigma_angstrom_prmtop": 2.4713530426421655,
+      "R_sigma_nm_openmm_audit": 0.24713530426421654,
+      "sigma_reconciliation": "exact",
+      "R_epsilon_kcal_mol": 0.01570000009846142,
+      "P_disposition": "standard Ser atom; matching source Ser candidate exists, but audit local boundary/CMAP separately",
+      "R_charge_is_P_charge": false,
+      "source_topology": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top"
+    },
+    {
+      "P_reference": [
+        "P",
+        "1",
+        183,
+        "CB"
+      ],
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "CB"
+      ],
+      "R_particle_index": 2599,
+      "R_residue_name": "SMT",
+      "R_atom_type": "CT",
+      "R_mass_dalton": 12.01,
+      "R_charge_e": 0.1859430000603656,
+      "R_sigma_angstrom_prmtop": 3.3996695084507405,
+      "R_sigma_nm_openmm_audit": 0.33996695084507406,
+      "sigma_reconciliation": "exact",
+      "R_epsilon_kcal_mol": 0.10939999991572774,
+      "P_disposition": "standard Ser atom; matching source Ser candidate exists, but audit local boundary/CMAP separately",
+      "R_charge_is_P_charge": false,
+      "source_topology": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top"
+    },
+    {
+      "P_reference": [
+        "P",
+        "1",
+        183,
+        "HB2"
+      ],
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "HB2"
+      ],
+      "R_particle_index": 2600,
+      "R_residue_name": "SMT",
+      "R_atom_type": "H1",
+      "R_mass_dalton": 1.008,
+      "R_charge_e": 0.06175600006585337,
+      "R_sigma_angstrom_prmtop": 2.4713530426421655,
+      "R_sigma_nm_openmm_audit": 0.24713530426421654,
+      "sigma_reconciliation": "exact",
+      "R_epsilon_kcal_mol": 0.01570000009846142,
+      "P_disposition": "standard Ser atom; matching source Ser candidate exists, but audit local boundary/CMAP separately",
+      "R_charge_is_P_charge": false,
+      "source_topology": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top"
+    },
+    {
+      "P_reference": [
+        "P",
+        "1",
+        183,
+        "HB3"
+      ],
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "HB3"
+      ],
+      "R_particle_index": 2601,
+      "R_residue_name": "SMT",
+      "R_atom_type": "H1",
+      "R_mass_dalton": 1.008,
+      "R_charge_e": 0.06175600006585337,
+      "R_sigma_angstrom_prmtop": 2.4713530426421655,
+      "R_sigma_nm_openmm_audit": 0.24713530426421654,
+      "sigma_reconciliation": "exact",
+      "R_epsilon_kcal_mol": 0.01570000009846142,
+      "P_disposition": "standard Ser atom; matching source Ser candidate exists, but audit local boundary/CMAP separately",
+      "R_charge_is_P_charge": false,
+      "source_topology": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top"
+    },
+    {
+      "P_reference": [
+        "P",
+        "1",
+        183,
+        "OG"
+      ],
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "O1"
+      ],
+      "R_particle_index": 2598,
+      "R_residue_name": "SMT",
+      "R_atom_type": "OS",
+      "R_mass_dalton": 16.0,
+      "R_charge_e": -0.4022869999945122,
+      "R_sigma_angstrom_prmtop": 3.0000123432245225,
+      "R_sigma_nm_openmm_audit": 0.30000123432245224,
+      "sigma_reconciliation": "exact",
+      "R_epsilon_kcal_mol": 0.17000000010548533,
+      "P_disposition": "regenerated Ser hydroxyl; use compatible standard Ser candidate, reassign charges and OG-HG bonded terms",
+      "R_charge_is_P_charge": false,
+      "source_topology": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top"
+    },
+    {
+      "P_reference": [
+        "P",
+        "1",
+        183,
+        "HG"
+      ],
+      "R_reference": [
+        "R",
+        "1",
+        20616,
+        "H2"
+      ],
+      "R_particle_index": 68234,
+      "R_residue_name": "WAT",
+      "R_atom_type": "HW",
+      "R_mass_dalton": 1.008,
+      "R_charge_e": 0.417,
+      "R_sigma_angstrom_prmtop": 0.0,
+      "R_sigma_nm_openmm_audit": 0.08908987181403394,
+      "sigma_reconciliation": "sigma_irrelevant_epsilon_zero",
+      "R_epsilon_kcal_mol": 0.0,
+      "P_disposition": "regenerated Ser hydroxyl; use compatible standard Ser candidate, reassign charges and OG-HG bonded terms",
+      "R_charge_is_P_charge": false,
+      "source_topology": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top"
+    },
+    {
+      "P_reference": [
+        "P",
+        "1",
+        183,
+        "C"
+      ],
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "C"
+      ],
+      "R_particle_index": 2606,
+      "R_residue_name": "SMT",
+      "R_atom_type": "C",
+      "R_mass_dalton": 12.01,
+      "R_charge_e": 0.5973000005487781,
+      "R_sigma_angstrom_prmtop": 3.399669507944831,
+      "R_sigma_nm_openmm_audit": 0.33996695079448314,
+      "sigma_reconciliation": "exact",
+      "R_epsilon_kcal_mol": 0.08600000012835884,
+      "P_disposition": "standard Ser atom; matching source Ser candidate exists, but audit local boundary/CMAP separately",
+      "R_charge_is_P_charge": false,
+      "source_topology": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top"
+    },
+    {
+      "P_reference": [
+        "P",
+        "1",
+        183,
+        "O"
+      ],
+      "R_reference": [
+        "R",
+        "1",
+        183,
+        "O"
+      ],
+      "R_particle_index": 2607,
+      "R_residue_name": "SMT",
+      "R_atom_type": "O",
+      "R_mass_dalton": 16.0,
+      "R_charge_e": -0.5679000016463344,
+      "R_sigma_angstrom_prmtop": 2.959921901644687,
+      "R_sigma_nm_openmm_audit": 0.2959921901644687,
+      "sigma_reconciliation": "exact",
+      "R_epsilon_kcal_mol": 0.20999999984182244,
+      "P_disposition": "standard Ser atom; matching source Ser candidate exists, but audit local boundary/CMAP separately",
+      "R_charge_is_P_charge": false,
+      "source_topology": "D:\\MHETase\\pedro_paper_MD_inputs\\MD\\wtstep2.top"
+    }
+  ],
+  "interpretation": [
+    "R partial charges are reactant charges and are not transferred to P.",
+    "R atom type/LJ values for the unchanged TPA ring/carboxylate are candidate reuse only after the product GAFF2 assignment confirms the same types.",
+    "The two water-derived atoms now in TPA require product hydroxyl types; do not carry OW/HW water LJ/types.",
+    "Regenerated Ser must use standard Ser parameters rather than acyl-Ser charges; product boundary/CMAP terms remain a separate check."
+  ]
+}

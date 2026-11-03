@@ -1,0 +1,131 @@
+{
+  "schema": "p3_tpa_product_atom_map_serial_audit_v1",
+  "status": "SERIAL_REFERENCES_CORRECTED_COORDINATES_MATCH",
+  "source_endpoint_pdb": "D:\\MHETase\\mhetase_P3_product_endpoint_candidate.pdb",
+  "corrected_csv": "D:\\MHETase\\mhetase_openmm_inputs\\TPA_parameterization_P3_geometry\\TPA_product_P3_geometry_atom_map.csv",
+  "atom_count": 17,
+  "coordinate_max_abs_delta_angstrom": 0.0,
+  "serial_mismatches_corrected": 17,
+  "corrections": [
+    {
+      "atom_name": "C1",
+      "old_serial": 2597,
+      "current_P3_serial": 8076,
+      "P_chain": "Z",
+      "P_resid": 1
+    },
+    {
+      "atom_name": "O2",
+      "old_serial": 2598,
+      "current_P3_serial": 8077,
+      "P_chain": "Z",
+      "P_resid": 1
+    },
+    {
+      "atom_name": "OH",
+      "old_serial": 68233,
+      "current_P3_serial": 8091,
+      "P_chain": "Z",
+      "P_resid": 1
+    },
+    {
+      "atom_name": "HH",
+      "old_serial": 68234,
+      "current_P3_serial": 8092,
+      "P_chain": "Z",
+      "P_resid": 1
+    },
+    {
+      "atom_name": "C2",
+      "old_serial": 2596,
+      "current_P3_serial": 8078,
+      "P_chain": "Z",
+      "P_resid": 1
+    },
+    {
+      "atom_name": "C3",
+      "old_serial": 2594,
+      "current_P3_serial": 8079,
+      "P_chain": "Z",
+      "P_resid": 1
+    },
+    {
+      "atom_name": "H3",
+      "old_serial": 2595,
+      "current_P3_serial": 8080,
+      "P_chain": "Z",
+      "P_resid": 1
+    },
+    {
+      "atom_name": "C4",
+      "old_serial": 2592,
+      "current_P3_serial": 8081,
+      "P_chain": "Z",
+      "P_resid": 1
+    },
+    {
+      "atom_name": "H4",
+      "old_serial": 2593,
+      "current_P3_serial": 8082,
+      "P_chain": "Z",
+      "P_resid": 1
+    },
+    {
+      "atom_name": "C5",
+      "old_serial": 2587,
+      "current_P3_serial": 8083,
+      "P_chain": "Z",
+      "P_resid": 1
+    },
+    {
+      "atom_name": "C6",
+      "old_serial": 2588,
+      "current_P3_serial": 8084,
+      "P_chain": "Z",
+      "P_resid": 1
+    },
+    {
+      "atom_name": "H6",
+      "old_serial": 2589,
+      "current_P3_serial": 8085,
+      "P_chain": "Z",
+      "P_resid": 1
+    },
+    {
+      "atom_name": "C7",
+      "old_serial": 2590,
+      "current_P3_serial": 8086,
+      "P_chain": "Z",
+      "P_resid": 1
+    },
+    {
+      "atom_name": "H7",
+      "old_serial": 2591,
+      "current_P3_serial": 8087,
+      "P_chain": "Z",
+      "P_resid": 1
+    },
+    {
+      "atom_name": "C8",
+      "old_serial": 2585,
+      "current_P3_serial": 8088,
+      "P_chain": "Z",
+      "P_resid": 1
+    },
+    {
+      "atom_name": "O3",
+      "old_serial": 2584,
+      "current_P3_serial": 8089,
+      "P_chain": "Z",
+      "P_resid": 1
+    },
+    {
+      "atom_name": "O4",
+      "old_serial": 2586,
+      "current_P3_serial": 8090,
+      "P_chain": "Z",
+      "P_resid": 1
+    }
+  ],
+  "scope": "Static PDB/CSV identity and coordinate check only; no QM, force-field assignment, OpenMM System, or energy calculation."
+}

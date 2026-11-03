@@ -1,0 +1,77 @@
+{
+  "schema": "mhetase_p3_endpoint_relaxation_run_v1",
+  "status": "blocked_pending_production_systems_and_protocol_review",
+  "purpose": "Independent pure-R and pure-P OpenMM endpoint relaxation; this does not run EVB mixing/FEP.",
+  "shared_settings": {
+    "ensemble": null,
+    "temperature_kelvin": 300.0,
+    "timestep_fs": 0.5,
+    "friction_per_ps": 1.0,
+    "pressure_bar": null,
+    "barostat_frequency_steps": 25,
+    "require_periodic_box": true,
+    "minimum_bulk_water_molecules": 100,
+    "water_residue_names": [
+      "HOH",
+      "WAT",
+      "SOL",
+      "TIP3",
+      "TIP3P"
+    ],
+    "unrestrained_residue_names": [
+      "NA",
+      "CL",
+      "Na+",
+      "Cl-"
+    ],
+    "platform_name": null,
+    "platform_properties": {}
+  },
+  "stages": [
+    {
+      "name": "restrained_minimize",
+      "steps": 0,
+      "minimize_iterations": 1000,
+      "restraint_k_kj_mol_nm2": 2000.0
+    },
+    {
+      "name": "solvent_settle",
+      "steps": null,
+      "minimize_iterations": 0,
+      "restraint_k_kj_mol_nm2": 500.0
+    },
+    {
+      "name": "restraint_release_1",
+      "steps": null,
+      "minimize_iterations": 0,
+      "restraint_k_kj_mol_nm2": 100.0
+    },
+    {
+      "name": "unrestrained_endpoint_equilibration",
+      "steps": null,
+      "minimize_iterations": 0,
+      "restraint_k_kj_mol_nm2": 0.0
+    }
+  ],
+  "states": {
+    "R": {
+      "pdb": "D:/MHETase/P3_outputs/solvation_candidate/mhetase_P3_R_solvated_coordinates_candidate.pdb",
+      "system_xml": "D:/MHETase/mhetase_P3_R_system.xml",
+      "random_seed": 1001,
+      "output_directory": "D:/MHETase/P3_outputs/relax/R"
+    },
+    "P": {
+      "pdb": "D:/MHETase/P3_outputs/solvation_candidate/mhetase_P3_P_solvated_coordinates_candidate.pdb",
+      "system_xml": "D:/MHETase/mhetase_P3_P_system.xml",
+      "random_seed": 2001,
+      "output_directory": "D:/MHETase/P3_outputs/relax/P"
+    }
+  },
+  "notes": [
+    "300 K, 0.5 fs, 1/ps friction and the restraint ladder are proposed starting controls, not paper-derived or yet validated for the final Systems.",
+    "Choose NVT/NPT and fill every stage duration after reviewing the explicit-solvent box, barostat choice, stability, and available compute.",
+    "The shared-solvent PDB coordinate candidates are available, but production System XMLs are still absent and the runner refuses unparameterized coordinates.",
+    "Restraints act on all non-hydrogen, non-water, non-ion atoms; water and ions can relax.",
+    "Run separately for R and P with --state R or --state P and explicit --run only after the inputs pass review."
+  ]
+}

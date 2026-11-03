@@ -1,0 +1,17 @@
+# Project-local software installs and package caches (recreate from the
+# environment definitions and setup scripts in parameterization_toolchain/).
+parameterization_toolchain/.local_tools/
+
+# Python-generated cache files.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Large raw author archive is retained locally. The checked-in audit records
+# its provenance, checksum and contents; the smaller extracted inputs needed
+# for the project remain eligible for Git.
+mhetase_openmm_inputs/external_reference/Pedro_2023_MD_SMD_data.tar.bz2
+
+# Local scratch timer file.
+/timer.dat

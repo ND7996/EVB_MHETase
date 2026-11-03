@@ -1,0 +1,198 @@
+{
+  "status": "CYX_SOURCE_EXISTS_FULL_P3_RECONSTRUCTION_NOT_VALIDATED",
+  "sources": {
+    "opls_xml": "D:\\EVBOpenMM\\src\\evbopenmm\\data\\opls_aam\\opls-aam.xml",
+    "patch_xml": "D:\\EVBOpenMM\\src\\evbopenmm\\data\\opls_aam\\opls-aam-patches.xml",
+    "reactant_ffld_log": "D:\\MHETase\\P3_MHETase\\SMT_param.log"
+  },
+  "evbopenmm_s203_atom_types": {
+    "433": {
+      "class": "S203",
+      "element": "S",
+      "partial_charge_e": "-0.2175",
+      "xml_sigma_placeholder": "1.0",
+      "xml_epsilon_placeholder": "1.0"
+    },
+    "434": {
+      "class": "S203",
+      "element": "S",
+      "partial_charge_e": "-0.2175",
+      "xml_sigma_placeholder": "1.0",
+      "xml_epsilon_placeholder": "1.0"
+    }
+  },
+  "generic_bonded_terms": {
+    "S203_S203_bond": [
+      {
+        "class1": "S203",
+        "class2": "S203",
+        "length": "0.2038",
+        "k": "138909"
+      }
+    ],
+    "C214_S203_S203_angle": [
+      {
+        "class1": "C214",
+        "class2": "S203",
+        "class3": "S203",
+        "angle": "1.80990643432",
+        "k": "569.024"
+      }
+    ],
+    "C214_S203_S203_C214_proper": [
+      {
+        "class1": "C214",
+        "class2": "S203",
+        "class3": "S203",
+        "class4": "C214",
+        "periodicity1": "2",
+        "phase1": "3.14159265359",
+        "k1": "-15.5101",
+        "periodicity2": "3",
+        "phase2": "0",
+        "k2": "3.56686"
+      }
+    ]
+  },
+  "CYS_template": {
+    "atoms": {
+      "N": "60",
+      "HN": "61",
+      "CA": "62",
+      "HA": "63",
+      "CB": "64",
+      "HB1": "65",
+      "HB2": "66",
+      "SG": "67",
+      "HG1": "68",
+      "C": "69",
+      "O": "70"
+    },
+    "has_sulfur_HG1": true,
+    "SG_type_class": "S200"
+  },
+  "CYX_patch_template": {
+    "present": true,
+    "atoms": {
+      "N": "60",
+      "HN": "61",
+      "CA": "62",
+      "HA": "63",
+      "CB": "432",
+      "HB1": "65",
+      "HB2": "66",
+      "SG": "433",
+      "C": "69",
+      "O": "70"
+    },
+    "SG_type_class": "S203",
+    "external_bond_atoms": [
+      "N",
+      "C",
+      "SG"
+    ]
+  },
+  "residue_templates_using_S203": [],
+  "patch_mentions_disulfide": false,
+  "p3_ffld_sulfur_examples": {
+    "atom_count": 8091,
+    "SG_like_atom_records": [
+      {
+        "atom_label": "S124",
+        "numeric_ffld_type_id": 417,
+        "vdw_symbol": "S1",
+        "charge_e": -0.9,
+        "sigma_angstrom": 3.6,
+        "epsilon_kcal_mol": 0.355,
+        "comment": "S in RS-"
+      },
+      {
+        "atom_label": "S688",
+        "numeric_ffld_type_id": 417,
+        "vdw_symbol": "S1",
+        "charge_e": -0.9,
+        "sigma_angstrom": 3.6,
+        "epsilon_kcal_mol": 0.355,
+        "comment": "S in RS-"
+      },
+      {
+        "atom_label": "S2581",
+        "numeric_ffld_type_id": 417,
+        "vdw_symbol": "S1",
+        "charge_e": -0.9,
+        "sigma_angstrom": 3.6,
+        "epsilon_kcal_mol": 0.355,
+        "comment": "S in RS-"
+      },
+      {
+        "atom_label": "S3720",
+        "numeric_ffld_type_id": 417,
+        "vdw_symbol": "S1",
+        "charge_e": -0.9,
+        "sigma_angstrom": 3.6,
+        "epsilon_kcal_mol": 0.355,
+        "comment": "S in RS-"
+      },
+      {
+        "atom_label": "S3954",
+        "numeric_ffld_type_id": 417,
+        "vdw_symbol": "S1",
+        "charge_e": -0.9,
+        "sigma_angstrom": 3.6,
+        "epsilon_kcal_mol": 0.355,
+        "comment": "S in RS-"
+      },
+      {
+        "atom_label": "S4213",
+        "numeric_ffld_type_id": 417,
+        "vdw_symbol": "S1",
+        "charge_e": -0.9,
+        "sigma_angstrom": 3.6,
+        "epsilon_kcal_mol": 0.355,
+        "comment": "S in RS-"
+      },
+      {
+        "atom_label": "S4314",
+        "numeric_ffld_type_id": 417,
+        "vdw_symbol": "S1",
+        "charge_e": -0.9,
+        "sigma_angstrom": 3.6,
+        "epsilon_kcal_mol": 0.355,
+        "comment": "S in RS-"
+      },
+      {
+        "atom_label": "S7015",
+        "numeric_ffld_type_id": 417,
+        "vdw_symbol": "S1",
+        "charge_e": -0.9,
+        "sigma_angstrom": 3.6,
+        "epsilon_kcal_mol": 0.355,
+        "comment": "S in RS-"
+      },
+      {
+        "atom_label": "S7712",
+        "numeric_ffld_type_id": 417,
+        "vdw_symbol": "S1",
+        "charge_e": -0.9,
+        "sigma_angstrom": 3.6,
+        "epsilon_kcal_mol": 0.355,
+        "comment": "S in RS-"
+      },
+      {
+        "atom_label": "S8037",
+        "numeric_ffld_type_id": 417,
+        "vdw_symbol": "S1",
+        "charge_e": -0.9,
+        "sigma_angstrom": 3.6,
+        "epsilon_kcal_mol": 0.355,
+        "comment": "S in RS-"
+      }
+    ]
+  },
+  "interpretation": [
+    "The checked-out patches XML does include a CYX disulfide residue template; the separate ordinary CYS template is a thiol with SG type S200 and HG1.",
+    "The checked-out regenerator topology/parameter sources include the OPLS DISU patch and associated S203 bonded terms.",
+    "The XML atom-type numeric names and Schr\u00f6dinger FFLD numeric IDs are distinct namespaces; never equate type ID 417 across these files.",
+    "Existence of a CYX source template does not validate a full P3 R System. Compare its charges, LJ, all local bonded terms and 1-4 exceptions against the P3 log; see p3_cyx_patch_audit.json for current mismatches."
+  ]
+}

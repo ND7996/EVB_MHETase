@@ -1,0 +1,46 @@
+{
+  "schema": "mhetase_p3_alpha_h12_calibration_v1",
+  "status": "blocked_pending_raw_fep_replicas_and_reviewed_search_grid",
+  "calibration_parameter_scope": [
+    "state_offset_alpha_kcal_mol",
+    "constant_coupling_H12_kcal_mol"
+  ],
+  "targets": {
+    "activation_barrier": {
+      "value_kcal_mol": 18.22,
+      "source_id": "PLATERO_ROCHART_JCIM_2023_SMD",
+      "source": "Platero-Rochart et al., JCIM 2023, DOI 10.1021/acs.jcim.3c00772",
+      "estimator": "QM/MM sMD pulling-work maximum averaged with Jarzynski identity",
+      "uncertainty_kcal_mol": null
+    },
+    "reaction_free_energy": {
+      "value_kcal_mol": 2.6,
+      "source_id": "KNOTT_PNAS_2020_DFTB3_2D_US",
+      "source": "Knott et al., PNAS 2020, DOI 10.1073/pnas.2006753117",
+      "estimator": "SCC-DFTB3/3OB QM/MM two-dimensional umbrella-sampling MFEP",
+      "uncertainty_kcal_mol": 0.07
+    }
+  },
+  "target_pair_method_note": "This is the user-requested two-observable target pair: 18.22 kcal/mol from the Pedro-group sMD/Jarzynski study and +2.6 kcal/mol reaction free energy from the Knott QM/MM umbrella study. These values come from different estimators/protocols; report the mixed provenance explicitly. The Knott same-study barrier, 19.8 +/- 0.10 kcal/mol, is a separate comparison, not silently substituted.",
+  "same_study_alternative_not_used_for_primary_fit": {
+    "activation_barrier_kcal_mol": 19.8,
+    "reaction_free_energy_kcal_mol": 2.6,
+    "source_id": "KNOTT_PNAS_2020_DFTB3_2D_US"
+  },
+  "search": {
+    "alpha_values_kcal_mol": null,
+    "h12_values_kcal_mol": null,
+    "n_gap_bins": 60,
+    "min_points_per_bin": 20,
+    "minimum_replicas": 2,
+    "max_grid_points": 20000,
+    "objective": "equal_weight_sum_squared_residuals_kcal2"
+  },
+  "output": "alpha_h12_calibration",
+  "limitations": [
+    "This fits only alpha and H12 conditional on fixed, reviewed endpoint Systems and fixed reactive Morse/soft-pair parameters.",
+    "Raw mapping-FEP samples are required; none exist yet because no P3 FEP was run.",
+    "The target pair is cross-study and cross-estimator by explicit user choice; do not describe it as a single-method reference surface.",
+    "Matching these two scalar targets does not by itself validate the His528 relay or C1-O2 tetrahedral/oxyanion path."
+  ]
+}

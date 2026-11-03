@@ -1,0 +1,8148 @@
+{
+  "schema": "p_protein_vs_r_bonded_parameter_audit_v1",
+  "status": "static_mapped_term_comparison",
+  "source": {
+    "R_PDB": "C:\\Users\\Nayanika\\OneDrive\\Documents\\New project\\mhetase_paper_amber_R.pdb",
+    "P_PDB": "C:\\Users\\Nayanika\\OneDrive\\Documents\\New project\\mhetase_product_geometry_candidate.pdb",
+    "R_System": "C:\\Users\\Nayanika\\OneDrive\\Documents\\New project\\mhetase_paper_amber_R_system.xml",
+    "P_forcefield": [
+      "amber19-all.xml",
+      "amber19/tip3p.xml"
+    ],
+    "openmm_version": "8.5.1.dev-f7fa0c2"
+  },
+  "scope": {
+    "P_protein_atoms": 8074,
+    "mapped_R_atoms": 8074,
+    "parameter_rounding_digits": 6,
+    "R_to_P_mapping": "full audited reference map"
+  },
+  "comparisons": {
+    "bond": {
+      "R_term_count": 8186,
+      "P_term_count": 8187,
+      "identical_term_multiset_count": 6220,
+      "R_only_or_different_count": 1966,
+      "P_only_or_different_count": 1967,
+      "R_only_examples": [
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "CD"
+            ],
+            [
+              "1",
+              2,
+              "HD2"
+            ]
+          ],
+          "parameters": [
+            0.1097,
+            276646.08
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "CD"
+            ],
+            [
+              "1",
+              2,
+              "HD3"
+            ]
+          ],
+          "parameters": [
+            0.1097,
+            276646.08
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "H"
+            ],
+            [
+              "1",
+              3,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.1013,
+            337397.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              4,
+              "H"
+            ],
+            [
+              "1",
+              4,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.1013,
+            337397.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              5,
+              "H"
+            ],
+            [
+              "1",
+              5,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.1013,
+            337397.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              6,
+              "H"
+            ],
+            [
+              "1",
+              6,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.1013,
+            337397.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              7,
+              "H"
+            ],
+            [
+              "1",
+              7,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.1013,
+            337397.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              8,
+              "H"
+            ],
+            [
+              "1",
+              8,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.1013,
+            337397.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              9,
+              "H"
+            ],
+            [
+              "1",
+              9,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.1013,
+            337397.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              10,
+              "H"
+            ],
+            [
+              "1",
+              10,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.1013,
+            337397.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              11,
+              "H"
+            ],
+            [
+              "1",
+              11,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.1013,
+            337397.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              12,
+              "H"
+            ],
+            [
+              "1",
+              12,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.1013,
+            337397.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              13,
+              "H"
+            ],
+            [
+              "1",
+              13,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.1013,
+            337397.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              14,
+              "H"
+            ],
+            [
+              "1",
+              14,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.1013,
+            337397.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              15,
+              "H"
+            ],
+            [
+              "1",
+              15,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.1013,
+            337397.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              16,
+              "HD21"
+            ],
+            [
+              "1",
+              16,
+              "ND2"
+            ]
+          ],
+          "parameters": [
+            0.1013,
+            337397.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              16,
+              "HD22"
+            ],
+            [
+              "1",
+              16,
+              "ND2"
+            ]
+          ],
+          "parameters": [
+            0.1013,
+            337397.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              16,
+              "H"
+            ],
+            [
+              "1",
+              16,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.1013,
+            337397.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              17,
+              "H"
+            ],
+            [
+              "1",
+              17,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.1013,
+            337397.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              18,
+              "H"
+            ],
+            [
+              "1",
+              18,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.1013,
+            337397.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              19,
+              "CE"
+            ],
+            [
+              "1",
+              19,
+              "HE1"
+            ]
+          ],
+          "parameters": [
+            0.1097,
+            276646.08
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              19,
+              "CE"
+            ],
+            [
+              "1",
+              19,
+              "HE2"
+            ]
+          ],
+          "parameters": [
+            0.1097,
+            276646.08
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              19,
+              "CE"
+            ],
+            [
+              "1",
+              19,
+              "HE3"
+            ]
+          ],
+          "parameters": [
+            0.1097,
+            276646.08
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              19,
+              "H"
+            ],
+            [
+              "1",
+              19,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.1013,
+            337397.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              20,
+              "H"
+            ],
+            [
+              "1",
+              20,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.1013,
+            337397.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              21,
+              "CE3"
+            ],
+            [
+              "1",
+              21,
+              "HE3"
+            ]
+          ],
+          "parameters": [
+            0.1086,
+            289365.44
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              21,
+              "CZ3"
+            ],
+            [
+              "1",
+              21,
+              "HZ3"
+            ]
+          ],
+          "parameters": [
+            0.1086,
+            289365.44
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              21,
+              "CH2"
+            ],
+            [
+              "1",
+              21,
+              "HH2"
+            ]
+          ],
+          "parameters": [
+            0.1086,
+            289365.44
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              21,
+              "CZ2"
+            ],
+            [
+              "1",
+              21,
+              "HZ2"
+            ]
+          ],
+          "parameters": [
+            0.1086,
+            289365.44
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              21,
+              "H"
+            ],
+            [
+              "1",
+              21,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.1013,
+            337397.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              22,
+              "CD"
+            ],
+            [
+              "1",
+              22,
+              "HD2"
+            ]
+          ],
+          "parameters": [
+            0.1097,
+            276646.08
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              22,
+              "CD"
+            ],
+            [
+              "1",
+              22,
+              "HD3"
+            ]
+          ],
+          "parameters": [
+            0.1097,
+            276646.08
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              23,
+              "HD21"
+            ],
+            [
+              "1",
+              23,
+              "ND2"
+            ]
+          ],
+          "parameters": [
+            0.1013,
+            337397.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              23,
+              "HD22"
+            ],
+            [
+              "1",
+              23,
+              "ND2"
+            ]
+          ],
+          "parameters": [
+            0.1013,
+            337397.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              23,
+              "H"
+            ],
+            [
+              "1",
+              23,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.1013,
+            337397.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              24,
+              "H"
+            ],
+            [
+              "1",
+              24,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.1013,
+            337397.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              25,
+              "H"
+            ],
+            [
+              "1",
+              25,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.1013,
+            337397.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              26,
+              "H"
+            ],
+            [
+              "1",
+              26,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.1013,
+            337397.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              27,
+              "H"
+            ],
+            [
+              "1",
+              27,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.1013,
+            337397.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              28,
+              "H"
+            ],
+            [
+              "1",
+              28,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.1013,
+            337397.76
+          ],
+          "multiplicity": 1
+        }
+      ],
+      "P_only_examples": [
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "C"
+            ],
+            [
+              "1",
+              1,
+              "O"
+            ]
+          ],
+          "parameters": [
+            0.1229,
+            476976.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "C"
+            ],
+            [
+              "1",
+              2,
+              "O"
+            ]
+          ],
+          "parameters": [
+            0.1229,
+            476976.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "CB"
+            ],
+            [
+              "1",
+              2,
+              "CG"
+            ]
+          ],
+          "parameters": [
+            0.1526,
+            259408.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "CD"
+            ],
+            [
+              "1",
+              2,
+              "CG"
+            ]
+          ],
+          "parameters": [
+            0.1526,
+            259408.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "CD"
+            ],
+            [
+              "1",
+              2,
+              "HD2"
+            ]
+          ],
+          "parameters": [
+            0.109,
+            284512.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "CD"
+            ],
+            [
+              "1",
+              2,
+              "HD3"
+            ]
+          ],
+          "parameters": [
+            0.109,
+            284512.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "CD"
+            ],
+            [
+              "1",
+              2,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.1449,
+            282001.6
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "C"
+            ],
+            [
+              "1",
+              3,
+              "O"
+            ]
+          ],
+          "parameters": [
+            0.1229,
+            476976.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "H"
+            ],
+            [
+              "1",
+              3,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.101,
+            363171.2
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              4,
+              "C"
+            ],
+            [
+              "1",
+              4,
+              "O"
+            ]
+          ],
+          "parameters": [
+            0.1229,
+            476976.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              4,
+              "H"
+            ],
+            [
+              "1",
+              4,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.101,
+            363171.2
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              5,
+              "C"
+            ],
+            [
+              "1",
+              5,
+              "O"
+            ]
+          ],
+          "parameters": [
+            0.1229,
+            476976.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              5,
+              "H"
+            ],
+            [
+              "1",
+              5,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.101,
+            363171.2
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              6,
+              "C"
+            ],
+            [
+              "1",
+              6,
+              "O"
+            ]
+          ],
+          "parameters": [
+            0.1229,
+            476976.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              6,
+              "H"
+            ],
+            [
+              "1",
+              6,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.101,
+            363171.2
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              7,
+              "C"
+            ],
+            [
+              "1",
+              7,
+              "O"
+            ]
+          ],
+          "parameters": [
+            0.1229,
+            476976.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              7,
+              "H"
+            ],
+            [
+              "1",
+              7,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.101,
+            363171.2
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              8,
+              "C"
+            ],
+            [
+              "1",
+              8,
+              "O"
+            ]
+          ],
+          "parameters": [
+            0.1229,
+            476976.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              8,
+              "H"
+            ],
+            [
+              "1",
+              8,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.101,
+            363171.2
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              9,
+              "C"
+            ],
+            [
+              "1",
+              9,
+              "O"
+            ]
+          ],
+          "parameters": [
+            0.1229,
+            476976.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              9,
+              "H"
+            ],
+            [
+              "1",
+              9,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.101,
+            363171.2
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              10,
+              "C"
+            ],
+            [
+              "1",
+              10,
+              "O"
+            ]
+          ],
+          "parameters": [
+            0.1229,
+            476976.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              10,
+              "H"
+            ],
+            [
+              "1",
+              10,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.101,
+            363171.2
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              11,
+              "C"
+            ],
+            [
+              "1",
+              11,
+              "O"
+            ]
+          ],
+          "parameters": [
+            0.1229,
+            476976.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              11,
+              "H"
+            ],
+            [
+              "1",
+              11,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.101,
+            363171.2
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              12,
+              "C"
+            ],
+            [
+              "1",
+              12,
+              "O"
+            ]
+          ],
+          "parameters": [
+            0.1229,
+            476976.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              12,
+              "H"
+            ],
+            [
+              "1",
+              12,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.101,
+            363171.2
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              13,
+              "C"
+            ],
+            [
+              "1",
+              13,
+              "O"
+            ]
+          ],
+          "parameters": [
+            0.1229,
+            476976.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              13,
+              "H"
+            ],
+            [
+              "1",
+              13,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.101,
+            363171.2
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              14,
+              "C"
+            ],
+            [
+              "1",
+              14,
+              "O"
+            ]
+          ],
+          "parameters": [
+            0.1229,
+            476976.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              14,
+              "H"
+            ],
+            [
+              "1",
+              14,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.101,
+            363171.2
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              15,
+              "C"
+            ],
+            [
+              "1",
+              15,
+              "O"
+            ]
+          ],
+          "parameters": [
+            0.1229,
+            476976.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              15,
+              "H"
+            ],
+            [
+              "1",
+              15,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.101,
+            363171.2
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              16,
+              "C"
+            ],
+            [
+              "1",
+              16,
+              "O"
+            ]
+          ],
+          "parameters": [
+            0.1229,
+            476976.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              16,
+              "CG"
+            ],
+            [
+              "1",
+              16,
+              "OD1"
+            ]
+          ],
+          "parameters": [
+            0.1229,
+            476976.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              16,
+              "H"
+            ],
+            [
+              "1",
+              16,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.101,
+            363171.2
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              16,
+              "HD21"
+            ],
+            [
+              "1",
+              16,
+              "ND2"
+            ]
+          ],
+          "parameters": [
+            0.101,
+            363171.2
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              16,
+              "HD22"
+            ],
+            [
+              "1",
+              16,
+              "ND2"
+            ]
+          ],
+          "parameters": [
+            0.101,
+            363171.2
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              17,
+              "C"
+            ],
+            [
+              "1",
+              17,
+              "O"
+            ]
+          ],
+          "parameters": [
+            0.1229,
+            476976.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              17,
+              "H"
+            ],
+            [
+              "1",
+              17,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.101,
+            363171.2
+          ],
+          "multiplicity": 1
+        }
+      ]
+    },
+    "angle": {
+      "R_term_count": 14715,
+      "P_term_count": 14716,
+      "identical_term_multiset_count": 7912,
+      "R_only_or_different_count": 6803,
+      "P_only_or_different_count": 6804,
+      "R_only_examples": [
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "C"
+            ],
+            [
+              "1",
+              3,
+              "N"
+            ],
+            [
+              "1",
+              3,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.094396,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "CG"
+            ],
+            [
+              "1",
+              2,
+              "CD"
+            ],
+            [
+              "1",
+              2,
+              "HD3"
+            ]
+          ],
+          "parameters": [
+            1.912184,
+            388.2752
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "HD2"
+            ],
+            [
+              "1",
+              2,
+              "CD"
+            ],
+            [
+              "1",
+              2,
+              "HD3"
+            ]
+          ],
+          "parameters": [
+            1.892985,
+            328.0256
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "CG"
+            ],
+            [
+              "1",
+              2,
+              "CD"
+            ],
+            [
+              "1",
+              2,
+              "HD2"
+            ]
+          ],
+          "parameters": [
+            1.912184,
+            388.2752
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "HD2"
+            ],
+            [
+              "1",
+              2,
+              "CD"
+            ],
+            [
+              "1",
+              2,
+              "N"
+            ]
+          ],
+          "parameters": [
+            1.900315,
+            416.7264
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "HD3"
+            ],
+            [
+              "1",
+              2,
+              "CD"
+            ],
+            [
+              "1",
+              2,
+              "N"
+            ]
+          ],
+          "parameters": [
+            1.900315,
+            416.7264
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "C"
+            ],
+            [
+              "1",
+              4,
+              "N"
+            ],
+            [
+              "1",
+              4,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.094396,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "CA"
+            ],
+            [
+              "1",
+              3,
+              "N"
+            ],
+            [
+              "1",
+              3,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.060188,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              4,
+              "C"
+            ],
+            [
+              "1",
+              5,
+              "N"
+            ],
+            [
+              "1",
+              5,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.094396,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              4,
+              "CA"
+            ],
+            [
+              "1",
+              4,
+              "N"
+            ],
+            [
+              "1",
+              4,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.060188,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              5,
+              "C"
+            ],
+            [
+              "1",
+              6,
+              "N"
+            ],
+            [
+              "1",
+              6,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.094396,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              5,
+              "CB"
+            ],
+            [
+              "1",
+              5,
+              "OG"
+            ],
+            [
+              "1",
+              5,
+              "HG"
+            ]
+          ],
+          "parameters": [
+            1.893683,
+            460.24
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              5,
+              "CA"
+            ],
+            [
+              "1",
+              5,
+              "N"
+            ],
+            [
+              "1",
+              5,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.060188,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              6,
+              "C"
+            ],
+            [
+              "1",
+              7,
+              "N"
+            ],
+            [
+              "1",
+              7,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.094396,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              6,
+              "HH21"
+            ],
+            [
+              "1",
+              6,
+              "NH2"
+            ],
+            [
+              "1",
+              6,
+              "HH22"
+            ]
+          ],
+          "parameters": [
+            2.094396,
+            292.88
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              6,
+              "HH11"
+            ],
+            [
+              "1",
+              6,
+              "NH1"
+            ],
+            [
+              "1",
+              6,
+              "HH12"
+            ]
+          ],
+          "parameters": [
+            2.094396,
+            292.88
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              6,
+              "CZ"
+            ],
+            [
+              "1",
+              6,
+              "NH1"
+            ],
+            [
+              "1",
+              6,
+              "HH11"
+            ]
+          ],
+          "parameters": [
+            2.094396,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              6,
+              "CZ"
+            ],
+            [
+              "1",
+              6,
+              "NH1"
+            ],
+            [
+              "1",
+              6,
+              "HH12"
+            ]
+          ],
+          "parameters": [
+            2.094396,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              6,
+              "CZ"
+            ],
+            [
+              "1",
+              6,
+              "NH2"
+            ],
+            [
+              "1",
+              6,
+              "HH21"
+            ]
+          ],
+          "parameters": [
+            2.094396,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              6,
+              "CZ"
+            ],
+            [
+              "1",
+              6,
+              "NH2"
+            ],
+            [
+              "1",
+              6,
+              "HH22"
+            ]
+          ],
+          "parameters": [
+            2.094396,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              6,
+              "CZ"
+            ],
+            [
+              "1",
+              6,
+              "NE"
+            ],
+            [
+              "1",
+              6,
+              "HE"
+            ]
+          ],
+          "parameters": [
+            2.094396,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              6,
+              "CD"
+            ],
+            [
+              "1",
+              6,
+              "NE"
+            ],
+            [
+              "1",
+              6,
+              "HE"
+            ]
+          ],
+          "parameters": [
+            2.066471,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              6,
+              "CA"
+            ],
+            [
+              "1",
+              6,
+              "N"
+            ],
+            [
+              "1",
+              6,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.060188,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              7,
+              "C"
+            ],
+            [
+              "1",
+              8,
+              "N"
+            ],
+            [
+              "1",
+              8,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.094396,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              7,
+              "CA"
+            ],
+            [
+              "1",
+              7,
+              "N"
+            ],
+            [
+              "1",
+              7,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.060188,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              8,
+              "C"
+            ],
+            [
+              "1",
+              9,
+              "N"
+            ],
+            [
+              "1",
+              9,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.094396,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              8,
+              "CA"
+            ],
+            [
+              "1",
+              8,
+              "N"
+            ],
+            [
+              "1",
+              8,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.060188,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              9,
+              "C"
+            ],
+            [
+              "1",
+              10,
+              "N"
+            ],
+            [
+              "1",
+              10,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.094396,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              9,
+              "CA"
+            ],
+            [
+              "1",
+              9,
+              "N"
+            ],
+            [
+              "1",
+              9,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.060188,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              10,
+              "C"
+            ],
+            [
+              "1",
+              11,
+              "N"
+            ],
+            [
+              "1",
+              11,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.094396,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              10,
+              "CA"
+            ],
+            [
+              "1",
+              10,
+              "N"
+            ],
+            [
+              "1",
+              10,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.060188,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              11,
+              "C"
+            ],
+            [
+              "1",
+              12,
+              "N"
+            ],
+            [
+              "1",
+              12,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.094396,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              11,
+              "CA"
+            ],
+            [
+              "1",
+              11,
+              "N"
+            ],
+            [
+              "1",
+              11,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.060188,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              12,
+              "C"
+            ],
+            [
+              "1",
+              13,
+              "N"
+            ],
+            [
+              "1",
+              13,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.094396,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              12,
+              "CA"
+            ],
+            [
+              "1",
+              12,
+              "N"
+            ],
+            [
+              "1",
+              12,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.060188,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              13,
+              "C"
+            ],
+            [
+              "1",
+              14,
+              "N"
+            ],
+            [
+              "1",
+              14,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.094396,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              13,
+              "CA"
+            ],
+            [
+              "1",
+              13,
+              "N"
+            ],
+            [
+              "1",
+              13,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.060188,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              14,
+              "C"
+            ],
+            [
+              "1",
+              15,
+              "N"
+            ],
+            [
+              "1",
+              15,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.094396,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              14,
+              "CA"
+            ],
+            [
+              "1",
+              14,
+              "N"
+            ],
+            [
+              "1",
+              14,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.060188,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              15,
+              "C"
+            ],
+            [
+              "1",
+              16,
+              "N"
+            ],
+            [
+              "1",
+              16,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.094396,
+            418.4
+          ],
+          "multiplicity": 1
+        }
+      ],
+      "P_only_examples": [
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CB"
+            ],
+            [
+              "1",
+              1,
+              "CA"
+            ],
+            [
+              "1",
+              1,
+              "N"
+            ]
+          ],
+          "parameters": [
+            1.940806,
+            669.44
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "C"
+            ],
+            [
+              "1",
+              1,
+              "CA"
+            ],
+            [
+              "1",
+              1,
+              "N"
+            ]
+          ],
+          "parameters": [
+            1.940806,
+            669.44
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CA"
+            ],
+            [
+              "1",
+              1,
+              "C"
+            ],
+            [
+              "1",
+              1,
+              "O"
+            ]
+          ],
+          "parameters": [
+            2.101376,
+            669.44
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CA"
+            ],
+            [
+              "1",
+              1,
+              "C"
+            ],
+            [
+              "1",
+              2,
+              "N"
+            ]
+          ],
+          "parameters": [
+            2.035054,
+            585.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "C"
+            ],
+            [
+              "1",
+              1,
+              "CA"
+            ],
+            [
+              "1",
+              1,
+              "CB"
+            ]
+          ],
+          "parameters": [
+            1.939061,
+            527.184
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "C"
+            ],
+            [
+              "1",
+              2,
+              "N"
+            ],
+            [
+              "1",
+              2,
+              "CD"
+            ]
+          ],
+          "parameters": [
+            2.127556,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "C"
+            ],
+            [
+              "1",
+              2,
+              "N"
+            ],
+            [
+              "1",
+              2,
+              "CA"
+            ]
+          ],
+          "parameters": [
+            2.127556,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "O"
+            ],
+            [
+              "1",
+              1,
+              "C"
+            ],
+            [
+              "1",
+              2,
+              "N"
+            ]
+          ],
+          "parameters": [
+            2.14501,
+            669.44
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "HD2"
+            ],
+            [
+              "1",
+              2,
+              "CD"
+            ],
+            [
+              "1",
+              2,
+              "N"
+            ]
+          ],
+          "parameters": [
+            1.911136,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "HD3"
+            ],
+            [
+              "1",
+              2,
+              "CD"
+            ],
+            [
+              "1",
+              2,
+              "N"
+            ]
+          ],
+          "parameters": [
+            1.911136,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "CG"
+            ],
+            [
+              "1",
+              2,
+              "CD"
+            ],
+            [
+              "1",
+              2,
+              "N"
+            ]
+          ],
+          "parameters": [
+            1.914626,
+            669.44
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "CB"
+            ],
+            [
+              "1",
+              2,
+              "CA"
+            ],
+            [
+              "1",
+              2,
+              "N"
+            ]
+          ],
+          "parameters": [
+            1.914626,
+            669.44
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "HD2"
+            ],
+            [
+              "1",
+              2,
+              "CD"
+            ],
+            [
+              "1",
+              2,
+              "HD3"
+            ]
+          ],
+          "parameters": [
+            1.911136,
+            292.88
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "CG"
+            ],
+            [
+              "1",
+              2,
+              "CD"
+            ],
+            [
+              "1",
+              2,
+              "HD2"
+            ]
+          ],
+          "parameters": [
+            1.911136,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "CG"
+            ],
+            [
+              "1",
+              2,
+              "CD"
+            ],
+            [
+              "1",
+              2,
+              "HD3"
+            ]
+          ],
+          "parameters": [
+            1.911136,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "C"
+            ],
+            [
+              "1",
+              2,
+              "CA"
+            ],
+            [
+              "1",
+              2,
+              "CB"
+            ]
+          ],
+          "parameters": [
+            1.939061,
+            527.184
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "CA"
+            ],
+            [
+              "1",
+              2,
+              "C"
+            ],
+            [
+              "1",
+              2,
+              "O"
+            ]
+          ],
+          "parameters": [
+            2.101376,
+            669.44
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "CA"
+            ],
+            [
+              "1",
+              2,
+              "C"
+            ],
+            [
+              "1",
+              3,
+              "N"
+            ]
+          ],
+          "parameters": [
+            2.035054,
+            585.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "C"
+            ],
+            [
+              "1",
+              3,
+              "N"
+            ],
+            [
+              "1",
+              3,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.094395,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "C"
+            ],
+            [
+              "1",
+              3,
+              "N"
+            ],
+            [
+              "1",
+              3,
+              "CA"
+            ]
+          ],
+          "parameters": [
+            2.127556,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "O"
+            ],
+            [
+              "1",
+              2,
+              "C"
+            ],
+            [
+              "1",
+              3,
+              "N"
+            ]
+          ],
+          "parameters": [
+            2.14501,
+            669.44
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "CB"
+            ],
+            [
+              "1",
+              3,
+              "CA"
+            ],
+            [
+              "1",
+              3,
+              "N"
+            ]
+          ],
+          "parameters": [
+            1.914626,
+            669.44
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "CA"
+            ],
+            [
+              "1",
+              3,
+              "N"
+            ],
+            [
+              "1",
+              3,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.060187,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "CA"
+            ],
+            [
+              "1",
+              3,
+              "C"
+            ],
+            [
+              "1",
+              3,
+              "O"
+            ]
+          ],
+          "parameters": [
+            2.101376,
+            669.44
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "CA"
+            ],
+            [
+              "1",
+              3,
+              "C"
+            ],
+            [
+              "1",
+              4,
+              "N"
+            ]
+          ],
+          "parameters": [
+            2.035054,
+            585.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "C"
+            ],
+            [
+              "1",
+              3,
+              "CA"
+            ],
+            [
+              "1",
+              3,
+              "CB"
+            ]
+          ],
+          "parameters": [
+            1.939061,
+            527.184
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "C"
+            ],
+            [
+              "1",
+              4,
+              "N"
+            ],
+            [
+              "1",
+              4,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.094395,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "C"
+            ],
+            [
+              "1",
+              4,
+              "N"
+            ],
+            [
+              "1",
+              4,
+              "CA"
+            ]
+          ],
+          "parameters": [
+            2.127556,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "O"
+            ],
+            [
+              "1",
+              3,
+              "C"
+            ],
+            [
+              "1",
+              4,
+              "N"
+            ]
+          ],
+          "parameters": [
+            2.14501,
+            669.44
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              4,
+              "CB"
+            ],
+            [
+              "1",
+              4,
+              "CA"
+            ],
+            [
+              "1",
+              4,
+              "N"
+            ]
+          ],
+          "parameters": [
+            1.914626,
+            669.44
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              4,
+              "CA"
+            ],
+            [
+              "1",
+              4,
+              "N"
+            ],
+            [
+              "1",
+              4,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.060187,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              4,
+              "CA"
+            ],
+            [
+              "1",
+              4,
+              "C"
+            ],
+            [
+              "1",
+              4,
+              "O"
+            ]
+          ],
+          "parameters": [
+            2.101376,
+            669.44
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              4,
+              "CA"
+            ],
+            [
+              "1",
+              4,
+              "C"
+            ],
+            [
+              "1",
+              5,
+              "N"
+            ]
+          ],
+          "parameters": [
+            2.035054,
+            585.76
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              4,
+              "C"
+            ],
+            [
+              "1",
+              4,
+              "CA"
+            ],
+            [
+              "1",
+              4,
+              "CB"
+            ]
+          ],
+          "parameters": [
+            1.939061,
+            527.184
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              4,
+              "C"
+            ],
+            [
+              "1",
+              5,
+              "N"
+            ],
+            [
+              "1",
+              5,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.094395,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              4,
+              "C"
+            ],
+            [
+              "1",
+              5,
+              "N"
+            ],
+            [
+              "1",
+              5,
+              "CA"
+            ]
+          ],
+          "parameters": [
+            2.127556,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              4,
+              "O"
+            ],
+            [
+              "1",
+              4,
+              "C"
+            ],
+            [
+              "1",
+              5,
+              "N"
+            ]
+          ],
+          "parameters": [
+            2.14501,
+            669.44
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              5,
+              "CB"
+            ],
+            [
+              "1",
+              5,
+              "CA"
+            ],
+            [
+              "1",
+              5,
+              "N"
+            ]
+          ],
+          "parameters": [
+            1.914626,
+            669.44
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              5,
+              "CA"
+            ],
+            [
+              "1",
+              5,
+              "N"
+            ],
+            [
+              "1",
+              5,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2.060187,
+            418.4
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              5,
+              "CA"
+            ],
+            [
+              "1",
+              5,
+              "C"
+            ],
+            [
+              "1",
+              5,
+              "O"
+            ]
+          ],
+          "parameters": [
+            2.101376,
+            669.44
+          ],
+          "multiplicity": 1
+        }
+      ]
+    },
+    "torsion": {
+      "R_term_count": 36592,
+      "P_term_count": 20289,
+      "identical_term_multiset_count": 11724,
+      "R_only_or_different_count": 24868,
+      "P_only_or_different_count": 8565,
+      "R_only_examples": [
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "C"
+            ],
+            [
+              "1",
+              2,
+              "N"
+            ],
+            [
+              "1",
+              2,
+              "CD"
+            ],
+            [
+              "1",
+              2,
+              "HD2"
+            ]
+          ],
+          "parameters": [
+            2,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "C"
+            ],
+            [
+              "1",
+              2,
+              "N"
+            ],
+            [
+              "1",
+              2,
+              "CD"
+            ],
+            [
+              "1",
+              2,
+              "HD3"
+            ]
+          ],
+          "parameters": [
+            2,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "C"
+            ],
+            [
+              "1",
+              2,
+              "N"
+            ],
+            [
+              "1",
+              2,
+              "CA"
+            ],
+            [
+              "1",
+              2,
+              "HA"
+            ]
+          ],
+          "parameters": [
+            2,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "HA"
+            ],
+            [
+              "1",
+              1,
+              "CA"
+            ],
+            [
+              "1",
+              1,
+              "C"
+            ],
+            [
+              "1",
+              1,
+              "O"
+            ]
+          ],
+          "parameters": [
+            2,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "HA"
+            ],
+            [
+              "1",
+              1,
+              "CA"
+            ],
+            [
+              "1",
+              1,
+              "C"
+            ],
+            [
+              "1",
+              2,
+              "N"
+            ]
+          ],
+          "parameters": [
+            2,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "O"
+            ],
+            [
+              "1",
+              2,
+              "C"
+            ],
+            [
+              "1",
+              3,
+              "N"
+            ],
+            [
+              "1",
+              3,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141594,
+            10.46
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "C"
+            ],
+            [
+              "1",
+              3,
+              "N"
+            ],
+            [
+              "1",
+              3,
+              "CA"
+            ],
+            [
+              "1",
+              3,
+              "HA"
+            ]
+          ],
+          "parameters": [
+            2,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "HA"
+            ],
+            [
+              "1",
+              2,
+              "CA"
+            ],
+            [
+              "1",
+              2,
+              "C"
+            ],
+            [
+              "1",
+              2,
+              "O"
+            ]
+          ],
+          "parameters": [
+            1,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "HA"
+            ],
+            [
+              "1",
+              2,
+              "CA"
+            ],
+            [
+              "1",
+              2,
+              "C"
+            ],
+            [
+              "1",
+              2,
+              "O"
+            ]
+          ],
+          "parameters": [
+            2,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "HA"
+            ],
+            [
+              "1",
+              2,
+              "CA"
+            ],
+            [
+              "1",
+              2,
+              "C"
+            ],
+            [
+              "1",
+              2,
+              "O"
+            ]
+          ],
+          "parameters": [
+            3,
+            3.141594,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "HA"
+            ],
+            [
+              "1",
+              2,
+              "CA"
+            ],
+            [
+              "1",
+              2,
+              "C"
+            ],
+            [
+              "1",
+              3,
+              "N"
+            ]
+          ],
+          "parameters": [
+            2,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "CA"
+            ],
+            [
+              "1",
+              2,
+              "C"
+            ],
+            [
+              "1",
+              3,
+              "N"
+            ],
+            [
+              "1",
+              3,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141594,
+            10.46
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "CA"
+            ],
+            [
+              "1",
+              2,
+              "N"
+            ],
+            [
+              "1",
+              2,
+              "CD"
+            ],
+            [
+              "1",
+              2,
+              "HD3"
+            ]
+          ],
+          "parameters": [
+            2,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "CA"
+            ],
+            [
+              "1",
+              2,
+              "N"
+            ],
+            [
+              "1",
+              2,
+              "CD"
+            ],
+            [
+              "1",
+              2,
+              "HD2"
+            ]
+          ],
+          "parameters": [
+            2,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "CD"
+            ],
+            [
+              "1",
+              2,
+              "N"
+            ],
+            [
+              "1",
+              2,
+              "CA"
+            ],
+            [
+              "1",
+              2,
+              "HA"
+            ]
+          ],
+          "parameters": [
+            2,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "O"
+            ],
+            [
+              "1",
+              3,
+              "C"
+            ],
+            [
+              "1",
+              4,
+              "N"
+            ],
+            [
+              "1",
+              4,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141594,
+            10.46
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "C"
+            ],
+            [
+              "1",
+              4,
+              "N"
+            ],
+            [
+              "1",
+              4,
+              "CA"
+            ],
+            [
+              "1",
+              4,
+              "HA"
+            ]
+          ],
+          "parameters": [
+            2,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "HA"
+            ],
+            [
+              "1",
+              3,
+              "CA"
+            ],
+            [
+              "1",
+              3,
+              "C"
+            ],
+            [
+              "1",
+              3,
+              "O"
+            ]
+          ],
+          "parameters": [
+            1,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "HA"
+            ],
+            [
+              "1",
+              3,
+              "CA"
+            ],
+            [
+              "1",
+              3,
+              "C"
+            ],
+            [
+              "1",
+              3,
+              "O"
+            ]
+          ],
+          "parameters": [
+            2,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "HA"
+            ],
+            [
+              "1",
+              3,
+              "CA"
+            ],
+            [
+              "1",
+              3,
+              "C"
+            ],
+            [
+              "1",
+              3,
+              "O"
+            ]
+          ],
+          "parameters": [
+            3,
+            3.141594,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "HA"
+            ],
+            [
+              "1",
+              3,
+              "CA"
+            ],
+            [
+              "1",
+              3,
+              "C"
+            ],
+            [
+              "1",
+              4,
+              "N"
+            ]
+          ],
+          "parameters": [
+            2,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "CA"
+            ],
+            [
+              "1",
+              3,
+              "C"
+            ],
+            [
+              "1",
+              4,
+              "N"
+            ],
+            [
+              "1",
+              4,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141594,
+            10.46
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "H"
+            ],
+            [
+              "1",
+              3,
+              "N"
+            ],
+            [
+              "1",
+              3,
+              "CA"
+            ],
+            [
+              "1",
+              3,
+              "HA"
+            ]
+          ],
+          "parameters": [
+            2,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "CB"
+            ],
+            [
+              "1",
+              3,
+              "CA"
+            ],
+            [
+              "1",
+              3,
+              "N"
+            ],
+            [
+              "1",
+              3,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "C"
+            ],
+            [
+              "1",
+              3,
+              "CA"
+            ],
+            [
+              "1",
+              3,
+              "N"
+            ],
+            [
+              "1",
+              3,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              4,
+              "O"
+            ],
+            [
+              "1",
+              4,
+              "C"
+            ],
+            [
+              "1",
+              5,
+              "N"
+            ],
+            [
+              "1",
+              5,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141594,
+            10.46
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              4,
+              "C"
+            ],
+            [
+              "1",
+              5,
+              "N"
+            ],
+            [
+              "1",
+              5,
+              "CA"
+            ],
+            [
+              "1",
+              5,
+              "HA"
+            ]
+          ],
+          "parameters": [
+            2,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              4,
+              "HA"
+            ],
+            [
+              "1",
+              4,
+              "CA"
+            ],
+            [
+              "1",
+              4,
+              "C"
+            ],
+            [
+              "1",
+              4,
+              "O"
+            ]
+          ],
+          "parameters": [
+            1,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              4,
+              "HA"
+            ],
+            [
+              "1",
+              4,
+              "CA"
+            ],
+            [
+              "1",
+              4,
+              "C"
+            ],
+            [
+              "1",
+              4,
+              "O"
+            ]
+          ],
+          "parameters": [
+            2,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              4,
+              "HA"
+            ],
+            [
+              "1",
+              4,
+              "CA"
+            ],
+            [
+              "1",
+              4,
+              "C"
+            ],
+            [
+              "1",
+              4,
+              "O"
+            ]
+          ],
+          "parameters": [
+            3,
+            3.141594,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              4,
+              "HA"
+            ],
+            [
+              "1",
+              4,
+              "CA"
+            ],
+            [
+              "1",
+              4,
+              "C"
+            ],
+            [
+              "1",
+              5,
+              "N"
+            ]
+          ],
+          "parameters": [
+            2,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              4,
+              "CA"
+            ],
+            [
+              "1",
+              4,
+              "C"
+            ],
+            [
+              "1",
+              5,
+              "N"
+            ],
+            [
+              "1",
+              5,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141594,
+            10.46
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              4,
+              "H"
+            ],
+            [
+              "1",
+              4,
+              "N"
+            ],
+            [
+              "1",
+              4,
+              "CA"
+            ],
+            [
+              "1",
+              4,
+              "HA"
+            ]
+          ],
+          "parameters": [
+            2,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              4,
+              "CB"
+            ],
+            [
+              "1",
+              4,
+              "CA"
+            ],
+            [
+              "1",
+              4,
+              "N"
+            ],
+            [
+              "1",
+              4,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              4,
+              "C"
+            ],
+            [
+              "1",
+              4,
+              "CA"
+            ],
+            [
+              "1",
+              4,
+              "N"
+            ],
+            [
+              "1",
+              4,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              5,
+              "O"
+            ],
+            [
+              "1",
+              5,
+              "C"
+            ],
+            [
+              "1",
+              6,
+              "N"
+            ],
+            [
+              "1",
+              6,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141594,
+            10.46
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              5,
+              "C"
+            ],
+            [
+              "1",
+              6,
+              "N"
+            ],
+            [
+              "1",
+              6,
+              "CA"
+            ],
+            [
+              "1",
+              6,
+              "HA"
+            ]
+          ],
+          "parameters": [
+            2,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              5,
+              "HA"
+            ],
+            [
+              "1",
+              5,
+              "CA"
+            ],
+            [
+              "1",
+              5,
+              "CB"
+            ],
+            [
+              "1",
+              5,
+              "OG"
+            ]
+          ],
+          "parameters": [
+            3,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              5,
+              "HA"
+            ],
+            [
+              "1",
+              5,
+              "CA"
+            ],
+            [
+              "1",
+              5,
+              "C"
+            ],
+            [
+              "1",
+              5,
+              "O"
+            ]
+          ],
+          "parameters": [
+            1,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              5,
+              "HA"
+            ],
+            [
+              "1",
+              5,
+              "CA"
+            ],
+            [
+              "1",
+              5,
+              "C"
+            ],
+            [
+              "1",
+              5,
+              "O"
+            ]
+          ],
+          "parameters": [
+            2,
+            0.0,
+            0.0
+          ],
+          "multiplicity": 1
+        }
+      ],
+      "P_only_examples": [
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CG1"
+            ],
+            [
+              "1",
+              1,
+              "CB"
+            ],
+            [
+              "1",
+              1,
+              "CA"
+            ],
+            [
+              "1",
+              1,
+              "N"
+            ]
+          ],
+          "parameters": [
+            4,
+            3.141593,
+            0.004184
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CG1"
+            ],
+            [
+              "1",
+              1,
+              "CB"
+            ],
+            [
+              "1",
+              1,
+              "CA"
+            ],
+            [
+              "1",
+              1,
+              "N"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            0.903744
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CG2"
+            ],
+            [
+              "1",
+              1,
+              "CB"
+            ],
+            [
+              "1",
+              1,
+              "CA"
+            ],
+            [
+              "1",
+              1,
+              "N"
+            ]
+          ],
+          "parameters": [
+            4,
+            3.141593,
+            0.004184
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CG2"
+            ],
+            [
+              "1",
+              1,
+              "CB"
+            ],
+            [
+              "1",
+              1,
+              "CA"
+            ],
+            [
+              "1",
+              1,
+              "N"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            0.903744
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CA"
+            ],
+            [
+              "1",
+              1,
+              "C"
+            ],
+            [
+              "1",
+              2,
+              "N"
+            ],
+            [
+              "1",
+              2,
+              "CD"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            10.46
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CA"
+            ],
+            [
+              "1",
+              1,
+              "C"
+            ],
+            [
+              "1",
+              2,
+              "N"
+            ],
+            [
+              "1",
+              2,
+              "CA"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            10.46
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "C"
+            ],
+            [
+              "1",
+              1,
+              "CA"
+            ],
+            [
+              "1",
+              1,
+              "CB"
+            ],
+            [
+              "1",
+              1,
+              "CG1"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            1.209176
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "C"
+            ],
+            [
+              "1",
+              1,
+              "CA"
+            ],
+            [
+              "1",
+              1,
+              "CB"
+            ],
+            [
+              "1",
+              1,
+              "CG1"
+            ]
+          ],
+          "parameters": [
+            1,
+            3.141593,
+            1.698704
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "C"
+            ],
+            [
+              "1",
+              1,
+              "CA"
+            ],
+            [
+              "1",
+              1,
+              "CB"
+            ],
+            [
+              "1",
+              1,
+              "CG2"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            1.209176
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "C"
+            ],
+            [
+              "1",
+              1,
+              "CA"
+            ],
+            [
+              "1",
+              1,
+              "CB"
+            ],
+            [
+              "1",
+              1,
+              "CG2"
+            ]
+          ],
+          "parameters": [
+            1,
+            3.141593,
+            1.698704
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "O"
+            ],
+            [
+              "1",
+              1,
+              "C"
+            ],
+            [
+              "1",
+              2,
+              "N"
+            ],
+            [
+              "1",
+              2,
+              "CD"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            10.46
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "O"
+            ],
+            [
+              "1",
+              1,
+              "C"
+            ],
+            [
+              "1",
+              2,
+              "N"
+            ],
+            [
+              "1",
+              2,
+              "CA"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            10.46
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "CA"
+            ],
+            [
+              "1",
+              2,
+              "CB"
+            ],
+            [
+              "1",
+              2,
+              "CG"
+            ],
+            [
+              "1",
+              2,
+              "CD"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            1.046
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "CA"
+            ],
+            [
+              "1",
+              2,
+              "CB"
+            ],
+            [
+              "1",
+              2,
+              "CG"
+            ],
+            [
+              "1",
+              2,
+              "CD"
+            ]
+          ],
+          "parameters": [
+            1,
+            3.141593,
+            0.8368
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "CA"
+            ],
+            [
+              "1",
+              2,
+              "C"
+            ],
+            [
+              "1",
+              3,
+              "N"
+            ],
+            [
+              "1",
+              3,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            10.46
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "CA"
+            ],
+            [
+              "1",
+              2,
+              "C"
+            ],
+            [
+              "1",
+              3,
+              "N"
+            ],
+            [
+              "1",
+              3,
+              "CA"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            10.46
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "O"
+            ],
+            [
+              "1",
+              2,
+              "C"
+            ],
+            [
+              "1",
+              3,
+              "N"
+            ],
+            [
+              "1",
+              3,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            10.46
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              2,
+              "O"
+            ],
+            [
+              "1",
+              2,
+              "C"
+            ],
+            [
+              "1",
+              3,
+              "N"
+            ],
+            [
+              "1",
+              3,
+              "CA"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            10.46
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "CG"
+            ],
+            [
+              "1",
+              3,
+              "CB"
+            ],
+            [
+              "1",
+              3,
+              "CA"
+            ],
+            [
+              "1",
+              3,
+              "N"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            1.083656
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "CA"
+            ],
+            [
+              "1",
+              3,
+              "CB"
+            ],
+            [
+              "1",
+              3,
+              "CG"
+            ],
+            [
+              "1",
+              3,
+              "CD1"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            0.112968
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "CA"
+            ],
+            [
+              "1",
+              3,
+              "CB"
+            ],
+            [
+              "1",
+              3,
+              "CG"
+            ],
+            [
+              "1",
+              3,
+              "CD2"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            0.112968
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "CA"
+            ],
+            [
+              "1",
+              3,
+              "C"
+            ],
+            [
+              "1",
+              4,
+              "N"
+            ],
+            [
+              "1",
+              4,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            10.46
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "CA"
+            ],
+            [
+              "1",
+              3,
+              "C"
+            ],
+            [
+              "1",
+              4,
+              "N"
+            ],
+            [
+              "1",
+              4,
+              "CA"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            10.46
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "C"
+            ],
+            [
+              "1",
+              3,
+              "CA"
+            ],
+            [
+              "1",
+              3,
+              "CB"
+            ],
+            [
+              "1",
+              3,
+              "CG"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            2.59408
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "O"
+            ],
+            [
+              "1",
+              3,
+              "C"
+            ],
+            [
+              "1",
+              4,
+              "N"
+            ],
+            [
+              "1",
+              4,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            10.46
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              3,
+              "O"
+            ],
+            [
+              "1",
+              3,
+              "C"
+            ],
+            [
+              "1",
+              4,
+              "N"
+            ],
+            [
+              "1",
+              4,
+              "CA"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            10.46
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              4,
+              "CA"
+            ],
+            [
+              "1",
+              4,
+              "C"
+            ],
+            [
+              "1",
+              5,
+              "N"
+            ],
+            [
+              "1",
+              5,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            10.46
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              4,
+              "CA"
+            ],
+            [
+              "1",
+              4,
+              "C"
+            ],
+            [
+              "1",
+              5,
+              "N"
+            ],
+            [
+              "1",
+              5,
+              "CA"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            10.46
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              4,
+              "O"
+            ],
+            [
+              "1",
+              4,
+              "C"
+            ],
+            [
+              "1",
+              5,
+              "N"
+            ],
+            [
+              "1",
+              5,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            10.46
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              4,
+              "O"
+            ],
+            [
+              "1",
+              4,
+              "C"
+            ],
+            [
+              "1",
+              5,
+              "N"
+            ],
+            [
+              "1",
+              5,
+              "CA"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            10.46
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              5,
+              "N"
+            ],
+            [
+              "1",
+              5,
+              "CA"
+            ],
+            [
+              "1",
+              5,
+              "CB"
+            ],
+            [
+              "1",
+              5,
+              "OG"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            1.029264
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              5,
+              "CA"
+            ],
+            [
+              "1",
+              5,
+              "C"
+            ],
+            [
+              "1",
+              6,
+              "N"
+            ],
+            [
+              "1",
+              6,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            10.46
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              5,
+              "CA"
+            ],
+            [
+              "1",
+              5,
+              "C"
+            ],
+            [
+              "1",
+              6,
+              "N"
+            ],
+            [
+              "1",
+              6,
+              "CA"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            10.46
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              5,
+              "C"
+            ],
+            [
+              "1",
+              5,
+              "CA"
+            ],
+            [
+              "1",
+              5,
+              "CB"
+            ],
+            [
+              "1",
+              5,
+              "OG"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            0.912112
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              5,
+              "C"
+            ],
+            [
+              "1",
+              5,
+              "CA"
+            ],
+            [
+              "1",
+              5,
+              "CB"
+            ],
+            [
+              "1",
+              5,
+              "OG"
+            ]
+          ],
+          "parameters": [
+            1,
+            3.141593,
+            2.765624
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              5,
+              "O"
+            ],
+            [
+              "1",
+              5,
+              "C"
+            ],
+            [
+              "1",
+              6,
+              "N"
+            ],
+            [
+              "1",
+              6,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            10.46
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              5,
+              "O"
+            ],
+            [
+              "1",
+              5,
+              "C"
+            ],
+            [
+              "1",
+              6,
+              "N"
+            ],
+            [
+              "1",
+              6,
+              "CA"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            10.46
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              6,
+              "CA"
+            ],
+            [
+              "1",
+              6,
+              "CB"
+            ],
+            [
+              "1",
+              6,
+              "CG"
+            ],
+            [
+              "1",
+              6,
+              "CD"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            1.046
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              6,
+              "CA"
+            ],
+            [
+              "1",
+              6,
+              "CB"
+            ],
+            [
+              "1",
+              6,
+              "CG"
+            ],
+            [
+              "1",
+              6,
+              "CD"
+            ]
+          ],
+          "parameters": [
+            1,
+            3.141593,
+            0.8368
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              6,
+              "CA"
+            ],
+            [
+              "1",
+              6,
+              "C"
+            ],
+            [
+              "1",
+              7,
+              "N"
+            ],
+            [
+              "1",
+              7,
+              "H"
+            ]
+          ],
+          "parameters": [
+            2,
+            3.141593,
+            10.46
+          ],
+          "multiplicity": 1
+        }
+      ]
+    },
+    "cmap": {
+      "R_term_count": 558,
+      "P_term_count": 559,
+      "identical_term_multiset_count": 558,
+      "R_only_or_different_count": 0,
+      "P_only_or_different_count": 1,
+      "R_only_examples": [],
+      "P_only_examples": [
+        {
+          "atoms": [
+            [
+              "1",
+              182,
+              "C"
+            ],
+            [
+              "1",
+              183,
+              "N"
+            ],
+            [
+              "1",
+              183,
+              "CA"
+            ],
+            [
+              "1",
+              183,
+              "C"
+            ],
+            [
+              "1",
+              183,
+              "N"
+            ],
+            [
+              "1",
+              183,
+              "CA"
+            ],
+            [
+              "1",
+              183,
+              "C"
+            ],
+            [
+              "1",
+              184,
+              "N"
+            ]
+          ],
+          "parameters": [
+            24,
+            [
+              5.378574,
+              3.126159,
+              4.979378,
+              4.99942,
+              3.137498,
+              -1.206833,
+              -5.527064,
+              -6.331856,
+              -5.048665,
+              -2.648639,
+              4.021996,
+              7.186397,
+              2.495212,
+              -0.239869,
+              -0.684795,
+              -0.586388,
+              -0.49162,
+              -0.323674,
+              -0.667474,
+              0.062007,
+              3.446863,
+              8.575777,
+              10.335944,
+              7.285892,
+              3.53661,
+              6.211357,
+              6.528714,
+              4.355377,
+              0.127068,
+              -2.922733,
+              -4.625161,
+              -5.131634,
+              -3.469038,
+              -0.92002,
+              3.857564,
+              1.745523,
+              -0.374133,
+              -1.425321,
+              -1.777363,
+              -1.377917,
+              -1.751757,
+              -1.370009,
+              -0.38748,
+              2.587678,
+              6.003538,
+              8.227501,
+              8.891795,
+              8.235786,
+              8.781881,
+              10.006454,
+              5.587439,
+              1.115496,
+              -1.534105,
+              -2.444879,
+              -0.659147,
+              -0.872782,
+              0.508607,
+              3.917647,
+              4.042037,
+              1.407079,
+              0.572915,
+              2.524082,
+              -0.28355,
+              -0.364092,
+              -0.698059,
+              0.065563,
+              2.095054,
+              3.84154,
+              6.687413,
+              8.474776,
+              8.833261,
+              7.462373,
+              15.669206,
+              9.397515,
+              2.291953,
+              -0.788433,
+              -1.062192,
+              1.994136,
+              5.311462,
+              5.62179,
+              6.914395,
+              6.434741,
+              4.042162,
+              3.313519,
+              3.42724,
+              2.704956,
+              2.523245,
+              2.463414,
+              2.067775,
+              2.538558,
+              6.99205,
+              4.804362,
+              7.876338,
+              10.055491,
+              12.0008,
+              14.191166,
+              14.841987,
+              6.08249,
+              1.510591,
+              1.06261,
+              2.665626,
+              6.175124,
+              9.930306,
+              14.786884,
+              9.530064,
+              7.08414,
+              5.688399,
+              5.921029,
+              5.874629,
+              6.04998,
+              5.922745,
+              8.687197,
+              8.827612,
+              4.210652,
+              3.85974,
+              6.277423,
+              9.878215,
+              12.869273,
+              16.700227,
+              21.821819,
+              12.332047,
+              6.96226,
+              5.0308,
+              5.31845,
+              6.723855,
+              8.850917,
+              10.310715,
+              9.75123,
+              9.979844,
+              8.555778,
+              7.449277,
+              7.782156,
+              7.931441,
+              8.248379,
+              8.337792,
+              8.294822,
+              7.285097,
+              5.804882,
+              5.080171,
+              7.371246,
+              10.95572,
+              15.383062,
+              21.44618,
+              20.44135,
+              12.38305,
+              10.305694,
+              10.217663,
+              10.931244,
+              10.981661,
+              9.666546,
+              10.008588,
+              7.819854,
+              8.693432,
+              8.885435,
+              7.971901,
+              8.159093,
+              8.487621,
+              8.740836,
+              12.417233,
+              9.295928,
+              8.624814,
+              7.741655,
+              7.114892,
+              8.241978,
+              11.900509,
+              17.20716,
+              21.851609,
+              17.452343,
+              11.56353,
+              13.082866,
+              14.753412,
+              14.111544,
+              12.375728,
+              8.803429,
+              4.504955,
+              4.192996,
+              8.703933,
+              7.508565,
+              7.452415,
+              7.065102,
+              7.479611,
+              8.047757,
+              8.239133,
+              8.492097,
+              8.431806,
+              8.257877,
+              8.135997,
+              9.08451,
+              11.247429,
+              14.773746,
+              15.490088,
+              12.502503,
+              11.208518,
+              14.856673,
+              16.754661,
+              21.477016,
+              11.030321,
+              6.428967,
+              0.731698,
+              1.5208,
+              4.326549,
+              5.499491,
+              5.421711,
+              4.74792,
+              5.285187,
+              6.306543,
+              6.19073,
+              7.116858,
+              7.865083,
+              8.17198,
+              7.765295,
+              9.706922,
+              7.628645,
+              11.181238,
+              7.441035,
+              7.978051,
+              11.435667,
+              15.685942,
+              17.476024,
+              12.990525,
+              8.374987,
+              1.645484,
+              -2.137438,
+              -1.017047,
+              1.826693,
+              2.989091,
+              2.097356,
+              2.357056,
+              3.124569,
+              3.755475,
+              4.327888,
+              5.042055,
+              6.004333,
+              6.57298,
+              6.496162,
+              5.095066,
+              2.866375,
+              1.183988,
+              1.918322,
+              6.362818,
+              12.51493,
+              16.877503,
+              14.073386,
+              9.485588,
+              4.304332,
+              -1.385866,
+              -4.234919,
+              -2.427933,
+              -0.367941,
+              0.353464,
+              -0.448692,
+              0.122215,
+              1.070978,
+              1.531721,
+              2.487681,
+              6.165082,
+              4.728213,
+              5.699905,
+              5.23251,
+              2.759641,
+              0.0,
+              -1.3639,
+              1.153487,
+              6.84971,
+              14.136355,
+              17.028043,
+              9.576088,
+              5.842663,
+              2.63069,
+              -1.397456,
+              -0.437312,
+              -1.265702,
+              -1.449045,
+              -2.528182,
+              -2.744118,
+              -1.674981,
+              -0.769103,
+              0.240036,
+              0.540196,
+              2.001877,
+              3.449708,
+              4.291529,
+              3.1139,
+              0.616303,
+              -1.886607,
+              -2.149823,
+              1.896398,
+              8.384276,
+              19.277906,
+              12.612208,
+              5.900486,
+              3.475272,
+              2.053382,
+              0.98596,
+              0.752492,
+              1.276748,
+              0.66739,
+              -1.841127,
+              -3.691167,
+              -2.188734,
+              -1.349089,
+              -0.56961,
+              -0.072132,
+              1.948489,
+              5.484387,
+              3.367953,
+              1.670336,
+              -0.967717,
+              -2.802862,
+              -1.507997,
+              3.837481,
+              11.518929,
+              17.314647,
+              8.917903,
+              2.394671,
+              0.625759,
+              0.129286,
+              2.830853,
+              4.224083,
+              0.724209,
+              1.053699,
+              -2.141246,
+              -2.000078,
+              -0.499821,
+              0.531201,
+              1.292479,
+              1.669542,
+              3.628616,
+              4.6829,
+              3.777943,
+              1.924849,
+              -0.384802,
+              -0.809646,
+              2.223963,
+              9.362118,
+              18.710179,
+              11.986783,
+              4.482863,
+              -1.327039,
+              -2.929679,
+              -2.699308,
+              -1.397163,
+              0.468901,
+              -0.624044,
+              -1.287835,
+              -1.370386,
+              -0.438232,
+              1.098216,
+              2.777088,
+              3.103231,
+              3.458787,
+              4.113541,
+              4.468596,
+              3.56004,
+              1.932046,
+              1.163738,
+              2.833363,
+              8.155913,
+              15.910078,
+              19.568401,
+              9.353458,
+              1.913301,
+              -2.579562,
+              -3.655017,
+              -2.630188,
+              -0.381748,
+              1.194448,
+              -0.025773,
+              -0.765756,
+              0.465093,
+              -0.146231,
+              2.044051,
+              4.042957,
+              3.890492,
+              3.523137,
+              3.388454,
+              3.323979,
+              4.155507,
+              1.811714,
+              2.830183,
+              6.179726,
+              12.059208,
+              18.463699,
+              16.904783,
+              8.617283,
+              2.993861,
+              0.797387,
+              1.210013,
+              2.420946,
+              5.434347,
+              4.239187,
+              2.822443,
+              2.036102,
+              1.507244,
+              2.252415,
+              4.701812,
+              6.181567,
+              5.583255,
+              4.511021,
+              4.128185,
+              4.350105,
+              5.380708,
+              3.010555,
+              5.230586,
+              9.378771,
+              14.910856,
+              21.056817,
+              16.255802,
+              10.905554,
+              8.928028,
+              9.212122,
+              10.60895,
+              10.335652,
+              9.950263,
+              8.412643,
+              9.321994,
+              6.131903,
+              5.46104,
+              5.881993,
+              10.708906,
+              8.936062,
+              7.891735,
+              8.943886,
+              6.692517,
+              6.474824,
+              7.806633,
+              5.89057,
+              7.973449,
+              12.021469,
+              16.702151,
+              20.992341,
+              15.854055,
+              14.935625,
+              16.39333,
+              19.529155,
+              19.787642,
+              18.198141,
+              17.001307,
+              12.441333,
+              10.90978,
+              10.379876,
+              9.659433,
+              9.737172,
+              11.384162,
+              13.84222,
+              11.181698,
+              10.19532,
+              10.086745,
+              9.828844,
+              9.676253,
+              9.434502,
+              10.443348,
+              13.234745,
+              16.276639,
+              22.904848,
+              15.255366,
+              19.947555,
+              23.100282,
+              26.2223,
+              22.651967,
+              20.172068,
+              17.363558,
+              14.081921,
+              13.427251,
+              13.891131,
+              13.142488,
+              13.096882,
+              13.895692,
+              14.18012,
+              14.392751,
+              16.524415,
+              13.419218,
+              13.029394,
+              12.873038,
+              12.9804,
+              12.635387,
+              13.29671,
+              14.22083,
+              14.437394,
+              15.549752,
+              22.164112,
+              27.478336,
+              22.307791,
+              19.43058,
+              18.055048,
+              15.537577,
+              11.377133,
+              11.792102,
+              13.565365,
+              13.390139,
+              12.86308,
+              14.412081,
+              15.829202,
+              15.737823,
+              15.636194,
+              15.26888,
+              15.193234,
+              14.851066,
+              14.85797,
+              13.38629,
+              11.972767,
+              11.352489,
+              12.380707,
+              16.31852,
+              24.226029,
+              19.470453,
+              15.856481,
+              14.477058,
+              13.536914,
+              10.881287,
+              6.529006,
+              6.522061,
+              8.266329,
+              9.661693,
+              10.986389,
+              13.356165,
+              15.132566,
+              15.852632,
+              15.863259,
+              15.194112,
+              14.998929,
+              14.335807,
+              13.432983,
+              11.35002,
+              9.128233,
+              8.813847,
+              12.188871,
+              18.080654,
+              19.002682,
+              11.057475,
+              9.176767,
+              15.271474,
+              8.557786,
+              5.825174,
+              1.209678,
+              -0.139871,
+              3.942834,
+              3.654766,
+              6.21232,
+              10.153982,
+              12.708607,
+              15.920078,
+              11.746664,
+              10.348496,
+              9.744076,
+              9.517303,
+              8.842382,
+              6.445494,
+              4.896284,
+              6.368215,
+              12.487943,
+              18.842728,
+              7.173301,
+              7.633415,
+              5.253389,
+              5.922452,
+              4.982098,
+              2.296054,
+              -3.554685,
+              -2.983945,
+              -3.693886,
+              -0.93889,
+              4.667168,
+              7.080541,
+              10.970825,
+              6.368927,
+              3.989277,
+              3.571253,
+              3.644724,
+              3.945219,
+              2.905579,
+              1.634772,
+              2.342371,
+              6.294451,
+              12.650826,
+              12.965003
+            ]
+          ],
+          "multiplicity": 1
+        }
+      ]
+    },
+    "exception": {
+      "R_term_count": 43998,
+      "P_term_count": 44003,
+      "identical_term_multiset_count": 20753,
+      "R_only_or_different_count": 23245,
+      "P_only_or_different_count": 23250,
+      "R_only_examples": [
+        {
+          "atoms": [
+            [
+              "1",
+              5,
+              "HB3"
+            ],
+            [
+              "1",
+              5,
+              "HG"
+            ]
+          ],
+          "parameters": [
+            0.01254,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              5,
+              "HB2"
+            ],
+            [
+              "1",
+              5,
+              "HG"
+            ]
+          ],
+          "parameters": [
+            0.01254,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              5,
+              "CA"
+            ],
+            [
+              "1",
+              5,
+              "HG"
+            ]
+          ],
+          "parameters": [
+            -0.008871,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              26,
+              "CG2"
+            ],
+            [
+              "1",
+              26,
+              "HG1"
+            ]
+          ],
+          "parameters": [
+            -0.083339,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              26,
+              "HB"
+            ],
+            [
+              "1",
+              26,
+              "HG1"
+            ]
+          ],
+          "parameters": [
+            0.00147,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              26,
+              "CA"
+            ],
+            [
+              "1",
+              26,
+              "HG1"
+            ]
+          ],
+          "parameters": [
+            -0.013297,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              40,
+              "CG2"
+            ],
+            [
+              "1",
+              40,
+              "HG1"
+            ]
+          ],
+          "parameters": [
+            -0.083339,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              40,
+              "HB"
+            ],
+            [
+              "1",
+              40,
+              "HG1"
+            ]
+          ],
+          "parameters": [
+            0.00147,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              40,
+              "CA"
+            ],
+            [
+              "1",
+              40,
+              "HG1"
+            ]
+          ],
+          "parameters": [
+            -0.013297,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              42,
+              "HB3"
+            ],
+            [
+              "1",
+              42,
+              "HG"
+            ]
+          ],
+          "parameters": [
+            0.01254,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              42,
+              "HB2"
+            ],
+            [
+              "1",
+              42,
+              "HG"
+            ]
+          ],
+          "parameters": [
+            0.01254,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              42,
+              "CA"
+            ],
+            [
+              "1",
+              42,
+              "HG"
+            ]
+          ],
+          "parameters": [
+            -0.008871,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              53,
+              "HB3"
+            ],
+            [
+              "1",
+              53,
+              "HG"
+            ]
+          ],
+          "parameters": [
+            0.01254,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              53,
+              "HB2"
+            ],
+            [
+              "1",
+              53,
+              "HG"
+            ]
+          ],
+          "parameters": [
+            0.01254,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              53,
+              "CA"
+            ],
+            [
+              "1",
+              53,
+              "HG"
+            ]
+          ],
+          "parameters": [
+            -0.008871,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              56,
+              "CG1"
+            ],
+            [
+              "1",
+              56,
+              "HG23"
+            ]
+          ],
+          "parameters": [
+            -0.00316,
+            0.30246,
+            0.0867
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              56,
+              "CG1"
+            ],
+            [
+              "1",
+              56,
+              "HG22"
+            ]
+          ],
+          "parameters": [
+            -0.00316,
+            0.30246,
+            0.0867
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              56,
+              "CG1"
+            ],
+            [
+              "1",
+              56,
+              "HG21"
+            ]
+          ],
+          "parameters": [
+            -0.00316,
+            0.30246,
+            0.0867
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              60,
+              "CG2"
+            ],
+            [
+              "1",
+              60,
+              "HG1"
+            ]
+          ],
+          "parameters": [
+            -0.083339,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              60,
+              "HB"
+            ],
+            [
+              "1",
+              60,
+              "HG1"
+            ]
+          ],
+          "parameters": [
+            0.00147,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              60,
+              "CA"
+            ],
+            [
+              "1",
+              60,
+              "HG1"
+            ]
+          ],
+          "parameters": [
+            -0.013297,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              62,
+              "CG1"
+            ],
+            [
+              "1",
+              62,
+              "HG23"
+            ]
+          ],
+          "parameters": [
+            -0.00316,
+            0.30246,
+            0.0867
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              62,
+              "CG1"
+            ],
+            [
+              "1",
+              62,
+              "HG22"
+            ]
+          ],
+          "parameters": [
+            -0.00316,
+            0.30246,
+            0.0867
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              62,
+              "CG1"
+            ],
+            [
+              "1",
+              62,
+              "HG21"
+            ]
+          ],
+          "parameters": [
+            -0.00316,
+            0.30246,
+            0.0867
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              65,
+              "CE2"
+            ],
+            [
+              "1",
+              65,
+              "HH"
+            ]
+          ],
+          "parameters": [
+            -0.077877,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              65,
+              "CE1"
+            ],
+            [
+              "1",
+              65,
+              "HH"
+            ]
+          ],
+          "parameters": [
+            -0.077877,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              67,
+              "CE2"
+            ],
+            [
+              "1",
+              67,
+              "HH"
+            ]
+          ],
+          "parameters": [
+            -0.077877,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              67,
+              "CE1"
+            ],
+            [
+              "1",
+              67,
+              "HH"
+            ]
+          ],
+          "parameters": [
+            -0.077877,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              69,
+              "CG1"
+            ],
+            [
+              "1",
+              69,
+              "HG23"
+            ]
+          ],
+          "parameters": [
+            -0.00316,
+            0.30246,
+            0.0867
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              69,
+              "CG1"
+            ],
+            [
+              "1",
+              69,
+              "HG22"
+            ]
+          ],
+          "parameters": [
+            -0.00316,
+            0.30246,
+            0.0867
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              69,
+              "CG1"
+            ],
+            [
+              "1",
+              69,
+              "HG21"
+            ]
+          ],
+          "parameters": [
+            -0.00316,
+            0.30246,
+            0.0867
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              89,
+              "HB3"
+            ],
+            [
+              "1",
+              89,
+              "HG"
+            ]
+          ],
+          "parameters": [
+            0.01254,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              89,
+              "HB2"
+            ],
+            [
+              "1",
+              89,
+              "HG"
+            ]
+          ],
+          "parameters": [
+            0.01254,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              89,
+              "CA"
+            ],
+            [
+              "1",
+              89,
+              "HG"
+            ]
+          ],
+          "parameters": [
+            -0.008871,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              91,
+              "CG2"
+            ],
+            [
+              "1",
+              91,
+              "HG1"
+            ]
+          ],
+          "parameters": [
+            -0.083339,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              91,
+              "HB"
+            ],
+            [
+              "1",
+              91,
+              "HG1"
+            ]
+          ],
+          "parameters": [
+            0.00147,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              91,
+              "CA"
+            ],
+            [
+              "1",
+              91,
+              "HG1"
+            ]
+          ],
+          "parameters": [
+            -0.013297,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              94,
+              "HB3"
+            ],
+            [
+              "1",
+              94,
+              "HG"
+            ]
+          ],
+          "parameters": [
+            0.01254,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              94,
+              "HB2"
+            ],
+            [
+              "1",
+              94,
+              "HG"
+            ]
+          ],
+          "parameters": [
+            0.01254,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              94,
+              "CA"
+            ],
+            [
+              "1",
+              94,
+              "HG"
+            ]
+          ],
+          "parameters": [
+            -0.008871,
+            0.890899,
+            0.0
+          ],
+          "multiplicity": 1
+        }
+      ],
+      "P_only_examples": [
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "H"
+            ],
+            [
+              "1",
+              1,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "H2"
+            ],
+            [
+              "1",
+              1,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "H"
+            ],
+            [
+              "1",
+              1,
+              "H2"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "H3"
+            ],
+            [
+              "1",
+              1,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "H"
+            ],
+            [
+              "1",
+              1,
+              "H3"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "H2"
+            ],
+            [
+              "1",
+              1,
+              "H3"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CA"
+            ],
+            [
+              "1",
+              1,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CA"
+            ],
+            [
+              "1",
+              1,
+              "H"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CA"
+            ],
+            [
+              "1",
+              1,
+              "H2"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CA"
+            ],
+            [
+              "1",
+              1,
+              "H3"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "HA"
+            ],
+            [
+              "1",
+              1,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CA"
+            ],
+            [
+              "1",
+              1,
+              "HA"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CB"
+            ],
+            [
+              "1",
+              1,
+              "N"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CA"
+            ],
+            [
+              "1",
+              1,
+              "CB"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CB"
+            ],
+            [
+              "1",
+              1,
+              "HA"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CA"
+            ],
+            [
+              "1",
+              1,
+              "HB"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CB"
+            ],
+            [
+              "1",
+              1,
+              "HB"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CA"
+            ],
+            [
+              "1",
+              1,
+              "CG1"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CB"
+            ],
+            [
+              "1",
+              1,
+              "CG1"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CG1"
+            ],
+            [
+              "1",
+              1,
+              "HB"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CB"
+            ],
+            [
+              "1",
+              1,
+              "HG11"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CG1"
+            ],
+            [
+              "1",
+              1,
+              "HG11"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CB"
+            ],
+            [
+              "1",
+              1,
+              "HG12"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CG1"
+            ],
+            [
+              "1",
+              1,
+              "HG12"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "HG11"
+            ],
+            [
+              "1",
+              1,
+              "HG12"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CB"
+            ],
+            [
+              "1",
+              1,
+              "HG13"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CG1"
+            ],
+            [
+              "1",
+              1,
+              "HG13"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "HG11"
+            ],
+            [
+              "1",
+              1,
+              "HG13"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "HG12"
+            ],
+            [
+              "1",
+              1,
+              "HG13"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CA"
+            ],
+            [
+              "1",
+              1,
+              "CG2"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CB"
+            ],
+            [
+              "1",
+              1,
+              "CG2"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CG2"
+            ],
+            [
+              "1",
+              1,
+              "HB"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CG1"
+            ],
+            [
+              "1",
+              1,
+              "CG2"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CB"
+            ],
+            [
+              "1",
+              1,
+              "HG21"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CG2"
+            ],
+            [
+              "1",
+              1,
+              "HG21"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CB"
+            ],
+            [
+              "1",
+              1,
+              "HG22"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CG2"
+            ],
+            [
+              "1",
+              1,
+              "HG22"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "HG21"
+            ],
+            [
+              "1",
+              1,
+              "HG22"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CB"
+            ],
+            [
+              "1",
+              1,
+              "HG23"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        },
+        {
+          "atoms": [
+            [
+              "1",
+              1,
+              "CG2"
+            ],
+            [
+              "1",
+              1,
+              "HG23"
+            ]
+          ],
+          "parameters": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "multiplicity": 1
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Both sides filtered to terms whose mapped atoms all belong to the 8,074-atom P protein set; TPA, water and ions are excluded.",
+    "No Context, energy, force, minimization, or dynamics was run.",
+    "Force-term signatures are matched by mapped atom references; torsions are normalized under full reversal. CMAP tuple order is exact and not normalized for alternate torsion orientation.",
+    "This is not an integrated full P System; differences at reactive Ser and consumed water atom are expected but must be explicitly handled."
+  ]
+}

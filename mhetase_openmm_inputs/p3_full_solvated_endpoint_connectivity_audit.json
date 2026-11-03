@@ -1,0 +1,253 @@
+{
+  "schema": "mhetase_p3_full_solvated_endpoint_connectivity_audit_v1",
+  "status": "PASS_FULL_SOLVATED_REFERENCE_MAP_AND_REACTIVE_LINKS",
+  "scope": "Fixed-column parsing of full R/P PDB atom references and CONECT records; standard HOH atom grouping; cross-check against the existing dry OpenMM covalent graph audit. No full-solvent OpenMM topology/System/Context was constructed.",
+  "particle_count": {
+    "R": 84699,
+    "P": 84699
+  },
+  "map_count": 84699,
+  "map_bijective_and_element_consistent": true,
+  "water_residue_count": {
+    "R": 25537,
+    "P": 25536
+  },
+  "explicit_conect_edge_count": {
+    "R": 32,
+    "P": 22
+  },
+  "reactive_reference_mapping": {
+    "('R', '1', '183', 'C1')": [
+      "P",
+      "Z",
+      "1",
+      "C1"
+    ],
+    "('R', '1', '183', 'O1')": [
+      "P",
+      "1",
+      "183",
+      "OG"
+    ],
+    "('R', '1', '562', 'O')": [
+      "P",
+      "Z",
+      "1",
+      "OH"
+    ],
+    "('R', '1', '562', 'H1')": [
+      "P",
+      "Z",
+      "1",
+      "HH"
+    ],
+    "('R', '1', '562', 'H2')": [
+      "P",
+      "1",
+      "183",
+      "HG"
+    ]
+  },
+  "reactive_endpoint_checks": {
+    "R_C1_O1_explicitly_connected": true,
+    "R_attacking_water_O_H2_same_HOH": true,
+    "P_C1_attacking_water_O_explicitly_connected": true,
+    "P_regenerated_SER_OG_HG_same_residue": true
+  },
+  "disulfides": [
+    {
+      "R_residues": [
+        "9",
+        "50"
+      ],
+      "R_refs": [
+        [
+          "R",
+          "1",
+          "9",
+          "SG"
+        ],
+        [
+          "R",
+          "1",
+          "50",
+          "SG"
+        ]
+      ],
+      "P_refs": [
+        [
+          "P",
+          "1",
+          "9",
+          "SG"
+        ],
+        [
+          "P",
+          "1",
+          "50",
+          "SG"
+        ]
+      ],
+      "present_in_R_CONECT": true,
+      "present_in_P_CONECT": true
+    },
+    {
+      "R_residues": [
+        "182",
+        "487"
+      ],
+      "R_refs": [
+        [
+          "R",
+          "1",
+          "182",
+          "SG"
+        ],
+        [
+          "R",
+          "1",
+          "487",
+          "SG"
+        ]
+      ],
+      "P_refs": [
+        [
+          "P",
+          "1",
+          "182",
+          "SG"
+        ],
+        [
+          "P",
+          "1",
+          "487",
+          "SG"
+        ]
+      ],
+      "present_in_R_CONECT": true,
+      "present_in_P_CONECT": true
+    },
+    {
+      "R_residues": [
+        "261",
+        "278"
+      ],
+      "R_refs": [
+        [
+          "R",
+          "1",
+          "261",
+          "SG"
+        ],
+        [
+          "R",
+          "1",
+          "278",
+          "SG"
+        ]
+      ],
+      "P_refs": [
+        [
+          "P",
+          "1",
+          "261",
+          "SG"
+        ],
+        [
+          "P",
+          "1",
+          "278",
+          "SG"
+        ]
+      ],
+      "present_in_R_CONECT": true,
+      "present_in_P_CONECT": true
+    },
+    {
+      "R_residues": [
+        "298",
+        "306"
+      ],
+      "R_refs": [
+        [
+          "R",
+          "1",
+          "298",
+          "SG"
+        ],
+        [
+          "R",
+          "1",
+          "306",
+          "SG"
+        ]
+      ],
+      "P_refs": [
+        [
+          "P",
+          "1",
+          "298",
+          "SG"
+        ],
+        [
+          "P",
+          "1",
+          "306",
+          "SG"
+        ]
+      ],
+      "present_in_R_CONECT": true,
+      "present_in_P_CONECT": true
+    },
+    {
+      "R_residues": [
+        "535",
+        "557"
+      ],
+      "R_refs": [
+        [
+          "R",
+          "1",
+          "535",
+          "SG"
+        ],
+        [
+          "R",
+          "1",
+          "557",
+          "SG"
+        ]
+      ],
+      "P_refs": [
+        [
+          "P",
+          "1",
+          "535",
+          "SG"
+        ],
+        [
+          "P",
+          "1",
+          "557",
+          "SG"
+        ]
+      ],
+      "present_in_R_CONECT": true,
+      "present_in_P_CONECT": true
+    }
+  ],
+  "all_five_disulfides_explicit_in_both_PDBs": true,
+  "dry_endpoint_graph_audit_status": "R_P_GRAPH_DIFFERS_BY_EXACTLY_FOUR_INTENDED_REACTIVE_BONDS__DISULFIDES_PRESERVED",
+  "dry_graph_audit_file": "D:\\MHETase\\mhetase_openmm_inputs\\p3_endpoint_bond_change_audit.json",
+  "inputs": {
+    "D:\\MHETase\\P3_outputs\\solvation_candidate\\mhetase_P3_R_solvated_coordinates_candidate.pdb": "78adda250fb51dd2bc5a575bb2205936e19eca2364fe491eb4d9cf432f953a8a",
+    "D:\\MHETase\\P3_outputs\\solvation_candidate\\mhetase_P3_P_solvated_coordinates_candidate.pdb": "bb73d2c2f38921808008e438ece4d4041a8efa5070ed808d39f5bf1118d34db9",
+    "D:\\MHETase\\P3_outputs\\solvation_candidate\\mhetase_P3_R_to_P_solvated_coordinate_map.json.gz": "bdcd7175eebe54f658a2a2edc42c0313ce28271e0d28df17b159c6a1ca7082e2",
+    "D:\\MHETase\\mhetase_openmm_inputs\\p3_endpoint_bond_change_audit.json": "d8a4ba7bca3544d91e535e96ce7d024fcc24e43cefdadeb6b05493b67aee6663"
+  },
+  "limitations": [
+    "This full-solvent record audit does not reconstruct all protein bonds; the dry OpenMM graph audit supplies that evidence.",
+    "PDB connectivity does not encode bond orders or force constants.",
+    "No product force-field parameters, production endpoint Systems, or EVB mechanism validation are established."
+  ]
+}

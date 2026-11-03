@@ -1,0 +1,3653 @@
+{
+  "schema": "mhetase_R_P_local_exception_connectivity_diff_v1",
+  "status": "P_GRAPH_EXCEPTION_PAIR_AND_PATH_CLASS_DIFF__PARAMETERS_NOT_ASSIGNED",
+  "scope": "R nonbonded exceptions are read from the audited R force inventory; expected P exception pairs are derived from shortest P covalent paths of 1-3 bonds for pairs touching the mapped 28-atom patch. This determines pair presence/class only, not charge products, LJ values, or 1-4 scaling.",
+  "local_patch_atom_count": 28,
+  "R_exception_pairs_touching_patch": 146,
+  "P_graph_exception_pairs_touching_patch": 146,
+  "pair_overlap": 133,
+  "R_exception_pairs_absent_from_P_graph": 13,
+  "P_graph_pairs_not_in_R_exception_list": 13,
+  "P_exception_path_counts": {
+    "1-2": 29,
+    "1-3": 48,
+    "1-4": 69
+  },
+  "P_exception_internal_counts": {
+    "1-2": 27,
+    "1-3": 40,
+    "1-4": 49
+  },
+  "retained_pairs": [
+    {
+      "R_atoms": [
+        [
+          "1",
+          "182",
+          "N"
+        ],
+        [
+          "1",
+          "183",
+          "N"
+        ]
+      ],
+      "R_particles": [
+        2573,
+        2603
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": true,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "182",
+          "CA"
+        ],
+        [
+          "1",
+          "183",
+          "CA"
+        ]
+      ],
+      "R_particles": [
+        2575,
+        2602
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": true,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "182",
+          "CA"
+        ],
+        [
+          "1",
+          "183",
+          "N"
+        ]
+      ],
+      "R_particles": [
+        2575,
+        2603
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": true,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "182",
+          "CA"
+        ],
+        [
+          "1",
+          "183",
+          "H"
+        ]
+      ],
+      "R_particles": [
+        2575,
+        2604
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": true,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "182",
+          "HA"
+        ],
+        [
+          "1",
+          "183",
+          "N"
+        ]
+      ],
+      "R_particles": [
+        2576,
+        2603
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": true,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "182",
+          "CB"
+        ],
+        [
+          "1",
+          "183",
+          "N"
+        ]
+      ],
+      "R_particles": [
+        2577,
+        2603
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": true,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "182",
+          "C"
+        ],
+        [
+          "1",
+          "183",
+          "CB"
+        ]
+      ],
+      "R_particles": [
+        2581,
+        2599
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": true,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "182",
+          "C"
+        ],
+        [
+          "1",
+          "183",
+          "CA"
+        ]
+      ],
+      "R_particles": [
+        2581,
+        2602
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": true,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "182",
+          "C"
+        ],
+        [
+          "1",
+          "183",
+          "N"
+        ]
+      ],
+      "R_particles": [
+        2581,
+        2603
+      ],
+      "P_graph_distance": 1,
+      "touches_site_boundary": true,
+      "R_path_class": "1-2",
+      "P_path_class": "1-2",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "182",
+          "C"
+        ],
+        [
+          "1",
+          "183",
+          "H"
+        ]
+      ],
+      "R_particles": [
+        2581,
+        2604
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": true,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "182",
+          "C"
+        ],
+        [
+          "1",
+          "183",
+          "HA"
+        ]
+      ],
+      "R_particles": [
+        2581,
+        2605
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": true,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "182",
+          "C"
+        ],
+        [
+          "1",
+          "183",
+          "C"
+        ]
+      ],
+      "R_particles": [
+        2581,
+        2606
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": true,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "182",
+          "O"
+        ],
+        [
+          "1",
+          "183",
+          "CA"
+        ]
+      ],
+      "R_particles": [
+        2582,
+        2602
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": true,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "182",
+          "O"
+        ],
+        [
+          "1",
+          "183",
+          "N"
+        ]
+      ],
+      "R_particles": [
+        2582,
+        2603
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": true,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "182",
+          "O"
+        ],
+        [
+          "1",
+          "183",
+          "H"
+        ]
+      ],
+      "R_particles": [
+        2582,
+        2604
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": true,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "O3"
+        ],
+        [
+          "1",
+          "183",
+          "C8"
+        ]
+      ],
+      "R_particles": [
+        2583,
+        2584
+      ],
+      "P_graph_distance": 1,
+      "touches_site_boundary": false,
+      "R_path_class": "1-2",
+      "P_path_class": "1-2",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "O3"
+        ],
+        [
+          "1",
+          "183",
+          "O4"
+        ]
+      ],
+      "R_particles": [
+        2583,
+        2585
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "O3"
+        ],
+        [
+          "1",
+          "183",
+          "C5"
+        ]
+      ],
+      "R_particles": [
+        2583,
+        2586
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "O3"
+        ],
+        [
+          "1",
+          "183",
+          "C6"
+        ]
+      ],
+      "R_particles": [
+        2583,
+        2587
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "O3"
+        ],
+        [
+          "1",
+          "183",
+          "C4"
+        ]
+      ],
+      "R_particles": [
+        2583,
+        2591
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C8"
+        ],
+        [
+          "1",
+          "183",
+          "O4"
+        ]
+      ],
+      "R_particles": [
+        2584,
+        2585
+      ],
+      "P_graph_distance": 1,
+      "touches_site_boundary": false,
+      "R_path_class": "1-2",
+      "P_path_class": "1-2",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C8"
+        ],
+        [
+          "1",
+          "183",
+          "C5"
+        ]
+      ],
+      "R_particles": [
+        2584,
+        2586
+      ],
+      "P_graph_distance": 1,
+      "touches_site_boundary": false,
+      "R_path_class": "1-2",
+      "P_path_class": "1-2",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C8"
+        ],
+        [
+          "1",
+          "183",
+          "C6"
+        ]
+      ],
+      "R_particles": [
+        2584,
+        2587
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C8"
+        ],
+        [
+          "1",
+          "183",
+          "H6"
+        ]
+      ],
+      "R_particles": [
+        2584,
+        2588
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C8"
+        ],
+        [
+          "1",
+          "183",
+          "C7"
+        ]
+      ],
+      "R_particles": [
+        2584,
+        2589
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C8"
+        ],
+        [
+          "1",
+          "183",
+          "C4"
+        ]
+      ],
+      "R_particles": [
+        2584,
+        2591
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C8"
+        ],
+        [
+          "1",
+          "183",
+          "H4"
+        ]
+      ],
+      "R_particles": [
+        2584,
+        2592
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C8"
+        ],
+        [
+          "1",
+          "183",
+          "C3"
+        ]
+      ],
+      "R_particles": [
+        2584,
+        2593
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "O4"
+        ],
+        [
+          "1",
+          "183",
+          "C5"
+        ]
+      ],
+      "R_particles": [
+        2585,
+        2586
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "O4"
+        ],
+        [
+          "1",
+          "183",
+          "C6"
+        ]
+      ],
+      "R_particles": [
+        2585,
+        2587
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "O4"
+        ],
+        [
+          "1",
+          "183",
+          "C4"
+        ]
+      ],
+      "R_particles": [
+        2585,
+        2591
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C5"
+        ],
+        [
+          "1",
+          "183",
+          "C6"
+        ]
+      ],
+      "R_particles": [
+        2586,
+        2587
+      ],
+      "P_graph_distance": 1,
+      "touches_site_boundary": false,
+      "R_path_class": "1-2",
+      "P_path_class": "1-2",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C5"
+        ],
+        [
+          "1",
+          "183",
+          "H6"
+        ]
+      ],
+      "R_particles": [
+        2586,
+        2588
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C5"
+        ],
+        [
+          "1",
+          "183",
+          "C7"
+        ]
+      ],
+      "R_particles": [
+        2586,
+        2589
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C5"
+        ],
+        [
+          "1",
+          "183",
+          "H7"
+        ]
+      ],
+      "R_particles": [
+        2586,
+        2590
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C5"
+        ],
+        [
+          "1",
+          "183",
+          "C4"
+        ]
+      ],
+      "R_particles": [
+        2586,
+        2591
+      ],
+      "P_graph_distance": 1,
+      "touches_site_boundary": false,
+      "R_path_class": "1-2",
+      "P_path_class": "1-2",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C5"
+        ],
+        [
+          "1",
+          "183",
+          "H4"
+        ]
+      ],
+      "R_particles": [
+        2586,
+        2592
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C5"
+        ],
+        [
+          "1",
+          "183",
+          "C3"
+        ]
+      ],
+      "R_particles": [
+        2586,
+        2593
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C5"
+        ],
+        [
+          "1",
+          "183",
+          "H3"
+        ]
+      ],
+      "R_particles": [
+        2586,
+        2594
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C5"
+        ],
+        [
+          "1",
+          "183",
+          "C2"
+        ]
+      ],
+      "R_particles": [
+        2586,
+        2595
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C6"
+        ],
+        [
+          "1",
+          "183",
+          "H6"
+        ]
+      ],
+      "R_particles": [
+        2587,
+        2588
+      ],
+      "P_graph_distance": 1,
+      "touches_site_boundary": false,
+      "R_path_class": "1-2",
+      "P_path_class": "1-2",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C6"
+        ],
+        [
+          "1",
+          "183",
+          "C7"
+        ]
+      ],
+      "R_particles": [
+        2587,
+        2589
+      ],
+      "P_graph_distance": 1,
+      "touches_site_boundary": false,
+      "R_path_class": "1-2",
+      "P_path_class": "1-2",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C6"
+        ],
+        [
+          "1",
+          "183",
+          "H7"
+        ]
+      ],
+      "R_particles": [
+        2587,
+        2590
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C6"
+        ],
+        [
+          "1",
+          "183",
+          "C4"
+        ]
+      ],
+      "R_particles": [
+        2587,
+        2591
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C6"
+        ],
+        [
+          "1",
+          "183",
+          "H4"
+        ]
+      ],
+      "R_particles": [
+        2587,
+        2592
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C6"
+        ],
+        [
+          "1",
+          "183",
+          "C3"
+        ]
+      ],
+      "R_particles": [
+        2587,
+        2593
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C6"
+        ],
+        [
+          "1",
+          "183",
+          "C2"
+        ]
+      ],
+      "R_particles": [
+        2587,
+        2595
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C6"
+        ],
+        [
+          "1",
+          "183",
+          "C1"
+        ]
+      ],
+      "R_particles": [
+        2587,
+        2596
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "H6"
+        ],
+        [
+          "1",
+          "183",
+          "C7"
+        ]
+      ],
+      "R_particles": [
+        2588,
+        2589
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "H6"
+        ],
+        [
+          "1",
+          "183",
+          "H7"
+        ]
+      ],
+      "R_particles": [
+        2588,
+        2590
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "H6"
+        ],
+        [
+          "1",
+          "183",
+          "C4"
+        ]
+      ],
+      "R_particles": [
+        2588,
+        2591
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "H6"
+        ],
+        [
+          "1",
+          "183",
+          "C2"
+        ]
+      ],
+      "R_particles": [
+        2588,
+        2595
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C7"
+        ],
+        [
+          "1",
+          "183",
+          "H7"
+        ]
+      ],
+      "R_particles": [
+        2589,
+        2590
+      ],
+      "P_graph_distance": 1,
+      "touches_site_boundary": false,
+      "R_path_class": "1-2",
+      "P_path_class": "1-2",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C7"
+        ],
+        [
+          "1",
+          "183",
+          "C4"
+        ]
+      ],
+      "R_particles": [
+        2589,
+        2591
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C7"
+        ],
+        [
+          "1",
+          "183",
+          "C3"
+        ]
+      ],
+      "R_particles": [
+        2589,
+        2593
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C7"
+        ],
+        [
+          "1",
+          "183",
+          "H3"
+        ]
+      ],
+      "R_particles": [
+        2589,
+        2594
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C7"
+        ],
+        [
+          "1",
+          "183",
+          "C2"
+        ]
+      ],
+      "R_particles": [
+        2589,
+        2595
+      ],
+      "P_graph_distance": 1,
+      "touches_site_boundary": false,
+      "R_path_class": "1-2",
+      "P_path_class": "1-2",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C7"
+        ],
+        [
+          "1",
+          "183",
+          "C1"
+        ]
+      ],
+      "R_particles": [
+        2589,
+        2596
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C7"
+        ],
+        [
+          "1",
+          "183",
+          "O2"
+        ]
+      ],
+      "R_particles": [
+        2589,
+        2597
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "H7"
+        ],
+        [
+          "1",
+          "183",
+          "C3"
+        ]
+      ],
+      "R_particles": [
+        2590,
+        2593
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "H7"
+        ],
+        [
+          "1",
+          "183",
+          "C2"
+        ]
+      ],
+      "R_particles": [
+        2590,
+        2595
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "H7"
+        ],
+        [
+          "1",
+          "183",
+          "C1"
+        ]
+      ],
+      "R_particles": [
+        2590,
+        2596
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C4"
+        ],
+        [
+          "1",
+          "183",
+          "H4"
+        ]
+      ],
+      "R_particles": [
+        2591,
+        2592
+      ],
+      "P_graph_distance": 1,
+      "touches_site_boundary": false,
+      "R_path_class": "1-2",
+      "P_path_class": "1-2",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C4"
+        ],
+        [
+          "1",
+          "183",
+          "C3"
+        ]
+      ],
+      "R_particles": [
+        2591,
+        2593
+      ],
+      "P_graph_distance": 1,
+      "touches_site_boundary": false,
+      "R_path_class": "1-2",
+      "P_path_class": "1-2",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C4"
+        ],
+        [
+          "1",
+          "183",
+          "H3"
+        ]
+      ],
+      "R_particles": [
+        2591,
+        2594
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C4"
+        ],
+        [
+          "1",
+          "183",
+          "C2"
+        ]
+      ],
+      "R_particles": [
+        2591,
+        2595
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C4"
+        ],
+        [
+          "1",
+          "183",
+          "C1"
+        ]
+      ],
+      "R_particles": [
+        2591,
+        2596
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "H4"
+        ],
+        [
+          "1",
+          "183",
+          "C3"
+        ]
+      ],
+      "R_particles": [
+        2592,
+        2593
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "H4"
+        ],
+        [
+          "1",
+          "183",
+          "H3"
+        ]
+      ],
+      "R_particles": [
+        2592,
+        2594
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "H4"
+        ],
+        [
+          "1",
+          "183",
+          "C2"
+        ]
+      ],
+      "R_particles": [
+        2592,
+        2595
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C3"
+        ],
+        [
+          "1",
+          "183",
+          "H3"
+        ]
+      ],
+      "R_particles": [
+        2593,
+        2594
+      ],
+      "P_graph_distance": 1,
+      "touches_site_boundary": false,
+      "R_path_class": "1-2",
+      "P_path_class": "1-2",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C3"
+        ],
+        [
+          "1",
+          "183",
+          "C2"
+        ]
+      ],
+      "R_particles": [
+        2593,
+        2595
+      ],
+      "P_graph_distance": 1,
+      "touches_site_boundary": false,
+      "R_path_class": "1-2",
+      "P_path_class": "1-2",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C3"
+        ],
+        [
+          "1",
+          "183",
+          "C1"
+        ]
+      ],
+      "R_particles": [
+        2593,
+        2596
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C3"
+        ],
+        [
+          "1",
+          "183",
+          "O2"
+        ]
+      ],
+      "R_particles": [
+        2593,
+        2597
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "H3"
+        ],
+        [
+          "1",
+          "183",
+          "C2"
+        ]
+      ],
+      "R_particles": [
+        2594,
+        2595
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "H3"
+        ],
+        [
+          "1",
+          "183",
+          "C1"
+        ]
+      ],
+      "R_particles": [
+        2594,
+        2596
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C2"
+        ],
+        [
+          "1",
+          "183",
+          "C1"
+        ]
+      ],
+      "R_particles": [
+        2595,
+        2596
+      ],
+      "P_graph_distance": 1,
+      "touches_site_boundary": false,
+      "R_path_class": "1-2",
+      "P_path_class": "1-2",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C2"
+        ],
+        [
+          "1",
+          "183",
+          "O2"
+        ]
+      ],
+      "R_particles": [
+        2595,
+        2597
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C1"
+        ],
+        [
+          "1",
+          "183",
+          "O2"
+        ]
+      ],
+      "R_particles": [
+        2596,
+        2597
+      ],
+      "P_graph_distance": 1,
+      "touches_site_boundary": false,
+      "R_path_class": "1-2",
+      "P_path_class": "1-2",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "O1"
+        ],
+        [
+          "1",
+          "183",
+          "CB"
+        ]
+      ],
+      "R_particles": [
+        2598,
+        2599
+      ],
+      "P_graph_distance": 1,
+      "touches_site_boundary": false,
+      "R_path_class": "1-2",
+      "P_path_class": "1-2",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "O1"
+        ],
+        [
+          "1",
+          "183",
+          "HB2"
+        ]
+      ],
+      "R_particles": [
+        2598,
+        2600
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "O1"
+        ],
+        [
+          "1",
+          "183",
+          "HB3"
+        ]
+      ],
+      "R_particles": [
+        2598,
+        2601
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "O1"
+        ],
+        [
+          "1",
+          "183",
+          "CA"
+        ]
+      ],
+      "R_particles": [
+        2598,
+        2602
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "O1"
+        ],
+        [
+          "1",
+          "183",
+          "N"
+        ]
+      ],
+      "R_particles": [
+        2598,
+        2603
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "O1"
+        ],
+        [
+          "1",
+          "183",
+          "HA"
+        ]
+      ],
+      "R_particles": [
+        2598,
+        2605
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "O1"
+        ],
+        [
+          "1",
+          "183",
+          "C"
+        ]
+      ],
+      "R_particles": [
+        2598,
+        2606
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "CB"
+        ],
+        [
+          "1",
+          "183",
+          "HB2"
+        ]
+      ],
+      "R_particles": [
+        2599,
+        2600
+      ],
+      "P_graph_distance": 1,
+      "touches_site_boundary": false,
+      "R_path_class": "1-2",
+      "P_path_class": "1-2",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "CB"
+        ],
+        [
+          "1",
+          "183",
+          "HB3"
+        ]
+      ],
+      "R_particles": [
+        2599,
+        2601
+      ],
+      "P_graph_distance": 1,
+      "touches_site_boundary": false,
+      "R_path_class": "1-2",
+      "P_path_class": "1-2",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "CB"
+        ],
+        [
+          "1",
+          "183",
+          "CA"
+        ]
+      ],
+      "R_particles": [
+        2599,
+        2602
+      ],
+      "P_graph_distance": 1,
+      "touches_site_boundary": false,
+      "R_path_class": "1-2",
+      "P_path_class": "1-2",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "CB"
+        ],
+        [
+          "1",
+          "183",
+          "N"
+        ]
+      ],
+      "R_particles": [
+        2599,
+        2603
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "CB"
+        ],
+        [
+          "1",
+          "183",
+          "H"
+        ]
+      ],
+      "R_particles": [
+        2599,
+        2604
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "CB"
+        ],
+        [
+          "1",
+          "183",
+          "HA"
+        ]
+      ],
+      "R_particles": [
+        2599,
+        2605
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "CB"
+        ],
+        [
+          "1",
+          "183",
+          "C"
+        ]
+      ],
+      "R_particles": [
+        2599,
+        2606
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "CB"
+        ],
+        [
+          "1",
+          "183",
+          "O"
+        ]
+      ],
+      "R_particles": [
+        2599,
+        2607
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "CB"
+        ],
+        [
+          "1",
+          "184",
+          "N"
+        ]
+      ],
+      "R_particles": [
+        2599,
+        2608
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": true,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "HB2"
+        ],
+        [
+          "1",
+          "183",
+          "HB3"
+        ]
+      ],
+      "R_particles": [
+        2600,
+        2601
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "HB2"
+        ],
+        [
+          "1",
+          "183",
+          "CA"
+        ]
+      ],
+      "R_particles": [
+        2600,
+        2602
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "HB2"
+        ],
+        [
+          "1",
+          "183",
+          "N"
+        ]
+      ],
+      "R_particles": [
+        2600,
+        2603
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "HB2"
+        ],
+        [
+          "1",
+          "183",
+          "HA"
+        ]
+      ],
+      "R_particles": [
+        2600,
+        2605
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "HB2"
+        ],
+        [
+          "1",
+          "183",
+          "C"
+        ]
+      ],
+      "R_particles": [
+        2600,
+        2606
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "HB3"
+        ],
+        [
+          "1",
+          "183",
+          "CA"
+        ]
+      ],
+      "R_particles": [
+        2601,
+        2602
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "HB3"
+        ],
+        [
+          "1",
+          "183",
+          "N"
+        ]
+      ],
+      "R_particles": [
+        2601,
+        2603
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "HB3"
+        ],
+        [
+          "1",
+          "183",
+          "HA"
+        ]
+      ],
+      "R_particles": [
+        2601,
+        2605
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "HB3"
+        ],
+        [
+          "1",
+          "183",
+          "C"
+        ]
+      ],
+      "R_particles": [
+        2601,
+        2606
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "CA"
+        ],
+        [
+          "1",
+          "183",
+          "N"
+        ]
+      ],
+      "R_particles": [
+        2602,
+        2603
+      ],
+      "P_graph_distance": 1,
+      "touches_site_boundary": false,
+      "R_path_class": "1-2",
+      "P_path_class": "1-2",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "CA"
+        ],
+        [
+          "1",
+          "183",
+          "H"
+        ]
+      ],
+      "R_particles": [
+        2602,
+        2604
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "CA"
+        ],
+        [
+          "1",
+          "183",
+          "HA"
+        ]
+      ],
+      "R_particles": [
+        2602,
+        2605
+      ],
+      "P_graph_distance": 1,
+      "touches_site_boundary": false,
+      "R_path_class": "1-2",
+      "P_path_class": "1-2",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "CA"
+        ],
+        [
+          "1",
+          "183",
+          "C"
+        ]
+      ],
+      "R_particles": [
+        2602,
+        2606
+      ],
+      "P_graph_distance": 1,
+      "touches_site_boundary": false,
+      "R_path_class": "1-2",
+      "P_path_class": "1-2",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "CA"
+        ],
+        [
+          "1",
+          "183",
+          "O"
+        ]
+      ],
+      "R_particles": [
+        2602,
+        2607
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "CA"
+        ],
+        [
+          "1",
+          "184",
+          "N"
+        ]
+      ],
+      "R_particles": [
+        2602,
+        2608
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": true,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "CA"
+        ],
+        [
+          "1",
+          "184",
+          "H"
+        ]
+      ],
+      "R_particles": [
+        2602,
+        2609
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": true,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "CA"
+        ],
+        [
+          "1",
+          "184",
+          "CA"
+        ]
+      ],
+      "R_particles": [
+        2602,
+        2610
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": true,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "N"
+        ],
+        [
+          "1",
+          "183",
+          "H"
+        ]
+      ],
+      "R_particles": [
+        2603,
+        2604
+      ],
+      "P_graph_distance": 1,
+      "touches_site_boundary": false,
+      "R_path_class": "1-2",
+      "P_path_class": "1-2",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "N"
+        ],
+        [
+          "1",
+          "183",
+          "HA"
+        ]
+      ],
+      "R_particles": [
+        2603,
+        2605
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "N"
+        ],
+        [
+          "1",
+          "183",
+          "C"
+        ]
+      ],
+      "R_particles": [
+        2603,
+        2606
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "N"
+        ],
+        [
+          "1",
+          "183",
+          "O"
+        ]
+      ],
+      "R_particles": [
+        2603,
+        2607
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "N"
+        ],
+        [
+          "1",
+          "184",
+          "N"
+        ]
+      ],
+      "R_particles": [
+        2603,
+        2608
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": true,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "H"
+        ],
+        [
+          "1",
+          "183",
+          "HA"
+        ]
+      ],
+      "R_particles": [
+        2604,
+        2605
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "H"
+        ],
+        [
+          "1",
+          "183",
+          "C"
+        ]
+      ],
+      "R_particles": [
+        2604,
+        2606
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "HA"
+        ],
+        [
+          "1",
+          "183",
+          "C"
+        ]
+      ],
+      "R_particles": [
+        2605,
+        2606
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "HA"
+        ],
+        [
+          "1",
+          "183",
+          "O"
+        ]
+      ],
+      "R_particles": [
+        2605,
+        2607
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "HA"
+        ],
+        [
+          "1",
+          "184",
+          "N"
+        ]
+      ],
+      "R_particles": [
+        2605,
+        2608
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": true,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C"
+        ],
+        [
+          "1",
+          "183",
+          "O"
+        ]
+      ],
+      "R_particles": [
+        2606,
+        2607
+      ],
+      "P_graph_distance": 1,
+      "touches_site_boundary": false,
+      "R_path_class": "1-2",
+      "P_path_class": "1-2",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C"
+        ],
+        [
+          "1",
+          "184",
+          "N"
+        ]
+      ],
+      "R_particles": [
+        2606,
+        2608
+      ],
+      "P_graph_distance": 1,
+      "touches_site_boundary": true,
+      "R_path_class": "1-2",
+      "P_path_class": "1-2",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C"
+        ],
+        [
+          "1",
+          "184",
+          "H"
+        ]
+      ],
+      "R_particles": [
+        2606,
+        2609
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": true,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C"
+        ],
+        [
+          "1",
+          "184",
+          "CA"
+        ]
+      ],
+      "R_particles": [
+        2606,
+        2610
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": true,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C"
+        ],
+        [
+          "1",
+          "184",
+          "HA"
+        ]
+      ],
+      "R_particles": [
+        2606,
+        2611
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": true,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C"
+        ],
+        [
+          "1",
+          "184",
+          "CB"
+        ]
+      ],
+      "R_particles": [
+        2606,
+        2612
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": true,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C"
+        ],
+        [
+          "1",
+          "184",
+          "C"
+        ]
+      ],
+      "R_particles": [
+        2606,
+        2621
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": true,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "O"
+        ],
+        [
+          "1",
+          "184",
+          "N"
+        ]
+      ],
+      "R_particles": [
+        2607,
+        2608
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": true,
+      "R_path_class": "1-3",
+      "P_path_class": "1-3",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "O"
+        ],
+        [
+          "1",
+          "184",
+          "H"
+        ]
+      ],
+      "R_particles": [
+        2607,
+        2609
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": true,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "O"
+        ],
+        [
+          "1",
+          "184",
+          "CA"
+        ]
+      ],
+      "R_particles": [
+        2607,
+        2610
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": true,
+      "R_path_class": "1-4",
+      "P_path_class": "1-4",
+      "path_class_changed": false
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "20616",
+          "O"
+        ],
+        [
+          "1",
+          "20616",
+          "H1"
+        ]
+      ],
+      "R_particles": [
+        68232,
+        68233
+      ],
+      "P_graph_distance": 1,
+      "touches_site_boundary": false,
+      "R_path_class": "1-2",
+      "P_path_class": "1-2",
+      "path_class_changed": false
+    }
+  ],
+  "R_only_pairs_to_remove_or_reclassify": [
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C7"
+        ],
+        [
+          "1",
+          "183",
+          "O1"
+        ]
+      ],
+      "R_particles": [
+        2589,
+        2598
+      ],
+      "P_graph_distance": null,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4"
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C3"
+        ],
+        [
+          "1",
+          "183",
+          "O1"
+        ]
+      ],
+      "R_particles": [
+        2593,
+        2598
+      ],
+      "P_graph_distance": null,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4"
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C2"
+        ],
+        [
+          "1",
+          "183",
+          "O1"
+        ]
+      ],
+      "R_particles": [
+        2595,
+        2598
+      ],
+      "P_graph_distance": null,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3"
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C2"
+        ],
+        [
+          "1",
+          "183",
+          "CB"
+        ]
+      ],
+      "R_particles": [
+        2595,
+        2599
+      ],
+      "P_graph_distance": null,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4"
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C1"
+        ],
+        [
+          "1",
+          "183",
+          "O1"
+        ]
+      ],
+      "R_particles": [
+        2596,
+        2598
+      ],
+      "P_graph_distance": null,
+      "touches_site_boundary": false,
+      "R_path_class": "1-2"
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C1"
+        ],
+        [
+          "1",
+          "183",
+          "CB"
+        ]
+      ],
+      "R_particles": [
+        2596,
+        2599
+      ],
+      "P_graph_distance": null,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3"
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C1"
+        ],
+        [
+          "1",
+          "183",
+          "HB2"
+        ]
+      ],
+      "R_particles": [
+        2596,
+        2600
+      ],
+      "P_graph_distance": null,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4"
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C1"
+        ],
+        [
+          "1",
+          "183",
+          "HB3"
+        ]
+      ],
+      "R_particles": [
+        2596,
+        2601
+      ],
+      "P_graph_distance": null,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4"
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C1"
+        ],
+        [
+          "1",
+          "183",
+          "CA"
+        ]
+      ],
+      "R_particles": [
+        2596,
+        2602
+      ],
+      "P_graph_distance": null,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4"
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "O2"
+        ],
+        [
+          "1",
+          "183",
+          "O1"
+        ]
+      ],
+      "R_particles": [
+        2597,
+        2598
+      ],
+      "P_graph_distance": null,
+      "touches_site_boundary": false,
+      "R_path_class": "1-3"
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "O2"
+        ],
+        [
+          "1",
+          "183",
+          "CB"
+        ]
+      ],
+      "R_particles": [
+        2597,
+        2599
+      ],
+      "P_graph_distance": null,
+      "touches_site_boundary": false,
+      "R_path_class": "1-4"
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "20616",
+          "O"
+        ],
+        [
+          "1",
+          "20616",
+          "H2"
+        ]
+      ],
+      "R_particles": [
+        68232,
+        68234
+      ],
+      "P_graph_distance": null,
+      "touches_site_boundary": false,
+      "R_path_class": "1-2"
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "20616",
+          "H1"
+        ],
+        [
+          "1",
+          "20616",
+          "H2"
+        ]
+      ],
+      "R_particles": [
+        68233,
+        68234
+      ],
+      "P_graph_distance": null,
+      "touches_site_boundary": false,
+      "R_path_class": "1-2"
+    }
+  ],
+  "P_only_pairs_to_add": [
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C7"
+        ],
+        [
+          "1",
+          "20616",
+          "O"
+        ]
+      ],
+      "R_particles": [
+        2589,
+        68232
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "P_path_class": "1-4"
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C3"
+        ],
+        [
+          "1",
+          "20616",
+          "O"
+        ]
+      ],
+      "R_particles": [
+        2593,
+        68232
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "P_path_class": "1-4"
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C2"
+        ],
+        [
+          "1",
+          "20616",
+          "O"
+        ]
+      ],
+      "R_particles": [
+        2595,
+        68232
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "P_path_class": "1-3"
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C2"
+        ],
+        [
+          "1",
+          "20616",
+          "H1"
+        ]
+      ],
+      "R_particles": [
+        2595,
+        68233
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "P_path_class": "1-4"
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C1"
+        ],
+        [
+          "1",
+          "20616",
+          "O"
+        ]
+      ],
+      "R_particles": [
+        2596,
+        68232
+      ],
+      "P_graph_distance": 1,
+      "touches_site_boundary": false,
+      "P_path_class": "1-2"
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "C1"
+        ],
+        [
+          "1",
+          "20616",
+          "H1"
+        ]
+      ],
+      "R_particles": [
+        2596,
+        68233
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "P_path_class": "1-3"
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "O2"
+        ],
+        [
+          "1",
+          "20616",
+          "O"
+        ]
+      ],
+      "R_particles": [
+        2597,
+        68232
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "P_path_class": "1-3"
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "O2"
+        ],
+        [
+          "1",
+          "20616",
+          "H1"
+        ]
+      ],
+      "R_particles": [
+        2597,
+        68233
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "P_path_class": "1-4"
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "O1"
+        ],
+        [
+          "1",
+          "20616",
+          "H2"
+        ]
+      ],
+      "R_particles": [
+        2598,
+        68234
+      ],
+      "P_graph_distance": 1,
+      "touches_site_boundary": false,
+      "P_path_class": "1-2"
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "CB"
+        ],
+        [
+          "1",
+          "20616",
+          "H2"
+        ]
+      ],
+      "R_particles": [
+        2599,
+        68234
+      ],
+      "P_graph_distance": 2,
+      "touches_site_boundary": false,
+      "P_path_class": "1-3"
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "HB2"
+        ],
+        [
+          "1",
+          "20616",
+          "H2"
+        ]
+      ],
+      "R_particles": [
+        2600,
+        68234
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "P_path_class": "1-4"
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "HB3"
+        ],
+        [
+          "1",
+          "20616",
+          "H2"
+        ]
+      ],
+      "R_particles": [
+        2601,
+        68234
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "P_path_class": "1-4"
+    },
+    {
+      "R_atoms": [
+        [
+          "1",
+          "183",
+          "CA"
+        ],
+        [
+          "1",
+          "20616",
+          "H2"
+        ]
+      ],
+      "R_particles": [
+        2602,
+        68234
+      ],
+      "P_graph_distance": 3,
+      "touches_site_boundary": false,
+      "P_path_class": "1-4"
+    }
+  ],
+  "input_notes": [
+    "P paths use PDB graph mapped back to R particle identity.",
+    "Water H1-H2 is an R-only auxiliary harmonic pair and is not a covalent edge in the product P graph.",
+    "The new graph pair list must be converted into a product NonbondedForce exception list using reviewed P partial charges, LJ parameters and Amber 1-4 scaling."
+  ],
+  "same_pair_path_class_counts": {
+    "same_class": 133,
+    "reclassified": 0,
+    "by_transition": {}
+  },
+  "retained_pairs_reclassified": [],
+  "removed_pair_classes": {
+    "1-4": 7,
+    "1-3": 3,
+    "1-2": 3
+  },
+  "added_pair_classes": {
+    "1-4": 7,
+    "1-3": 4,
+    "1-2": 2
+  }
+}

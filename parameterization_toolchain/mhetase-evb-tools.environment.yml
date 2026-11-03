@@ -1,0 +1,12 @@
+name: mhetase-evb-tools
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.16
+  - psi4=1.11
+  - openmm=8.6.1
+  - rdkit=2026.09.1
+  - scipy=1.18.1
+  - pint=0.26.2
+  - pip
+

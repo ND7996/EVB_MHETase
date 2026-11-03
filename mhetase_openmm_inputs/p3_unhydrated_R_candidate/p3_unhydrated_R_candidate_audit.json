@@ -1,0 +1,108 @@
+{
+  "schema": "p3_unhydrated_R_candidate_static_audit_v1",
+  "status": "PASS_INTERNAL_STATIC_CONSISTENCY__NOT_VALIDATED_FOR_EVB",
+  "inputs": {
+    "PDB": "D:\\MHETase\\P3_MHETase\\initial_structure.pdb",
+    "FFLD": "D:\\MHETase\\P3_MHETase\\SMT_param.log",
+    "System_XML": "D:\\MHETase\\mhetase_openmm_inputs\\p3_unhydrated_R_candidate\\mhetase_P3_unhydrated_R_audit_system.xml"
+  },
+  "particle_count": 8091,
+  "mass_order_check": "PASS",
+  "ffld_element_order_check": "PASS",
+  "charge_e": {
+    "raw_ffld_sum": -20.00280000000001,
+    "after_declared_CYS2_correction_expected": -10.002800000000011,
+    "serialized_system": -10.002800000000011,
+    "parameter_match": true
+  },
+  "topology": {
+    "ffld_bonds": 8199,
+    "PDB_disulfide_links": 5,
+    "System_bonds": 8204,
+    "System_angles": 14741,
+    "System_periodic_torsions": 25620,
+    "NB_exceptions": 44076,
+    "LJ_exclusions": 44076,
+    "LJ_1_4_terms": 21131,
+    "graph_exclusion_audit": "PASS"
+  },
+  "EVBOpenMM_flatten_opls_lj_compatibility": "PASS_STATIC; particle LJ and all exceptions preserved",
+  "disulfide_S_S_terms": [
+    {
+      "particles": [
+        123,
+        687
+      ],
+      "r0_nm": 0.20379999999999998,
+      "k_kj_mol_nm2": 138908.8
+    },
+    {
+      "particles": [
+        2580,
+        7014
+      ],
+      "r0_nm": 0.20379999999999998,
+      "k_kj_mol_nm2": 138908.8
+    },
+    {
+      "particles": [
+        3719,
+        3953
+      ],
+      "r0_nm": 0.20379999999999998,
+      "k_kj_mol_nm2": 138908.8
+    },
+    {
+      "particles": [
+        4212,
+        4313
+      ],
+      "r0_nm": 0.20379999999999998,
+      "k_kj_mol_nm2": 138908.8
+    },
+    {
+      "particles": [
+        7711,
+        8036
+      ],
+      "r0_nm": 0.20379999999999998,
+      "k_kj_mol_nm2": 138908.8
+    }
+  ],
+  "system": {
+    "constraints": 0,
+    "force_classes": [
+      "NonbondedForce",
+      "CustomNonbondedForce",
+      "HarmonicBondForce",
+      "HarmonicAngleForce",
+      "PeriodicTorsionForce"
+    ],
+    "nonbonded_method": 4,
+    "coulomb_cutoff_nm": 1.0,
+    "periodic_box_vectors_nm": [
+      [
+        9.8397,
+        0.0,
+        0.0
+      ],
+      [
+        -3.2797023620971846,
+        9.277027999637285,
+        0.0
+      ],
+      [
+        -3.2797023620971846,
+        -4.638094755988214,
+        8.034383955259344
+      ]
+    ]
+  },
+  "limitations": [
+    "This is a static consistency audit of the serializer output, not an independent force-field validation.",
+    "The R structure has no bulk solvent; the periodic box plus PME does not make this a production-ready solvated enzyme system.",
+    "The serializer combines P3 FFLD terms with a separate Yale OPLS-AA/M CYS2/disulfide correction. CYS2 intra-residue torsions and backbone nonbonded values were not replaced or reconciled against that external source or the EVBOpenMM CYX template.",
+    "The source CYS2 correction changes the full formal charge by +10 e relative to the FFLD file; independent preparation records are needed to verify intended protonation and total charge.",
+    "No P-state System or calibrated EVB fit is present. This candidate cannot be supplied as a validated R diabat to the EVB builder yet."
+  ]
+}

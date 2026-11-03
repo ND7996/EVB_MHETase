@@ -1,0 +1,35 @@
+{
+  "schema": "mhetase_endpoint_relaxation_run_v1",
+  "status": "blocked_pending_product_system_and_protocol_review",
+  "purpose": "Relax the full solvated 73,608-particle R and P endpoints independently with their own audited OpenMM Systems. This is not EVB mapping-FEP.",
+  "shared_settings": {
+    "ensemble": null,
+    "temperature_kelvin": 303.15,
+    "timestep_fs": 0.5,
+    "friction_per_ps": 1.0,
+    "pressure_bar": null,
+    "barostat_frequency_steps": 25,
+    "minimum_bulk_water_molecules": 100,
+    "water_residue_names": ["HOH", "WAT", "SOL", "TIP3", "TIP3P"],
+    "unrestrained_residue_names": ["NA", "CL", "Na+", "Cl-"],
+    "platform_name": null,
+    "platform_properties": {}
+  },
+  "stages": [
+    {"name": "restrained_minimize", "steps": 0, "minimize_iterations": 1000, "restraint_k_kj_mol_nm2": 2000.0},
+    {"name": "solvent_settle", "steps": null, "minimize_iterations": 0, "restraint_k_kj_mol_nm2": 500.0},
+    {"name": "restraint_release_1", "steps": null, "minimize_iterations": 0, "restraint_k_kj_mol_nm2": 100.0},
+    {"name": "unrestrained_endpoint_equilibration", "steps": null, "minimize_iterations": 0, "restraint_k_kj_mol_nm2": 0.0}
+  ],
+  "states": {
+    "R": {"pdb": "D:/MHETase/mhetase_paper_amber_R.pdb", "system_xml": "D:/MHETase/mhetase_paper_amber_R_system.xml", "random_seed": 1001, "output_directory": "D:/MHETase/EVB_outputs/relax/R"},
+    "P": {"pdb": "D:/MHETase/mhetase_product_geometry_candidate.pdb", "system_xml": "D:/MHETase/mhetase_product_geometry_candidate_system.xml", "random_seed": 2001, "output_directory": "D:/MHETase/EVB_outputs/relax/P"}
+  },
+  "notes": [
+    "303.15 K is the paper MD temperature and is an initial proposal for review, not a validated endpoint-relaxation setting.",
+    "0.5 fs, 1/ps friction and the restraint ladder are conservative starting controls; choose and document stage durations before execution.",
+    "The R System and full endpoint coordinates are present. The P product System is absent and must be built and audited before the status can change.",
+    "NVT/NPT, barostat and every stage duration require explicit review. The current null values intentionally make this input non-runnable.",
+    "The script performs OpenMM minimization/MD only with reviewed_ready plus --run; no preparation or parameterization is done by this driver."
+  ]
+}

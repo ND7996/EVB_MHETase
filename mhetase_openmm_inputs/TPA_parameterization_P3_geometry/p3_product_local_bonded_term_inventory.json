@@ -1,0 +1,608 @@
+{
+  "schema": "mhetase_p3_product_local_bonded_term_inventory_v1",
+  "status": "TOPOLOGY_TERM_LIST_ENUMERATED__PARAMETERS_UNASSIGNED",
+  "method": "Enumerated TPA graph terms from the two mapped SDFs and read Ser/boundary candidate counts from existing FFLD extraction. No parameter values inferred.",
+  "inputs": {
+    "TPA_SDF_O3": "D:\\MHETase\\mhetase_openmm_inputs\\p3_TPA_product_O3_negative_geometry.sdf",
+    "TPA_SDF_O4": "D:\\MHETase\\mhetase_openmm_inputs\\p3_TPA_product_O4_negative_geometry.sdf",
+    "TPA_atom_map": "D:\\MHETase\\mhetase_openmm_inputs\\TPA_parameterization_P3_geometry\\TPA_product_P3_geometry_atom_map.csv",
+    "Ser_candidate": "D:\\MHETase\\P3_product_ser_same_source_parameter_candidate.json"
+  },
+  "checks": {
+    "TPA_atom_count": 17,
+    "map_atom_count": 17,
+    "formal_charge_e": -1,
+    "O3_O4_graph_equivalent": true,
+    "elements_match_atom_map": true
+  },
+  "term_inventory": {
+    "TPA": {
+      "formal_charge_e": -1,
+      "atoms": [
+        "C1",
+        "O2",
+        "OH",
+        "HH",
+        "C2",
+        "C3",
+        "H3",
+        "C4",
+        "H4",
+        "C5",
+        "C6",
+        "H6",
+        "C7",
+        "H7",
+        "C8",
+        "O3",
+        "O4"
+      ],
+      "adjacency": {
+        "C1": [
+          "C2",
+          "O2",
+          "OH"
+        ],
+        "O2": [
+          "C1"
+        ],
+        "OH": [
+          "C1",
+          "HH"
+        ],
+        "HH": [
+          "OH"
+        ],
+        "C2": [
+          "C1",
+          "C3",
+          "C7"
+        ],
+        "C3": [
+          "C2",
+          "C4",
+          "H3"
+        ],
+        "H3": [
+          "C3"
+        ],
+        "C4": [
+          "C3",
+          "C5",
+          "H4"
+        ],
+        "H4": [
+          "C4"
+        ],
+        "C5": [
+          "C4",
+          "C6",
+          "C8"
+        ],
+        "C6": [
+          "C5",
+          "C7",
+          "H6"
+        ],
+        "H6": [
+          "C6"
+        ],
+        "C7": [
+          "C2",
+          "C6",
+          "H7"
+        ],
+        "H7": [
+          "C7"
+        ],
+        "C8": [
+          "C5",
+          "O3",
+          "O4"
+        ],
+        "O3": [
+          "C8"
+        ],
+        "O4": [
+          "C8"
+        ]
+      },
+      "bonds": [
+        [
+          "C1",
+          "C2"
+        ],
+        [
+          "C1",
+          "O2"
+        ],
+        [
+          "C1",
+          "OH"
+        ],
+        [
+          "C2",
+          "C3"
+        ],
+        [
+          "C2",
+          "C7"
+        ],
+        [
+          "C3",
+          "C4"
+        ],
+        [
+          "C3",
+          "H3"
+        ],
+        [
+          "C4",
+          "C5"
+        ],
+        [
+          "C4",
+          "H4"
+        ],
+        [
+          "C5",
+          "C6"
+        ],
+        [
+          "C5",
+          "C8"
+        ],
+        [
+          "C6",
+          "C7"
+        ],
+        [
+          "C6",
+          "H6"
+        ],
+        [
+          "C7",
+          "H7"
+        ],
+        [
+          "C8",
+          "O3"
+        ],
+        [
+          "C8",
+          "O4"
+        ],
+        [
+          "HH",
+          "OH"
+        ]
+      ],
+      "angles": [
+        [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        [
+          "C1",
+          "C2",
+          "C7"
+        ],
+        [
+          "C1",
+          "OH",
+          "HH"
+        ],
+        [
+          "C2",
+          "C1",
+          "O2"
+        ],
+        [
+          "C2",
+          "C1",
+          "OH"
+        ],
+        [
+          "C2",
+          "C3",
+          "C4"
+        ],
+        [
+          "C2",
+          "C3",
+          "H3"
+        ],
+        [
+          "C2",
+          "C7",
+          "C6"
+        ],
+        [
+          "C2",
+          "C7",
+          "H7"
+        ],
+        [
+          "C3",
+          "C2",
+          "C7"
+        ],
+        [
+          "C3",
+          "C4",
+          "C5"
+        ],
+        [
+          "C3",
+          "C4",
+          "H4"
+        ],
+        [
+          "C4",
+          "C3",
+          "H3"
+        ],
+        [
+          "C4",
+          "C5",
+          "C6"
+        ],
+        [
+          "C4",
+          "C5",
+          "C8"
+        ],
+        [
+          "C5",
+          "C4",
+          "H4"
+        ],
+        [
+          "C5",
+          "C6",
+          "C7"
+        ],
+        [
+          "C5",
+          "C6",
+          "H6"
+        ],
+        [
+          "C5",
+          "C8",
+          "O3"
+        ],
+        [
+          "C5",
+          "C8",
+          "O4"
+        ],
+        [
+          "C6",
+          "C5",
+          "C8"
+        ],
+        [
+          "C6",
+          "C7",
+          "H7"
+        ],
+        [
+          "C7",
+          "C6",
+          "H6"
+        ],
+        [
+          "O2",
+          "C1",
+          "OH"
+        ],
+        [
+          "O3",
+          "C8",
+          "O4"
+        ]
+      ],
+      "proper_torsions": [
+        [
+          "C1",
+          "C2",
+          "C3",
+          "C4"
+        ],
+        [
+          "C1",
+          "C2",
+          "C3",
+          "H3"
+        ],
+        [
+          "C1",
+          "C2",
+          "C7",
+          "C6"
+        ],
+        [
+          "C1",
+          "C2",
+          "C7",
+          "H7"
+        ],
+        [
+          "C2",
+          "C1",
+          "OH",
+          "HH"
+        ],
+        [
+          "C2",
+          "C3",
+          "C4",
+          "C5"
+        ],
+        [
+          "C2",
+          "C3",
+          "C4",
+          "H4"
+        ],
+        [
+          "C2",
+          "C7",
+          "C6",
+          "C5"
+        ],
+        [
+          "C2",
+          "C7",
+          "C6",
+          "H6"
+        ],
+        [
+          "C3",
+          "C2",
+          "C1",
+          "O2"
+        ],
+        [
+          "C3",
+          "C2",
+          "C1",
+          "OH"
+        ],
+        [
+          "C3",
+          "C2",
+          "C7",
+          "C6"
+        ],
+        [
+          "C3",
+          "C2",
+          "C7",
+          "H7"
+        ],
+        [
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ],
+        [
+          "C3",
+          "C4",
+          "C5",
+          "C8"
+        ],
+        [
+          "C4",
+          "C3",
+          "C2",
+          "C7"
+        ],
+        [
+          "C4",
+          "C5",
+          "C6",
+          "C7"
+        ],
+        [
+          "C4",
+          "C5",
+          "C6",
+          "H6"
+        ],
+        [
+          "C4",
+          "C5",
+          "C8",
+          "O3"
+        ],
+        [
+          "C4",
+          "C5",
+          "C8",
+          "O4"
+        ],
+        [
+          "C5",
+          "C4",
+          "C3",
+          "H3"
+        ],
+        [
+          "C5",
+          "C6",
+          "C7",
+          "H7"
+        ],
+        [
+          "C6",
+          "C5",
+          "C4",
+          "H4"
+        ],
+        [
+          "C6",
+          "C5",
+          "C8",
+          "O3"
+        ],
+        [
+          "C6",
+          "C5",
+          "C8",
+          "O4"
+        ],
+        [
+          "C7",
+          "C2",
+          "C1",
+          "O2"
+        ],
+        [
+          "C7",
+          "C2",
+          "C1",
+          "OH"
+        ],
+        [
+          "C7",
+          "C2",
+          "C3",
+          "H3"
+        ],
+        [
+          "C7",
+          "C6",
+          "C5",
+          "C8"
+        ],
+        [
+          "C8",
+          "C5",
+          "C4",
+          "H4"
+        ],
+        [
+          "C8",
+          "C5",
+          "C6",
+          "H6"
+        ],
+        [
+          "H3",
+          "C3",
+          "C4",
+          "H4"
+        ],
+        [
+          "H6",
+          "C6",
+          "C7",
+          "H7"
+        ],
+        [
+          "HH",
+          "OH",
+          "C1",
+          "O2"
+        ]
+      ],
+      "improper_centers": [
+        [
+          "C1",
+          "C2",
+          "O2",
+          "OH"
+        ],
+        [
+          "C2",
+          "C1",
+          "C3",
+          "C7"
+        ],
+        [
+          "C3",
+          "C2",
+          "C4",
+          "H3"
+        ],
+        [
+          "C4",
+          "C3",
+          "C5",
+          "H4"
+        ],
+        [
+          "C5",
+          "C4",
+          "C6",
+          "C8"
+        ],
+        [
+          "C6",
+          "C5",
+          "C7",
+          "H6"
+        ],
+        [
+          "C7",
+          "C2",
+          "C6",
+          "H7"
+        ],
+        [
+          "C8",
+          "C5",
+          "O3",
+          "O4"
+        ]
+      ],
+      "counts": {
+        "bonds": 17,
+        "angles": 25,
+        "proper_torsions": 34,
+        "improper_centers": 8
+      },
+      "parameter_status": "No product-specific FFLD 4.1.0 parameters approved. Existing R terms are reactant evidence only; GLUP OPLS-AA/M terms are a different source and lack aryl-acid cross terms."
+    },
+    "Ser183": {
+      "atoms": [
+        "N",
+        "H",
+        "CA",
+        "HA",
+        "CB",
+        "HB2",
+        "HB3",
+        "OG",
+        "HG",
+        "C",
+        "O"
+      ],
+      "candidate_internal_term_counts": {
+        "bond": 10,
+        "angle": 15,
+        "proper": 18,
+        "improper": 0
+      },
+      "candidate_internal_terms_status": "Same-source FFLD 4.1.0 standard-Ser transfer candidates; not approved until exact residue/atom mapping and product surroundings are reconciled.",
+      "peptide_boundary_candidate_counts_from_R": {
+        "bonds": 2,
+        "angles": 8,
+        "propers": 20,
+        "impropers": 4
+      },
+      "boundary_status": "Candidate terms from acylated R site; review against product topology, CMAP, torsion and changed O1/HG connectivity."
+    }
+  },
+  "whole_system_gates": [
+    "TPA charges/LJ and every listed TPA bonded term need a validated common force-field source.",
+    "Ser183 nonbonded/internal candidates and peptide-boundary, CMAP, exclusions, 1-4 terms need reconciliation.",
+    "Other protein, modified-residue, solvent, ion and disulfide terms remain outside this local inventory.",
+    "No production P System can be assembled from this inventory alone."
+  ],
+  "execution_boundary": "Static topology and record-count audit only; no QM, parameter generation, OpenMM System/Context, energy or simulation."
+}

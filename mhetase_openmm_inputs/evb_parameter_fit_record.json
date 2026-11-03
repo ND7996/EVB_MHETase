@@ -1,0 +1,530 @@
+{
+  "schema": "mhetase_evb_parameter_record_v1",
+  "status": "template_not_fitted",
+  "reaction_model": "two-state R-to-P endpoint EVB; mechanism fidelity remains an independent validation gate",
+  "units": {
+    "morse_r0_nm": "nm",
+    "morse_de_kj_mol": "kJ mol-1",
+    "morse_alpha_per_nm": "nm-1",
+    "soft_pair_C": "kcal mol-1 atom-1",
+    "soft_pair_a": "angstrom-1 atom-1",
+    "nonbonded_cutoffs": "nm",
+    "diabatic_offset": "kcal mol-1",
+    "coupling": "kcal mol-1"
+  },
+  "provenance": {
+    "parameterization_route": null,
+    "qm_method_and_basis_or_qmmm_model": null,
+    "geometry_and_environment": null,
+    "software_and_version": null,
+    "reference_data_files": [],
+    "fit_protocol": null
+  },
+  "reactive_morse_parameters": [
+    {
+      "pair_R_references": [
+        [
+          "R",
+          "1",
+          183,
+          "C1"
+        ],
+        [
+          "R",
+          "1",
+          183,
+          "O1"
+        ]
+      ],
+      "meaning": "break acyl C1-Ser225 O1",
+      "parameters": {
+        "r0_nm": null,
+        "de_kj_mol": null,
+        "alpha_per_nm": null
+      },
+      "fit_reference_id": null
+    },
+    {
+      "pair_R_references": [
+        [
+          "R",
+          "1",
+          20616,
+          "O"
+        ],
+        [
+          "R",
+          "1",
+          20616,
+          "H2"
+        ]
+      ],
+      "meaning": "break attacking-water O-H2",
+      "parameters": {
+        "r0_nm": null,
+        "de_kj_mol": null,
+        "alpha_per_nm": null
+      },
+      "fit_reference_id": null
+    },
+    {
+      "pair_R_references": [
+        [
+          "R",
+          "1",
+          183,
+          "C1"
+        ],
+        [
+          "R",
+          "1",
+          20616,
+          "O"
+        ]
+      ],
+      "meaning": "form acyl C1-attacking-water O",
+      "parameters": {
+        "r0_nm": null,
+        "de_kj_mol": null,
+        "alpha_per_nm": null
+      },
+      "fit_reference_id": null
+    },
+    {
+      "pair_R_references": [
+        [
+          "R",
+          "1",
+          183,
+          "O1"
+        ],
+        [
+          "R",
+          "1",
+          20616,
+          "H2"
+        ]
+      ],
+      "meaning": "form Ser225 O1-H2",
+      "parameters": {
+        "r0_nm": null,
+        "de_kj_mol": null,
+        "alpha_per_nm": null
+      },
+      "fit_reference_id": null
+    }
+  ],
+  "soft_pair_parameters": {
+    "units": {
+      "C": "kcal mol-1 atom-1",
+      "a": "angstrom-1 atom-1"
+    },
+    "by_element": {
+      "C": {
+        "C": null,
+        "a": null
+      },
+      "O": {
+        "C": null,
+        "a": null
+      },
+      "H": {
+        "C": null,
+        "a": null
+      }
+    },
+    "selection_and_validation_source": null,
+    "sensitivity_protocol": null
+  },
+  "nonbonded_cutoffs_nm": {
+    "mm": null,
+    "qm": null,
+    "selection_rationale": null
+  },
+  "hamiltonian_calibration": {
+    "diabatic_offset_R_kcal_mol": 0.0,
+    "diabatic_offset_P_kcal_mol": null,
+    "coupling_form": null,
+    "coupling_RP_kcal_mol": null,
+    "calibration_targets": [],
+    "profile_reference_files": [],
+    "note": "These values are not consumed by the force-scaffold builder. Calibrate them against a method-matched reference profile and endpoint free energy before EVB-profile analysis."
+  },
+  "validation": {
+    "status": "not_validated",
+    "reviewed_by": null,
+    "reference_data_ids": [],
+    "barrier_kcal_mol": null,
+    "reaction_free_energy_kcal_mol": null,
+    "uncertainty_method": null,
+    "mechanism_fidelity_check": null,
+    "parameter_sensitivity_check": null,
+    "review_notes": null,
+    "mechanism_path_validation": {
+      "status": "reference_geometry_only_path_validation_pending",
+      "reference_geometry_audit": "p3_R_I_P_reactive_geometry_audit.json",
+      "reference_geometry_sha256": "6f36399d55516deb82f0cfb8f7635e198d5d2fb075f369d359d2382d6b1ed376",
+      "atom_map": "D:\\MHETase\\mhetase_openmm_inputs\\p3_reactant_relay_product_atom_map.json.gz",
+      "atom_map_sha256": "0484645074b77966be92099bfbfe0a0ec918242845ec22d940e12fd02209f986",
+      "structure_sources": {
+        "R": {
+          "path": "D:\\MHETase\\mhetase_P3_reactant_endpoint.pdb",
+          "sha256": "11bb88649b84612d3e1695ef5dd71d9e8376b87cd80a9b0d9bceb618f105ea83"
+        },
+        "I": {
+          "path": "D:\\MHETase\\P3_MHETase\\intermedia_structure.pdb",
+          "sha256": "40fb9a8d29f305755527b09c3c7ea3708dd9a391921086ee5684f5e100e77b8b"
+        },
+        "P": {
+          "path": "D:\\MHETase\\mhetase_P3_product_endpoint_candidate.pdb",
+          "sha256": "36f5b9e94a43a428e2be1b8fe48307f6e2cf867ce259b625f0130f6461ee915f"
+        }
+      },
+      "geometry_is_energy_or_path_validation": false,
+      "atom_mapped_proton_route": {
+        "R_water_H2": [
+          "R",
+          "1",
+          562,
+          "H2"
+        ],
+        "I_His_HE2": [
+          "I",
+          "",
+          486,
+          "HE2"
+        ],
+        "P_Ser_HG": [
+          "P",
+          "1",
+          183,
+          "HG"
+        ]
+      },
+      "reference_observables_angstrom": {
+        "water_O_to_mobile_H": {
+          "atom_references": {
+            "R": [
+              [
+                "R",
+                "1",
+                562,
+                "O"
+              ],
+              [
+                "R",
+                "1",
+                562,
+                "H2"
+              ]
+            ],
+            "I": [
+              [
+                "I",
+                "",
+                183,
+                "OH"
+              ],
+              [
+                "I",
+                "",
+                486,
+                "HE2"
+              ]
+            ],
+            "P": [
+              [
+                "P",
+                "Z",
+                1,
+                "OH"
+              ],
+              [
+                "P",
+                "1",
+                183,
+                "HG"
+              ]
+            ]
+          },
+          "values": {
+            "R": 0.9504,
+            "I": 1.9423,
+            "P": 2.2284
+          }
+        },
+        "His_NE2_to_mobile_H": {
+          "atom_references": {
+            "R": [
+              [
+                "R",
+                "1",
+                486,
+                "NE2"
+              ],
+              [
+                "R",
+                "1",
+                562,
+                "H2"
+              ]
+            ],
+            "I": [
+              [
+                "I",
+                "",
+                486,
+                "NE2"
+              ],
+              [
+                "I",
+                "",
+                486,
+                "HE2"
+              ]
+            ],
+            "P": [
+              [
+                "P",
+                "1",
+                486,
+                "NE2"
+              ],
+              [
+                "P",
+                "1",
+                183,
+                "HG"
+              ]
+            ]
+          },
+          "values": {
+            "R": 2.0475,
+            "I": 1.0104,
+            "P": 2.4149
+          }
+        },
+        "Ser_O_to_mobile_H": {
+          "atom_references": {
+            "R": [
+              [
+                "R",
+                "1",
+                183,
+                "O1"
+              ],
+              [
+                "R",
+                "1",
+                562,
+                "H2"
+              ]
+            ],
+            "I": [
+              [
+                "I",
+                "",
+                183,
+                "O1"
+              ],
+              [
+                "I",
+                "",
+                486,
+                "HE2"
+              ]
+            ],
+            "P": [
+              [
+                "P",
+                "1",
+                183,
+                "OG"
+              ],
+              [
+                "P",
+                "1",
+                183,
+                "HG"
+              ]
+            ]
+          },
+          "values": {
+            "R": 3.4017,
+            "I": 2.038,
+            "P": 0.9761
+          }
+        },
+        "C1_to_attacking_oxygen": {
+          "atom_references": {
+            "R": [
+              [
+                "R",
+                "1",
+                183,
+                "C1"
+              ],
+              [
+                "R",
+                "1",
+                562,
+                "O"
+              ]
+            ],
+            "I": [
+              [
+                "I",
+                "",
+                183,
+                "C1"
+              ],
+              [
+                "I",
+                "",
+                183,
+                "OH"
+              ]
+            ],
+            "P": [
+              [
+                "P",
+                "Z",
+                1,
+                "C1"
+              ],
+              [
+                "P",
+                "Z",
+                1,
+                "OH"
+              ]
+            ]
+          },
+          "values": {
+            "R": 3.3066,
+            "I": 1.874,
+            "P": 1.3458
+          }
+        },
+        "C1_to_leaving_oxygen": {
+          "atom_references": {
+            "R": [
+              [
+                "R",
+                "1",
+                183,
+                "C1"
+              ],
+              [
+                "R",
+                "1",
+                183,
+                "O1"
+              ]
+            ],
+            "I": [
+              [
+                "I",
+                "",
+                183,
+                "C1"
+              ],
+              [
+                "I",
+                "",
+                183,
+                "O1"
+              ]
+            ],
+            "P": [
+              [
+                "P",
+                "Z",
+                1,
+                "C1"
+              ],
+              [
+                "P",
+                "1",
+                183,
+                "OG"
+              ]
+            ]
+          },
+          "values": {
+            "R": 1.3647,
+            "I": 1.7492,
+            "P": 2.5861
+          }
+        },
+        "C1_to_persistent_O2": {
+          "atom_references": {
+            "R": [
+              [
+                "R",
+                "1",
+                183,
+                "C1"
+              ],
+              [
+                "R",
+                "1",
+                183,
+                "O2"
+              ]
+            ],
+            "I": [
+              [
+                "I",
+                "",
+                183,
+                "C1"
+              ],
+              [
+                "I",
+                "",
+                183,
+                "O2"
+              ]
+            ],
+            "P": [
+              [
+                "P",
+                "Z",
+                1,
+                "C1"
+              ],
+              [
+                "P",
+                "Z",
+                1,
+                "O2"
+              ]
+            ]
+          },
+          "values": {
+            "R": 1.2249,
+            "I": 1.2251,
+            "P": 1.2166
+          }
+        }
+      },
+      "required_two_state_path_checks": [
+        "Whether the mobile proton leaves water, occupies His NE2 transiently, and reaches Ser O in the mapped order.",
+        "Whether water O-C1 formation and C1-Ser O cleavage track the reference path together.",
+        "Whether the C1-O2 valence/charge response reaches the reference tetrahedral/oxyanion region.",
+        "Whether the path contains a metastable intermediate basin; decide state-count from energetic/path evidence, not the PDB label."
+      ],
+      "acceptance_criteria": null,
+      "path_energy_or_trajectory_files": [],
+      "two_state_model_decision": "not_assessed_pending_method_matched_path_evidence",
+      "reviewed_by": null,
+      "review_notes": null
+    }
+  },
+  "cautions": [
+    "Do not derive these values from the paper's 18.22 kcal/mol steered-work barrier or its steering spring constant.",
+    "A completed numeric record is not proof of scientific validity; cited reference data and independent review are required.",
+    "The four endpoint pairs do not explicitly encode the transient His528-NE2-H bond or carbonyl C1-O2 tetrahedral bond-order change."
+  ]
+}
