@@ -4,6 +4,7 @@ channels:
 dependencies:
   - python=3.12
   - openmm=8.6.1
+  - numpy
   - rdkit=2026.09.1
   - scipy=1.18.1
   - pip

@@ -4,7 +4,7 @@ This folder contains the P3-native structures, atom maps, parameterization evide
 
 ## Start here
 
-Follow the single detailed [Linux EVB workflow](docs/P3_OPENMM_EVB_LINUX_WORKFLOW.md). It begins with installing the Linux software environment and EVBOpenMM, then covers endpoint preparation, parameter checks, scaffold construction, relaxation, mapping FEP, calibration, and validation.
+Follow the single detailed [Linux EVB workflow](docs/P3_OPENMM_EVB_LINUX_WORKFLOW.md). It explains the required and optional software, external parameter/reference inputs, and installation from a clean Linux setup, then covers endpoint preparation, parameter checks, scaffold construction, relaxation, mapping FEP, calibration, and validation.
 
 The project studies the overall water-driven deacylation event using reactant and product endpoints. It is scoped to wild type; mutants are outside the current three-week plan. The workflow uses OpenMM and the separate EVBOpenMM source checkout. It does not use Q/Qtools.
 

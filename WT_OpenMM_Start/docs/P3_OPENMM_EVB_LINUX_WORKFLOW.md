@@ -29,7 +29,28 @@ The proposed His528 relay and C1–O2 tetrahedral/oxyanion change must also be e
 
 The primary comparison targets are an 18.22 kcal/mol activation barrier from the Pedro-group sMD/Jarzynski study and a +2.6 ± 0.07 kcal/mol reaction free energy from the Knott QM/MM umbrella study. They come from different studies and estimators. The Knott same-study barrier, 19.8 ± 0.10 kcal/mol, is a separate comparison. These are thermodynamic targets, not EVB parameter values: neither should be assigned directly as the off-diagonal coupling. The fitting workflow uses the selected barrier and reaction free energy to fit the state offset α and constant coupling H12 only after fixed reactive terms and endpoint systems are established.
 
-## 2. Set up a Linux working environment
+## 2. Dependency checklist
+
+The workflow has software dependencies and scientific-input dependencies. Installing the software does not create the missing force-field or reaction-reference data.
+
+| Dependency | Required for | Where it comes from / current state |
+|---|---|---|
+| Linux shell, Git, curl, `tar` with bzip2 support, CA certificates | Downloading repositories and packages | Install with the operating-system package manager; Debian/Ubuntu commands follow below. |
+| Micromamba (or Conda) | Creating and activating the isolated Python environment | Install separately; the project provides environment YAML files, not the package manager executable. |
+| Python 3.12, OpenMM 8.6.1, NumPy, RDKit 2026.09.1, SciPy 1.18.1 | Reading structures, building OpenMM Systems, sampling and analysis | Installed from `parameterization_toolchain/linux-mhetase-openmm-evb.environment.yml`. |
+| EVBOpenMM source | EVB force construction, mapping-FEP sampling and profile analysis | Separate Git checkout, pinned below; it is not bundled in this repository. |
+| Compatible complete P3 OPLS/FFLD parameter assignments for R and P, including protein, substrate, Ser, disulfides, water and ions | Building the production endpoint Systems | Not included as complete, reviewed assignments. A compatible parameter-assignment program/source and any required license must be obtained separately. The provided converter parses assignments; it does not generate them. |
+| Mapped reaction-path reference structures and energetics, plus reviewed reactive Morse/soft-pair parameters | Deciding whether the EVB model represents the pathway and calibrating it | Must be assembled/reviewed from method-matched reference calculations; the literature barrier and reaction free energy alone are insufficient. No runnable enzyme QM/MM reference-generation toolchain or complete path dataset is included. If new path calculations are needed, select and install an appropriate QM/MM engine and embedding workflow separately. |
+| CUDA-capable GPU and compatible driver (optional) | Faster OpenMM sampling | Not required for setup or CPU runs. Use only if the selected OpenMM build exposes a compatible accelerator platform. |
+| Adequate CPU time and disk space | Relaxation, multiple FEP windows, replicas, trajectories and raw energy records | Requirements depend on the reviewed sampling length and trajectory interval. Run a short reviewed pilot and check output growth before scaling up; no universal resource minimum has been established for this project. |
+| Psi4, OpenFF Recharge, AmberTools, RDKit, SciPy (optional separate environment) | Approved small-molecule QM/charge-preparation tasks | Installed from `parameterization_toolchain/linux-mhetase-qm-parameterization.environment.yml`; these do not generate the missing P3 OPLS/FFLD assignments or reproduce the enzyme QM/MM path. |
+| PDBFixer 1.12, Open Babel 3.2.1 and ParmEd 4.3.1 (optional) | Separate structure repair or file-conversion tasks | Use `mhetase-pdbfixer.environment.yml` or `mhetase-structure-tools.environment.yml`; these tools are not imported by the core workflow scripts. |
+
+The broader `mhetase-evb-tools.environment.yml` is an optional combined environment (Python, Psi4, OpenMM, RDKit, SciPy and Pint). The workflow's recommended setup is the smaller Linux OpenMM environment plus the optional QM or structure environments only when needed; do not install every environment by default.
+
+The repository also supplies the structural inputs needed to begin review: the P3 shared-solvent R/P coordinate candidates, R-to-P atom map, initial P3 structure, FFLD evidence, candidate QM partition, scripts, and templates. The R/P coordinates are not force-field Systems.
+
+## 3. Install and set up a Linux working environment
 
 ### Install basic system tools
 
@@ -85,23 +106,32 @@ micromamba create -y -f "$PROJECT_ROOT/parameterization_toolchain/linux-mhetase-
 micromamba activate mhetase-openmm-evb
 ```
 
+If you already use Conda instead of Micromamba, the equivalent core-environment commands are:
+
+```bash
+conda env create --file "$PROJECT_ROOT/parameterization_toolchain/linux-mhetase-openmm-evb.environment.yml"
+conda activate mhetase-openmm-evb
+```
+
 For an approved small-molecule QM/charge-preparation task, a separate optional environment is available:
 
 ```bash
 micromamba create -y -f "$PROJECT_ROOT/parameterization_toolchain/linux-mhetase-qm-parameterization.environment.yml"
 ```
 
-This optional environment does not supply the enzymatic reaction-path QM/MM reference data or solve the missing P3-compatible OPLS/FFLD source.
+This optional environment does not supply the enzymatic reaction-path QM/MM reference data or solve the missing P3-compatible OPLS/FFLD source. Activate it with `micromamba activate mhetase-qm-parameterization` only when using those tools.
 
-The environment file supplies Python, OpenMM, RDKit, SciPy and the numerical stack. EVBOpenMM is imported from the pinned source checkout above. Set `EVBOPENMM_SRC` in every shell before running project scripts. See the official [Micromamba installation guide](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html) and [OpenMM getting-started guide](https://docs.openmm.org/latest/userguide/application/01_getting_started.html) for platform-specific details.
+The environment file supplies Python, OpenMM, NumPy, RDKit, SciPy and the numerical stack. EVBOpenMM is imported from the pinned source checkout above. Set `EVBOPENMM_SRC` in every shell before running project scripts. See the official [Micromamba installation guide](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html) and [OpenMM getting-started guide](https://docs.openmm.org/latest/userguide/application/01_getting_started.html) for platform-specific details.
 
 Run OpenMM's installation check and confirm both package locations before proceeding:
 
 ```bash
 python - <<'PY'
-import openmm, evbopenmm
-from openmm import app
+import evbopenmm, numpy, openmm, rdkit, scipy
 print("OpenMM:", openmm.__version__)
+print("NumPy:", numpy.__version__)
+print("RDKit:", rdkit.__version__)
+print("SciPy:", scipy.__version__)
 print("EVBOpenMM:", evbopenmm.__file__)
 PY
 python -m openmm.testInstallation
@@ -109,9 +139,9 @@ python -m openmm.testInstallation
 
 The reported EVBOpenMM path must be inside the directory named by `EVBOPENMM_SRC`. The OpenMM installation check should report that the Reference and CPU platforms work; a GPU is optional. Configure CUDA or another accelerator only when its drivers and OpenMM platform are available. Record the repository commit hashes and the environment package list with the analysis outputs so another user can reconstruct the software setup.
 
-The environment install covers the OpenMM runtime and analysis dependencies. It does **not** install or provide a validated source for the complete P3-compatible OPLS/FFLD parameter assignments, nor does it create the missing product-state parameters. Those are scientific prerequisites described in Step 4. A site must have a compatible parameter-assignment route and any required license before it can build the production endpoint Systems.
+The environment install covers the OpenMM runtime and analysis dependencies. It does **not** install or provide a validated source for the complete P3-compatible OPLS/FFLD parameter assignments, nor does it create the missing product-state parameters. Those are scientific prerequisites described in Step 5. A site must have a compatible parameter-assignment route and any required license before it can build the production endpoint Systems.
 
-## 3. Inspect and validate the structural inputs
+## 4. Inspect and validate the structural inputs
 
 Read these project files first:
 
@@ -135,7 +165,7 @@ Before building Systems, confirm:
 
 Do not reinterpret the partially transformed snapshot as proof of a stable intermediate or a transition state.
 
-## 4. Resolve parameters for both endpoint Systems
+## 5. Resolve parameters for both endpoint Systems
 
 This is the first major scientific gate. The current folder contains parameter evidence and candidate structures, not complete production R/P System XMLs. Do not proceed by filling missing values with guesses.
 
@@ -163,7 +193,7 @@ Repeat for P with its own complete parameter source and outputs. Do not run this
 
 **Exit gate:** complete, reviewed R and P OpenMM Systems; matching mapped inventories and periodic boxes; source-backed product/disulfide parameters; and passing topology, charge, mass and force-term comparisons.
 
-## 5. Prepare a method-matched reaction reference set
+## 6. Prepare a method-matched reaction reference set
 
 The paper's 18.22 kcal/mol value is a barrier comparison, not an atomistic reference path and not a complete EVB parameter set. Assemble and archive mapped structures and energies or gradients spanning reactant-like, transition-region and product-like configurations. For each reference, record:
 
@@ -177,7 +207,7 @@ Reconcile the literature's 39-atom QM-region description with the 38 atoms in th
 
 Use the atom-mapped reference set to determine whether the four-pair two-state representation reproduces both the concerted heavy-atom changes and the proton relay/oxyanion path. If it does not, revise the reaction-state representation before calibration. Do not add an extra stable intermediate solely because a partially transformed geometry exists.
 
-## 6. Complete the fixed reactive EVB parameters and build the scaffold
+## 7. Complete the fixed reactive EVB parameters and build the scaffold
 
 Copy the template to a working fit record outside the tracked project tree:
 
@@ -205,7 +235,7 @@ python "$PROJECT_ROOT/scripts/build_p3_mhetase_evb.py" \
 
 This is a static serialization step. It does not run sampling. Review the scaffold metadata and topology checks. The mapping-FEP runner also builds the pre-calibration scaffold from its run config when sampling starts.
 
-## 7. Prepare and run independent R/P endpoint relaxation
+## 8. Prepare and run independent R/P endpoint relaxation
 
 Copy the run template to the run directory:
 
@@ -227,7 +257,7 @@ python "$PROJECT_ROOT/scripts/p3_endpoint_relaxation_run.py" \
 
 The runner requires explicit `--run`, checks particle counts, periodicity and water count, and writes staged coordinates, states, final PDB/System XML and a summary. Review energies, forces, active-site geometry, solvent integrity and endpoint identity. Preserve logs and seeds. Do not relax candidate coordinates before their Systems pass the parameter and topology gate.
 
-## 8. Configure and run mapping FEP
+## 9. Configure and run mapping FEP
 
 Copy the mapping template:
 
@@ -249,7 +279,7 @@ python "$PROJECT_ROOT/scripts/p3_mapping_fep_run.py" \
 
 The runner checks endpoint particle counts and periodic boxes, required mapping files, sampling schedule and output settings. It writes per-window raw energy records, reaction-geometry samples and a coordinate trajectory. Review window overlap, sampling, stable estimates, independent-replica agreement and whether the structures show the expected water/His/Ser proton relay and C1–O2 valence evolution. The mapping λ is a Hamiltonian interpolation parameter, not the chemical reaction coordinate.
 
-## 9. Fit α and H12, then validate the final model
+## 10. Fit α and H12, then validate the final model
 
 Copy the calibration template and set a reviewed search grid:
 
@@ -271,7 +301,7 @@ python "$PROJECT_ROOT/scripts/fit_p3_alpha_h12_from_two_targets.py" \
 
 This step re-analyzes saved sampling data; it does not run MD. It checks distinct seeds and identical input hashes across replicas. Review candidate uniqueness, grid resolution, replica variation, residuals and uncertainty. A numerical match to the two scalar targets is not sufficient validation.
 
-The fit command produces the calibrated candidate profiles by re-analyzing the sampled diabatic windows over the α/H12 grid. The mapping-FEP run in Step 8 is therefore the production sampling stage for this implementation; after fitting, add sampling with new independent seeds or longer reviewed windows and refit if the profiles have not converged. The scaffold XML is a static force-system artifact: the builder records α/H12 in metadata but does not embed those calibration numbers as an OpenMM force. The calibrated profile comes from the raw-energy analysis.
+The fit command produces the calibrated candidate profiles by re-analyzing the sampled diabatic windows over the α/H12 grid. The mapping-FEP run in Step 9 is therefore the production sampling stage for this implementation; after fitting, add sampling with new independent seeds or longer reviewed windows and refit if the profiles have not converged. The scaffold XML is a static force-system artifact: the builder records α/H12 in metadata but does not embed those calibration numbers as an OpenMM force. The calibrated profile comes from the raw-energy analysis.
 
 Copy the reviewed α/H12 values and provenance into the parameter record. Document independent checks, sensitivity to reactive parameters, barrier and reaction free energy, uncertainty, and explicit mechanism-fidelity findings for the His528 relay and C1–O2 tetrahedral/oxyanion feature. For a final scaffold, the builder requires both the record and `validation.status` to be `reviewed_validated`, plus `reaction_model_scope.mechanistic_claim_status: validated_after_path_review`. The path gate must be `reviewed_pass_two_state`, cite method-matched reference data and evidence files, verify all six observables, and document reviewer and acceptance criteria; the mechanism-fidelity and parameter-sensitivity records must each pass. Do not set these fields until the evidence supports them. Then serialize the reviewed final scaffold without `--precalibration` using the accepted relaxed endpoints:
 
@@ -289,7 +319,7 @@ python "$PROJECT_ROOT/scripts/build_p3_mhetase_evb.py" \
 
 Archive the final scaffold and metadata hashes together with the calibrated profile, independent replica records and review decision. If additional production sampling changes the selected α/H12 region or the estimated profile, repeat calibration and validation.
 
-## 10. Reproducibility, outputs and reporting
+## 11. Reproducibility, outputs and reporting
 
 Keep generated files under the ignored `$RUN_ROOT` directory. Preserve:
 
