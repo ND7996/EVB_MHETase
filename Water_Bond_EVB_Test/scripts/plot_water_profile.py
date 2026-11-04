@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Plot profile CSVs as SVG using only Python's standard library."""
+import argparse
+import csv
+import html
+import math
+from pathlib import Path
+
+
+def plot(profile_dir, destination):
+    curves = []
+    for path in sorted(profile_dir.glob('replica_*/evb_profile.csv')):
+        with path.open() as handle:
+            rows = list(csv.DictReader(handle))
+        points = []
+        for row in rows:
+            x = float(row['gap_center'])
+            raw = row['evb_ground_free_energy'].strip()
+            y = float(raw) if raw else None
+            points.append((x, y if y is not None and math.isfinite(y) else None))
+        finite = [y for _, y in points if y is not None]
+        if finite:
+            baseline = min(finite)
+            curves.append((path.parent.name, [(x, None if y is None else y-baseline) for x, y in points]))
+    if not curves:
+        raise ValueError(f'No finite profile data in {profile_dir}')
+    xs = [x for _, points in curves for x, _ in points]
+    ys = [y for _, points in curves for _, y in points if y is not None]
+    xmin, xmax = min(xs), max(xs)
+    ymax = max(max(ys)*1.1, 1.0)
+    xmax = max(xmax, xmin+1)
+    width, height = 1000, 650
+    left, top, pw, ph = 100, 70, 820, 460
+    def xy(x, y):
+        return left+(x-xmin)/(xmax-xmin)*pw, top+ph-y/ymax*ph
+    svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
+           '<rect width="100%" height="100%" fill="white"/>',
+           '<g font-family="sans-serif" font-size="15" fill="#222">',
+           '<text x="500" y="30" text-anchor="middle">Water EVB profile — software demonstration</text>']
+    for i in range(6):
+        x = xmin+(xmax-xmin)*i/5
+        px, _ = xy(x, 0)
+        y = ymax*i/5
+        _, py = xy(xmin, y)
+        svg += [f'<path d="M {px:.2f} {top} v {ph}" stroke="#eee"/>',
+                f'<path d="M {left} {py:.2f} h {pw}" stroke="#eee"/>',
+                f'<text x="{px:.2f}" y="555" text-anchor="middle">{x:.1f}</text>',
+                f'<text x="85" y="{py+5:.2f}" text-anchor="end">{y:.1f}</text>']
+    svg.append(f'<path d="M {left} {top} v {ph} h {pw}" fill="none" stroke="#222"/>')
+    colors = ['#1769aa', '#e66b00', '#16833a', '#943fac']
+    for i, (name, points) in enumerate(curves):
+        color = colors[i % len(colors)]
+        segment = []
+        for x, y in points+[(0, None)]:
+            if y is None:
+                if segment:
+                    svg.append(f'<polyline points="{" ".join(segment)}" fill="none" stroke="{color}" stroke-width="2"/>')
+                    segment = []
+                continue
+            px, py = xy(x, y)
+            segment.append(f'{px:.2f},{py:.2f}')
+            svg.append(f'<circle cx="{px:.2f}" cy="{py:.2f}" r="2.5" fill="{color}"/>')
+        svg.append(f'<text x="{left+15}" y="{top+25+i*22}" fill="{color}">{html.escape(name)}</text>')
+    svg += ['<text x="510" y="600" text-anchor="middle">Energy-gap coordinate (kcal/mol)</text>',
+            '<text x="25" y="300" text-anchor="middle" transform="rotate(-90 25 300)">Free energy above each profile minimum (kcal/mol)</text>',
+            '<text x="500" y="635" text-anchor="middle" font-size="12">Missing bins remain gaps. Each replica has its own zero; this is not a reactant-referenced barrier plot.</text>',
+            '</g></svg>']
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text('\n'.join(svg)+'\n')
+    print(f'Saved {destination}')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--profile-dir', type=Path, default=Path('outputs/profile'))
+    parser.add_argument('--output', type=Path)
+    args = parser.parse_args()
+    plot(args.profile_dir, args.output or args.profile_dir/'evb_profile.svg')

@@ -1,0 +1,64 @@
+"""Regression checks for the failed fit reported in the uploaded water run."""
+import sys
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+from water_protocol import _fit_errors, _fit_values, _validate_targets
+from plot_water_profile import plot
+
+
+class FitValidationTests(unittest.TestCase):
+    def test_rejects_uploaded_incompatible_targets(self):
+        with self.assertRaisesRegex(ValueError, 'Incompatible targets'):
+            _validate_targets(dict(target_dg_dagger_kcal_mol=20.0, target_dg0_kcal_mol=60.0))
+
+    def test_accepts_labeled_demo_targets(self):
+        _validate_targets(dict(target_dg_dagger_kcal_mol=20.0, target_dg0_kcal_mol=0.0))
+
+    def test_rejects_missing_reference_values(self):
+        with self.assertRaisesRegex(ValueError, 'finite'):
+            _validate_targets(dict(target_dg_dagger_kcal_mol=20.0, target_dg0_kcal_mol=None))
+
+    def test_optimizer_success_cannot_approve_undefined_thermochemistry(self):
+        errors = _fit_errors(dict(optimizer={'success': True}, best_dg_dagger_kcal_mol=None,
+                                 best_dg0_kcal_mol=None))
+        self.assertEqual(len(errors), 2)
+
+    def test_manually_reviewed_failed_fit_is_still_rejected(self):
+        failed = dict(status='reviewed_candidate', optimizer={'success': True},
+                      best_dg_dagger_kcal_mol=None, best_dg0_kcal_mol=None)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/'fit.json'
+            path.write_text(json.dumps(failed))
+            with self.assertRaisesRegex(RuntimeError, 'unresolved'):
+                _fit_values(path)
+
+    def test_svg_does_not_connect_across_missing_bins(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            replica = root/'replica_1'
+            replica.mkdir()
+            (replica/'evb_profile.csv').write_text(
+                'gap_center,evb_ground_free_energy\n-2,0\n-1,1\n0,\n1,2\n2,0\n')
+            destination = root/'plot.svg'
+            plot(root, destination)
+            self.assertEqual(destination.read_text().count('<polyline'), 2)
+
+    def test_defined_mean_cannot_hide_failed_replica(self):
+        result = dict(optimizer={'success': True}, best_dg_dagger_kcal_mol=20.0,
+                      best_dg0_kcal_mol=0.0,
+                      replica_thermochemistry=[{'dg_dagger_kcal_mol': None, 'dg0_kcal_mol': None}])
+        self.assertIn('replica 1 has unresolved thermochemistry', _fit_errors(result))
+
+    def test_rejects_fit_that_misses_targets(self):
+        result = dict(optimizer={'success': True}, best_dg_dagger_kcal_mol=50.0,
+                      best_dg0_kcal_mol=0.0,
+                      targets={'target_dg_dagger_kcal_mol': 20.0, 'target_dg0_kcal_mol': 0.0})
+        self.assertTrue(_fit_errors(result, 1.0))
+
+
+if __name__ == '__main__':
+    unittest.main()

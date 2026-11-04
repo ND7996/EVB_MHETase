@@ -6,7 +6,7 @@ illustrative; production stages require reviewed user-supplied settings and
 reference targets. No stage runs unless selected explicitly.
 """
 from __future__ import annotations
-import argparse, csv, json, math, sys
+import argparse, csv, hashlib, json, math, sys
 from pathlib import Path
 import openmm
 from openmm import app, unit
@@ -142,11 +142,20 @@ def fep(config_path, args):
     relax_dir = OUT / "relax"
     if not all((relax_dir / f"{s}_relaxed.pdb").is_file() for s in ("reactant", "product")):
         raise FileNotFoundError("Run and review endpoint relaxation before production FEP.")
-    for key in ("lambda_windows", "equilibration_steps", "production_steps", "sample_interval", "temperature_kelvin", "timestep_fs", "friction_per_ps", "replica_seeds"):
+    for key in ("equilibration_steps", "production_steps", "sample_interval", "temperature_kelvin", "timestep_fs", "friction_per_ps", "replica_seeds"):
         if key not in cfg or cfg[key] is None:
             raise ValueError(f"FEP config needs {key}.")
-    nwin = cfg["lambda_windows"]
-    if type(nwin) is not int or nwin < 3: raise ValueError("lambda_windows must be an integer >= 3.")
+    schedule = cfg.get("lambda_schedule")
+    if schedule is None:
+        nwin = cfg.get("lambda_windows")
+        if type(nwin) is not int or nwin < 3:
+            raise ValueError("lambda_windows must be an integer >= 3.")
+        schedule = [1.0 - i/(nwin-1) for i in range(nwin)]
+    if (len(schedule) < 3 or schedule[0] != 1.0 or schedule[-1] != 0.0
+            or any(not math.isfinite(float(x)) or not 0 <= x <= 1 for x in schedule)
+            or any(a <= b for a, b in zip(schedule, schedule[1:]))):
+        raise ValueError("lambda_schedule must strictly decrease from 1 to 0, with at least 3 windows.")
+    nwin = len(schedule)
     for k in ("equilibration_steps", "production_steps", "sample_interval"):
         if type(cfg[k]) is not int or cfg[k] <= 0: raise ValueError(f"{k} must be a positive integer.")
     if cfg["production_steps"] % cfg["sample_interval"] or cfg["equilibration_steps"] % cfg["sample_interval"]:
@@ -155,14 +164,17 @@ def fep(config_path, args):
     if not seeds or len(set(seeds)) != len(seeds) or any(type(x) is not int for x in seeds):
         raise ValueError("replica_seeds must contain unique integers.")
     evb = _build_relaxed_evb()
-    schedule = tuple(1.0 - i/(nwin-1) for i in range(nwin))
+    schedule = tuple(schedule)
     out = OUT / "fep"
     out.mkdir(parents=True, exist_ok=True)
+    _write_json(out / "fep_run_summary.json", {"status": "running", "replica_seeds": seeds})
     for seed in seeds:
+        print(f"Sampling replica {seed}: {nwin} windows...", flush=True)
         records = evb.collect_mapping_fep_samples(lambda_schedule=schedule,
             equilibration_steps=cfg["equilibration_steps"], production_steps=cfg["production_steps"],
             sample_interval=cfg["sample_interval"], temperature=cfg["temperature_kelvin"],
-            timestep=cfg["timestep_fs"], friction=cfg["friction_per_ps"], random_seed=seed, coupling_distance_atom_pair=(0,2))
+            timestep=cfg["timestep_fs"], friction=cfg["friction_per_ps"], random_seed=seed, coupling_distance_atom_pair=(0,2),
+            platform=openmm.Platform.getPlatformByName(cfg.get("platform", "Reference")))
         _write_records(out / f"replica_{seed}_raw.json", records, seed, cfg)
     _write_json(out / "fep_run_summary.json", {
         "replica_seeds": seeds, "lambda_windows": nwin, "raw_records": "replica_<seed>_raw.json",
@@ -175,19 +187,119 @@ def _fit_values(path):
     fit = _read_json(path)
     if fit.get("status") != "reviewed_candidate":
         raise RuntimeError("Fit candidate must be reviewed and status set to reviewed_candidate before downstream analysis.")
+    errors = _fit_errors(fit, fit.get("target_tolerance_kcal_mol", 1.0))
+    if errors:
+        raise RuntimeError("Fit is not usable: " + "; ".join(errors) + ". Rerun diagnose and fit; changing status alone cannot repair it.")
+    _validate_targets(fit.get("targets", {}))
+    paths = _record_paths()
+    expected = fit.get("source_sha256", {})
+    if not expected or any(expected.get(p.name) != hashlib.sha256(p.read_bytes()).hexdigest() for p in paths):
+        raise RuntimeError("FEP records differ from the fitted records or have no provenance; rerun fit.")
     return fit
+
+def _finite(value):
+    return isinstance(value, (int, float)) and math.isfinite(value)
+
+def _validate_targets(cfg):
+    for key in ("target_dg_dagger_kcal_mol", "target_dg0_kcal_mol"):
+        if not _finite(cfg.get(key)):
+            raise ValueError(f"Supply a finite {key}. Label synthetic software-test targets explicitly.")
+    barrier = cfg["target_dg_dagger_kcal_mol"]
+    reaction = cfg["target_dg0_kcal_mol"]
+    if barrier < max(0.0, reaction):
+        raise ValueError("Incompatible targets: the forward barrier must be >= max(0, reaction free energy). "
+                         "For the software demo use the labeled synthetic 20/0 targets; scientific work needs reference values.")
+
+def _fit_errors(result, tolerance=None):
+    errors = []
+    if not result.get("optimizer", {}).get("success"):
+        errors.append("optimizer did not converge")
+    for key in ("best_dg_dagger_kcal_mol", "best_dg0_kcal_mol"):
+        if not _finite(result.get(key)):
+            errors.append(f"{key} is unresolved")
+    for idx, thermo in enumerate(result.get("replica_thermochemistry", []), 1):
+        if not _finite(thermo.get("dg_dagger_kcal_mol")) or not _finite(thermo.get("dg0_kcal_mol")):
+            errors.append(f"replica {idx} has unresolved thermochemistry")
+    if result.get("validation_errors"):
+        errors.extend(result["validation_errors"])
+    if result.get("status") == "fit_failed":
+        errors.append("fit previously failed validation")
+    if tolerance is not None:
+        for key, target_key in (("best_dg_dagger_kcal_mol", "target_dg_dagger_kcal_mol"),
+                                ("best_dg0_kcal_mol", "target_dg0_kcal_mol")):
+            if _finite(result.get(key)) and abs(result[key] - result["targets"][target_key]) > tolerance:
+                errors.append(f"{key} misses target by more than {tolerance} kcal/mol")
+    return errors
+
+def _record_paths():
+    summary_path = OUT/"fep"/"fep_run_summary.json"
+    if summary_path.exists():
+        summary = _read_json(summary_path)
+        if summary.get("status") != "raw_records_collected":
+            raise RuntimeError("FEP run is incomplete; finish all configured replicas before analysis.")
+        seeds = summary["replica_seeds"]
+        paths = [OUT/"fep"/f"replica_{seed}_raw.json" for seed in seeds]
+    else:
+        paths = sorted((OUT/"fep").glob("replica_*_raw.json"))
+    if len(paths) < 2 or any(not p.is_file() for p in paths):
+        raise FileNotFoundError("At least two completed FEP replicas are required in the selected output directory.")
+    return paths
+
+def diagnose(config_path):
+    cfg = _read_json(config_path)
+    evb = _build_evb()
+    reports = []
+    for path in _record_paths():
+        records = _read_records(path)
+        analysis = evb.analyze_evb_profile(records, temperature=float(cfg["temperature_kelvin"]),
+            n_gap_bins=int(cfg["n_gap_bins"]), min_points_per_bin=int(cfg["min_points_per_bin"]),
+            input_energy_unit="kJ/mol")
+        curve = analysis["profile"]["state_free_energies_kcal_mol"]["evb_ground"]
+        valid = [i for i, value in enumerate(curve) if value is not None and math.isfinite(value)]
+        holes = [i for i in range(valid[0], valid[-1]+1) if i not in valid] if valid else []
+        edges = analysis["fep"]
+        # Forward and reverse increments have opposite signs for a reversible edge.
+        hysteresis = [abs(float(f)+float(r)) for f, r in zip(
+            edges["forward_edge_dg_kcal_mol"], edges["reverse_edge_dg_kcal_mol"])]
+        bin_edges = analysis["profile"]["gap_edges_kcal_mol"]
+        missing_counts = []
+        for idx in holes:
+            per_window = []
+            for window in records:
+                count = sum(bin_edges[idx] <= (sample.state_energies_kj_mol[0]-sample.state_energies_kj_mol[1])/4.184 < bin_edges[idx+1]
+                            for sample in window.samples)
+                if count:
+                    per_window.append({"lambda_reactant": window.lambda_values[0], "raw_count": count})
+            missing_counts.append({"bin": idx, "raw_total": sum(w["raw_count"] for w in per_window),
+                                   "per_window": per_window})
+        reports.append({"record": str(path), "resolved_bins": len(valid), "internal_missing_bins": holes,
+            "missing_bin_raw_counts": missing_counts,
+            "internal_missing_gap_centers_kcal_mol": [analysis["profile"]["gap_centers_kcal_mol"][i] for i in holes],
+            "window_count": len(records), "sample_count": sum(len(w.samples) for w in records),
+            "max_edge_hysteresis_kcal_mol": max(hysteresis, default=0.0),
+            "ready_for_fit": len(valid) >= 3 and not holes and max(hysteresis, default=0.0) <= cfg.get("max_edge_hysteresis_kcal_mol", 2.0)})
+    report = {"replicas": reports, "ready_for_fit": all(r["ready_for_fit"] for r in reports),
+              "note": "Coverage and forward/reverse checks are necessary diagnostics, not proof of convergence."}
+    _write_json(OUT/"diagnostics"/"sampling.json", report)
+    print(json.dumps(report, indent=2))
+    return report
 
 def fit(config_path, args):
     cfg = _read_json(config_path)
     _require_reviewed(cfg, args, "EVB fit")
-    for key in ("target_dg_dagger_kcal_mol", "target_dg0_kcal_mol"):
-        if cfg.get(key) is None or not math.isfinite(float(cfg[key])):
-            raise ValueError(f"Supply a finite, literature/QM-supported {key}; no water target is assumed.")
-    raw_paths = sorted((OUT/"fep").glob("replica_*_raw.json"))
-    if len(raw_paths) < 2: raise FileNotFoundError("Fit requires at least two independent raw FEP replicas.")
+    _validate_targets(cfg)
+    report = diagnose(config_path)
+    if not report["ready_for_fit"]:
+        raise RuntimeError("Sampling is not ready for fitting; see diagnostics/sampling.json. "
+                           "Improve lambda coverage and equilibration rather than interpolating missing bins.")
+    raw_paths = _record_paths()
     replicas = [_read_records(p) for p in raw_paths]
     evb = _build_evb()
     result = evb.fit_evb_parameters_replicas(replicas,
+        initial_couplings_kcal_mol={("reactant", "product"): float(cfg.get("initial_coupling_kcal_mol", 5.0))},
+        initial_offsets_kcal_mol={"product": float(cfg.get("initial_offset_kcal_mol", 60.0))},
+        coupling_bounds_kcal_mol=tuple(cfg.get("coupling_bounds_kcal_mol", [0.0, 40.0])),
+        offset_bounds_kcal_mol=tuple(cfg.get("offset_bounds_kcal_mol", [-150.0, 150.0])),
         coupling_pattern=[("reactant","product")],
         target_dg_dagger_kcal_mol=float(cfg["target_dg_dagger_kcal_mol"]),
         target_dg0_kcal_mol=float(cfg["target_dg0_kcal_mol"]),
@@ -209,15 +321,32 @@ def fit(config_path, args):
         "source_records": [str(p) for p in raw_paths],
         "note": "Candidate fit only. Review target provenance, sampling convergence, and sensitivity before approving.",
     }
+    payload["replica_thermochemistry"] = [
+        {key: analysis["thermochemistry"].get(key) for key in ("dg_dagger_kcal_mol", "dg0_kcal_mol")}
+        for analysis in result["best_replica_result"]["replicas"]]
+    for key, values in (("coupling_bounds_kcal_mol", result["best_couplings_kcal_mol"].values()),
+                        ("offset_bounds_kcal_mol", result["best_offsets_kcal_mol"].values())):
+        default = [0.0, 40.0] if key.startswith("coupling") else [-150.0, 150.0]
+        lo, hi = cfg.get(key, default)
+        if any(min(abs(v-lo), abs(v-hi)) < 1e-3 for v in values):
+            payload.setdefault("validation_errors", []).append(f"Fitted parameter reached {key}; review model and fit bounds")
+    payload["target_provenance"] = cfg.get("target_provenance", "unspecified")
+    payload["target_tolerance_kcal_mol"] = float(cfg.get("target_tolerance_kcal_mol", 1.0))
+    payload["source_sha256"] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in raw_paths}
+    errors = _fit_errors(payload, payload["target_tolerance_kcal_mol"])
+    payload["validation_errors"] = errors
+    if errors:
+        payload["status"] = "fit_failed"
     _write_json(OUT/"fit"/"fit_candidate.json", payload)
+    if errors:
+        raise RuntimeError("Fit failed validation: " + "; ".join(errors) + ". Diagnostics saved in fit/fit_candidate.json.")
     print(f"Unreviewed fit candidate written to {OUT/'fit'/'fit_candidate.json'}")
 
 def profile(fit_path, args):
     fitdata = _fit_values(fit_path)
     hij = fitdata["best_couplings_kcal_mol"]["product:reactant"]
     alpha = fitdata["best_offsets_kcal_mol"]["product"]
-    raw_paths = sorted((OUT/"fep").glob("replica_*_raw.json"))
-    if len(raw_paths) < 2: raise FileNotFoundError("Profile analysis requires the saved FEP replicas.")
+    raw_paths = _record_paths()
     evb = _build_evb()
     out = OUT/"profile"
     for idx, path in enumerate(raw_paths):
@@ -252,17 +381,29 @@ def production(fit_path, config_path, args):
     print(f"Adiabatic follow-up run outputs: {OUT/'adiabatic_production'}")
 
 def main():
+    global OUT
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--mode",required=True,choices=("prepare","relax","fep","fit","profile","production"))
+    p.add_argument("--mode",required=True,choices=("prepare","relax","fep","fit","profile","production","diagnose"))
+    p.add_argument("--output-dir",type=Path, default=OUT, help="Keep each run in a separate output directory.")
     p.add_argument("--config",type=Path)
-    p.add_argument("--fit",type=Path,default=OUT/"fit"/"fit_candidate.json")
+    p.add_argument("--fit",type=Path)
     p.add_argument("--run",action="store_true",help="Explicitly allow calculation stages after input review.")
     a=p.parse_args()
+    OUT=a.output_dir.resolve()
+    a.fit=a.fit or OUT/"fit"/"fit_candidate.json"
     if a.mode=="prepare": prepare()
     elif a.mode=="relax": relax(a.config or CONFIGS/"relax.template.json",a)
     elif a.mode=="fep": fep(a.config or CONFIGS/"fep.template.json",a)
+    elif a.mode=="diagnose":
+        if not diagnose(a.config or CONFIGS/"fit_targets.template.json")["ready_for_fit"]:
+            return 1
     elif a.mode=="fit": fit(a.config or CONFIGS/"fit_targets.template.json",a)
     elif a.mode=="profile": profile(a.fit,a)
     else: production(a.fit,a.config or CONFIGS/"production.template.json",a)
     return 0
-if __name__=="__main__": sys.exit(main())
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (ValueError, RuntimeError, FileNotFoundError) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        sys.exit(1)
