@@ -152,15 +152,15 @@ These are the same checkout paths used during setup. Environment creation and th
 | `inputs/atom_mapping.json` | Atom correspondence and changed bonds. |
 | `inputs/water_test_parameters.json` | Illustrative charges, bonded terms, reactive terms, and coupling. |
 | `scripts/water_evb_trial.py` | Working preparation and short sampling checks. |
-| `scripts/water_protocol.py` | Staged workflow; currently blocked by the import error below. |
+| `scripts/water_protocol.py` | Staged workflow; preparation and endpoint relaxation verified. |
 | `configs/*.template.json` | Templates for relaxation, FEP, fitting, and production. |
 | `outputs/` | Generated files and working configurations; ignored by Git. |
 
-## Staged workflow: currently blocked
+## Staged workflow
 
-`water_protocol.py` imports `PARAMS` and `_build_evb` from `water_evb_trial.py`, which defines `P` and `build` instead. The staged runner therefore exits with an `ImportError` before any calculation. This is a source-code issue; reinstalling the Conda environment will not resolve it.
+Preparation and endpoint relaxation have been verified with the Conda setup above. The runner now imports the parameter dictionary and builder using the names defined in `water_evb_trial.py`.
 
-The following sections describe the intended stages after that issue is fixed. These stages have not been validated. Use the working checks in section 5 to verify your installation now.
+Later stages remain unvalidated. Replicated FEP has a separate known issue: `_build_relaxed_evb` imports an `_atom_mapping` helper that `water_evb_trial.py` does not define. Resolve that issue before using the replicated FEP stage. The short `fep-smoke` check in section 5 works independently.
 
 ### Endpoint relaxation
 
@@ -171,13 +171,13 @@ mkdir -p outputs/configs
 cp configs/relax.template.json outputs/configs/relax.json
 ```
 
-Review the minimizer settings in the copied file, then change its `status` to `reviewed_ready`. After the runner is repaired:
+Open `outputs/configs/relax.json` in a text editor. Review the minimizer settings, then change `"status": "blocked_pending_input_review"` to `"status": "reviewed_ready"`. Leave the template unchanged. Run:
 
 ```bash
 python scripts/water_protocol.py --mode relax --config outputs/configs/relax.json --run
 ```
 
-This stage is intended to minimize reactant and product independently and save structures, system XML files, and an energy summary under `outputs/relax/`. The two-water model has no bulk solvent, so this is endpoint minimization.
+This stage minimizes reactant and product independently and saves structures, system XML files, and `relaxation_summary.json` under `outputs/relax/`. Both endpoints completed minimization with finite, decreased potential energies during validation. The two-water model has no bulk solvent, so this is endpoint minimization.
 
 ### Replicated mapping FEP
 
@@ -247,7 +247,8 @@ This stage is intended to write a trace and summary under `outputs/adiabatic_pro
 | `PackagesNotFoundError` or `LibMambaUnsatisfiableError` | Check `conda --version`, `conda info`, and `conda config --show channels channel_priority pinned_packages`. Keep the complete solver error for diagnosis. |
 | `ModuleNotFoundError: evbopenmm` | Activate the environment and repeat `python -m pip install -e "$EVBOPENMM_SRC"`. |
 | Error requesting `EVBOPENMM_SRC` | Set it to the checkout root and verify that `src/evbopenmm` exists there. |
-| Import error for `PARAMS` or `_build_evb` | The staged runner has the known code mismatch described above. Use `water_evb_trial.py` for installation checks. |
+| Import error for `PARAMS` or `_build_evb` | Update this repository with `git pull --ff-only` from the checkout root; the runner imports have been corrected. Preserve any local edits before updating. |
+| Config must have `status=reviewed_ready` | Review the copied working config and update its status; leave the source template unchanged. |
 
 ## Record the software versions
 

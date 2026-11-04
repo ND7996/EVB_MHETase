@@ -11,7 +11,7 @@ from pathlib import Path
 import openmm
 from openmm import app, unit
 from evbopenmm.models import FEPWindowRecord, FEPSampleRecord
-from water_evb_trial import ROOT, PARAMS, _build_evb
+from water_evb_trial import ROOT, P as PARAMS, build as _build_evb
 
 CONFIGS = ROOT / "configs"
 OUT = ROOT / "outputs"
