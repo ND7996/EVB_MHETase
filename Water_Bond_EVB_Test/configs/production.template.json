@@ -1,0 +1,12 @@
+{
+  "schema": "water_evb_adiabatic_followup_v1",
+  "status": "blocked_pending_reviewed_fit_and_protocol",
+  "temperature_kelvin": 300.0,
+  "friction_per_ps": 1.0,
+  "timestep_fs": 0.25,
+  "equilibration_steps": 10000,
+  "production_steps": 100000,
+  "report_interval_steps": 100,
+  "random_seed": 303,
+  "note": "Optional adiabatic follow-up, not the mapping-FEP production stage. Requires a reviewed fit and independent protocol review."
+}
