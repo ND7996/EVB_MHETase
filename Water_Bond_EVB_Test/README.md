@@ -6,81 +6,94 @@ This is a software smoke test, not a validated chemical model. Charges, harmonic
 
 The generic EVBSystem API is used here. The P3 scripts are tailored to MHETase structures and atom indices, so they cannot run unchanged on this six-atom example.
 
-## Linux installation
+## Linux installation and connecting your existing EVBOpenMM folder
 
-These instructions target Ubuntu/Debian Linux, including WSL2. A CPU is sufficient; a GPU and CUDA are optional.
+These instructions are for Ubuntu or WSL2. Your Windows folders are visible inside WSL at Linux paths:
 
-### 1. Install system tools
+- Windows D:\MHETase becomes /mnt/d/MHETase
+- Windows D:\EVBOpenMM becomes /mnt/d/EVBOpenMM
 
-Open a Linux terminal. On Ubuntu/Debian, install Git and basic download tools:
+The EVBOpenMM folder can stay where it is. The steps below tell Python to install and use the code from that folder. Do not clone another copy.
 
-```bash
-sudo apt update
-sudo apt install -y git curl ca-certificates
-```
+### 1. Open a Linux terminal and install small system tools
 
-For WSL2 with the project on the Windows D: drive, Linux usually sees it at `/mnt/d/MHETase`. On native Linux, set `MHETASE_ROOT` to the directory where the project folder is available.
+In Ubuntu or WSL, run:
 
-### 2. Install Micromamba
+    sudo apt update
+    sudo apt install -y git curl ca-certificates nano
 
-Install Micromamba using its Linux installer:
+These install Git, the download tool needed for Micromamba, certificates, and the simple text editor used later. They do not install or run EVB.
 
-```bash
-"$SHELL" <(curl -L micro.mamba.pm/install.sh)
-```
+If you are on native Linux, the two /mnt/d paths will not apply. In the commands below, replace them with the actual Linux locations of your MHETase and EVBOpenMM folders.
 
-Follow the installer's shell initialization instructions and reopen the terminal if requested. If you already have Linux Conda, you can use it instead; both command sets are shown below.
+### 2. Install Micromamba if you do not already have Conda or Micromamba
 
-### 3. Create the project environment
+If you already use Conda or Micromamba, skip this step. Otherwise, run these two commands:
 
-```bash
-export MHETASE_ROOT="/mnt/d/MHETase"  # edit to your actual Linux path
-cd "$MHETASE_ROOT/Water_Bond_EVB_Test"
-micromamba create -f environment.yml
-micromamba activate water-evb-smoke
-```
+    curl -Ls https://micro.mamba.pm/install.sh -o /tmp/install-micromamba.sh
+    bash /tmp/install-micromamba.sh
 
-With Conda, replace the last two environment commands with:
+Follow any message printed by the installer. Close and reopen the Linux terminal if it asks you to.
 
-```bash
-conda env create -f environment.yml
-conda activate water-evb-smoke
-```
+### 3. Tell Linux where both existing project folders are
 
-This installs Python 3.12, OpenMM 8.6.1, NumPy, SciPy, and pip from conda-forge.
+Run these commands in the Linux terminal:
 
-### 4. Download and install EVBOpenMM
+    export MHETASE_ROOT="/mnt/d/MHETase"
+    export EVBOPENMM_SRC="/mnt/d/EVBOpenMM"
 
-Install the engine in the active environment at the revision used when preparing these inputs:
+MHETASE_ROOT points to the project. EVBOPENMM_SRC points to the separate EVBOpenMM checkout. The water workflow reads this variable to find the EVBOpenMM source code.
 
-```bash
-mkdir -p "$HOME/src"
-git clone https://github.com/Martin-Floor/EVBOpenMM.git "$HOME/src/EVBOpenMM"
-cd "$HOME/src/EVBOpenMM"
-git checkout dedf301eb9b0021a4be200327cea53f5b7f034c6
-python -m pip install -e .
-export EVBOPENMM_SRC="$HOME/src/EVBOpenMM"
-```
+Check that the paths point to the expected folders:
 
-If this checkout already exists, do not clone over it. Inspect its current state, check out the revision above if appropriate, install with `python -m pip install -e "$HOME/src/EVBOpenMM"`, and set `EVBOPENMM_SRC` to its actual source path.
+    ls "$MHETASE_ROOT/Water_Bond_EVB_Test"
+    ls "$EVBOPENMM_SRC/src/evbopenmm"
 
-### 5. Return to the trial folder and verify imports
+The second command should list the EVBOpenMM Python package files. If it says the path does not exist, change EVBOPENMM_SRC to the correct Linux path to your copied EVBOpenMM folder.
 
-The remaining commands use paths relative to the trial folder:
+### 4. Create and activate the Python environment
 
-```bash
-cd "$MHETASE_ROOT/Water_Bond_EVB_Test"
-python -c "import openmm, evbopenmm; print('OpenMM', openmm.__version__, 'EVBOpenMM import OK')"
-```
+Go to the water-trial folder and create its environment:
 
-The one-line check imports packages only; it does not create an OpenMM simulation. In a new terminal, reactivate the environment and re-export both paths:
+    cd "$MHETASE_ROOT/Water_Bond_EVB_Test"
+    micromamba create -f environment.yml
+    micromamba activate water-evb-smoke
 
-```bash
-export MHETASE_ROOT="/mnt/d/MHETase"  # use your actual Linux path
-export EVBOPENMM_SRC="$HOME/src/EVBOpenMM"
-micromamba activate water-evb-smoke
-cd "$MHETASE_ROOT/Water_Bond_EVB_Test"
-```
+This installs Python 3.12, OpenMM 8.6.1, NumPy, SciPy, and pip. If you use Conda instead of Micromamba, use these two environment commands:
+
+    conda env create -f environment.yml
+    conda activate water-evb-smoke
+
+If the environment already exists, skip the create command and activate it.
+
+### 5. Install EVBOpenMM from your existing folder
+
+Stay in the water-trial folder. Run:
+
+    python -m pip install -e "$EVBOPENMM_SRC"
+
+The -e option installs the package from that folder while leaving its source files there. It does not copy or move the EVBOpenMM folder. You do not need to change into the EVBOpenMM folder or clone it again.
+
+Check the package imports:
+
+    python -c "import openmm, evbopenmm; print('OpenMM', openmm.__version__, 'EVBOpenMM import OK')"
+
+This is only an import check; it does not create a simulation or calculate energies.
+
+### 6. Keep the paths active and return to the water folder
+
+All workflow commands later in this README assume the terminal is in the water-trial folder. If you changed folders, return with:
+
+    cd "$MHETASE_ROOT/Water_Bond_EVB_Test"
+
+If you close the terminal, open a new Linux terminal and repeat the path and environment setup:
+
+    export MHETASE_ROOT="/mnt/d/MHETase"
+    export EVBOPENMM_SRC="/mnt/d/EVBOpenMM"
+    micromamba activate water-evb-smoke
+    cd "$MHETASE_ROOT/Water_Bond_EVB_Test"
+
+For Conda, use conda activate water-evb-smoke instead of the Micromamba activation command.
 
 ## Inputs
 
