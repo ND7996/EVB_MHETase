@@ -2,7 +2,7 @@
 import argparse,json,math,os,sys
 from pathlib import Path
 P=Path(__file__).resolve().parent
-S=Path(os.environ.get("EVBOPENMM_SRC",r"D:\EVBOpenMM\src"))
+S=Path(os.environ["EVBOPENMM_SRC"])
 if str(S) not in sys.path: sys.path.insert(0,str(S))
 def resolve(base,x):
  q=Path(x).expanduser()
@@ -97,3 +97,4 @@ def main():
  (out/"relaxation_summary.json").write_text(json.dumps({"state":a.state,"seed":seed,"ensemble":ensemble,"temperature_kelvin":temperature,"timestep_fs":dt,"friction_per_ps":friction,"restraint_atoms":len(selected),"stages":report},indent=2)+"\n")
  return 0
 if __name__=="__main__": raise SystemExit(main())
+

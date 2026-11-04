@@ -52,7 +52,7 @@ def main() -> None:
         if sha256(path) != expected_hash:
             raise ValueError(f"Audited source changed since validation: {key} ({path})")
 
-    evb_src = Path(os.environ.get("EVBOPENMM_SRC", r"D:\EVBOpenMM\src")).resolve()
+    evb_src = Path(os.environ["EVBOPENMM_SRC"]).resolve()
     if not (evb_src / "evbopenmm" / "__init__.py").is_file():
         raise ImportError(f"EVBOpenMM checkout not found: {evb_src}")
     sys.path.insert(0, str(evb_src))
@@ -218,4 +218,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 

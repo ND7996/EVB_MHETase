@@ -55,16 +55,16 @@
   ],
   "states": {
     "R": {
-      "pdb": "D:/MHETase/P3_outputs/solvation_candidate/mhetase_P3_R_solvated_coordinates_candidate.pdb",
-      "system_xml": "D:/MHETase/mhetase_P3_R_system.xml",
+      "pdb": "../../P3_outputs/solvation_candidate/mhetase_P3_R_solvated_coordinates_candidate.pdb",
+      "system_xml": "../systems/R_system.xml",
       "random_seed": 1001,
-      "output_directory": "D:/MHETase/P3_outputs/relax/R"
+      "output_directory": "../relax/R"
     },
     "P": {
-      "pdb": "D:/MHETase/P3_outputs/solvation_candidate/mhetase_P3_P_solvated_coordinates_candidate.pdb",
-      "system_xml": "D:/MHETase/mhetase_P3_P_system.xml",
+      "pdb": "../../P3_outputs/solvation_candidate/mhetase_P3_P_solvated_coordinates_candidate.pdb",
+      "system_xml": "../systems/P_system.xml",
       "random_seed": 2001,
-      "output_directory": "D:/MHETase/P3_outputs/relax/P"
+      "output_directory": "../relax/P"
     }
   },
   "notes": [

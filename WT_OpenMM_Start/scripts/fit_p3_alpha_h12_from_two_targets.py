@@ -9,7 +9,7 @@ from pathlib import Path
 from statistics import mean, stdev
 
 P=Path(__file__).resolve().parent
-S=Path(os.environ.get("EVBOPENMM_SRC",r"D:\EVBOpenMM\src")).resolve()
+S=Path(os.environ["EVBOPENMM_SRC"]).resolve()
 if not (S/"evbopenmm"/"__init__.py").is_file():
     raise ImportError(f"EVBOpenMM checkout unavailable: {S}")
 sys.path.insert(0,str(S))
@@ -172,3 +172,4 @@ def main():
     print(json.dumps({"status":result["status"],"best_grid_candidate":result["best_grid_candidate"],"result_json":str(out/"alpha_h12_fit_result.json"),"grid_csv":str(out/"alpha_h12_grid.csv")},indent=2))
 
 if __name__=="__main__":main()
+

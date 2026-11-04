@@ -126,3 +126,4 @@ class P3ReactionGeometryReporter:
         if not self._handle.closed:
             self._handle.flush()
             self._handle.close()
+

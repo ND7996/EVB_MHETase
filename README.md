@@ -1,13 +1,13 @@
 # MHETase deacylation with OpenMM and EVB
 
-This project brings together the structures, parameterization materials, scripts, and workflow for studying the water-driven deacylation step of MHETase. The goal is to build an EVB model in OpenMM and use it to examine the reaction free-energy profile.
+This repository contains the structures, atom maps, parameterization evidence, scripts, and project documents for studying the water-driven deacylation step of wild-type MHETase.
 
-## Getting started
+## Start here
 
-Begin with the [WT OpenMM project guide](https://github.com/ND7996/EVB_MHETase/blob/main/WT_OpenMM_Start/README.md). It introduces the project files and guides the workflow from preparing the reactant and product systems through fitting and evaluating the EVB model.
+Use the [WT OpenMM/EVB project guide](WT_OpenMM_Start/README.md), then follow its single [detailed Linux workflow](WT_OpenMM_Start/docs/P3_OPENMM_EVB_LINUX_WORKFLOW.md). The workflow starts with software installation and continues through endpoint preparation, EVB construction, sampling, fitting, and validation.
 
-The project uses OpenMM and the EVBOpenMM source code, maintained in a separate checkout at `D:\EVBOpenMM`. The `WT_OpenMM_Start` folder contains the P3 structures, atom mapping, parameterization references, scripts, templates, proposal, and technical handoffs.
+The project uses OpenMM with EVBOpenMM as a separate source checkout. Runtime output is kept under `WT_OpenMM_Start/runs/` and excluded from Git. The current scope is wild-type deacylation; the guide identifies the remaining force-field and reference-data decisions needed before production calculations.
 
-## Energetic benchmarks
+## Energetic comparison targets
 
-The EVB results will be compared with the reported activation barrier of 18.22 kcal/mol and reaction free energy of +2.6 ± 0.07 kcal/mol. These are separate benchmarks for evaluating the calculated free-energy profile; they are not values to assign directly as EVB coupling parameters.
+The primary barrier comparison is 18.22 kcal/mol, and the selected reaction free-energy comparison is +2.6 ± 0.07 kcal/mol. They come from different studies and estimators and are used as separate calibration targets; neither is an EVB coupling parameter. The Knott same-study barrier of 19.8 ± 0.10 kcal/mol is a separate comparison.

@@ -15,3 +15,6 @@ mhetase_openmm_inputs/external_reference/Pedro_2023_MD_SMD_data.tar.bz2
 
 # Local scratch timer file.
 /timer.dat
+
+# Generated Linux working configs, systems, trajectories and analysis outputs
+/WT_OpenMM_Start/runs/

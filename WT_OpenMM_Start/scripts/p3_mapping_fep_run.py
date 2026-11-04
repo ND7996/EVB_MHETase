@@ -2,7 +2,7 @@
 import argparse,hashlib,json,math,os,sys
 from pathlib import Path
 P=Path(__file__).resolve().parent
-S=Path(os.environ.get("EVBOPENMM_SRC",r"D:\EVBOpenMM\src"))
+S=Path(os.environ["EVBOPENMM_SRC"])
 for x in (S,P):
  if str(x) not in sys.path: sys.path.insert(0,str(x))
 from build_p3_mhetase_evb import build as build_system, _topology_reference_indices
@@ -211,3 +211,4 @@ def main():
   (out/"mechanism_trajectory_manifest.json").write_text(json.dumps(trajectory_manifest,indent=2)+"\n",encoding="utf-8")
  return 0
 if __name__=="__main__": raise SystemExit(main())
+

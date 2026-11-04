@@ -32,7 +32,7 @@ HOH_ANGLE_K_KJ_MOL_RAD2 = 836.8
 
 
 def import_evb_source() -> Path:
-    src = Path(os.environ.get("EVBOPENMM_SRC", r"D:\EVBOpenMM\src")).resolve()
+    src = Path(os.environ["EVBOPENMM_SRC"]).resolve()
     init_file = (src / "evbopenmm" / "__init__.py").resolve()
     if not init_file.is_file():
         raise FileNotFoundError(f"EVBOpenMM source checkout not found: {src}")
@@ -329,3 +329,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

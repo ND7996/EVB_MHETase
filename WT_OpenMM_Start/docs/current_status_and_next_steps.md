@@ -1,5 +1,7 @@
 # MHETase deacylation EVB: current status and next steps
 
+For Linux installation and the single step-by-step operating workflow, use [P3_OPENMM_EVB_LINUX_WORKFLOW.md](P3_OPENMM_EVB_LINUX_WORKFLOW.md). This file records project status and evidence; older machine-specific paths in the audit history are not run instructions.
+
 Updated: 3 November 2026  
 Primary build route for the requested objective: P3-native 84,699-particle shared-solvent R/P pair with one reviewed P3-compatible parameter source  
 EVB implementation: `D:\EVBOpenMM\src`

@@ -2,13 +2,13 @@
   "schema": "mhetase_p3_mapping_fep_run_v1",
   "status": "blocked_pending_validated_systems_and_reviewed_parameters",
   "inputs": {
-    "r_pdb": "D:/MHETase/P3_outputs/relax/R/final.pdb",
-    "p_pdb": "D:/MHETase/P3_outputs/relax/P/final.pdb",
-    "r_system": "D:/MHETase/P3_outputs/relax/R/final_system.xml",
-    "p_system": "D:/MHETase/P3_outputs/relax/P/final_system.xml",
-    "mapping": "D:/MHETase/P3_outputs/solvation_candidate/mhetase_P3_R_to_P_solvated_coordinate_map.json.gz",
-    "qm_region": "D:/MHETase/mhetase_openmm_inputs/qm_region_P3_candidate.json",
-    "parameters": "D:/MHETase/mhetase_openmm_inputs/p3_evb_parameter_fit_record.json"
+    "r_pdb": "../relax/R/final.pdb",
+    "p_pdb": "../relax/P/final.pdb",
+    "r_system": "../relax/R/final_system.xml",
+    "p_system": "../relax/P/final_system.xml",
+    "mapping": "../../P3_outputs/solvation_candidate/mhetase_P3_R_to_P_solvated_coordinate_map.json.gz",
+    "qm_region": "../../mhetase_openmm_inputs/qm_region_P3_candidate.json",
+    "parameters": "p3_evb_parameter_fit_record.json"
   },
   "sampling": {
     "lambda_schedule": [
@@ -77,8 +77,8 @@
     "TIP3",
     "TIP3P"
   ],
-  "output_directory": "D:/MHETase/P3_outputs/mapping_fep",
-  "scaffold_output": "D:/MHETase/mhetase_P3_evb_scaffold.xml",
+  "output_directory": "../fep",
+  "scaffold_output": "../systems/p3_evb_scaffold.xml",
   "reaction_geometry_output": {
     "enabled": true,
     "file_name": "reaction_geometry_samples.csv",

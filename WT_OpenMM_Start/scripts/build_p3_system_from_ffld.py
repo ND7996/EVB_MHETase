@@ -15,7 +15,7 @@ from openmm import app, unit
 
 
 def _import_evb():
-    src = Path(os.environ.get('EVBOPENMM_SRC', r'D:\EVBOpenMM\src')).resolve()
+    src = Path(os.environ["EVBOPENMM_SRC"]).resolve()
     package_init = (src / 'evbopenmm' / '__init__.py').resolve()
     if not package_init.is_file():
         raise ImportError(f'EVBOpenMM source checkout not found: {src}')
@@ -239,3 +239,4 @@ def main():
     print(json.dumps(result, indent=2))
 
 if __name__ == '__main__': main()
+
