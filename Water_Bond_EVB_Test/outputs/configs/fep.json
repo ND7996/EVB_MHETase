@@ -11,7 +11,7 @@
     101,
     202
   ],
-  "note": "Software-test sampling: dense lambda spacing from 0.60 to 0.35 targets the observed energy-gap jump. Run diagnose before fitting; these settings do not guarantee convergence.",
+  "note": "Longer sampling attempt with dense lambda spacing from 0.60 to 0.35. Run diagnose after sampling; these trial lengths do not guarantee convergence.",
   "lambda_schedule": [
     1.0,
     0.95,
