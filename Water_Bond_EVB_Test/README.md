@@ -1,199 +1,259 @@
-# Water-bond EVB smoke test
+# Water-bond EVB test
 
-This Linux-first example checks whether the generic EVBOpenMM engine can represent a bond change. The reactant is two waters; the product is hydroxide plus hydronium. The mapped proton H2 transfers from O1 to O2, so O1-H2 breaks and O2-H2 forms.
+This example uses EVBOpenMM to model a proton moving between two water molecules. The six atoms keep the same identities in both states: the O1–H2 bond breaks and the O2–H2 bond forms, producing hydroxide and hydronium.
 
-This is a software smoke test, not a validated chemical model. Charges, harmonic terms, Morse parameters, soft-pair values, and adiabatic coupling are illustrative placeholders. Results must not be interpreted as a reaction barrier, reaction free energy, or chemical prediction.
+The supplied parameters are illustrative. Use this example to check software installation and bond-change handling. Scientific calculations require validated force-field parameters and reference data for this reaction.
 
-The generic EVBSystem API is used here. The P3 scripts are tailored to MHETase structures and atom indices, so they cannot run unchanged on this six-atom example.
+## Requirements
 
-## Linux installation and connecting your existing EVBOpenMM folder
+- Ubuntu or WSL2 with a Linux installation of Conda (Miniconda, Anaconda, or Miniforge).
+- This repository and a separate EVBOpenMM source checkout.
+- Python 3.12, OpenMM 8.6.1, NumPy, SciPy, and pip, installed by `environment.yml`.
 
-These instructions are for Ubuntu or WSL2. Your Windows folders are visible inside WSL at Linux paths:
+A CPU is sufficient. You can use your existing EVBOpenMM folder.
 
-- Windows D:\MHETase becomes /mnt/d/MHETase
-- Windows D:\EVBOpenMM becomes /mnt/d/EVBOpenMM
+## 1. Open Conda in your Linux terminal
 
-The EVBOpenMM folder can stay where it is. The steps below tell Python to install and use the code from that folder. Do not clone another copy.
+Check that Conda is available:
 
-### 1. Open a Linux terminal and install small system tools
+```bash
+conda --version
+```
 
-In Ubuntu or WSL, run:
+If you installed Miniconda in its default location but Conda is unavailable, load it with:
 
-    sudo apt update
-    sudo apt install -y git curl ca-certificates nano
+```bash
+source "$HOME/miniconda3/etc/profile.d/conda.sh"
+```
 
-These install Git, the download tool needed for Micromamba, certificates, and the simple text editor used later. They do not install or run EVB.
+For Anaconda or Miniforge, replace `miniconda3` with your installation directory. If Conda is not installed, follow the official [Miniconda installation instructions](https://www.anaconda.com/docs/getting-started/miniconda/install#linux). In WSL2, install Conda inside Linux.
 
-If you are on native Linux, the two /mnt/d paths will not apply. In the commands below, replace them with the actual Linux locations of your MHETase and EVBOpenMM folders.
+## 2. Set your folder paths
 
-### 2. Install Micromamba if you do not already have Conda or Micromamba
+The following examples assume the Windows folders are `D:\MHETase` and `D:\EVBOpenMM`. WSL2 exposes them under `/mnt/d`. Change both paths to match your folders; on native Linux, use their Linux paths.
 
-If you already use Conda or Micromamba, skip this step. Otherwise, run these two commands:
+```bash
+export MHETASE_ROOT="/mnt/d/MHETase"
+export EVBOPENMM_SRC="/mnt/d/EVBOpenMM"
 
-    curl -Ls https://micro.mamba.pm/install.sh -o /tmp/install-micromamba.sh
-    bash /tmp/install-micromamba.sh
+cd "$MHETASE_ROOT/Water_Bond_EVB_Test"
+ls environment.yml
+ls "$EVBOPENMM_SRC/pyproject.toml"
+ls "$EVBOPENMM_SRC/src/evbopenmm"
+```
 
-Follow any message printed by the installer. Close and reopen the Linux terminal if it asks you to.
+`MHETASE_ROOT` must contain `Water_Bond_EVB_Test`. For this example, `EVBOPENMM_SRC` must point to the EVBOpenMM checkout root containing `pyproject.toml` and `src/evbopenmm`. Do not append `/src` to the variable.
 
-### 3. Tell Linux where both existing project folders are
+All remaining commands run from `Water_Bond_EVB_Test`.
 
-Run these commands in the Linux terminal:
+## 3. Create and activate the environment
 
-    export MHETASE_ROOT="/mnt/d/MHETase"
-    export EVBOPENMM_SRC="/mnt/d/EVBOpenMM"
+```bash
+conda env create --name water-evb-smoke --file environment.yml
+conda activate water-evb-smoke
+```
 
-MHETASE_ROOT points to the project. EVBOPENMM_SRC points to the separate EVBOpenMM checkout. The water workflow reads this variable to find the EVBOpenMM source code.
+Use the complete `conda env create` command, including the explicit environment name. The YAML uses conda-forge and `nodefaults` to avoid mixing in packages from the defaults channel.
 
-Check that the paths point to the expected folders:
+If the environment already exists, update it instead:
 
-    ls "$MHETASE_ROOT/Water_Bond_EVB_Test"
-    ls "$EVBOPENMM_SRC/src/evbopenmm"
+```bash
+conda env update --name water-evb-smoke --file environment.yml
+conda activate water-evb-smoke
+```
 
-The second command should list the EVBOpenMM Python package files. If it says the path does not exist, change EVBOPENMM_SRC to the correct Linux path to your copied EVBOpenMM folder.
+Check the selected Python:
 
-### 4. Create and activate the Python environment
+```bash
+python -c "import sys; print(sys.executable)"
+```
 
-Go to the water-trial folder and create its environment:
+The path should belong to `water-evb-smoke`.
 
-    cd "$MHETASE_ROOT/Water_Bond_EVB_Test"
-    micromamba create -f environment.yml
-    micromamba activate water-evb-smoke
+## 4. Install EVBOpenMM
 
-This installs Python 3.12, OpenMM 8.6.1, NumPy, SciPy, and pip. If you use Conda instead of Micromamba, use these two environment commands:
+Install from your existing checkout:
 
-    conda env create -f environment.yml
-    conda activate water-evb-smoke
+```bash
+python -m pip install -e "$EVBOPENMM_SRC"
+python -m pip check
+```
 
-If the environment already exists, skip the create command and activate it.
+Check the imports and source location:
 
-### 5. Install EVBOpenMM from your existing folder
+```bash
+python - <<'PY'
+import evbopenmm
+import numpy
+import openmm
+import scipy
 
-Stay in the water-trial folder. Run:
+print("OpenMM:", openmm.__version__)
+print("NumPy:", numpy.__version__)
+print("SciPy:", scipy.__version__)
+print("EVBOpenMM:", evbopenmm.__file__)
+PY
+```
 
-    python -m pip install -e "$EVBOPENMM_SRC"
+The EVBOpenMM path should be inside your checkout. The working checks below were tested with EVBOpenMM commit `dedf301eb9b0021a4be200327cea53f5b7f034c6`, the baseline recorded in the project's Linux guide. Other revisions may have different APIs.
 
-The -e option installs the package from that folder while leaving its source files there. It does not copy or move the EVBOpenMM folder. You do not need to change into the EVBOpenMM folder or clone it again.
+## 5. Run the installation checks
 
-Check the package imports:
+### Prepare and audit the two states
 
-    python -c "import openmm, evbopenmm; print('OpenMM', openmm.__version__, 'EVBOpenMM import OK')"
+```bash
+python scripts/water_evb_trial.py --mode prepare
+```
 
-This is only an import check; it does not create a simulation or calculate energies.
+This builds the state systems and audits their topology without running dynamics. It writes:
 
-### 6. Keep the paths active and return to the water folder
+```text
+outputs/prepare/
+├── reactant_system.xml
+├── product_system.xml
+└── prepare_summary.json
+```
 
-All workflow commands later in this README assume the terminal is in the water-trial folder. If you changed folders, return with:
+The summary should report six atoms in each state, two reactive pairs, and topology audits for both states.
 
-    cd "$MHETASE_ROOT/Water_Bond_EVB_Test"
+### Run a short mapping-FEP check
 
-If you close the terminal, open a new Linux terminal and repeat the path and environment setup:
+```bash
+python scripts/water_evb_trial.py --mode fep-smoke
+```
 
-    export MHETASE_ROOT="/mnt/d/MHETase"
-    export EVBOPENMM_SRC="/mnt/d/EVBOpenMM"
-    micromamba activate water-evb-smoke
-    cd "$MHETASE_ROOT/Water_Bond_EVB_Test"
+This runs three short mapping windows and writes `outputs/fep-smoke/raw_fep_smoke.csv`. The tested run produced nine sample rows with finite energies. This checks the sampling code; the short run does not provide converged thermodynamic results.
 
-For Conda, use conda activate water-evb-smoke instead of the Micromamba activation command.
+Both checks, fresh Conda environment creation, activation, and `pip check` passed on Linux x86-64 with the versions described above.
 
-## Inputs
+## Returning to the project
 
-- inputs/reactant.pdb and inputs/product.pdb: the six-atom water-transfer endpoints; PDB CONECT records encode each state's bond graph.
-- inputs/atom_mapping.json: atom correspondence and O1-H2 broken / O2-H2 formed assignment.
-- inputs/water_test_parameters.json: state force-field and reactive terms. All values are illustrative placeholders.
-- configs/*.template.json: blocked templates for relaxation, replicated mapping FEP, target-based parameter fitting, and optional adiabatic production.
-- scripts/water_evb_trial.py: tiny API smoke test only.
-- scripts/water_protocol.py: staged workflow described below.
-- environment.yml: Linux Python/OpenMM dependencies.
+In a new Linux terminal, load Conda if necessary, then run:
 
-The separate water_protocol.py modes follow the Ptase workflow stages using EVBOpenMM APIs. They are not GPX genrelax/genfeps files. No preparation, relaxation, minimization, energy evaluation, FEP, fit, or production command has been run in preparing this folder.
+```bash
+export MHETASE_ROOT="/mnt/d/MHETase"
+export EVBOPENMM_SRC="/mnt/d/EVBOpenMM"
+conda activate water-evb-smoke
+cd "$MHETASE_ROOT/Water_Bond_EVB_Test"
+```
 
-## Staged protocol
+Use your actual folder paths. Environment creation and the editable installation only need repeating when you recreate or update the setup.
 
-Run commands from $MHETASE_ROOT/Water_Bond_EVB_Test after completing Linux installation above. Outputs and working configs go under outputs/, which is Git-ignored.
+## Files
 
-### 1. Prepare and audit (static; no dynamics)
+| Path | Purpose |
+| --- | --- |
+| `environment.yml` | Conda environment definition. |
+| `inputs/reactant.pdb` | Two-water reactant structure and connectivity. |
+| `inputs/product.pdb` | Hydroxide/hydronium product structure and connectivity. |
+| `inputs/atom_mapping.json` | Atom correspondence and changed bonds. |
+| `inputs/water_test_parameters.json` | Illustrative charges, bonded terms, reactive terms, and coupling. |
+| `scripts/water_evb_trial.py` | Working preparation and short sampling checks. |
+| `scripts/water_protocol.py` | Staged workflow; currently blocked by the import error below. |
+| `configs/*.template.json` | Templates for relaxation, FEP, fitting, and production. |
+| `outputs/` | Generated files and working configurations; ignored by Git. |
 
-    python scripts/water_protocol.py --mode prepare
+## Staged workflow: currently blocked
 
-This assembles the state-specific OpenMM Systems and EVB force scaffold, checks bonded topology and exclusions, and confirms the two changed O-H pairs. Expected outputs:
+`water_protocol.py` imports `PARAMS` and `_build_evb` from `water_evb_trial.py`, which defines `P` and `build` instead. The staged runner therefore exits with an `ImportError` before any calculation. This is a source-code issue; reinstalling the Conda environment will not resolve it.
 
-- outputs/prepare/reactant_system.xml
-- outputs/prepare/product_system.xml
-- outputs/prepare/prepare_summary.json
+The following sections describe the intended stages after that issue is fixed. These stages have not been validated. Use the working checks in section 5 to verify your installation now.
 
-Check that both states have six atoms and the audit reports two reactive pairs before continuing.
+### Endpoint relaxation
 
-### 2. Relax reactant and product independently
+Copy the relaxation template into the output directory:
 
-Copy the template to a working config and review the minimizer limit/status:
+```bash
+mkdir -p outputs/configs
+cp configs/relax.template.json outputs/configs/relax.json
+```
 
-    mkdir -p outputs/configs
-    cp configs/relax.template.json outputs/configs/relax.json
-    nano outputs/configs/relax.json
+Review the minimizer settings in the copied file, then change its `status` to `reviewed_ready`. After the runner is repaired:
 
-Change status to reviewed_ready only after reviewing the setup. Then run:
+```bash
+python scripts/water_protocol.py --mode relax --config outputs/configs/relax.json --run
+```
 
-    python scripts/water_protocol.py --mode relax --config outputs/configs/relax.json --run
+This stage is intended to minimize reactant and product independently and save structures, system XML files, and an energy summary under `outputs/relax/`. The two-water model has no bulk solvent, so this is endpoint minimization.
 
-This performs separate pure-state energy minimizations for reactant and product and writes relaxed PDBs, state System XMLs, and outputs/relax/relaxation_summary.json. This minimal two-water model has no bulk solvent, so this stage is energy minimization rather than the staged restrained solvent equilibration used for the enzyme endpoints.
+### Replicated mapping FEP
 
-### 3. Optional quick FEP API smoke check
+```bash
+cp configs/fep.template.json outputs/configs/fep.json
+```
 
-This short mode is only an early code-path check; it does not use the relaxed endpoints or produce enough sampling for thermodynamics:
+Review temperature, timestep, friction, lambda windows, sampling lengths, intervals, and seeds. The template proposes 11 windows and two seeds with pilot sampling lengths. Set `status` to `reviewed_ready` after review. Once relaxation outputs are available:
 
-    python scripts/water_evb_trial.py --mode fep-smoke
+```bash
+python scripts/water_protocol.py --mode fep --config outputs/configs/fep.json --run
+```
 
-Its output is outputs/fep-smoke/raw_fep_smoke.csv. Do not use it for fitting or conclusions.
+This stage is intended to write replica records and a run summary under `outputs/fep/`. Check energy stability, window overlap, and agreement between replicas before fitting.
 
-### 4. Production-style replicated mapping-FEP sampling
+### Parameter fitting
 
-The longer, multi-window stage corresponds to the Ptase mapping-FEP runner. Copy and review its config:
+```bash
+cp configs/fit_targets.template.json outputs/configs/fit_targets.json
+```
 
-    cp configs/fep.template.json outputs/configs/fep.json
-    nano outputs/configs/fep.json
+Supply reference activation and reaction free energies for this exact water model, including their source and uncertainty. The repository does not supply these targets. The MHETase barrier of 18.22 kcal/mol describes a different reaction and must not be used as the target for this example.
 
-The template proposes 11 lambda windows, two independent seeds, and pilot step counts. These are editable trial settings, not validated or converged values. Review temperature, timestep, friction, window count, equilibration/production lengths, sampling interval, and seeds; then set status to reviewed_ready. Run:
+After reviewing the targets and setting `status` to `reviewed_ready`:
 
-    python scripts/water_protocol.py --mode fep --config outputs/configs/fep.json --run
+```bash
+python scripts/water_protocol.py --mode fit --config outputs/configs/fit_targets.json --run
+```
 
-This requires the reviewed relaxation outputs. It writes one raw record JSON per replica under outputs/fep/, plus fep_run_summary.json. Each sample stores the two diabatic energies, mapping lambda, and O1-H2 distance. Review stability, window overlap, and agreement between replicas before fitting. A completed run with the illustrative model is still only a software trial.
+The intended output is `outputs/fit/fit_candidate.json` with status `candidate_unreviewed`. Without suitable reference targets, stop before fitting.
 
-### 5. Fit EVB parameters from reference targets
+### Profile analysis
 
-The repository does not provide barrier or reaction-free-energy targets for this water-transfer model. Do not use the MHETase paper's 18.22 kcal/mol barrier or MHETase reaction free energy here: they refer to a different reaction and model.
+Review the fitted parameters, optimizer warnings, reference sources, and replica consistency. Change the fit file's status to `reviewed_candidate` only after review:
 
-Copy the template, supply method-matched reference values for this exact water model, review their source and uncertainty, and set status to reviewed_ready:
+```bash
+python scripts/water_protocol.py --mode profile --fit outputs/fit/fit_candidate.json
+```
 
-    cp configs/fit_targets.template.json outputs/configs/fit_targets.json
-    nano outputs/configs/fit_targets.json
-    python scripts/water_protocol.py --mode fit --config outputs/configs/fit_targets.json --run
+The intended outputs are profile tables and thermochemistry summaries under `outputs/profile/replica_*/`. A numerical fit alone does not establish sampling convergence or chemical accuracy.
 
-The fit uses the replicated raw FEP records to optimize the two-state coupling and product-state offset against the supplied activation and reaction free-energy targets. It writes outputs/fit/fit_candidate.json with status candidate_unreviewed. If no suitable reference targets are available, stop here: a scientific fit cannot be produced from the current files.
+### Optional adiabatic simulation
 
-### 6. Review the fit and analyze the profiles
+After reviewing the fit and sampling protocol:
 
-Inspect optimizer status/warnings, target provenance, replica consistency, and profile quality. Only after that review, change the fit file status from candidate_unreviewed to reviewed_candidate. Then analyze each saved replica with the candidate parameters:
+```bash
+cp configs/production.template.json outputs/configs/production.json
+```
 
-    nano outputs/fit/fit_candidate.json
-    python scripts/water_protocol.py --mode profile --fit outputs/fit/fit_candidate.json
+Review integration settings and simulation length, then set `status` to `reviewed_ready`:
 
-Profile tables and thermochemistry summaries are written under outputs/profile/replica_*/. Check basin coverage, sampling and replica agreement; a numerical fit alone is not validation.
+```bash
+python scripts/water_protocol.py --mode production --fit outputs/fit/fit_candidate.json --config outputs/configs/production.json --run
+```
 
-### 7. Optional adiabatic production follow-up
+This stage is intended to write a trace and summary under `outputs/adiabatic_production/`. It requires relaxed endpoints and reviewed fit parameters.
 
-For the Ptase protocol, mapping-FEP sampling plus fit/profile review is the core production/analysis path. EVBOpenMM also supports direct adiabatic MD as a separate follow-up. Only proceed after the fit and protocol are reviewed:
+## Troubleshooting
 
-    cp configs/production.template.json outputs/configs/production.json
-    nano outputs/configs/production.json
+| Message or symptom | Action |
+| --- | --- |
+| `ArgumentError: ... -n/--name -p/--prefix is required` | Use `conda env create --name water-evb-smoke --file environment.yml`. |
+| Warning about implicitly adding `defaults` | This is separate from the missing-name error. Use the supplied YAML with `conda-forge` and `nodefaults`. Older Conda versions may still warn while reading global settings. |
+| Conda is unavailable or activation asks for initialization | Source your installation's `etc/profile.d/conda.sh`, then activate again. |
+| Environment already exists | Use `conda env update --name water-evb-smoke --file environment.yml`. |
+| `EnvironmentFileNotFound` | Change to `Water_Bond_EVB_Test` or pass the full YAML path. |
+| `PackagesNotFoundError` or `LibMambaUnsatisfiableError` | Check `conda --version`, `conda info`, and `conda config --show channels channel_priority pinned_packages`. Keep the complete solver error for diagnosis. |
+| `ModuleNotFoundError: evbopenmm` | Activate the environment and repeat `python -m pip install -e "$EVBOPENMM_SRC"`. |
+| Error requesting `EVBOPENMM_SRC` | Set it to the checkout root and verify that `src/evbopenmm` exists there. |
+| Import error for `PARAMS` or `_build_evb` | The staged runner has the known code mismatch described above. Use `water_evb_trial.py` for installation checks. |
 
-Set its status to reviewed_ready, choose and justify production length and integration settings, then run:
+## Record the software versions
 
-    python scripts/water_protocol.py --mode production --fit outputs/fit/fit_candidate.json --config outputs/configs/production.json --run
+After successful setup, save the resolved Conda packages and EVBOpenMM revision:
 
-It uses the reviewed candidate coupling/offset and the relaxed endpoint setup, and writes an adiabatic trace/summary under outputs/adiabatic_production/. This is optional and is not a replacement for replicated mapping-FEP convergence checks.
+```bash
+mkdir -p outputs
+conda list --explicit > outputs/conda-linux-explicit.txt
+git -C "$EVBOPENMM_SRC" rev-parse HEAD > outputs/evbopenmm-commit.txt
+```
 
-## Scope and interpretation
-
-This folder now contains the staged code/config path: prepare/audit → independent endpoint relaxation → replicated mapping FEP → target-based fit → profile analysis → optional adiabatic follow-up. Calculation stages require an explicit --run and a config status changed from its blocked template value. The quick smoke script is intentionally separate.
-
-All supplied reactive/force-field values remain toy inputs. The folder does not include method-matched QM reference scans/targets for this water reaction. A successful run can show that the generic EVBOpenMM stages are callable on the small mapped system; it cannot validate the chemistry, produce a publication-quality EVB model, or prove the MHETase P3 wrappers work on water. Replace and validate the model parameters and references before interpreting results.
+The package list is platform-specific. Keep the EVBOpenMM checkout and its recorded revision alongside it, since the editable source installation is separate from the Conda package list.
