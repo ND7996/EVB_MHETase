@@ -1,0 +1,9 @@
+name: water-evb-smoke
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - openmm=8.6.1
+  - numpy
+  - scipy
+  - pip
