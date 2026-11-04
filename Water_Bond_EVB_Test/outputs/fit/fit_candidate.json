@@ -1,0 +1,36 @@
+{
+  "schema": "water_evb_fit_candidate_v1",
+  "status": "reviewed_candidate",
+  "targets": {
+    "target_dg_dagger_kcal_mol": 20.0,
+    "target_dg0_kcal_mol": 60.0
+  },
+  "temperature_kelvin": 300.0,
+  "n_gap_bins": 40,
+  "min_points_per_bin": 20,
+  "best_couplings_kcal_mol": {
+    "product:reactant": 19.99994371326411
+  },
+  "best_offsets_kcal_mol": {
+    "product": 49.99994710716215
+  },
+  "best_dg_dagger_kcal_mol": null,
+  "best_dg0_kcal_mol": null,
+  "objective_kcal2_mol2": 2000000.0,
+  "optimizer": {
+    "method": "Powell",
+    "success": true,
+    "message": "Optimization terminated successfully.",
+    "nit": 1,
+    "nfev": 59
+  },
+  "warnings": [
+    "Best-fit profile has no detectable transition state; dG_dagger could not be measured.",
+    "Best-fit profile has no identified product minimum; dG0 could not be measured."
+  ],
+  "source_records": [
+    "/home/hp/nayanika/github/EVB_MHETase/Water_Bond_EVB_Test/outputs/fep/replica_101_raw.json",
+    "/home/hp/nayanika/github/EVB_MHETase/Water_Bond_EVB_Test/outputs/fep/replica_202_raw.json"
+  ],
+  "note": "Candidate fit only. Review target provenance, sampling convergence, and sensitivity before approving."
+}
