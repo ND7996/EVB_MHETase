@@ -30,11 +30,14 @@ For Anaconda or Miniforge, replace `miniconda3` with your installation directory
 
 ## 2. Set your folder paths
 
-The following examples assume the Windows folders are `D:\MHETase` and `D:\EVBOpenMM`. WSL2 exposes them under `/mnt/d`. Change both paths to match your folders; on native Linux, use their Linux paths.
+Use these Linux checkout paths throughout this guide:
+
+- MHETase project: `/home/hp/nayanika/github/EVB_MHETase`
+- EVBOpenMM source: `/home/hp/nayanika/github/EVBOpenMM`
 
 ```bash
-export MHETASE_ROOT="/mnt/d/MHETase"
-export EVBOPENMM_SRC="/mnt/d/EVBOpenMM"
+export MHETASE_ROOT="/home/hp/nayanika/github/EVB_MHETase"
+export EVBOPENMM_SRC="/home/hp/nayanika/github/EVBOpenMM"
 
 cd "$MHETASE_ROOT/Water_Bond_EVB_Test"
 ls environment.yml
@@ -131,13 +134,13 @@ Both checks, fresh Conda environment creation, activation, and `pip check` passe
 In a new Linux terminal, load Conda if necessary, then run:
 
 ```bash
-export MHETASE_ROOT="/mnt/d/MHETase"
-export EVBOPENMM_SRC="/mnt/d/EVBOpenMM"
+export MHETASE_ROOT="/home/hp/nayanika/github/EVB_MHETase"
+export EVBOPENMM_SRC="/home/hp/nayanika/github/EVBOpenMM"
 conda activate water-evb-smoke
 cd "$MHETASE_ROOT/Water_Bond_EVB_Test"
 ```
 
-Use your actual folder paths. Environment creation and the editable installation only need repeating when you recreate or update the setup.
+These are the same checkout paths used during setup. Environment creation and the editable installation only need repeating when you recreate or update the setup.
 
 ## Files
 
