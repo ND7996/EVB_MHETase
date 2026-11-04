@@ -1,10 +1,10 @@
 {
   "schema": "water_evb_fit_targets_v1",
   "status": "blocked_pending_method_matched_reference_data",
-  "target_dg_dagger_kcal_mol": null,
+  "target_dg_dagger_kcal_mol": 20.0,
   "target_dg0_kcal_mol": null,
   "temperature_kelvin": 300.0,
   "n_gap_bins": 40,
   "min_points_per_bin": 20,
-  "note": "Provide method-matched QM/reference targets for this water proton-transfer model. Do not insert the MHETase 18.22 kcal/mol barrier or its reaction free energy."
+  "note": "Activation target 20 kcal/mol is a user-selected synthetic value for software testing, not a QM/literature reference. Supply target_dg0_kcal_mol before fitting. Scientific use requires method-matched reference targets for this water model."
 }

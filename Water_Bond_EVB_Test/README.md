@@ -199,7 +199,9 @@ This stage writes replica records and `fep_run_summary.json` under `outputs/fep/
 cp configs/fit_targets.template.json outputs/configs/fit_targets.json
 ```
 
-Supply reference activation and reaction free energies for this exact water model, including their source and uncertainty. The repository does not supply these targets. The MHETase barrier of 18.22 kcal/mol describes a different reaction and must not be used as the target for this example.
+The template includes a user-selected activation target of **20 kcal/mol for software testing**. This is a synthetic target, not a QM/literature reference. The reaction free-energy target, `target_dg0_kcal_mol`, remains `null` and must be supplied before fitting. For scientific use, replace both targets with method-matched reference values for this exact water model and record their source and uncertainty. The MHETase barrier describes a different reaction.
+
+If you already copied the template, edit `outputs/configs/fit_targets.json` and set `"target_dg_dagger_kcal_mol": 20.0`; pulling updates does not change ignored working configurations.
 
 After reviewing the targets and setting `status` to `reviewed_ready`:
 
