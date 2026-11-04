@@ -14,6 +14,10 @@ P = json.loads((INP / "water_test_parameters.json").read_text())
 NAMES = P["atom_order"]
 ELEMENTS = ("O","H","H","O","H","H")
 
+def _atom_mapping():
+    """Map the same six atom identities in original and relaxed endpoints."""
+    return {("reactant", "A", 1, a): ("product", "A", 1, a) for a in NAMES}
+
 def build():
     source = os.environ.get("EVBOPENMM_SRC")
     if not source or not (Path(source)/"src"/"evbopenmm").is_dir():
@@ -52,7 +56,7 @@ def build():
             nb.addException(i,j,0.0*unit.elementary_charge**2,1.0*unit.nanometer,0.0*unit.kilojoules_per_mole)
         s.addForce(nb)
         systems[name]=s
-    mapping = {("reactant","A",1,a):("product","A",1,a) for a in NAMES}
+    mapping = _atom_mapping()
     m = P["morse_test_only"]
     morse = MorseBondParameter(r0_nm=m["r0_nm"],de_kj_mol=m["de_kj_mol"],alpha_per_nm=m["alpha_per_nm"])
     soft = {k:tuple(v) for k,v in P["softpair_test_only"].items()}

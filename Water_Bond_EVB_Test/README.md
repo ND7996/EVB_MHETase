@@ -160,7 +160,7 @@ These are the same checkout paths used during setup. Environment creation and th
 
 Preparation and endpoint relaxation have been verified with the Conda setup above. The runner now imports the parameter dictionary and builder using the names defined in `water_evb_trial.py`.
 
-Later stages remain unvalidated. Replicated FEP has a separate known issue: `_build_relaxed_evb` imports an `_atom_mapping` helper that `water_evb_trial.py` does not define. Resolve that issue before using the replicated FEP stage. The short `fep-smoke` check in section 5 works independently.
+Original and relaxed endpoints now use the same atom-mapping helper. Replicated FEP also completed with the template settings using the saved relaxed structures and state systems: 11 windows, seeds 101 and 202, 1,000 equilibration steps and 10,000 production steps per window. Each replica produced 11,000 samples with finite energies and distances. This verifies execution, not sampling convergence. Fitting, profile analysis, and adiabatic production remain unvalidated.
 
 ### Endpoint relaxation
 
@@ -191,7 +191,7 @@ Review temperature, timestep, friction, lambda windows, sampling lengths, interv
 python scripts/water_protocol.py --mode fep --config outputs/configs/fep.json --run
 ```
 
-This stage is intended to write replica records and a run summary under `outputs/fep/`. Check energy stability, window overlap, and agreement between replicas before fitting.
+This stage writes replica records and `fep_run_summary.json` under `outputs/fep/`. Check energy stability, window overlap, and agreement between replicas before fitting.
 
 ### Parameter fitting
 
