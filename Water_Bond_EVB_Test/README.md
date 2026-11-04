@@ -152,70 +152,30 @@ These are the same checkout paths used during setup. Environment creation and th
 | `inputs/atom_mapping.json` | Atom correspondence and changed bonds. |
 | `inputs/water_test_parameters.json` | Illustrative charges, bonded terms, reactive terms, and coupling. |
 | `scripts/water_evb_trial.py` | Working preparation and short sampling checks. |
-| `scripts/water_protocol.py` | Staged workflow with sampling and fit validation. |
-| `scripts/run_water_demo.py` | Run the synthetic 20/0 demonstration in a separate directory. |
-| `scripts/plot_water_profile.py` | Plot CSV profiles as SVG without external plotting packages. |
+| `scripts/water_protocol.py` | Staged workflow; preparation and endpoint relaxation verified. |
 | `configs/*.template.json` | Templates for relaxation, FEP, fitting, and production. |
 | `outputs/` | Generated files and working configurations; ignored by Git. |
 
-## Corrected software demonstration
+## Staged workflow
 
-The previously uploaded fit used a 20 kcal/mol forward barrier and a +60 kcal/mol reaction free energy. Those targets are incompatible for this single-barrier profile. The optimizer reported success, but the measured barrier and reaction free energy were `null`, so the fit was unusable. Files already uploaded under `outputs/profile/` and `outputs/fit/` are historical results of that failed attempt; pulling this update does not recalculate them.
+Run these commands from `Water_Bond_EVB_Test` with `water-evb-smoke` activated and `EVBOPENMM_SRC` set as above. Use the same `outputs/` directory throughout.
 
-The corrected demonstration uses **synthetic targets of 20 kcal/mol for the barrier and 0 kcal/mol for the reaction free energy**. These values exercise the software and are not reference data for water chemistry. The fit search bounds and starting offset are configurable; reaching a bound, missing a target by more than 1 kcal/mol, or returning undefined thermochemistry now fails validation.
-
-Start a new demonstration run without overwriting the historical outputs:
-
-```bash
-python scripts/run_water_demo.py --output-dir outputs/corrected_demo --run
-```
-
-This creates working configurations and runs preparation, endpoint relaxation, FEP, sampling diagnostics, and fitting. The 66-window schedule is dense between reactant weights 0.60 and 0.35, around the jump seen in the original run. It uses 2,000 equilibration and 10,000 production steps per window, two seeds, and OpenMM's Reference platform for portability. Allow time for sampling; each replica prints a start message.
-
-**Current validation result:** both 66-window water replicas completed, but they still have three and four unresolved internal bins. This model is **not fit-ready** with these settings. The new runner will stop at diagnostics; it does not promise to produce valid fitted parameters. See [validation results](docs/VALIDATION.md).
-
-The workflow stops if coverage is disconnected, neighboring-window forward/reverse disagreement exceeds 2 kcal/mol, or the fit is unusable. Those checks are minimum requirements, not proof of convergence. Do not interpolate missing bins, lower thresholds just to pass, or approve a failed fit. If it stops at sampling diagnostics, more sampling or enhanced sampling may be needed for this illustrative model.
-
-Inspect `outputs/corrected_demo/diagnostics/sampling.json` and `outputs/corrected_demo/fit/fit_candidate.json`. A usable fit is saved as `candidate_unreviewed`; failed fits are saved as `fit_failed`. Only change the usable candidate to `reviewed_candidate` after reviewing it. Then run:
-
-```bash
-python scripts/water_protocol.py --mode profile --output-dir outputs/corrected_demo
-python scripts/plot_water_profile.py --profile-dir outputs/corrected_demo/profile
-xdg-open outputs/corrected_demo/profile/evb_profile.svg
-```
-
-The SVG plot uses only Python's standard library: Matplotlib, Gnuplot, and `six` are not required. It leaves missing bins disconnected and shifts each replica to its own minimum. Read the thermochemistry summaries for reactant-referenced barriers.
-
-## Individual workflow stages
-
-The commands below use the original `outputs/` directory. To work in a separate run, add `--output-dir outputs/your_run` to **every** `water_protocol.py` command. Preparation and relaxation must be saved in that same run directory before sampling. Keep configurations and results from different runs separate.
-
-### Diagnose sampling before fitting
-
-After FEP, run:
-
-```bash
-python scripts/water_protocol.py --mode diagnose --config outputs/configs/fit_targets.json
-```
-
-This writes `outputs/diagnostics/sampling.json` with missing bins and forward/reverse disagreement for each replica. A nonzero exit status means sampling is not ready for fitting. Fitting repeats this check automatically.
+**If endpoint relaxation already completed, restart at Replicated mapping FEP with the updated settings below.** Keep a backup of results you want to retain before rerunning a stage into the same directory.
 
 ### Endpoint relaxation
-
-Copy the relaxation template into the output directory:
 
 ```bash
 mkdir -p outputs/configs
 cp configs/relax.template.json outputs/configs/relax.json
 ```
 
-Open `outputs/configs/relax.json` in a text editor. Review the minimizer settings, then change `"status": "blocked_pending_input_review"` to `"status": "reviewed_ready"`. Leave the template unchanged. Run:
+Review `outputs/configs/relax.json` and change its `status` to `reviewed_ready`. Then run:
 
 ```bash
 python scripts/water_protocol.py --mode relax --config outputs/configs/relax.json --run
 ```
 
-This stage minimizes reactant and product independently and saves structures, system XML files, and `relaxation_summary.json` under `outputs/relax/`. Both endpoints completed minimization with finite, decreased potential energies during validation. The two-water model has no bulk solvent, so this is endpoint minimization.
+This minimizes both endpoints and writes relaxed PDBs, system XML files, and `relaxation_summary.json` under `outputs/relax/`.
 
 ### Replicated mapping FEP
 
@@ -223,57 +183,93 @@ This stage minimizes reactant and product independently and saves structures, sy
 cp configs/fep.template.json outputs/configs/fep.json
 ```
 
-Review temperature, timestep, friction, the explicit `lambda_schedule`, sampling lengths, intervals, and seeds. The corrected template uses 66 windows, including dense spacing around the observed energy-gap jump. Set `status` to `reviewed_ready` after review. Once relaxation outputs are available:
+If your working config already contains settings you want to keep, edit it instead of copying over it. The updated template has a 66-window `lambda_schedule`, with closer spacing between reactant weights 0.60 and 0.35. Keep that schedule rather than the old 11 uniform windows.
+
+In `outputs/configs/fep.json`, use these longer sampling lengths for the next attempt:
+
+```json
+"status": "reviewed_ready",
+"equilibration_steps": 10000,
+"production_steps": 100000,
+"sample_interval": 10
+```
+
+Keep the temperature at 300 K, timestep at 0.25 fs, friction at 1 ps⁻¹, and seeds `[101, 202]`. These longer lengths are proposed trial settings, not validated convergence settings, and will take substantially longer. The tested 2,000/10,000-step settings still left missing bins with 66 windows.
+
+Run the same FEP command:
 
 ```bash
 python scripts/water_protocol.py --mode fep --config outputs/configs/fep.json --run
 ```
 
-This writes replica records and `fep_run_summary.json` under `outputs/fep/`. An incomplete run is marked `running` and is not eligible for analysis. Run diagnostics before fitting. If you choose a custom schedule, it must decrease strictly from 1 to 0. A uniform schedule remains supported through `lambda_windows` when `lambda_schedule` is absent.
+### Check sampling before fitting
 
-### Parameter fitting
+Create the fitting config if you do not already have it:
 
 ```bash
 cp configs/fit_targets.template.json outputs/configs/fit_targets.json
 ```
 
-The template supplies synthetic targets of 20 kcal/mol for the activation barrier and 0 kcal/mol for the reaction free energy. For scientific use, supply method-matched reference values for this exact model with their source and uncertainty. The MHETase barrier describes a different reaction.
+Then run:
 
-If you already copied an older template, inspect your working file: existing local configs may still contain the incompatible 20/60 targets. Use a new output directory for the corrected demonstration rather than mixing results with the old fit.
+```bash
+python scripts/water_protocol.py --mode diagnose --config outputs/configs/fit_targets.json
+```
 
-After reviewing the configuration and setting `status` to `reviewed_ready`:
+Read `outputs/diagnostics/sampling.json`. Continue only when `ready_for_fit` is `true` for both replicas. If missing bins or large forward/reverse differences remain, longer runs alone may be insufficient and enhanced sampling will be needed. Do not interpolate across missing bins or lower the sample threshold to force the fit.
+
+### Parameter fitting
+
+Edit the existing `outputs/configs/fit_targets.json`. For the software test, use:
+
+```json
+"status": "reviewed_ready",
+"target_dg_dagger_kcal_mol": 20.0,
+"target_dg0_kcal_mol": 0.0
+```
+
+These are synthetic targets. The previous 20/60 combination is incompatible with a single-barrier profile. Scientific fitting requires reference values for this exact model. Keep `n_gap_bins` at 40 and `min_points_per_bin` at 20.
+
+After sampling diagnostics pass, run:
 
 ```bash
 python scripts/water_protocol.py --mode fit --config outputs/configs/fit_targets.json --run
 ```
 
-The candidate file includes target residual checks and hashes of the FEP records. An optimizer success message alone is insufficient. A failed fit exits with an error and cannot be used for profile analysis or production by changing its status. A usable candidate still requires review.
+A usable result is saved as `candidate_unreviewed` in `outputs/fit/fit_candidate.json`. A failed result is marked `fit_failed`. The fitted barrier and reaction free energy must be finite and match the targets within the configured tolerance; optimizer success alone is insufficient.
 
 ### Profile analysis
 
-Review the fitted parameters, optimizer warnings, reference sources, and replica consistency. Change the fit file's status to `reviewed_candidate` only after review:
+Review the fit, warnings, target residuals, and replica consistency. Change a usable candidate's status to `reviewed_candidate`. Do not approve a failed fit or one containing `null` fitted energies.
 
 ```bash
 python scripts/water_protocol.py --mode profile --fit outputs/fit/fit_candidate.json
 ```
 
-The intended outputs are profile tables and thermochemistry summaries under `outputs/profile/replica_*/`. A numerical fit alone does not establish sampling convergence or chemical accuracy.
+Profile tables and thermochemistry summaries are written under `outputs/profile/replica_*/`.
+
+### View the profile
+
+```bash
+python scripts/plot_water_profile.py --profile-dir outputs/profile
+xdg-open outputs/profile/evb_profile.svg
+```
+
+The SVG plot needs no Matplotlib or `six`. It preserves missing bins and shifts each replica to its own minimum. Read the thermochemistry summaries for barriers measured from the reactant minimum.
 
 ### Optional adiabatic simulation
-
-After reviewing the fit and sampling protocol:
 
 ```bash
 cp configs/production.template.json outputs/configs/production.json
 ```
 
-Review integration settings and simulation length, then set `status` to `reviewed_ready`:
+Review integration settings and simulation length, then change `status` to `reviewed_ready`:
 
 ```bash
 python scripts/water_protocol.py --mode production --fit outputs/fit/fit_candidate.json --config outputs/configs/production.json --run
 ```
 
-This stage is intended to write a trace and summary under `outputs/adiabatic_production/`. It requires relaxed endpoints and reviewed fit parameters.
+This requires relaxed endpoints and a usable, reviewed fit. Outputs go under `outputs/adiabatic_production/`.
 
 ## Troubleshooting
 
@@ -287,17 +283,8 @@ This stage is intended to write a trace and summary under `outputs/adiabatic_pro
 | `PackagesNotFoundError` or `LibMambaUnsatisfiableError` | Check `conda --version`, `conda info`, and `conda config --show channels channel_priority pinned_packages`. Keep the complete solver error for diagnosis. |
 | `ModuleNotFoundError: evbopenmm` | Activate the environment and repeat `python -m pip install -e "$EVBOPENMM_SRC"`. |
 | Error requesting `EVBOPENMM_SRC` | Set it to the checkout root and verify that `src/evbopenmm` exists there. |
-| Import error for `PARAMS` or `_build_evb` | Update this repository with `git pull --ff-only` from the checkout root; the runner imports have been corrected. Preserve any local edits before updating. |
+| Import error for `PARAMS`, `_build_evb`, or `_atom_mapping` | Update the repository with `git pull --ff-only`; these imports have been fixed. |
 | Config must have `status=reviewed_ready` | Review the copied working config and update its status; leave the source template unchanged. |
-
-## Plot an existing CSV
-
-```bash
-python scripts/plot_water_profile.py --profile-dir outputs/profile
-xdg-open outputs/profile/evb_profile.svg
-```
-
-This can display historical profiles for diagnosis, but plotting them does not validate the fit. SVG files open in a web browser or image viewer.
 
 ## Record the software versions
 
