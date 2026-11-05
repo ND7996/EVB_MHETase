@@ -338,14 +338,24 @@ def preview(cfg):
         print(f"Saved diagnostic image without a curve: {out/'unfitted_profile.svg'}")
 
 
-def _fit_values(path):
+def _fit_values(path, exploratory=False):
     fit = _read_json(path)
-    if fit.get("status") != "reviewed_candidate":
-        raise RuntimeError("Fit candidate must be reviewed and status set to reviewed_candidate before downstream analysis.")
-    errors = _fit_errors(fit, fit.get("target_tolerance_kcal_mol", 1.0))
-    if errors:
-        raise RuntimeError("Fit is not usable: " + "; ".join(errors) + ". Rerun diagnose and fit; changing status alone cannot repair it.")
-    _validate_targets(fit.get("targets", {}))
+    if exploratory:
+        if fit.get("status") != "exploratory_unvalidated":
+            raise RuntimeError("Use an exploratory fit file with --exploratory.")
+        coupling = fit.get("best_couplings_kcal_mol", {}).get("product:reactant")
+        offset = fit.get("best_offsets_kcal_mol", {}).get("product")
+        if not _finite(coupling) or not _finite(offset):
+            raise RuntimeError("Optimizer returned no finite parameters to plot.")
+    else:
+        if fit.get("exploratory"):
+            raise RuntimeError("Exploratory results require --exploratory and cannot be used as validated production inputs.")
+        if fit.get("status") != "reviewed_candidate":
+            raise RuntimeError("Fit candidate must be reviewed and set status=reviewed_candidate before downstream analysis.")
+        errors = _fit_errors(fit, fit.get("target_tolerance_kcal_mol", 1.0))
+        if errors:
+            raise RuntimeError("Fit is not usable: " + "; ".join(errors) + ". Rerun diagnose and fit; changing status alone cannot repair it.")
+        _validate_targets(fit.get("targets", {}))
     paths = _record_paths()
     expected = fit.get("source_sha256", {})
     if not expected or any(expected.get(p.name) != hashlib.sha256(p.read_bytes()).hexdigest() for p in paths):
@@ -442,9 +452,18 @@ def diagnose(config_path):
 def fit(config_path, args):
     cfg = _read_json(config_path)
     _require_reviewed(cfg, args, "EVB fit")
-    _validate_targets(cfg)
+    exploratory = getattr(args, "exploratory", False)
+    target_errors = []
+    try:
+        _validate_targets(cfg)
+    except ValueError as exc:
+        if not exploratory or not all(_finite(cfg.get(key)) for key in ("target_dg_dagger_kcal_mol", "target_dg0_kcal_mol")):
+            raise
+        target_errors.append(str(exc))
     report = diagnose(config_path)
-    if not report["ready_for_fit"]:
+    if exploratory:
+        print("EXPLORATORY: attempting optimization despite sampling/validation failures. Results will be unvalidated.", flush=True)
+    if not report["ready_for_fit"] and not exploratory:
         raise RuntimeError("Sampling is not ready for fitting; see diagnostics/sampling.json. "
                            "Improve lambda coverage and equilibration rather than interpolating missing bins.")
     raw_paths = _record_paths()
@@ -489,7 +508,18 @@ def fit(config_path, args):
     payload["target_tolerance_kcal_mol"] = float(cfg.get("target_tolerance_kcal_mol", 1.0))
     payload["source_sha256"] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in raw_paths}
     errors = _fit_errors(payload, payload["target_tolerance_kcal_mol"])
+    errors.extend(target_errors)
+    if not report["ready_for_fit"]:
+        errors.append("Sampling diagnostics failed; profile coverage or overlap is insufficient.")
     payload["validation_errors"] = errors
+    if exploratory:
+        payload.update(status="exploratory_unvalidated", exploratory=True,
+            sampling_ready_for_fit=report["ready_for_fit"],
+            note="Exploratory optimizer output only; may not match targets or define a barrier. Not a validated parameter set.")
+        destination = OUT/"fit"/"fit_exploratory.json"
+        _write_json(destination, payload)
+        print(f"Exploratory fit attempt saved to {destination}; {len(errors)} validation issues remain.")
+        return
     if errors:
         payload["status"] = "fit_failed"
     _write_json(OUT/"fit"/"fit_candidate.json", payload)
@@ -498,12 +528,13 @@ def fit(config_path, args):
     print(f"Unreviewed fit candidate written to {OUT/'fit'/'fit_candidate.json'}")
 
 def profile(fit_path, args):
-    fitdata = _fit_values(fit_path)
+    exploratory = getattr(args, "exploratory", False)
+    fitdata = _fit_values(fit_path, exploratory=exploratory)
     hij = fitdata["best_couplings_kcal_mol"]["product:reactant"]
     alpha = fitdata["best_offsets_kcal_mol"]["product"]
     raw_paths = _record_paths()
     evb = _build_evb()
-    out = OUT/"profile"
+    out = OUT/("exploratory_profile" if exploratory else "profile")
     for idx, path in enumerate(raw_paths):
         records = _read_records(path)
         analysis = evb.analyze_evb_profile(records,
@@ -515,6 +546,11 @@ def profile(fit_path, args):
         repdir=out/f"replica_{idx+1}"
         write_mapping_fep_outputs(analysis,output_directory=repdir)
         write_evb_profile_outputs(analysis,output_directory=repdir)
+    if exploratory:
+        _write_json(out/"exploratory.json", {"validated": False, "fit_file": str(fit_path),
+            "warnings": fitdata.get("warnings", []), "validation_errors": fitdata.get("validation_errors", [])})
+        from plot_water_profile import plot
+        plot(out, out/"exploratory_profile.svg", title="EXPLORATORY EVB profile — unvalidated fit / incomplete sampling", allow_empty=True)
     print(f"Replica FEP/profile analyses written under {out}")
 
 def production(fit_path, config_path, args):
@@ -542,10 +578,13 @@ def main():
     p.add_argument("--output-dir",type=Path, default=OUT, help="Keep each run in a separate output directory.")
     p.add_argument("--config",type=Path)
     p.add_argument("--fit",type=Path)
+    p.add_argument("--exploratory",action="store_true",help="Attempt fit or plot it despite failed validation; save separately as unvalidated.")
     p.add_argument("--run",action="store_true",help="Explicitly allow calculation stages after input review.")
     a=p.parse_args()
     OUT=a.output_dir.resolve()
-    a.fit=a.fit or OUT/"fit"/"fit_candidate.json"
+    if a.exploratory and a.mode not in ("fit", "profile"):
+        p.error("--exploratory is available only for fit and profile")
+    a.fit=a.fit or OUT/"fit"/("fit_exploratory.json" if a.exploratory else "fit_candidate.json")
     if a.mode=="prepare": prepare()
     elif a.mode=="relax": relax(a.config or CONFIGS/"relax.template.json",a)
     elif a.mode=="fep": fep(a.config or CONFIGS/"fep.template.json",a)

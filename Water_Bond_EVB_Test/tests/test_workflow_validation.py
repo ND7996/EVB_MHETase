@@ -1,6 +1,7 @@
 """Regression checks for the failed fit reported in the uploaded water run."""
 import sys
 import json
+import hashlib
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -80,6 +81,32 @@ class FitValidationTests(unittest.TestCase):
         with patch('water_protocol.time.monotonic', return_value=0):
             _bounded_step(advances.append, 1)(250)
         self.assertEqual(advances, [100,100,50])
+
+    def test_exploratory_parameters_can_plot_despite_undefined_barrier(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            records = [root/'replica_101.json', root/'replica_202.json']
+            for path in records:
+                path.write_text('{}')
+            data = dict(status='exploratory_unvalidated', exploratory=True,
+                best_couplings_kcal_mol={'product:reactant': 20.},
+                best_offsets_kcal_mol={'product': 50.},
+                best_dg_dagger_kcal_mol=None, best_dg0_kcal_mol=None,
+                source_sha256={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in records})
+            fit = root/'fit.json'
+            fit.write_text(json.dumps(data))
+            with patch('water_protocol._record_paths', return_value=records):
+                self.assertEqual(_fit_values(fit, exploratory=True)['best_dg_dagger_kcal_mol'], None)
+                with self.assertRaisesRegex(RuntimeError, 'Exploratory'):
+                    _fit_values(fit)
+
+    def test_empty_exploratory_plot_explains_missing_data(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            output = root/'plot.svg'
+            plot(root, output, title='EXPLORATORY', allow_empty=True)
+            self.assertIn('No resolved bins', output.read_text())
+            self.assertNotIn('<polyline', output.read_text())
 
     def test_rejects_fit_that_misses_targets(self):
         result = dict(optimizer={'success': True}, best_dg_dagger_kcal_mol=50.0,
