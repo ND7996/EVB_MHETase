@@ -1,8 +1,8 @@
 {
   "schema": "water_evb_mapping_fep_v1",
   "status": "reviewed_ready",
-  "equilibration_steps": 10000,
-  "production_steps": 100000,
+  "equilibration_steps": 1000,
+  "production_steps": 10000,
   "sample_interval": 10,
   "temperature_kelvin": 300.0,
   "timestep_fs": 0.25,
