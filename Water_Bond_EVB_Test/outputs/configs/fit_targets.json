@@ -1,7 +1,7 @@
 {
   "schema": "water_evb_fit_targets_v1",
   "status": "reviewed_ready",
-  "target_dg_dagger_kcal_mol": 20.0,
+  "target_dg_dagger_kcal_mol": 30.0,
   "target_dg0_kcal_mol": 0.0,
   "temperature_kelvin": 300.0,
   "n_gap_bins": 40,
