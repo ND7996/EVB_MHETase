@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 
 
-def plot(profile_dir, destination):
+def plot(profile_dir, destination, *, title="Water EVB profile — software demonstration"):
     curves = []
     for path in sorted(profile_dir.glob('replica_*/evb_profile.csv')):
         with path.open() as handle:
@@ -36,7 +36,7 @@ def plot(profile_dir, destination):
     svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
            '<rect width="100%" height="100%" fill="white"/>',
            '<g font-family="sans-serif" font-size="15" fill="#222">',
-           '<text x="500" y="30" text-anchor="middle">Water EVB profile — software demonstration</text>']
+           f'<text x="500" y="30" text-anchor="middle">{html.escape(title)}</text>']
     for i in range(6):
         x = xmin+(xmax-xmin)*i/5
         px, _ = xy(x, 0)

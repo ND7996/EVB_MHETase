@@ -6,7 +6,7 @@ illustrative; production stages require reviewed user-supplied settings and
 reference targets. No stage runs unless selected explicitly.
 """
 from __future__ import annotations
-import argparse, csv, hashlib, json, math, shutil, sys, uuid
+import argparse, csv, hashlib, json, math, shutil, sys, time, uuid
 from dataclasses import replace
 from pathlib import Path
 import openmm
@@ -145,8 +145,29 @@ def _merge_refinement(original, fresh):
     return replace(original, samples=original.samples + fresh.samples)
 
 
+class SamplingBudgetExpired(RuntimeError):
+    pass
+
+
+def _bounded_step(step, deadline):
+    def advance(steps):
+        remaining = steps
+        while remaining:
+            if time.monotonic() >= deadline:
+                raise SamplingBudgetExpired("Simulation time budget reached")
+            chunk = min(remaining, 100)
+            step(chunk)
+            remaining -= chunk
+    return advance
+
+
 def refine_fep(cfg):
     """Reuse existing records and sample only selected lambda windows."""
+    budget = float(cfg.get("max_runtime_seconds", 10800))
+    if not math.isfinite(budget) or budget <= 0:
+        raise ValueError("max_runtime_seconds must be positive.")
+    deadline = time.monotonic()+budget
+    budget_exhausted = False
     paths = _record_paths()
     stored = {int(_read_json(p)["seed"]): (p, _read_json(p), _read_records(p)) for p in paths}
     if set(stored) != set(cfg["replica_seeds"]):
@@ -183,30 +204,37 @@ def refine_fep(cfg):
             integrator, openmm.Platform.getPlatformByName(cfg.get("platform", "Reference")))
         simulation.context.setPositions(evb.evb_initial_positions)
         simulation.context.setVelocitiesToTemperature(cfg["temperature_kelvin"]*unit.kelvin, sampling_seed)
+        simulation.step = _bounded_step(simulation.step, deadline)
         selected = selected_by_seed[seed]
+        completed = []
         merged = list(records)
-        for idx, window in enumerate(records[:max(selected)+1]):
-            lam = window.lambda_values[0]
-            if idx not in selected:
+        try:
+            for idx, window in enumerate(records[:max(selected)+1]):
+                lam = window.lambda_values[0]
+                if idx not in selected:
+                    evb.set_state_lambdas(simulation, lam)
+                    simulation.step(bridge)
+                    continue
+                print(f"Replica {seed}: refining lambda={lam:g}, {cfg['production_steps']} production steps", flush=True)
                 evb.set_state_lambdas(simulation, lam)
-                simulation.step(bridge)
-                continue
-            print(f"Replica {seed}: refining lambda={lam:g}, {cfg['production_steps']} production steps", flush=True)
-            evb.set_state_lambdas(simulation, lam)
-            simulation.step(cfg["equilibration_steps"])
-            # The public sampler requires two windows. Use two consecutive blocks
-            # at the same lambda, totaling the requested production length.
-            blocks = evb.collect_mapping_fep_samples(simulation=simulation, lambda_schedule=(lam,lam),
-                equilibration_steps=0, production_steps=cfg["production_steps"]//2,
-                sample_interval=cfg["sample_interval"], temperature=cfg["temperature_kelvin"],
-                timestep=cfg["timestep_fs"], friction=cfg["friction_per_ps"], coupling_distance_atom_pair=(0,2))
-            fresh = replace(blocks[0], samples=blocks[0].samples+blocks[1].samples)
-            merged[idx] = _merge_refinement(window, fresh)
+                simulation.step(cfg["equilibration_steps"])
+                # The public sampler requires two windows. Use two consecutive blocks
+                # at the same lambda, totaling the requested production length.
+                blocks = evb.collect_mapping_fep_samples(simulation=simulation, lambda_schedule=(lam,lam),
+                    equilibration_steps=0, production_steps=cfg["production_steps"]//2,
+                    sample_interval=cfg["sample_interval"], temperature=cfg["temperature_kelvin"],
+                    timestep=cfg["timestep_fs"], friction=cfg["friction_per_ps"], coupling_distance_atom_pair=(0,2))
+                fresh = replace(blocks[0], samples=blocks[0].samples+blocks[1].samples)
+                merged[idx] = _merge_refinement(window, fresh)
+                completed.append(lam)
+        except SamplingBudgetExpired:
+            budget_exhausted = True
+            print("Time budget reached; saving completed windows and retaining the remaining original data.", flush=True)
         destination = stage/path.name
         _write_records(destination, merged, seed, payload["run_settings"])
         updated = {**payload, **_read_json(destination)}
         updated["refinements"] = payload.get("refinements", [])+[
-            {"sampling_seed": sampling_seed, "settings": cfg,
+            {"sampling_seed": sampling_seed, "settings": cfg, "completed_lambdas": completed, "budget_exhausted": budget_exhausted,
              "parent_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
              "note": "Independent segments appended at selected lambdas; md_step restarts per segment. Original run_settings describe the base run."}]
         _write_json(destination, updated)
@@ -223,9 +251,11 @@ def refine_fep(cfg):
     _write_json(summary_path, {"status": "running", "replica_seeds": cfg["replica_seeds"]})
     for path in paths:
         shutil.copy2(stage/path.name, path)
-    old_summary.update(status="raw_records_collected", replica_seeds=cfg["replica_seeds"], refinement_backup=str(backup))
+    old_summary.update(status="raw_records_collected", replica_seeds=cfg["replica_seeds"], refinement_backup=str(backup), budget_exhausted=budget_exhausted)
     _write_json(summary_path, old_summary)
-    print(f"Refinement complete. Original records preserved in {backup}. Run diagnose before fitting.")
+    print(f"Refinement saved. Original records preserved in {backup}. Run diagnose before fitting.")
+    if cfg.get("plot_preview", True):
+        preview(cfg)
 
 
 def fep(config_path, args):
@@ -276,6 +306,37 @@ def fep(config_path, args):
         "warning": "Do not use toy parameters or short pilot records for scientific conclusions.",
     })
     print(f"FEP raw records written under {out}")
+
+def preview(cfg):
+    """Plot available raw sampling with fixed toy parameters, without a fit."""
+    evb = _build_evb()
+    out = OUT/"preview"
+    coupling = float(PARAMS["adiabatic_coupling_test_only"]["H12_kj_mol"])/4.184
+    from evbopenmm.analysis import write_evb_profile_outputs
+    from plot_water_profile import plot
+    for idx, path in enumerate(_record_paths(), 1):
+        analysis = evb.analyze_evb_profile(_read_records(path),
+            diabatic_offsets_kcal_mol=(0.0,0.0),
+            coupling_matrix_kcal_mol=((0.0,coupling),(coupling,0.0)),
+            temperature=float(cfg.get("temperature_kelvin",300.0)),
+            n_gap_bins=int(cfg.get("n_gap_bins",40)),
+            min_points_per_bin=int(cfg.get("min_points_per_bin",20)), input_energy_unit="kJ/mol")
+        write_evb_profile_outputs(analysis, output_directory=out/f"replica_{idx}")
+    _write_json(out/"preview.json", {"diagnostic_only": True, "fitted": False,
+        "fixed_coupling_kcal_mol": coupling, "fixed_product_offset_kcal_mol": 0.0,
+        "note": "Unfitted diagnostic preview of available bins. Missing bins remain gaps. No convergence or calibrated barrier is claimed."})
+    try:
+        plot(out, out/"unfitted_profile.svg", title="UNFITTED diagnostic preview — incomplete sampling allowed")
+    except ValueError as exc:
+        if "No finite profile data" not in str(exc):
+            raise
+        (out/"unfitted_profile.svg").write_text(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="200">'
+            '<rect width="100%" height="100%" fill="white"/>'
+            '<text x="25" y="70" font-family="sans-serif" font-size="20">UNFITTED diagnostic: no resolved profile bins.</text>'
+            '<text x="25" y="110" font-family="sans-serif" font-size="16">Available samples do not meet the bin threshold. No curve can be estimated.</text></svg>')
+        print(f"Saved diagnostic image without a curve: {out/'unfitted_profile.svg'}")
+
 
 def _fit_values(path):
     fit = _read_json(path)
@@ -477,7 +538,7 @@ def production(fit_path, config_path, args):
 def main():
     global OUT
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--mode",required=True,choices=("prepare","relax","fep","fit","profile","production","diagnose"))
+    p.add_argument("--mode",required=True,choices=("prepare","relax","fep","fit","profile","production","diagnose","preview"))
     p.add_argument("--output-dir",type=Path, default=OUT, help="Keep each run in a separate output directory.")
     p.add_argument("--config",type=Path)
     p.add_argument("--fit",type=Path)
@@ -488,6 +549,7 @@ def main():
     if a.mode=="prepare": prepare()
     elif a.mode=="relax": relax(a.config or CONFIGS/"relax.template.json",a)
     elif a.mode=="fep": fep(a.config or CONFIGS/"fep.template.json",a)
+    elif a.mode=="preview": preview(_read_json(a.config) if a.config else {})
     elif a.mode=="diagnose":
         if not diagnose(a.config or CONFIGS/"fit_targets.template.json")["ready_for_fit"]:
             return 1

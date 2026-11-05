@@ -186,7 +186,9 @@ This minimizes both endpoints and writes relaxed PDBs, system XML files, and `re
 "production_steps": 50000,
 "sample_interval": 10,
 "refine_lambdas": [1.0, 0.48, 0.465, 0.445],
-"bridge_steps": 1000
+"bridge_steps": 1000,
+"max_runtime_seconds": 10800,
+"plot_preview": true
 ```
 
 Run the same command:
@@ -196,6 +198,8 @@ python scripts/water_protocol.py --mode fep --config outputs/configs/fep.json --
 ```
 
 With `refine_lambdas` present, this adds 50,000 production steps at each selected window per replica. It preserves all existing samples and appends the new samples instead of repeating or discarding the entire 66-window run. Skipped windows are traversed briefly for preparation using `bridge_steps`, without collecting replacement data. The estimated new MD work is 244,000 steps per replica, about one-third of repeating your 1,000/10,000-step full run. Actual runtime varies. Both replicas must finish before the refined records replace the originals, and original files are backed up under `outputs/fep/refinement_*/original_records/`.
+
+The refinement simulation budget is **three hours maximum** (`max_runtime_seconds: 10800`), shared across both replicas. Budget checks run between small batches of at most 100 MD steps. It finishes earlier if the requested windows complete. Saving and plotting happen afterward and add processing time. At the limit, completed windows are saved and unchanged original windows are retained; an unfinished window's new samples are discarded. The script then generates an unfitted preview even if sampling is not fit-ready.
 
 These are targeted trial settings; they do not guarantee fit-ready coverage. New segments use new recorded random seeds. Repeating refinement adds another independent sampling segment. The raw JSON's `run_settings` still describes the original run; added segment settings are recorded under `refinements`.
 
@@ -209,6 +213,17 @@ cp configs/fep.template.json outputs/configs/fep.json
 ```
 
 Review the config and set `status` to `reviewed_ready`, then use the same FEP command above. The template has no `refine_lambdas`, so it runs all scheduled windows. Its short defaults are software checks, not a converged fitting protocol.
+
+### Plot now, without fitting
+
+You can view the existing sampling immediately, even when diagnostics fail:
+
+```bash
+python scripts/water_protocol.py --mode preview
+xdg-open outputs/preview/unfitted_profile.svg
+```
+
+This uses fixed illustrative coupling/offset values and labels the plot **UNFITTED diagnostic preview**. It does not require a fitted candidate or bypass fitting checks. Missing bins remain gaps; if no bins are resolved, the image explains that no curve can be estimated. Refinement also writes this preview automatically when `plot_preview` is `true`.
 
 ### Check sampling before fitting
 

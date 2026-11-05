@@ -89,5 +89,7 @@
     0.465,
     0.445
   ],
-  "bridge_steps": 1000
+  "bridge_steps": 1000,
+  "max_runtime_seconds": 10800,
+  "plot_preview": true
 }

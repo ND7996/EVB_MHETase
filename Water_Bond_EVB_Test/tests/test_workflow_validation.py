@@ -3,10 +3,11 @@ import sys
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from water_protocol import _fit_errors, _fit_values, _validate_targets, _merge_refinement
+from water_protocol import _fit_errors, _fit_values, _validate_targets, _merge_refinement, _bounded_step, SamplingBudgetExpired
 from evbopenmm.models import FEPWindowRecord
 from plot_water_profile import plot
 
@@ -66,6 +67,19 @@ class FitValidationTests(unittest.TestCase):
         fresh = FEPWindowRecord(index=0, lambda_values=(.465,.535), samples=())
         with self.assertRaisesRegex(ValueError, 'lambda'):
             _merge_refinement(original, fresh)
+
+    def test_sampling_budget_checks_between_small_chunks(self):
+        advances = []
+        with patch('water_protocol.time.monotonic', side_effect=[0,0,2]):
+            with self.assertRaises(SamplingBudgetExpired):
+                _bounded_step(advances.append, 1)(250)
+        self.assertEqual(advances, [100,100])
+
+    def test_sampling_budget_preserves_requested_step_count(self):
+        advances = []
+        with patch('water_protocol.time.monotonic', return_value=0):
+            _bounded_step(advances.append, 1)(250)
+        self.assertEqual(advances, [100,100,50])
 
     def test_rejects_fit_that_misses_targets(self):
         result = dict(optimizer={'success': True}, best_dg_dagger_kcal_mol=50.0,
