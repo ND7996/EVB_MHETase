@@ -185,16 +185,20 @@ cp configs/fep.template.json outputs/configs/fep.json
 
 If your working config already contains settings you want to keep, edit it instead of copying over it. The updated template has a 66-window `lambda_schedule`, with closer spacing between reactant weights 0.60 and 0.35. Keep that schedule rather than the old 11 uniform windows.
 
-In `outputs/configs/fep.json`, use these longer sampling lengths for the next attempt:
+The saved configs now use a quick software-test run. To change its length, edit **`outputs/configs/fep.json`**:
 
 ```json
 "status": "reviewed_ready",
-"equilibration_steps": 10000,
-"production_steps": 100000,
+"equilibration_steps": 500,
+"production_steps": 2000,
 "sample_interval": 10
 ```
 
-Keep the temperature at 300 K, timestep at 0.25 fs, friction at 1 ps⁻¹, and seeds `[101, 202]`. These longer lengths are proposed trial settings, not validated convergence settings, and will take substantially longer. The tested 2,000/10,000-step settings still left missing bins with 66 windows.
+`equilibration_steps` and `production_steps` apply to every lambda window in every replica. Increase them for longer sampling or decrease them for a quicker code check. Keep both divisible by `sample_interval`. Leave the lambda schedule, 300 K temperature, 0.25 fs timestep, and replica seeds unchanged for a comparable run.
+
+With 66 windows and two replicas, these settings run 330,000 total steps, about 44 times fewer than the previous 10,000/100,000-step settings. Wall-clock speedup varies. This is a short software check; known sampling gaps may remain, so it is not a converged fitting protocol. The earlier 2,000/10,000-step runs also retained gaps.
+
+For a longer sampling attempt, change the two lengths back to 10,000 and 100,000. Longer sampling still requires diagnostics. Edit `configs/fep.template.json` as well only if you want future copies to use your settings. Edits affect the next run, not a process already running.
 
 Run the same FEP command:
 
