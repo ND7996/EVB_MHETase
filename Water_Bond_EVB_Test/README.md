@@ -211,6 +211,18 @@ python scripts/water_protocol.py --mode fit --config outputs/configs/fit_targets
 
 The intended output is `outputs/fit/fit_candidate.json` with status `candidate_unreviewed`. Without suitable reference targets, stop before fitting.
 
+### Exploratory fitting when sampling checks fail
+
+To attempt optimization for testing despite missing sampling coverage, add `--exploratory`:
+
+```bash
+python scripts/water_protocol.py --mode fit --config outputs/configs/fit_targets.json --run --exploratory
+python scripts/water_protocol.py --mode profile --exploratory
+xdg-open outputs/exploratory_profile/exploratory_profile.svg
+```
+
+This writes `outputs/fit/fit_exploratory.json` with status `exploratory_unvalidated` and plots the returned parameters separately under `outputs/exploratory_profile/`. It keeps sampling failures, optimizer warnings and target errors; it does not interpolate missing bins, invent undefined energies or mark the fit as accepted. Finite targets are still required. A completed attempt may fail to match the targets or leave the barrier undefined. Exploratory results can be inspected without changing their status, but are not accepted by the normal production workflow.
+
 ### Profile analysis
 
 Review the fitted parameters, optimizer warnings, reference sources, and replica consistency. Change the fit file's status to `reviewed_candidate` only after review:

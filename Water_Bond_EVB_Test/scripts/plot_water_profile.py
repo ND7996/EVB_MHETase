@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 
 
-def plot(profile_dir, destination, *, title="Water EVB profile — software demonstration"):
+def plot(profile_dir, destination, *, title="Water EVB profile — software demonstration", allow_empty=False):
     curves = []
     for path in sorted(profile_dir.glob('replica_*/evb_profile.csv')):
         with path.open() as handle:
@@ -23,7 +23,15 @@ def plot(profile_dir, destination, *, title="Water EVB profile — software demo
             baseline = min(finite)
             curves.append((path.parent.name, [(x, None if y is None else y-baseline) for x, y in points]))
     if not curves:
-        raise ValueError(f'No finite profile data in {profile_dir}')
+        if not allow_empty:
+            raise ValueError(f'No finite profile data in {profile_dir}')
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="200">'
+            '<rect width="100%" height="100%" fill="white"/>'
+            f'<text x="25" y="60" font-family="sans-serif" font-size="20">{html.escape(title)}</text>'
+            '<text x="25" y="110" font-family="sans-serif" font-size="16">No resolved bins: a free-energy curve cannot be estimated from these samples.</text></svg>')
+        print(f'Saved diagnostic image without a curve: {destination}')
+        return
     xs = [x for _, points in curves for x, _ in points]
     ys = [y for _, points in curves for _, y in points if y is not None]
     xmin, xmax = min(xs), max(xs)
