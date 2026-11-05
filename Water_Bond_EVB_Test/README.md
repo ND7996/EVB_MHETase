@@ -179,32 +179,36 @@ This minimizes both endpoints and writes relaxed PDBs, system XML files, and `re
 
 ### Replicated mapping FEP
 
-```bash
-cp configs/fep.template.json outputs/configs/fep.json
-```
-
-If your working config already contains settings you want to keep, edit it instead of copying over it. The updated template has a 66-window `lambda_schedule`, with closer spacing between reactant weights 0.60 and 0.35. Keep that schedule rather than the old 11 uniform windows.
-
-The saved configs now use a quick software-test run. To change its length, edit **`outputs/configs/fep.json`**:
+**If you already completed FEP**, use the updated `outputs/configs/fep.json` from GitHub directly. Do not copy the fresh-run template over it. The working config now reuses your completed records and adds sampling only at four windows identified by the diagnostics:
 
 ```json
-"status": "reviewed_ready",
-"equilibration_steps": 500,
-"production_steps": 2000,
-"sample_interval": 10
+"equilibration_steps": 2000,
+"production_steps": 50000,
+"sample_interval": 10,
+"refine_lambdas": [1.0, 0.48, 0.465, 0.445],
+"bridge_steps": 1000
 ```
 
-`equilibration_steps` and `production_steps` apply to every lambda window in every replica. Increase them for longer sampling or decrease them for a quicker code check. Keep both divisible by `sample_interval`. Leave the lambda schedule, 300 K temperature, 0.25 fs timestep, and replica seeds unchanged for a comparable run.
-
-With 66 windows and two replicas, these settings run 330,000 total steps, about 44 times fewer than the previous 10,000/100,000-step settings. Wall-clock speedup varies. This is a short software check; known sampling gaps may remain, so it is not a converged fitting protocol. The earlier 2,000/10,000-step runs also retained gaps.
-
-For a longer sampling attempt, change the two lengths back to 10,000 and 100,000. Longer sampling still requires diagnostics. Edit `configs/fep.template.json` as well only if you want future copies to use your settings. Edits affect the next run, not a process already running.
-
-Run the same FEP command:
+Run the same command:
 
 ```bash
 python scripts/water_protocol.py --mode fep --config outputs/configs/fep.json --run
 ```
+
+With `refine_lambdas` present, this adds 50,000 production steps at each selected window per replica. It preserves all existing samples and appends the new samples instead of repeating or discarding the entire 66-window run. Skipped windows are traversed briefly for preparation using `bridge_steps`, without collecting replacement data. The estimated new MD work is 244,000 steps per replica, about one-third of repeating your 1,000/10,000-step full run. Actual runtime varies. Both replicas must finish before the refined records replace the originals, and original files are backed up under `outputs/fep/refinement_*/original_records/`.
+
+These are targeted trial settings; they do not guarantee fit-ready coverage. New segments use new recorded random seeds. Repeating refinement adds another independent sampling segment. The raw JSON's `run_settings` still describes the original run; added segment settings are recorded under `refinements`.
+
+You can edit `production_steps` to change how much sampling is added at the selected windows. For refinement, keep it divisible by twice `sample_interval` (20 with the current settings). Keep temperature, timestep, and friction the same as the original run. Changing a file does not affect a process already running.
+
+**For a fresh run without existing records**, copy the normal template instead:
+
+```bash
+mkdir -p outputs/configs
+cp configs/fep.template.json outputs/configs/fep.json
+```
+
+Review the config and set `status` to `reviewed_ready`, then use the same FEP command above. The template has no `refine_lambdas`, so it runs all scheduled windows. Its short defaults are software checks, not a converged fitting protocol.
 
 ### Check sampling before fitting
 

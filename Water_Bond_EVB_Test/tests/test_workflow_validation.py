@@ -6,7 +6,8 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from water_protocol import _fit_errors, _fit_values, _validate_targets
+from water_protocol import _fit_errors, _fit_values, _validate_targets, _merge_refinement
+from evbopenmm.models import FEPWindowRecord
 from plot_water_profile import plot
 
 
@@ -52,6 +53,19 @@ class FitValidationTests(unittest.TestCase):
                       best_dg0_kcal_mol=0.0,
                       replica_thermochemistry=[{'dg_dagger_kcal_mol': None, 'dg0_kcal_mol': None}])
         self.assertIn('replica 1 has unresolved thermochemistry', _fit_errors(result))
+
+    def test_refinement_preserves_old_samples_and_window_index(self):
+        original = FEPWindowRecord(index=7, lambda_values=(.48,.52), samples=('old',))
+        fresh = FEPWindowRecord(index=0, lambda_values=(.48,.52), samples=('new',))
+        merged = _merge_refinement(original, fresh)
+        self.assertEqual(merged.index, 7)
+        self.assertEqual(merged.samples, ('old','new'))
+
+    def test_refinement_cannot_mix_different_lambdas(self):
+        original = FEPWindowRecord(index=7, lambda_values=(.48,.52), samples=())
+        fresh = FEPWindowRecord(index=0, lambda_values=(.465,.535), samples=())
+        with self.assertRaisesRegex(ValueError, 'lambda'):
+            _merge_refinement(original, fresh)
 
     def test_rejects_fit_that_misses_targets(self):
         result = dict(optimizer={'success': True}, best_dg_dagger_kcal_mol=50.0,

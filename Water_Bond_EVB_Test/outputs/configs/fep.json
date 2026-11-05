@@ -1,8 +1,8 @@
 {
   "schema": "water_evb_mapping_fep_v1",
   "status": "reviewed_ready",
-  "equilibration_steps": 500,
-  "production_steps": 2000,
+  "equilibration_steps": 2000,
+  "production_steps": 50000,
   "sample_interval": 10,
   "temperature_kelvin": 300.0,
   "timestep_fs": 0.25,
@@ -11,7 +11,7 @@
     101,
     202
   ],
-  "note": "Quick software test only: 500 equilibration and 2000 production steps/window. These short settings do not establish sampling convergence and may fail fitting diagnostics. Increase lengths for sampling studies.",
+  "note": "Targeted refinement of existing records only. Append new samples at four problematic lambdas; preserve all previous samples. Requires completed FEP and relaxed endpoints. Trial settings do not guarantee fit-ready coverage.",
   "lambda_schedule": [
     1.0,
     0.95,
@@ -80,5 +80,12 @@
     0.05,
     0.0
   ],
-  "platform": "Reference"
+  "platform": "Reference",
+  "refine_lambdas": [
+    1.0,
+    0.48,
+    0.465,
+    0.445
+  ],
+  "bridge_steps": 1000
 }

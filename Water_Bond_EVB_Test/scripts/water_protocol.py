@@ -6,7 +6,8 @@ illustrative; production stages require reviewed user-supplied settings and
 reference targets. No stage runs unless selected explicitly.
 """
 from __future__ import annotations
-import argparse, csv, hashlib, json, math, sys
+import argparse, csv, hashlib, json, math, shutil, sys, uuid
+from dataclasses import replace
 from pathlib import Path
 import openmm
 from openmm import app, unit
@@ -136,6 +137,97 @@ def _build_relaxed_evb():
         mm_cutoff_distance=2.0, qm_cutoff_distance=9.9)
     return evb
 
+def _merge_refinement(original, fresh):
+    """Append independent samples at the same lambda without losing old windows."""
+    if len(original.lambda_values) != len(fresh.lambda_values) or any(
+            abs(a-b) > 1e-8 for a,b in zip(original.lambda_values, fresh.lambda_values)):
+        raise ValueError("Refinement lambda does not match the stored window.")
+    return replace(original, samples=original.samples + fresh.samples)
+
+
+def refine_fep(cfg):
+    """Reuse existing records and sample only selected lambda windows."""
+    paths = _record_paths()
+    stored = {int(_read_json(p)["seed"]): (p, _read_json(p), _read_records(p)) for p in paths}
+    if set(stored) != set(cfg["replica_seeds"]):
+        raise ValueError("Refinement seeds must match the completed FEP run.")
+    targets = cfg["refine_lambdas"]
+    if not targets or len(set(targets)) != len(targets):
+        raise ValueError("refine_lambdas must contain distinct existing lambda values.")
+    if cfg["production_steps"] % (2*cfg["sample_interval"]):
+        raise ValueError("Refinement production_steps must be divisible by twice sample_interval.")
+    bridge = cfg.get("bridge_steps", 1000)
+    if type(bridge) is not int or bridge < 0:
+        raise ValueError("bridge_steps must be a nonnegative integer.")
+    selected_by_seed = {}
+    for seed, (_, payload, records) in stored.items():
+        old_settings = payload["run_settings"]
+        for key in ("temperature_kelvin", "timestep_fs", "friction_per_ps"):
+            if abs(float(old_settings[key])-float(cfg[key])) > 1e-8:
+                raise ValueError(f"Refinement must retain the original {key}.")
+        selected = [i for i,w in enumerate(records) if any(abs(w.lambda_values[0]-x)<1e-8 for x in targets)]
+        if len(selected) != len(targets):
+            raise ValueError("Every refine_lambdas value must exist in the stored schedule.")
+        selected_by_seed[seed] = selected
+    out = OUT/"fep"
+    stage = out/("refinement_"+uuid.uuid4().hex[:10])
+    stage.mkdir()
+    for seed, (path, payload, records) in stored.items():
+        evb = _build_relaxed_evb()
+        round_number = len(payload.get("refinements", []))+1
+        sampling_seed = seed+round_number*1000003
+        integrator = openmm.LangevinMiddleIntegrator(cfg["temperature_kelvin"]*unit.kelvin,
+            cfg["friction_per_ps"]/unit.picosecond, cfg["timestep_fs"]*unit.femtosecond)
+        integrator.setRandomNumberSeed(sampling_seed)
+        simulation = app.Simulation(evb.states["reactant"].topology, evb.evb_scaffold,
+            integrator, openmm.Platform.getPlatformByName(cfg.get("platform", "Reference")))
+        simulation.context.setPositions(evb.evb_initial_positions)
+        simulation.context.setVelocitiesToTemperature(cfg["temperature_kelvin"]*unit.kelvin, sampling_seed)
+        selected = selected_by_seed[seed]
+        merged = list(records)
+        for idx, window in enumerate(records[:max(selected)+1]):
+            lam = window.lambda_values[0]
+            if idx not in selected:
+                evb.set_state_lambdas(simulation, lam)
+                simulation.step(bridge)
+                continue
+            print(f"Replica {seed}: refining lambda={lam:g}, {cfg['production_steps']} production steps", flush=True)
+            evb.set_state_lambdas(simulation, lam)
+            simulation.step(cfg["equilibration_steps"])
+            # The public sampler requires two windows. Use two consecutive blocks
+            # at the same lambda, totaling the requested production length.
+            blocks = evb.collect_mapping_fep_samples(simulation=simulation, lambda_schedule=(lam,lam),
+                equilibration_steps=0, production_steps=cfg["production_steps"]//2,
+                sample_interval=cfg["sample_interval"], temperature=cfg["temperature_kelvin"],
+                timestep=cfg["timestep_fs"], friction=cfg["friction_per_ps"], coupling_distance_atom_pair=(0,2))
+            fresh = replace(blocks[0], samples=blocks[0].samples+blocks[1].samples)
+            merged[idx] = _merge_refinement(window, fresh)
+        destination = stage/path.name
+        _write_records(destination, merged, seed, payload["run_settings"])
+        updated = {**payload, **_read_json(destination)}
+        updated["refinements"] = payload.get("refinements", [])+[
+            {"sampling_seed": sampling_seed, "settings": cfg,
+             "parent_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+             "note": "Independent segments appended at selected lambdas; md_step restarts per segment. Original run_settings describe the base run."}]
+        _write_json(destination, updated)
+        del simulation, integrator, evb
+    # Publish only after every selected replica completed. Keep original files.
+    backup = stage/"original_records"
+    backup.mkdir()
+    summary_path = out/"fep_run_summary.json"
+    old_summary = _read_json(summary_path) if summary_path.exists() else {}
+    if summary_path.exists():
+        shutil.copy2(summary_path, backup/summary_path.name)
+    for path in paths:
+        shutil.copy2(path, backup/path.name)
+    _write_json(summary_path, {"status": "running", "replica_seeds": cfg["replica_seeds"]})
+    for path in paths:
+        shutil.copy2(stage/path.name, path)
+    old_summary.update(status="raw_records_collected", replica_seeds=cfg["replica_seeds"], refinement_backup=str(backup))
+    _write_json(summary_path, old_summary)
+    print(f"Refinement complete. Original records preserved in {backup}. Run diagnose before fitting.")
+
+
 def fep(config_path, args):
     cfg = _read_json(config_path)
     _require_reviewed(cfg, args, "Mapping FEP")
@@ -163,6 +255,8 @@ def fep(config_path, args):
     seeds = cfg["replica_seeds"]
     if not seeds or len(set(seeds)) != len(seeds) or any(type(x) is not int for x in seeds):
         raise ValueError("replica_seeds must contain unique integers.")
+    if cfg.get("refine_lambdas"):
+        return refine_fep(cfg)
     evb = _build_relaxed_evb()
     schedule = tuple(schedule)
     out = OUT / "fep"
