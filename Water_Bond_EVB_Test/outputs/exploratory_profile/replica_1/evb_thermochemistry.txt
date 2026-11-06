@@ -1,0 +1,22 @@
+N-state EVB profile summary
+===========================
+states: reactant, product
+diabatic offsets (kcal/mol): reactant=0.000000, product=60.000374
+coupling matrix (kcal/mol):
+  [0.000000, 18.712128]
+  [18.712128, 0.000000]
+reaction coordinate: E[reactant] - E[product]
+
+Reactant: bin=11, gap=-118.703383, G=-3.932730
+Product: bin=17, gap=-56.845669, G=2.846548
+Transition states:
+  bin=16, gap=-67.155288, G=2.846548
+
+dG‡ (kcal/mol): 6.779278
+dG0 (kcal/mol): 6.779278
+
+gap coverage: sampled [-237.3, 175.1] -> resolved [-170.3, 170.0] kcal/mol (30/40 bins; dropped 6 low / 0 high)
+gap bounds: full sampled range; 0 sample(s) outside the histogram (free energies still use every sample)
+
+Warnings:
+- Product basin appears on the reactant side of the gap coordinate.

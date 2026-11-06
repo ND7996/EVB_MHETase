@@ -1,0 +1,11 @@
+{
+  "validated": false,
+  "fit_file": "/home/hp/nayanika/github/EVB_MHETase/Water_Bond_EVB_Test/outputs/fit/fit_exploratory.json",
+  "warnings": [],
+  "validation_errors": [
+    "replica 2 has unresolved thermochemistry",
+    "best_dg_dagger_kcal_mol misses target by more than 1.0 kcal/mol",
+    "best_dg0_kcal_mol misses target by more than 1.0 kcal/mol",
+    "Sampling diagnostics failed; profile coverage or overlap is insufficient."
+  ]
+}
