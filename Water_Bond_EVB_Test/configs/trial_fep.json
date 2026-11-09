@@ -1,0 +1,16 @@
+{
+  "schema": "water_evb_mapping_fep_v1",
+  "status": "reviewed_ready",
+  "lambda_windows": 11,
+  "equilibration_steps": 1000,
+  "production_steps": 10000,
+  "sample_interval": 10,
+  "temperature_kelvin": 300.0,
+  "timestep_fs": 0.25,
+  "friction_per_ps": 1.0,
+  "replica_seeds": [
+    101,
+    202
+  ],
+  "note": "Pilot execution settings for the charge-balanced toy water-autoionization model; not validated or converged and not suitable for chemical interpretation."
+}

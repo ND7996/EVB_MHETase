@@ -1,0 +1,514 @@
+{
+  "schema": "mhetase_amber_lane_static_audit_v1",
+  "status": "STATIC_SYSTEM_AND_MAPPING_AUDIT_ONLY_NO_CONTEXT_OR_SIMULATION",
+  "openmm_version": "8.5.1",
+  "states": {
+    "R": {
+      "system_xml_gz": "mhetase_AMBER_R_system.xml.gz",
+      "system_xml_sha256_uncompressed": "1157b775e141da537cb53ee35458f02c1620cc00824b500d8f93c94027cc7732",
+      "system_xml_gz_sha256": "1240018336edfb2a463d9d7ec75fe429a193a5f38c7122c849bec0e55fabe220",
+      "coordinate_pdb": "mhetase_P3_R_solvated_coordinates_candidate.pdb",
+      "coordinate_pdb_sha256": "78adda250fb51dd2bc5a575bb2205936e19eca2364fe491eb4d9cf432f953a8a",
+      "particles": 84699,
+      "pdb_atom_count": 84699,
+      "particle_count_match": true,
+      "total_charge_e": -9.999999999999961,
+      "mass_sidecar_matches_xml_max_abs_da": 0.0,
+      "charge_sidecar_matches_xml_max_abs_e": 0.0,
+      "nonbonded_method": 4,
+      "cutoff_nm": 1.0,
+      "constraints": 80547,
+      "force_classes": [
+        "HarmonicBondForce",
+        "PeriodicTorsionForce",
+        "NonbondedForce",
+        "CMMotionRemover",
+        "HarmonicAngleForce"
+      ],
+      "periodic_box_nm": [
+        [
+          9.613,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          9.613,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          9.613
+        ]
+      ],
+      "topology_bonds": 59276
+    },
+    "P": {
+      "system_xml_gz": "mhetase_AMBER_P_system.xml.gz",
+      "system_xml_sha256_uncompressed": "f898e4e8481018bb96bc97aab42663537ddecc606714029ae4db9f31ebd44968",
+      "system_xml_gz_sha256": "dcf4619cbc7a5cc0f76afeec71cb0e1eec1ccd908a18e6e2658266335f2df127",
+      "coordinate_pdb": "mhetase_P3_P_solvated_coordinates_candidate.pdb",
+      "coordinate_pdb_sha256": "bb73d2c2f38921808008e438ece4d4041a8efa5070ed808d39f5bf1118d34db9",
+      "particles": 84699,
+      "pdb_atom_count": 84699,
+      "particle_count_match": true,
+      "total_charge_e": -9.999999999999957,
+      "mass_sidecar_matches_xml_max_abs_da": 0.0,
+      "charge_sidecar_matches_xml_max_abs_e": 0.0,
+      "nonbonded_method": 4,
+      "cutoff_nm": 1.0,
+      "constraints": 80546,
+      "force_classes": [
+        "HarmonicBondForce",
+        "PeriodicTorsionForce",
+        "NonbondedForce",
+        "CMMotionRemover",
+        "HarmonicAngleForce"
+      ],
+      "periodic_box_nm": [
+        [
+          9.613,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          9.613,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          9.613
+        ]
+      ],
+      "topology_bonds": 59276
+    }
+  },
+  "map": {
+    "complete_bijective": true,
+    "mapped_pairs": 84699,
+    "R_P_particle_index_order_identical": false
+  },
+  "mapped_parameter_differences": {
+    "atoms_with_charge_changes": 22,
+    "atoms_with_mass_changes": 0,
+    "atoms_with_LJ_changes": 3,
+    "details": [
+      {
+        "R": [
+          "R",
+          "1",
+          183,
+          "O3"
+        ],
+        "P": [
+          "P",
+          "Z",
+          1,
+          "O3"
+        ],
+        "delta_charge_e": -0.06209999999999993,
+        "delta_mass_da": 0.0,
+        "delta_sigma_nm": 0.0,
+        "delta_epsilon_kj_mol": 0.0
+      },
+      {
+        "R": [
+          "R",
+          "1",
+          183,
+          "C8"
+        ],
+        "P": [
+          "P",
+          "Z",
+          1,
+          "C8"
+        ],
+        "delta_charge_e": 0.17174,
+        "delta_mass_da": 0.0,
+        "delta_sigma_nm": 0.0,
+        "delta_epsilon_kj_mol": 0.0
+      },
+      {
+        "R": [
+          "R",
+          "1",
+          183,
+          "O4"
+        ],
+        "P": [
+          "P",
+          "Z",
+          1,
+          "O4"
+        ],
+        "delta_charge_e": -0.06209999999999993,
+        "delta_mass_da": 0.0,
+        "delta_sigma_nm": 0.0,
+        "delta_epsilon_kj_mol": 0.0
+      },
+      {
+        "R": [
+          "R",
+          "1",
+          183,
+          "C5"
+        ],
+        "P": [
+          "P",
+          "Z",
+          1,
+          "C5"
+        ],
+        "delta_charge_e": -0.09491999999999999,
+        "delta_mass_da": 0.0,
+        "delta_sigma_nm": 0.0,
+        "delta_epsilon_kj_mol": 0.0
+      },
+      {
+        "R": [
+          "R",
+          "1",
+          183,
+          "C6"
+        ],
+        "P": [
+          "P",
+          "Z",
+          1,
+          "C6"
+        ],
+        "delta_charge_e": 0.056549999999999996,
+        "delta_mass_da": 0.0,
+        "delta_sigma_nm": 0.0,
+        "delta_epsilon_kj_mol": 0.0
+      },
+      {
+        "R": [
+          "R",
+          "1",
+          183,
+          "H6"
+        ],
+        "P": [
+          "P",
+          "Z",
+          1,
+          "H6"
+        ],
+        "delta_charge_e": -0.0266,
+        "delta_mass_da": 0.0,
+        "delta_sigma_nm": 0.0,
+        "delta_epsilon_kj_mol": 0.0
+      },
+      {
+        "R": [
+          "R",
+          "1",
+          183,
+          "C7"
+        ],
+        "P": [
+          "P",
+          "Z",
+          1,
+          "C7"
+        ],
+        "delta_charge_e": -0.01706000000000002,
+        "delta_mass_da": 0.0,
+        "delta_sigma_nm": 0.0,
+        "delta_epsilon_kj_mol": 0.0
+      },
+      {
+        "R": [
+          "R",
+          "1",
+          183,
+          "H7"
+        ],
+        "P": [
+          "P",
+          "Z",
+          1,
+          "H7"
+        ],
+        "delta_charge_e": -0.03102000000000002,
+        "delta_mass_da": 0.0,
+        "delta_sigma_nm": 0.0,
+        "delta_epsilon_kj_mol": 0.0
+      },
+      {
+        "R": [
+          "R",
+          "1",
+          183,
+          "C4"
+        ],
+        "P": [
+          "P",
+          "Z",
+          1,
+          "C4"
+        ],
+        "delta_charge_e": 0.056549999999999996,
+        "delta_mass_da": 0.0,
+        "delta_sigma_nm": 0.0,
+        "delta_epsilon_kj_mol": 0.0
+      },
+      {
+        "R": [
+          "R",
+          "1",
+          183,
+          "H4"
+        ],
+        "P": [
+          "P",
+          "Z",
+          1,
+          "H4"
+        ],
+        "delta_charge_e": -0.0266,
+        "delta_mass_da": 0.0,
+        "delta_sigma_nm": 0.0,
+        "delta_epsilon_kj_mol": 0.0
+      },
+      {
+        "R": [
+          "R",
+          "1",
+          183,
+          "C3"
+        ],
+        "P": [
+          "P",
+          "Z",
+          1,
+          "C3"
+        ],
+        "delta_charge_e": -0.01706000000000002,
+        "delta_mass_da": 0.0,
+        "delta_sigma_nm": 0.0,
+        "delta_epsilon_kj_mol": 0.0
+      },
+      {
+        "R": [
+          "R",
+          "1",
+          183,
+          "H3"
+        ],
+        "P": [
+          "P",
+          "Z",
+          1,
+          "H3"
+        ],
+        "delta_charge_e": -0.03102000000000002,
+        "delta_mass_da": 0.0,
+        "delta_sigma_nm": 0.0,
+        "delta_epsilon_kj_mol": 0.0
+      },
+      {
+        "R": [
+          "R",
+          "1",
+          183,
+          "C2"
+        ],
+        "P": [
+          "P",
+          "Z",
+          1,
+          "C2"
+        ],
+        "delta_charge_e": 0.054230000000000014,
+        "delta_mass_da": 0.0,
+        "delta_sigma_nm": 0.0,
+        "delta_epsilon_kj_mol": 0.0
+      },
+      {
+        "R": [
+          "R",
+          "1",
+          183,
+          "C1"
+        ],
+        "P": [
+          "P",
+          "Z",
+          1,
+          "C1"
+        ],
+        "delta_charge_e": 0.10982000000000003,
+        "delta_mass_da": 0.0,
+        "delta_sigma_nm": 0.0,
+        "delta_epsilon_kj_mol": 0.0
+      },
+      {
+        "R": [
+          "R",
+          "1",
+          183,
+          "O2"
+        ],
+        "P": [
+          "P",
+          "Z",
+          1,
+          "O2"
+        ],
+        "delta_charge_e": -0.08174999999999999,
+        "delta_mass_da": 0.0,
+        "delta_sigma_nm": 0.0,
+        "delta_epsilon_kj_mol": 0.0
+      },
+      {
+        "R": [
+          "R",
+          "1",
+          183,
+          "O1"
+        ],
+        "P": [
+          "P",
+          "1",
+          183,
+          "OG"
+        ],
+        "delta_charge_e": -0.28489,
+        "delta_mass_da": 0.0,
+        "delta_sigma_nm": -0.008962441216095185,
+        "delta_epsilon_kj_mol": 0.5765552
+      },
+      {
+        "R": [
+          "R",
+          "1",
+          183,
+          "CB"
+        ],
+        "P": [
+          "P",
+          "1",
+          183,
+          "CB"
+        ],
+        "delta_charge_e": 0.17865999999999999,
+        "delta_mass_da": 0.0,
+        "delta_sigma_nm": 0.0,
+        "delta_epsilon_kj_mol": 0.0
+      },
+      {
+        "R": [
+          "R",
+          "1",
+          183,
+          "HB2"
+        ],
+        "P": [
+          "P",
+          "1",
+          183,
+          "HB2"
+        ],
+        "delta_charge_e": -0.06403,
+        "delta_mass_da": 0.0,
+        "delta_sigma_nm": 0.0,
+        "delta_epsilon_kj_mol": 0.0
+      },
+      {
+        "R": [
+          "R",
+          "1",
+          183,
+          "HB3"
+        ],
+        "P": [
+          "P",
+          "1",
+          183,
+          "HB3"
+        ],
+        "delta_charge_e": -0.06403,
+        "delta_mass_da": 0.0,
+        "delta_sigma_nm": 0.0,
+        "delta_epsilon_kj_mol": 0.0
+      },
+      {
+        "R": [
+          "R",
+          "1",
+          562,
+          "O"
+        ],
+        "P": [
+          "P",
+          "Z",
+          1,
+          "OH"
+        ],
+        "delta_charge_e": 0.21946999999999994,
+        "delta_mass_da": 0.0,
+        "delta_sigma_nm": 0.00921189274248757,
+        "delta_epsilon_kj_mol": -0.24685599999999996
+      },
+      {
+        "R": [
+          "R",
+          "1",
+          562,
+          "H1"
+        ],
+        "P": [
+          "P",
+          "Z",
+          1,
+          "HH"
+        ],
+        "delta_charge_e": 0.005659999999999998,
+        "delta_mass_da": 0.0,
+        "delta_sigma_nm": -0.9462075354,
+        "delta_epsilon_kj_mol": 0.0196648
+      },
+      {
+        "R": [
+          "R",
+          "1",
+          562,
+          "H2"
+        ],
+        "P": [
+          "P",
+          "1",
+          183,
+          "HG"
+        ],
+        "delta_charge_e": 0.01050000000000001,
+        "delta_mass_da": 0.0,
+        "delta_sigma_nm": 0.0,
+        "delta_epsilon_kj_mol": 0.0
+      }
+    ]
+  },
+  "same_net_charge_e": true,
+  "force_field_record": {
+    "status": "morse_prefit_candidate_INCOMPLETE_not_runnable",
+    "reactive_morse_count": 4,
+    "reactive_morse_status": "gas-phase first-pass candidates; not validated reaction-path fits",
+    "soft_pair_complete": false,
+    "nonbonded_cutoffs_complete": false,
+    "state_offset_fitted": false,
+    "H12_fitted": false
+  },
+  "limitations": [
+    "System XML serialization, atom counts, mapped mass/charge/LJ consistency, and periodic settings are static checks only.",
+    "No OpenMM Context, energy/force evaluation, minimization, MD, FEP, or EVB sampling was performed by this audit.",
+    "The supplied starting-geometry force checks are reported separately in README; their large values block production dynamics pending minimization and inspection.",
+    "The endpoint Systems have net charge -10 e and the coordinate files contain no explicit neutralizing counterions.",
+    "The project EVB adapter still requires an Amber14/Lorentz-Berthelot branch; EVB reactive soft-pair parameters and cutoffs are not filled."
+  ]
+}

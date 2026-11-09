@@ -1,0 +1,61 @@
+{
+ "R": {
+  "particles": 84699,
+  "net_charge": -9.999999999999961,
+  "mass": 519083.776988,
+  "constraints": 80547,
+  "forces": [
+   "HarmonicBondForce",
+   "PeriodicTorsionForce",
+   "NonbondedForce",
+   "CMMotionRemover",
+   "HarmonicAngleForce"
+  ],
+  "exceptions": 120684,
+  "box_nm": [
+   9.613,
+   9.613,
+   9.613
+  ],
+  "sha256_xml": "1157b775e141da537cb53ee35458f02c1620cc00824b500d8f93c94027cc7732",
+  "E_kJmol_at_endpoint_geometry": -678154.3280366679
+ },
+ "P": {
+  "particles": 84699,
+  "net_charge": -9.999999999999957,
+  "mass": 519083.77766400005,
+  "constraints": 80546,
+  "forces": [
+   "HarmonicBondForce",
+   "PeriodicTorsionForce",
+   "NonbondedForce",
+   "CMMotionRemover",
+   "HarmonicAngleForce"
+  ],
+  "exceptions": 120684,
+  "box_nm": [
+   9.613,
+   9.613,
+   9.613
+  ],
+  "sha256_xml": "f898e4e8481018bb96bc97aab42663537ddecc606714029ae4db9f31ebd44968",
+  "E_kJmol_at_endpoint_geometry": -678178.8610291112,
+  "mass_harmonised_to_R": [
+   {
+    "atom": "Z/1/OH",
+    "P_original": 16.0,
+    "set_to": 15.99943
+   },
+   {
+    "atom": "Z/1/HH",
+    "P_original": 1.008,
+    "set_to": 1.007947
+   },
+   {
+    "atom": "1/183/HG",
+    "P_original": 1.008,
+    "set_to": 1.007947
+   }
+  ]
+ }
+}

@@ -1,13 +1,25 @@
 # MHETase deacylation with OpenMM and EVB
 
-This repository contains the structures, atom maps, parameterization evidence, scripts, and project documents for studying the water-driven deacylation step of wild-type MHETase.
+This repository contains the wild-type MHETase deacylation project, atom-mapped endpoint structures, OpenMM inputs, an Amber parameter lane, the water software trial, and project documents.
 
 ## Start here
 
-Use the [WT OpenMM/EVB project guide](WT_OpenMM_Start/README.md), then follow its single [detailed Linux workflow](WT_OpenMM_Start/docs/P3_OPENMM_EVB_LINUX_WORKFLOW.md). The workflow starts with software installation and continues through endpoint preparation, EVB construction, sampling, fitting, and validation.
+Read [`WT_OpenMM_Start/README.md`](WT_OpenMM_Start/README.md) for Linux installation, EVBOpenMM setup, and the step-by-step workflow. The supplied endpoint candidate and its full parameter record are in [`WT_OpenMM_Start/amber_lane/README.md`](WT_OpenMM_Start/amber_lane/README.md).
 
-The project uses OpenMM with EVBOpenMM as a separate source checkout. Runtime output is kept under `WT_OpenMM_Start/runs/` and excluded from Git. The current scope is wild-type deacylation; the guide identifies the remaining force-field and reference-data decisions needed before production calculations.
+The current three-week WT deacylation proposal is [WT_OpenMM_Start/project_docs/MHETase_project_proposal_updated.docx](WT_OpenMM_Start/project_docs/MHETase_project_proposal_updated.docx).
 
-## Energetic comparison targets
+## Current readiness
 
-The primary barrier comparison is 18.22 kcal/mol, and the selected reaction free-energy comparison is +2.6 ± 0.07 kcal/mol. They come from different studies and estimators and are used as separate calibration targets; neither is an EVB coupling parameter. The Knott same-study barrier of 19.8 ± 0.10 kcal/mol is a separate comparison.
+Matched R and P OpenMM Systems are now supplied in the separate Amber lane (ff14SB protein, TIP3P water, GAFF2/Psi4-RESP modified residues). Static checks confirmed that the Systems deserialize, each contains 84,699 particles, the explicit atom map is bijective, mapped masses agree, and both endpoint net charges are −10 e. The files remain candidate inputs: the starting structures have very large force diagnostics, there are no explicit neutralizing ions, and two aromatic improper warnings need review.
+
+The four reactive Morse triplets are gas-phase first-pass candidates. The EVB record still lacks soft-pair values and cutoffs; α and H12 have not been fitted. The MHETase adapter has an Amber14/Lorentz–Berthelot route, but no EVB scaffold or reaction simulation has been built. Do not start production MD, mapping-FEP, or EVB sampling until the geometry, ion setup, force-field warnings, and reactive parameter record are resolved.
+
+The literature values 18.22 kcal/mol for the steered-work barrier and +2.6 ± 0.07 kcal/mol for the separate QM/MM reaction free energy are comparison targets, not Morse or coupling parameters.
+
+## Folders
+
+- `WT_OpenMM_Start/` — project workflow, coordinates, atom maps, scripts, parameter records and proposal.
+- `WT_OpenMM_Start/amber_lane/` — compressed OpenMM Systems, force-field/QM provenance, candidate reactive terms, and static audit tools.
+- `Water_Bond_EVB_Test/` — isolated water autoionization software trial. Its saved profile is unresolved and is not a physical barrier result.
+
+The endpoint XMLs are stored compressed to keep the GitHub checkout small. Linux decompression and static-audit commands are in the Amber-lane README. Large generated working systems, environments, trajectories and analysis outputs belong under the ignored `WT_OpenMM_Start/runs/` folder.

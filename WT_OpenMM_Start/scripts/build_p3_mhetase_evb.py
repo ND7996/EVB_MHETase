@@ -158,11 +158,17 @@ def build(args):
     record = json.loads(args.parameters.read_text(encoding='utf-8'))
     if record.get('schema') != 'mhetase_p3_evb_parameter_record_v1':
         raise ValueError('Parameter record must use mhetase_p3_evb_parameter_record_v1 schema.')
-    expected_force_field_route = 'P3 FFLD-derived OPLS-AA with an established, consistent source/version in both states; never mix with paper Amber systems'
-    if record.get('force_field_route') != expected_force_field_route:
+    expected_opls_route = 'P3 FFLD-derived OPLS-AA with an established, consistent source/version in both states; never mix with paper Amber systems'
+    amber_route_prefix = 'AMBER-LANE: Amber ff14SB protein + TIP3P water + GAFF2/Psi4-RESP'
+    declared_route = str(record.get('force_field_route', ''))
+    if declared_route == expected_opls_route:
+        parameter_backend = 'opls'
+    elif declared_route.startswith(amber_route_prefix):
+        parameter_backend = 'amber'
+    else:
         raise ValueError(
-            'P3 adapter accepts only a declared, source-verified P3 FFLD-derived OPLS-AA route. '
-            'Do not pass the 73,608-particle paper-derived Amber Systems or an Amber fit record here.'
+            'Unsupported endpoint force-field route. Use the reviewed native OPLS route or '
+            'the matched Amber ff14SB/TIP3P/GAFF2 lane; do not mix force-field families.'
         )
     validation = record.get('validation', {})
     provenance = record.get('provenance', {})
@@ -276,8 +282,11 @@ def build(args):
                 'reference_data_files'):
         if not provenance.get(key):
             raise ValueError(f'Incomplete provenance: {key}')
-    if 'opls' not in str(provenance['parameterization_route']).lower():
-        raise ValueError('P3 fit provenance must identify the exact OPLS-AA endpoint parameter source and version; do not label the FFLD log OPLS-AA/M without evidence.')
+    provenance_route = str(provenance['parameterization_route']).lower()
+    if parameter_backend == 'opls' and 'opls' not in provenance_route:
+        raise ValueError('OPLS fit provenance must identify the exact OPLS-AA endpoint parameter source and version.')
+    if parameter_backend == 'amber' and not all(x in provenance_route for x in ('amber', 'gaff2')):
+        raise ValueError('Amber-lane fit provenance must identify the ff14SB/GAFF2 source and version.')
     raw_morse = record.get('reactive_morse_parameters')
     if not isinstance(raw_morse, list) or len(raw_morse) != 4:
         raise ValueError('Exactly four fitted Morse records are required.')
@@ -330,12 +339,11 @@ def build(args):
         if not set(calibration['fit_reference_ids']).issubset(ref_ids):
             raise ValueError('Hamiltonian fit references must appear in validation.reference_data_ids.')
 
-    # OPLS-specific safety: restore LJ into NonbondedForce; the EVB partition
-    # builder reads per-particle epsilon/sigma from that force.
-    from evbopenmm.forces import (
-        flatten_opls_lj_to_nonbonded,
-        promote_reactive_constraints_to_bonds,
-    )
+    from evbopenmm.forces import promote_reactive_constraints_to_bonds
+    if parameter_backend == 'opls':
+        # OPLS-AA/M stores LJ in a geometric-combination CustomNonbondedForce;
+        # the EVB partition builder reads per-particle values from NonbondedForce.
+        from evbopenmm.forces import flatten_opls_lj_to_nonbonded
     state_systems = {'R': _load_system(args.r_system), 'P': _load_system(args.p_system)}
     # EVBOpenMM detects changing bonds from HarmonicBondForce terms. In particular,
     # an O-H bond may have been converted to a rigid constraint by an HBonds setup.
@@ -382,11 +390,27 @@ def build(args):
         promote_reactive_constraints_to_bonds(
             state_systems[state_name], reactive_index_pairs[state_name]
         )
-    for label, system in state_systems.items():
-        flatten_opls_lj_to_nonbonded(system)
+    if parameter_backend == 'opls':
+        for system in state_systems.values():
+            flatten_opls_lj_to_nonbonded(system)
+        evb_force_field = 'opls-aam'
+        lj_combining = 'geometric'
+        backend_description = 'EVBOpenMM OPLS-AA/M geometric-LJ handling'
+    else:
+        # Amber14Systems keep their normal NonbondedForce parameters. EVBOpenMM
+        # uses Lorentz-Berthelot for the Amber preset, matching Amber's mixing
+        # rule. Do not flatten or reinterpret these Lennard-Jones terms.
+        for label, system in state_systems.items():
+            if not any(isinstance(force, openmm.NonbondedForce) and
+                       force.getNumParticles() == system.getNumParticles()
+                       for force in system.getForces()):
+                raise ValueError(f'{label} Amber System must retain a full NonbondedForce.')
+        evb_force_field = 'amber14'
+        lj_combining = 'lorentz-berthelot'
+        backend_description = 'EVBOpenMM Amber14 with Lorentz-Berthelot LJ handling'
     evb = P3MHETaseEVBSystem(
         {'R': str(args.r_pdb), 'P': str(args.p_pdb)},
-        force_field='opls-aam', lj_combining='geometric',
+        force_field=evb_force_field, lj_combining=lj_combining,
         atom_mapping=mapping, prebuilt_state_systems=state_systems,
         evb_initial_state='R', reactive_residue_names={'SMT', 'TPA', 'SER'},
         auto_build_forces=False)
@@ -407,7 +431,7 @@ def build(args):
     args.output.write_text(openmm.XmlSerializer.serialize(evb.evb_scaffold), encoding='utf-8')
     metadata = {
         'status': ('prefit_scaffold_for_alpha_h12_calibration' if precalibration else 'reviewed_scaffold; calibration_values_are_metadata_not_applied_to_the_OpenMM_System_XML'),
-        'force_field_backend': 'EVBOpenMM OPLS-AA/M geometric-LJ handling; this does not establish FFLD endpoint parameter provenance',
+        'force_field_backend': backend_description,
         'states': ['R', 'P'], 'particles': evb.evb_scaffold.getNumParticles(),
         'forces': evb.evb_scaffold.getNumForces(),
         'parameter_record': str(args.parameters),

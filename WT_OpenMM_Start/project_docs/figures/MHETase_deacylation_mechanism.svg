@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 1800 1120">
+<defs>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#17324d}
+    .title{font-size:38px;font-weight:700}.sub{font-size:20px;fill:#52677d}
+    .head{font-size:23px;font-weight:700}.body{font-size:21px}.small{font-size:17px;fill:#52677d}
+    .chem{font-size:27px;font-weight:600}.atom{font-size:19px;font-weight:700}
+    .card{fill:#f5f8fb;stroke:#9fb3c8;stroke-width:2}.accent{fill:#eaf5f5;stroke:#318b91;stroke-width:2}
+    .warn{fill:#fff5e6;stroke:#d28a28;stroke-width:2}.line{stroke:#55718d;stroke-width:3;fill:none}
+    .dash{stroke:#d28a28;stroke-width:3;stroke-dasharray:9 8;fill:none}
+  </style>
+  <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M0,0 L10,6 L0,12 Z" fill="#318b91"/></marker>
+  <marker id="thinArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10 Z" fill="#55718d"/></marker>
+</defs>
+<rect width="1800" height="1120" fill="#ffffff"/>
+<text x="70" y="68" class="title">MHETase deacylation: mapped atoms and proposed proton relay</text>
+<text x="70" y="105" class="sub">Wild-type IsMHETase | overall water-driven release of TPA | reaction scheme, not an EVB result</text>
+
+<!-- endpoint cards -->
+<rect x="65" y="145" width="700" height="330" rx="18" class="card"/>
+<rect x="1035" y="145" width="700" height="330" rx="18" class="card"/>
+<text x="100" y="190" class="head">R · acyl-enzyme + attacking water</text>
+<text x="1070" y="190" class="head">P · regenerated enzyme + TPA</text>
+
+<text x="115" y="260" class="chem">TPA–</text><circle cx="235" cy="252" r="25" fill="#dce8fb" stroke="#4c75b5" stroke-width="2"/><text x="222" y="259" class="atom">C1</text>
+<text x="265" y="260" class="chem">(=</text><circle cx="330" cy="252" r="25" fill="#f8dada" stroke="#bd5555" stroke-width="2"/><text x="317" y="259" class="atom">O2</text>
+<text x="358" y="260" class="chem">)–</text><circle cx="405" cy="252" r="25" fill="#d8f0e8" stroke="#36876f" stroke-width="2"/><text x="393" y="259" class="atom">O1</text>
+<text x="435" y="260" class="chem">–Ser225</text>
+<text x="312" y="306" class="small">acyl ester bond C1–O1</text>
+<rect x="120" y="340" width="260" height="82" rx="12" class="accent"/>
+<text x="145" y="373" class="body">H1–O<tspan baseline-shift="sub" font-size="15">w</tspan>–H2</text>
+<text x="145" y="402" class="small">water oxygen O<tspan baseline-shift="sub" font-size="12">w</tspan> attacks C1</text>
+<rect x="418" y="340" width="300" height="82" rx="12" class="accent"/>
+<text x="445" y="373" class="body">His528: HID · Asp492</text>
+<text x="445" y="402" class="small">catalytic base and its partner</text>
+
+<text x="1084" y="260" class="chem">TPA–</text><circle cx="1205" cy="252" r="25" fill="#dce8fb" stroke="#4c75b5" stroke-width="2"/><text x="1192" y="259" class="atom">C1</text>
+<text x="1235" y="260" class="chem">(=</text><circle cx="1300" cy="252" r="25" fill="#f8dada" stroke="#bd5555" stroke-width="2"/><text x="1287" y="259" class="atom">O2</text>
+<text x="1328" y="260" class="chem">)–</text><circle cx="1375" cy="252" r="25" fill="#d9ecfb" stroke="#4381a7" stroke-width="2"/><text x="1362" y="259" class="atom">O<tspan baseline-shift="sub" font-size="13">w</tspan></text>
+<text x="1405" y="260" class="chem">–H1</text>
+<text x="1325" y="306" class="small">water-derived oxygen joins TPA</text>
+<rect x="1090" y="340" width="285" height="82" rx="12" class="accent"/>
+<text x="1115" y="373" class="body">Ser225–O1–H2</text>
+<text x="1115" y="402" class="small">Ser225 hydroxyl is restored</text>
+<rect x="1410" y="340" width="285" height="82" rx="12" class="accent"/>
+<text x="1435" y="373" class="body">His528: HID · Asp492</text>
+<text x="1435" y="402" class="small">His returns to endpoint state</text>
+
+<path d="M785 300 C860 245, 940 245, 1015 300" class="line" marker-end="url(#arrow)"/>
+<text x="800" y="220" class="head" text-anchor="middle">one overall</text>
+<text x="900" y="245" class="head" text-anchor="middle">deacylation path</text>
+<text x="900" y="340" class="small" text-anchor="middle">water attack + acyl-bond cleavage</text>
+<text x="900" y="364" class="small" text-anchor="middle">coupled to proton transfer</text>
+
+<!-- proton relay pathway -->
+<rect x="65" y="510" width="1670" height="285" rx="18" class="accent"/>
+<text x="100" y="552" class="head">Proposed mobile-proton route to track in the pilot</text>
+<rect x="110" y="590" width="390" height="100" rx="14" fill="#ffffff" stroke="#6ba797" stroke-width="2"/>
+<text x="145" y="630" class="chem">O<tspan baseline-shift="sub" font-size="18">w</tspan>–H2</text><text x="145" y="663" class="small">R endpoint: H2 belongs to water</text>
+<rect x="705" y="590" width="390" height="100" rx="14" fill="#fff5e6" stroke="#d28a28" stroke-width="2"/>
+<text x="740" y="630" class="chem">His528 NE2–H2</text><text x="740" y="663" class="small">P3 snapshot places H2 on His</text>
+<rect x="1300" y="590" width="390" height="100" rx="14" fill="#ffffff" stroke="#6ba797" stroke-width="2"/>
+<text x="1335" y="630" class="chem">Ser225 O1–H2</text><text x="1335" y="663" class="small">P endpoint: H2 belongs to Ser</text>
+<path d="M515 640 L680 640" class="line" marker-end="url(#thinArrow)"/>
+<path d="M1110 640 L1275 640" class="line" marker-end="url(#thinArrow)"/>
+<text x="598" y="615" class="small" text-anchor="middle">accept</text><text x="1192" y="615" class="small" text-anchor="middle">donate</text>
+<text x="100" y="735" class="body">Mapped H2: water → His528 → Ser225</text>
+<text x="100" y="769" class="small">P3 residue labels: His528 = HIS 486; Ser225 = SMT/SER 183. The intermediate geometry supports atom identity, not proton-transfer timing.</text>
+<text x="1000" y="735" class="body">Path chemistry to monitor</text>
+<text x="1000" y="769" class="small">C1–O<tspan baseline-shift="sub" font-size="12">w</tspan> forms · C1–O1 breaks · C1–O2 shifts toward oxyanion character then reforms</text>
+
+<!-- interpretation strip -->
+<rect x="65" y="830" width="1670" height="215" rx="18" class="warn"/>
+<text x="100" y="875" class="head">Interpretation and model limit</text>
+<text x="100" y="915" class="body">Knott et al. report one overall deacylation barrier and no metastable tetrahedral basin along their minimum-free-energy path.</text>
+<text x="100" y="948" class="body">The tetrahedral/oxyanion configuration is shown as a transient path region, not a separate stable endpoint or the transition state itself.</text>
+<text x="100" y="985" class="small">The current P3 EVB adapter maps only the net R/P bond changes. It does not include an explicit HIP528 diabat or His–H reactive bond;</text>
+<text x="100" y="1012" class="small">the proton relay and C1–O2 valence response must therefore be tested against path evidence before claiming mechanism reproduction.</text>
+<text x="70" y="1090" class="small">Mechanism sources: Knott et al., PNAS 2020, doi:10.1073/pnas.2006753117; Platero-Rochart et al., JCIM 2023, doi:10.1021/acs.jcim.3c00772. Schematic prepared for this project.</text>
+</svg>

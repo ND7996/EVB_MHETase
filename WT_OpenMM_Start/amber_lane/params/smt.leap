@@ -1,0 +1,11 @@
+source leaprc.protein.ff14SB
+source leaprc.gaff2
+loadamberparams SMT_mixed.frcmod
+SMT = loadmol2 SMT.mol2
+set SMT head SMT.1.N
+set SMT tail SMT.1.C
+x = sequence { ACE SMT NME }
+check x
+charge x
+saveamberparm x frag_ACE_SMT_NME.prmtop frag_ACE_SMT_NME.inpcrd
+quit

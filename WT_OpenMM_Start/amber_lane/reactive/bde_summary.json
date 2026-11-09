@@ -1,0 +1,9 @@
+{
+ "method": "psi4 1.11 wB97X-D/def2-TZVP//wB97X-D/def2-SVP, DF, UKS radicals, electronic (no ZPE)",
+ "De_kcal_mol": {
+  "C1-O1 (methyl benzoate -> benzoyl + CH3O)": 107.63944877695005,
+  "water O-H (water -> OH + H)": 121.39207337334338,
+  "C1-O_water (benzoic acid -> benzoyl + OH)": 119.29019658621499,
+  "Ser O1-H2 (methanol -> CH3O + H)": 107.45645457448688
+ }
+}

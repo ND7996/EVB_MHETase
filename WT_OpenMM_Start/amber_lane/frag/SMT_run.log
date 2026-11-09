@@ -1,0 +1,42 @@
+SMT 37 atoms; min interatomic distance 1.028 A
+
+  Memory set to   1.118 GiB by Python driver.
+  Threads set to 1 by Python driver.
+sum RESP -1.0000000000000004
+ACE_H1    0.1123
+ACE_CH3  -0.3662
+ACE_H2    0.1123
+ACE_H3    0.1123
+ACE_C     0.5972
+ACE_O    -0.5679
+O3       -0.7264
+C8        0.6707
+O4       -0.7264
+C5        0.0009
+C6       -0.0888
+H6        0.1126
+C7       -0.1806
+H7        0.1574
+C4       -0.0888
+H4        0.1126
+C3       -0.1806
+H3        0.1574
+C2       -0.1325
+C1        0.6408
+O2       -0.5350
+O1       -0.3697
+CB        0.0330
+HB2       0.0992
+HB3       0.0992
+CA       -0.0249
+N        -0.4157
+H         0.2719
+HA        0.0843
+C         0.5973
+O        -0.5679
+NME_N    -0.4157
+NME_H     0.2719
+NME_C    -0.1490
+NME_H1    0.0976
+NME_H2    0.0976
+NME_H3    0.0976
