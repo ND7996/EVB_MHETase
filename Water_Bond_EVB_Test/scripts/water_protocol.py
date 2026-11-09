@@ -362,7 +362,7 @@ def _fit_values(path, exploratory=False):
         if errors:
             raise RuntimeError("Fit is not usable: " + "; ".join(errors) + ". Rerun diagnose and fit; changing status alone cannot repair it.")
         _validate_targets(fit.get("targets", {}))
-    paths = _record_paths()
+    paths = _record_paths(min_replicas=2)
     expected = fit.get("source_sha256", {})
     if not expected or any(expected.get(p.name) != hashlib.sha256(p.read_bytes()).hexdigest() for p in paths):
         raise RuntimeError("FEP records differ from the fitted records or have no provenance; rerun fit.")
@@ -402,7 +402,7 @@ def _fit_errors(result, tolerance=None):
                 errors.append(f"{key} misses target by more than {tolerance} kcal/mol")
     return errors
 
-def _record_paths():
+def _record_paths(min_replicas=1):
     summary_path = OUT/"fep"/"fep_run_summary.json"
     if summary_path.exists():
         summary = _read_json(summary_path)
@@ -412,8 +412,8 @@ def _record_paths():
         paths = [OUT/"fep"/f"replica_{seed}_raw.json" for seed in seeds]
     else:
         paths = sorted((OUT/"fep").glob("replica_*_raw.json"))
-    if len(paths) < 2 or any(not p.is_file() for p in paths):
-        raise FileNotFoundError("At least two completed FEP replicas are required in the selected output directory.")
+    if len(paths) < min_replicas or any(not p.is_file() for p in paths):
+        raise FileNotFoundError(f"At least {min_replicas} completed FEP replica(s) are required in the selected output directory.")
     for path in paths:
         if _read_json(path).get("model_fingerprint") != model_fingerprint():
             raise RuntimeError("FEP records belong to an older/different water model. Preserve them as historical results; rerun the revised trial in a fresh output directory.")
@@ -452,7 +452,9 @@ def diagnose(config_path):
             "window_count": len(records), "sample_count": sum(len(w.samples) for w in records),
             "max_edge_hysteresis_kcal_mol": max(hysteresis, default=0.0),
             "ready_for_fit": len(valid) >= 3 and not holes and max(hysteresis, default=0.0) <= cfg.get("max_edge_hysteresis_kcal_mol", 2.0)})
-    report = {"replicas": reports, "ready_for_fit": all(r["ready_for_fit"] for r in reports),
+    report = {"replicas": reports, "replica_count": len(reports),
+              "sampling_checks_passed": all(r["ready_for_fit"] for r in reports),
+              "ready_for_fit": len(reports) >= 2 and all(r["ready_for_fit"] for r in reports),
               "note": "Coverage and forward/reverse checks are necessary diagnostics, not proof of convergence."}
     _write_json(OUT/"diagnostics"/"sampling.json", report)
     print(json.dumps(report, indent=2))
@@ -475,7 +477,7 @@ def fit(config_path, args):
     if not report["ready_for_fit"] and not exploratory:
         raise RuntimeError("Sampling is not ready for fitting; see diagnostics/sampling.json. "
                            "Improve lambda coverage and equilibration rather than interpolating missing bins.")
-    raw_paths = _record_paths()
+    raw_paths = _record_paths(min_replicas=2)
     replicas = [_read_records(p) for p in raw_paths]
     evb = _build_evb()
     result = evb.fit_evb_parameters_replicas(replicas,
@@ -541,7 +543,7 @@ def profile(fit_path, args):
     fitdata = _fit_values(fit_path, exploratory=exploratory)
     hij = fitdata["best_couplings_kcal_mol"]["product:reactant"]
     alpha = fitdata["best_offsets_kcal_mol"]["product"]
-    raw_paths = _record_paths()
+    raw_paths = _record_paths(min_replicas=2)
     evb = _build_evb()
     out = OUT/("exploratory_profile" if exploratory else "profile")
     for idx, path in enumerate(raw_paths):
@@ -599,7 +601,7 @@ def main():
     elif a.mode=="fep": fep(a.config or CONFIGS/"fep.template.json",a)
     elif a.mode=="preview": preview(_read_json(a.config) if a.config else {})
     elif a.mode=="diagnose":
-        if not diagnose(a.config or CONFIGS/"fit_targets.template.json")["ready_for_fit"]:
+        if not diagnose(a.config or CONFIGS/"fit_targets.template.json")["sampling_checks_passed"]:
             return 1
     elif a.mode=="fit": fit(a.config or CONFIGS/"fit_targets.template.json",a)
     elif a.mode=="profile": profile(a.fit,a)

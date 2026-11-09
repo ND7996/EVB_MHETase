@@ -9,10 +9,9 @@
   "timestep_fs": 0.5,
   "friction_per_ps": 1.0,
   "replica_seeds": [
-    101,
-    202
+    101
   ],
-  "note": "Fast seven-atom symmetric excess-proton exchange software pilot; 0.5 fs passed a 1 ps NVE integration screen. No physical barrier or convergence claim.",
+  "note": "Fast single-replica seven-atom software test. Suitable for execution checks and an unfitted preview; not independent-replica validation or a physical barrier.",
   "model_id": "symmetric_excess_proton_exchange_v1",
   "platform": "Reference"
 }

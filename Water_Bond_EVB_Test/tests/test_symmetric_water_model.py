@@ -66,5 +66,24 @@ class SymmetricWaterTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError,'older/different water model'):
                     protocol._record_paths()
 
+    def test_single_replica_is_readable_but_two_can_be_required(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);(root/'fep').mkdir()
+            (root/'fep/replica_101_raw.json').write_text(json.dumps({'model_fingerprint':driver.model_fingerprint()}))
+            with patch.object(protocol,'OUT',root):
+                self.assertEqual(len(protocol._record_paths()),1)
+                with self.assertRaisesRegex(FileNotFoundError,'At least 2'):
+                    protocol._record_paths(min_replicas=2)
+
+    def test_run_manifest_excludes_old_unused_replica(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);(root/'fep').mkdir()
+            for seed in [101,202]:
+                (root/f'fep/replica_{seed}_raw.json').write_text(json.dumps({'model_fingerprint':driver.model_fingerprint()}))
+            (root/'fep/fep_run_summary.json').write_text(json.dumps({'status':'raw_records_collected','replica_seeds':[101]}))
+            with patch.object(protocol,'OUT',root):
+                paths=protocol._record_paths()
+                self.assertEqual([p.name for p in paths],['replica_101_raw.json'])
+
 
 if __name__=='__main__':unittest.main()

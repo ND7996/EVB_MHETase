@@ -84,7 +84,9 @@ The saved check supports **0.5 fs** for this toy model: it passed the chosen ene
 python scripts/water_protocol.py --mode fep --output-dir outputs/proton_exchange_trial --config configs/trial_fep.json --run
 ```
 
-Current trial settings: 11 windows, 500 equilibration and 4,000 production steps per window, 0.5 fs, 300 K, interval 10, seeds 101/202, Reference platform. This requests 4,400 frames per replica and 24.75 ps total integration per replica. Recorded frames are correlated; their count is not an effective sample size.
+Current trial settings: 11 windows, 500 equilibration and 4,000 production steps per window, 0.5 fs, 300 K, interval 10, **one seed (101)**, Reference platform. This requests 4,400 frames and 24.75 ps total integration for the single replica. Recorded frames are correlated; their count is not an effective sample size.
+
+The current small software trial should finish well within a night on a working installation; exact runtime depends on the machine. For two independent replicas, change `replica_seeds` to `[101, 202]`.
 
 For longer sampling, edit `configs/trial_fep.json`. Preserve the reaction definition and validate any changed integration settings. No simulation duration by itself guarantees convergence.
 
@@ -96,6 +98,8 @@ python scripts/water_protocol.py --mode preview --output-dir outputs/proton_exch
 xdg-open outputs/proton_exchange_trial/preview/unfitted_profile.svg
 ```
 
+Diagnostics and preview support one replica. `sampling_checks_passed: true` means that replica passed the bin/overlap screen. `ready_for_fit` remains false until at least two independent replicas pass. You can still generate the unfitted preview immediately.
+
 The preview needs no Matplotlib or `six`. It uses the fixed illustrative coupling and zero state offset, leaves missing bins disconnected, and is labeled unfitted. A successful coverage check is a minimum data-quality screen, not permission to claim a physical barrier.
 
 ## What was verified
@@ -104,8 +108,9 @@ The preview needs no Matplotlib or `six`. It uses the fixed illustrative couplin
 - Pure endpoint energies agree within numerical precision; three mirrored mapping-energy checks also agree.
 - Both endpoints minimized from about −102.769 to −108.211 kJ/mol.
 - The 0.5 fs integration screen passed; 1 fs failed at the endpoints.
-- Both 11-window pilots completed: 4,400 frames each, 36 resolved bins, **no internal missing bins**. Maximum neighboring-window forward/reverse disagreement was 0.541 and 0.516 kcal/mol.
-- 21 regression tests passed, including prevention of old/new model mixing and rejection of invalid charges or angles.
+- Earlier two-replica validation completed: 4,400 frames each, 36 resolved bins, **no internal missing bins**. Maximum neighboring-window forward/reverse disagreement was 0.541 and 0.516 kcal/mol.
+- 23 regression tests pass, including single-replica handling, prevention of old/new model mixing, and rejection of invalid charges or angles.
+- The current single-replica FEP pilot completed in approximately 33 seconds on the validation machine; diagnostics and preview plotting also passed. This is a measured example, not a runtime guarantee for another machine. Evidence: `docs/validation/single_replica_sampling.json`.
 
 Evidence is in `docs/validation/`. This pilot's fixed-parameter preview has numerical barrier estimates near 16 kcal/mol. **Those are uncalibrated toy-model outputs, not physical water barriers** and not agreement with the supervisor's literature recommendation. Do not tune them to a convenient number just to make the plot look right.
 
