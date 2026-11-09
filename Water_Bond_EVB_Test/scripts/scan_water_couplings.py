@@ -9,17 +9,78 @@ import json
 import math
 from pathlib import Path
 import sys
+import webbrowser
 
 import water_protocol as protocol
 from evbopenmm.analysis import write_evb_profile_outputs
 from plot_water_profile import plot
 
 
+
+def _checked_paths(run_dir):
+    previous = protocol.OUT
+    try:
+        protocol.OUT = run_dir
+        return protocol._record_paths()
+    finally:
+        protocol.OUT = previous
+
+
+def resolve_run(requested=None, search_root=None):
+    """Discover one valid run; never silently choose between distinct experiments."""
+    if requested is not None:
+        run_dir = requested.resolve()
+        if run_dir.name == 'fep':
+            run_dir = run_dir.parent
+        try:
+            return run_dir, _checked_paths(run_dir)
+        except (ValueError, RuntimeError, FileNotFoundError, KeyError) as exc:
+            raise RuntimeError(f'Cannot analyze {run_dir}: {exc}') from exc
+    root = (search_root or protocol.ROOT/'outputs').resolve()
+    candidates = {p.parent.parent for pattern in ('replica_*_raw.json', 'fep_run_summary.json')
+                  for p in root.rglob(pattern) if p.parent.name == 'fep'}
+    valid = []
+    rejected = []
+    for run_dir in sorted(candidates):
+        try:
+            valid.append((run_dir, _checked_paths(run_dir)))
+        except (ValueError, RuntimeError, FileNotFoundError, KeyError) as exc:
+            rejected.append(f'{run_dir}: {exc}')
+    if len(valid) > 1:
+        options = '\n'.join(f'  python scripts/scan_water_couplings.py --run-dir "{run_dir}" --open'
+                            for run_dir, _ in valid)
+        raise RuntimeError('Several compatible completed runs were found. Choose the intended experiment:\n'+options)
+    if not valid:
+        details = '\n'+'\n'.join(rejected) if rejected else ''
+        raise FileNotFoundError(f'No compatible completed FEP run found under {root}. '
+            'Use --run-dir /path/to/completed_run for outputs stored elsewhere, or complete FEP first.'+details)
+    if rejected:
+        print('Skipped incompatible or incomplete runs:\n'+'\n'.join(rejected))
+    return valid[0]
+
+
+def create_destination(run_dir, requested=None):
+    if requested is not None:
+        destination = requested.resolve()
+        destination.mkdir(parents=True, exist_ok=False)
+        return destination
+    index = 1
+    while True:
+        name = 'coupling_scan' if index == 1 else f'coupling_scan_{index:02d}'
+        destination = run_dir/name
+        try:
+            destination.mkdir(parents=True, exist_ok=False)
+            return destination
+        except FileExistsError:
+            index += 1
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--run-dir', type=Path, required=True, help='Completed water output directory containing fep/.')
+    parser.add_argument('--run-dir', type=Path, help='Completed run or its fep/ folder. Default: discover one compatible completed run under project outputs/.')
     parser.add_argument('--couplings', type=float, nargs='+', default=[10/4.184, 5, 10, 15], help='H12 values in kcal/mol; alpha is always zero.')
-    parser.add_argument('--output-dir', type=Path, help='New output directory; defaults to RUN_DIR/coupling_scan. Existing directories are refused.')
+    parser.add_argument('--output-dir', type=Path, help='New output directory; by default create a numbered coupling_scan folder without overwriting earlier scans.')
+    parser.add_argument('--open', action='store_true', help='Open the saved HTML gallery in the default browser.')
     parser.add_argument('--n-gap-bins', type=int, default=40)
     parser.add_argument('--min-points-per-bin', type=int, default=20)
     args = parser.parse_args()
@@ -31,8 +92,8 @@ def main():
         parser.error('Use at least 3 bins and at least 1 point per bin.')
     if not protocol.PARAMS.get('exchange_permutation_zero_based'):
         parser.error('This scan is for the symmetric exchange model only; offsets remain fixed at zero.')
-    protocol.OUT = args.run_dir.resolve()
-    paths = protocol._record_paths()  # Enforce model fingerprints and completed-run checks.
+    protocol.OUT, paths = resolve_run(args.run_dir)
+    print(f'Using completed FEP run: {protocol.OUT}', flush=True)
     payloads = [protocol._read_json(p) for p in paths]
     temperatures = [p['run_settings']['temperature_kelvin'] for p in payloads]
     if any(not protocol._finite(t) or t <= 0 for t in temperatures) or len(set(temperatures)) != 1:
@@ -40,8 +101,7 @@ def main():
     temperature = float(temperatures[0])
     evb = protocol._build_evb()
     records = [(path, protocol._read_records(path)) for path in paths]
-    destination = (args.output_dir or protocol.OUT/'coupling_scan').resolve()
-    destination.mkdir(parents=True, exist_ok=False)
+    destination = create_destination(protocol.OUT, args.output_dir)
     manifest = {
         'diagnostic_only': True, 'fitted': False, 'physical_calibration': False,
         'fixed_product_offset_kcal_mol': 0.0,
@@ -98,6 +158,13 @@ def main():
     for row in rows:
         print(', '.join(str(row[k]) for k in ('coupling_kcal_mol','record','barrier_kcal_mol','reaction_dg_kcal_mol','ts_gap_kcal_mol')))
     print(f'\nSaved {destination}/summary.csv and index.html. Diagnostic only; no fitted parameter was selected.')
+    if args.open:
+        try:
+            opened = webbrowser.open((destination/'index.html').as_uri())
+        except webbrowser.Error:
+            opened = False
+        if not opened:
+            print(f'Browser unavailable. Open {destination}/index.html manually.')
     return 0
 
 
