@@ -20,10 +20,10 @@ Here q is a spatial vector relative to the oxygen midpoint, not the energy-gap c
 
 ## Actual calibration and independent checks
 
-`calibrate_voth_water.py` generates native reference **potential energies and forces**, rather than selecting an assumed few-kcal barrier:
+`calibrate_voth_water.py` (also used by `water_protocol.py --mode fit`) generates native reference **potential energies and forces**, rather than selecting an assumed few-kcal barrier:
 
 - 15 training geometries: three O–O separations and five proton positions.
-- Fits the magnitude of the geometry-dependent coupling amplitude plus a common energy zero. The common zero is not a state offset. Starting amplitude is 10 kcal/mol, not the answer.
+- Fits the magnitude of the geometry-dependent coupling amplitude plus a common energy zero. The common zero is not a state offset. Optimizer starts span five amplitude magnitudes and three common origins; none is a target barrier.
 - 12 distinct held-out geometries include off-axis proton/spectator perturbations. Their forces are never fitted.
 - Five additional relaxed scan checkpoints are checked against the native engine, including the central configurations and resolved slice minima.
 - A complete clean native-reference build and calibration were exercised. An OpenMM-only replay command loads the checked calibration without rebuilding anything.
@@ -32,7 +32,7 @@ The recovered native-sign amplitude is **−21.064268 kcal/mol**, agreeing with 
 
 Held-out maximum absolute discrepancies were approximately **4.6×10⁻¹⁴ kcal/mol in energy** and **5.3×10⁻¹³ kcal mol⁻¹ Å⁻¹ in force** on the validation machine. These numbers establish implementation agreement at the checked geometries, not experimental accuracy or a parameter uncertainty estimate. Replay from the serialized OpenMM XML is also checked.
 
-Saved evidence in `validation/voth_calibration/` includes the full native training/held-out coordinates, energies and forces, calibration results/source hashes, validation CSV, scan settings/results and the serialized OpenMM System. Runtime native source/config/log files remain in ignored run directories. All **45 regression tests** pass.
+Saved evidence in `validation/voth_calibration/` includes the full native training/held-out coordinates, energies and forces, calibration results/source hashes, validation CSV, scan settings/results and the serialized OpenMM System. Runtime native source/config/log files remain in ignored run directories. All **52 regression tests** pass.
 
 ## Resulting proton-sharing behavior
 
@@ -79,3 +79,26 @@ python scripts/calibrate_voth_water.py --open
 ```
 
 The second command saves a new calibration, calibrated coefficients, XML and plots without overwriting previous experiments. It does not modify the checked-in parameter set or old FEP results. An explicit `--calibration /path/to/calibration.json` can be passed to the replay script for another successful run. Changed model/parameter fingerprints or incomplete calibrations are rejected.
+
+## Current staged interface and conditional mapping-FEP
+
+`water_protocol.py` now defaults to the Voth backend for `prepare`, `relax`, `fep`, `diagnose`, `fit` and `profile`. The retired toy backend requires explicit `--model legacy`; old toy configs/records are rejected by the Voth backend.
+
+The sampling experiment is **not the relaxed potential slice above**. It fixes the oxygen positions at 0.27 nm and the spectator-H framework, with only H2 moving in three dimensions. The symmetric framework uses native water bond/angle values and native hydronium spectator-to-axis angles. A declared flat-bottom H wall at 0.30 nm makes the cluster domain finite; its energy is included in both sampling and target potentials. The recorded pilot never activates it. These constraints define a named-proton, finite-cluster conditional ensemble, not liquid water or a fully flexible gas cluster.
+
+Unassisted linear mapping had poor transition-region support. The default therefore uses an explicitly recorded coupling-assisted mapping potential:
+
+```text
+U_lambda(x) = lambda*V_R(x) + (1-lambda)*V_P(x)
+              - b*abs(H12(x)) + U_wall(x),  b=1 by default
+
+E_target(x) = (V_R+V_P-sqrt((V_R-V_P)^2+4*H12(x)^2))/2 + U_wall(x)
+```
+
+The extra term is a sampling bias, **not a changed target barrier**. Every frame stores V_R, V_P, H12 and the wall contribution. MBAR uses the actual biased window energies and actual per-frame variable-coupling target energy to remove the sampling bias. It does not mix already-binned curves with a constant coupling or interpolate missing bins. The estimator is checked against analytic Gaussian free energies and target distributions. Method background: Shirts and Chodera, J. Chem. Phys. 129, 124105 (2008), DOI `10.1063/1.2978177`.
+
+The default pilot uses 21 windows, 1,000 equilibration and 8,000 production steps/window, interval10, 300 K, 0.25 fs, friction5/ps and seed101. Total requested integration is 47.25 ps and 16,800 production records. The tested full sequence resolved 39/40 bins with **no internal gaps**, minimum neighboring overlap ~0.104, no detected extra-state geometry, zero wall energy and converged MBAR equations. These are necessary numerical screens, not proof of equilibrium convergence; there is only one seed. Importance-weight ESS does not account for time correlation. A short 1 ps NVE screen passed at all three tested mapping weights for 0.25 fs; it is not a full timestep-convergence study.
+
+All native-reference fit starts (amplitude magnitudes 5, 10, 15, 25, 35 kcal/mol crossed with common origins −5, 0, 5 kcal/mol) recovered the same ~−21.064268 kcal/mol amplitude. Selection uses training cost only; held-out energies/forces are never used to tune or select starts. The common origin is not the relative state offset. No target PMF barrier or reaction free energy is fitted.
+
+The new sampled profile is a conditional **energy-gap-coordinate PMF** at 300 K. Its coordinate, frozen framework and entropy differ from the relaxed potential slices, so their heights must not be compared as identical observables. No peak is moved to zero and no bulk/experimental activation barrier is claimed. Current staging evidence is in `validation/voth_staged/`; only the validation summary/profile are bundled, not the large generated raw trajectory records. The original command style is retained; see the main README.

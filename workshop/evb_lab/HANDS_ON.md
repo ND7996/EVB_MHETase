@@ -1,6 +1,6 @@
 # Thirty-minute practical: a Voth-reference-matched OpenMM water model
 
-Install before class. The primary exercise uses the **seven-atom, two-state restriction** of Voth EVB3.2, not the earlier toy FEP model. The plotted quantities are constrained potential energies, not liquid-water free energies or spectra.
+Install before class. The primary exercise uses the **seven-atom, two-state restriction** of Voth EVB3.2 through the original staged commands. Its sampled PMF is conditional on a fixed spectator framework; it is not a liquid-water activation free energy or spectrum.
 
 ## Before class: installation
 
@@ -34,7 +34,7 @@ python -m pip check
 
 ### Optional pre-work: repeat native-reference calibration
 
-The fast demo below reuses the checked calibration in Git and needs no native build. To reproduce the actual fitting/validation, install build tools if necessary, then run:
+Preparation/FEP can use the checked calibration in Git; the explicit fit stage should use a cached native build prepared before class. To reproduce the actual fitting/validation, install build tools if necessary, then run:
 
 ```bash
 conda install -c conda-forge cxx-compiler make git
@@ -61,61 +61,73 @@ R_OO  = r(O1,O2)
 
 Delta=0 means equal proton–oxygen distances; it need not be a transition state. The relative state offset is zero by exchange symmetry.
 
-## 5–15 minutes: run and view
+## 5–15 minutes: the same staged commands, now Voth
 
-From `Water_Bond_EVB_Test` with the environment active:
-
-```bash
-python scripts/run_voth_water.py --open
-```
-
-The script loads the checked calibration, verifies model/parameter hashes, performs the configured constrained minimizations, saves a numbered `outputs/voth_water` folder and opens `proton_sharing.svg`. It runs no FEP, native compilation or molecular dynamics. There is no `RUN_DIR` to set and no completed old FEP data is needed.
-
-The new force model uses native charges, water harmonic/hydronium Morse bonds, angle terms, LJ rules/special pair, switched repulsions and **geometry-dependent coupling**. The reference fit recovered amplitude −21.064268 kcal/mol. This amplitude is neither a constant H12 nor a barrier.
-
-Oxygens and axial proton are fixed at each grid point; spectator H atoms relax. The generous spectator bounds are inactive at all recorded optima. Each curve is zeroed at its own slice minimum. The x=0 reference is shown without translating the data or forcing a peak there.
-
-## 15–23 minutes: inspect and interpret
-
-Open the printed output directory and inspect:
-
-- `potential_scan_summary.json`: center curvature/height, minimum location, grid-edge and convergence flags.
-- `potential_scan.csv`: actual delta values and potential energies.
-- `calibration.json`: native source/build provenance, fitted amplitude, held-out errors and scope flags.
-- `voth_cluster_system.xml`: serialized two-state OpenMM model, not a complete bulk-water model.
-
-Recorded results:
-
-| Fixed O–O | Interpretation |
-| --- | --- |
-| 0.24 nm | Shared-proton center is the slice minimum. |
-| 0.27 nm | Center lies about 2.542 kcal/mol above off-center minima. |
-| 0.30 nm | Center lies about 18.225 kcal/mol above off-center minima. |
-
-All minima lie within their grids. These are model-derived potential differences at different constraints, not a universal activation free energy for water. No few-kcal target was fitted. The larger height at stretched O–O does not contradict the smaller height at 0.27 nm: they are different constrained slices.
-
-The native fit used **15 energy configurations**. **12 separate perturbed configurations** were held out and their forces were never fitted. Maximum held-out energy and force errors were ~4.6e−14 kcal/mol and ~5.3e−13 kcal mol−1 Å−1; five relaxed checkpoints also agree. This establishes implementation/reference agreement, not experimental accuracy or statistical parameter uncertainty.
-
-## 23–30 minutes: change the scan and discuss transfer
-
-Open `configs/voth_water_scan.json`. It controls O–O distances, matching delta extents, an odd number of grid points, optimizer limits and spectator bounds. It does **not** control MD time.
-
-For a controlled comparison, copy it locally, change `delta_points` from 61 to 81, then run:
+Run from `Water_Bond_EVB_Test` with the environment active. First clear old generated results (configs/native caches are preserved):
 
 ```bash
-mkdir -p outputs/configs
-cp configs/voth_water_scan.json outputs/configs/voth_scan.json
-# Edit outputs/configs/voth_scan.json before the next command.
-python scripts/run_voth_water.py --config outputs/configs/voth_scan.json --open
+python scripts/clean_water_results.py
+python scripts/water_protocol.py --mode prepare
+python scripts/water_protocol.py --mode relax --run
+python scripts/water_protocol.py --mode fep --run
 ```
 
-Do not alter published coefficients or coupling to make a curve look attractive. Read [SETTINGS.md](SETTINGS.md) for the exact file map and separate historical mapping-FEP duration controls.
+Voth is the default; no `--model` argument is required. `prepare` writes a Voth mapping System and provenance, `relax` minimizes the diabatic starting positions, and `fep` runs dynamics. The old toy backend requires `--model legacy` explicitly; its configs/records do not work with the Voth backend.
 
-Discuss: Why can the symmetric point be a minimum? Why does O–O distance matter? What is the difference between matching a native model, matching an experimental spectrum and validating a liquid-water PMF? Which additional terms/state-selection machinery would be needed for bulk solvent or MHETase?
+The default pilot has 21 windows, 1,000 equilibration + 8,000 production steps per window, interval10, 300 K, 0.25 fs, friction5/ps and seed101. It requests 47.25 ps and 16,800 production records. The oxygen separation is fixed at 0.27 nm and the native-geometry spectator framework is frozen; **only H2 moves in three dimensions**. This is a conditional named-proton test, not a flexible cluster or bulk-water transport model. A declared finite-cluster far wall was inactive in the recorded pilot.
+
+The sampler adds a coupling-assisted bias to improve central-region support. That bias is removed by MBAR using the actual per-frame variable-coupling target energy. It is not a modification of the target barrier. Missing bins are never filled by interpolation.
+
+## 15–23 minutes: diagnose, fit, and view the sampled PMF
+
+```bash
+python scripts/water_protocol.py --mode diagnose
+python scripts/water_protocol.py --mode fit --run
+python scripts/water_protocol.py --mode profile --open
+```
+
+Prepare the native build as pre-work so `fit` does not compile during class. This stage fits **native-reference energies**, not the FEP barrier. It tests 15 optimizer-start combinations, selects by training cost and checks held-out energies/forces. All starts recovered the same native amplitude in the recorded run. Forces are never fitted. The common energy origin is not the relative state offset, which remains zero.
+
+Inspect:
+
+- `outputs/diagnostics/sampling.json`: overlap, bins, source closure and sampling screens.
+- `outputs/fit/calibration.json`: optimizer starts, selected solution, native-reference checks and scope flags.
+- `outputs/profile/evb_profile.svg` and `replica_101/evb_profile.csv`: sampled conditional energy-gap PMF.
+
+The executed pilot resolved 39/40 bins without internal gaps, with minimum neighboring overlap ~0.104, no detected extra-state violations and zero wall energy. This is still one seed: sampling screens and importance-weight ESS do not establish independent repeatability or correct for time correlation. Profile plotting remains possible when screens fail, retaining gaps and warnings.
+
+The sampled PMF is **not** the relaxed potential scan from `run_voth_water.py`. The coordinate, constraints and entropy differ, so their heights are not identical observables. A marked x=0 is a reference, not a forced peak position. No bulk-water or experimental activation barrier is fitted or claimed.
+
+## 23–30 minutes: longer runs and different fit starts
+
+For longer dynamics, edit `configs/voth_fep.json`:
+
+| Key | Default | Example change |
+| --- | --- | --- |
+| `production_steps` | 8,000/window | 16,000/window |
+| `equilibration_steps` | 1,000/window | 2,000/window |
+| `lambda_windows` | 21 | Add windows where overlap is insufficient |
+| `replica_seeds` | `[101]` | `[101, 202]` for another run |
+
+`sample_interval` changes recording frequency, not integration length. Keep 0.25 fs unless a changed timestep is separately checked. An explicit `lambda_schedule` overrides `lambda_windows`. After changing the physical/sampling experiment, rerun from cleanup/prepare in a fresh directory.
+
+For additional fitting combinations, edit `configs/voth_fit.json`:
+
+```json
+{
+  "model_id": "voth_msevb32_two_water_restriction_v1",
+  "initial_amplitudes_kcal_mol": [5, 10, 15, 25, 35],
+  "initial_energy_origins_kcal_mol": [-5, 0, 5]
+}
+```
+
+These are optimizer starts for a fixed native reference, not chosen physical barriers or relative state offsets. The same native model should be recovered from different starts. Do not select the lowest-looking PMF or tune against held-out data.
+
+The separate `configs/voth_water_scan.json` controls the optional **static** OO/delta coordinate scan; it does not control staged MD duration. See [SETTINGS.md](SETTINGS.md).
 
 ## Saved-result fallback
 
-If installation or post-processing stalls for more than five minutes, use `assets/voth_reference_calibration.png`, `data/voth_calibration.json`, `data/voth_scan_summary.json`, `data/voth_potential_scan.csv` and `data/voth_reference_validation.csv`. No simulation installation is needed to inspect these. They are recorded outputs, not invented curves.
+If installation or post-processing stalls for more than five minutes, use `assets/voth_reference_calibration.png`, `data/voth_calibration.json`, `data/voth_scan_summary.json`, `data/voth_potential_scan.csv` and `data/voth_reference_validation.csv`; the staged pilot is in `assets/voth_mapping_fep.png`, `data/voth_fep_profile.csv` and `data/voth_fep_sampling.json`. No simulation installation is needed to inspect these. They are recorded outputs, not invented curves.
 
 ## Optional mapping-FEP exercise
 

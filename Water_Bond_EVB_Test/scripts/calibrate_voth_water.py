@@ -19,6 +19,9 @@ from voth_native_reference import ensure_native, evaluate_native, RAPTOR_COMMIT,
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--open',action='store_true')
+    parser.add_argument('--fit-config',type=Path,default=ROOT/'configs/voth_fit.json',help='Native-reference multi-start settings; no barrier target.')
+    parser.add_argument('--initial-amplitudes',type=float,nargs='+',help='Override positive amplitude magnitudes used as optimizer starts.')
+    parser.add_argument('--initial-origins',type=float,nargs='+',help='Override shared energy-zero starting guesses, in kcal/mol.')
     parser.add_argument('--tools-dir',type=Path,default=ROOT/'outputs/voth_reference_tools')
     parser.add_argument('--binary',type=Path,help='Existing compatible patched LAMMPS/RAPTOR executable; also supply --source.')
     parser.add_argument('--source',type=Path,help='Pinned RAPTOR source for an existing executable.')
@@ -64,8 +67,27 @@ def main():
         return np.array([model.evaluate(row['positions_nm'],-amplitude)[0]+origin-row['native_energy_kcal_mol'] for row in training])
     # Fit amplitude magnitude; the native basis convention uses a negative sign.
     # This shared origin is an arbitrary energy zero, NOT a diabatic state offset.
-    fit=least_squares(residual,[10.,0.],bounds=([1e-6,-100.],[100.,100.]),xtol=1e-12,ftol=1e-12,gtol=1e-12)
-    amplitude,origin=map(float,fit.x)
+    fit_cfg=json.loads(args.fit_config.read_text())
+    if fit_cfg.get('model_id')!=PARAMS['model_id'] or any(key.startswith('target_dg') for key in fit_cfg):
+        raise ValueError('Use configs/voth_fit.json; this fit uses native energies, not target barriers.')
+    if not fit_cfg.get('initial_amplitudes_kcal_mol') or not fit_cfg.get('initial_energy_origins_kcal_mol'):
+        raise ValueError('Native fit config needs initial_amplitudes_kcal_mol and initial_energy_origins_kcal_mol; use configs/voth_fit.json.')
+    starts=args.initial_amplitudes or fit_cfg['initial_amplitudes_kcal_mol']
+    origins=args.initial_origins or fit_cfg['initial_energy_origins_kcal_mol']
+    if not starts or not origins or any(not math.isfinite(x) or not 1e-6<x<100 for x in starts) or any(not math.isfinite(x) or not -100<x<100 for x in origins):
+        raise ValueError('Use finite amplitude starts between 0 and 100 and common origins between -100 and 100 kcal/mol.')
+    candidates=[];solutions=[]
+    for start in starts:
+        for start_origin in origins:
+            candidate=least_squares(residual,[start,start_origin],bounds=([1e-6,-100.],[100.,100.]),xtol=1e-12,ftol=1e-12,gtol=1e-12)
+            solutions.append(candidate)
+            candidates.append({'initial_amplitude_magnitude_kcal_mol':start,'initial_shared_origin_kcal_mol':start_origin,
+                'fitted_amplitude_kcal_mol':-float(candidate.x[0]),'shared_origin_kcal_mol':float(candidate.x[1]),
+                'training_cost_kcal2_mol2':float(candidate.cost),'optimizer_success':bool(candidate.success)})
+    successful=[i for i,result in enumerate(solutions) if result.success and np.isfinite(result.x).all()]
+    if not successful:raise RuntimeError('No native-reference optimizer start converged.')
+    selected=min(successful,key=lambda i:solutions[i].cost)
+    fit=solutions[selected];amplitude,origin=map(float,fit.x)
     metrics={};rows=[]
     for split in ('training','held_out'):
         ediff=[];fdiff=[]
@@ -87,7 +109,8 @@ def main():
         'model_driver_sha256':hashlib.sha256((ROOT/'scripts/voth_water_model.py').read_bytes()).hexdigest(),
         'fitted_amplitude_kcal_mol':-amplitude,'native_amplitude_kcal_mol':PARAMS['coupling']['native_amplitude_kcal_mol'],
         'shared_energy_origin_kcal_mol':origin,'diabatic_state_offset_kcal_mol':0.,
-        'fit_success':bool(fit.success),'metrics':metrics,
+        'fit_success':bool(fit.success),'metrics':metrics,'multistart_candidates':candidates,'selected_candidate_index':selected,
+        'selection_rule':'Lowest training cost among successful optimizations; held-out energies/forces never used for fit selection.',
         'fit_target':'Native RAPTOR absolute potential energies at 15 geometries; no physical barrier target. Twelve distinct bent/perturbed geometries held out; forces never fitted.',
         'physical_bulk_validation':False,'experimental_cluster_calibration':False,
         'caveat':'Two-state, seven-atom nonperiodic restriction with no environment: exchange-charge/environment interaction is zero. Native gas comparison uses an explicitly recorded compatibility patch and upstream warns gas mode is not fully tested. Agreement is implementation/reference calibration, not experiment, bulk transport or a universal water barrier.'}

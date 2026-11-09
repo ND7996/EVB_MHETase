@@ -27,6 +27,8 @@ def load_calibration(path):
     amplitude=report.get('fitted_amplitude_kcal_mol')
     if not isinstance(amplitude,(float,int)) or not math.isfinite(amplitude) or amplitude>=0 or report.get('diabatic_state_offset_kcal_mol')!=0:
         raise RuntimeError('Invalid coupling amplitude or symmetry offset in calibration.')
+    if abs(amplitude-PARAMS['coupling']['native_amplitude_kcal_mol'])>1e-6:
+        raise RuntimeError('Fitted amplitude does not reproduce the pinned native model; repeat reference fitting instead of editing the barrier.')
     metrics=report['metrics']['held_out']
     if metrics['energy_max_abs_kcal_mol']>=1e-4 or metrics['force_max_abs_kcal_mol_angstrom']>=1e-3:
         raise RuntimeError('Calibration held-out errors exceed the reference-agreement limits.')

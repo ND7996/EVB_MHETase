@@ -1,0 +1,23 @@
+[
+  {
+    "lambda_reactant": 1.0,
+    "duration_ps": 1.0,
+    "timestep_fs": 0.25,
+    "max_energy_deviation_over_1p5_kbt": 0.0004435437596902388,
+    "screen_passed": true
+  },
+  {
+    "lambda_reactant": 0.5,
+    "duration_ps": 1.0,
+    "timestep_fs": 0.25,
+    "max_energy_deviation_over_1p5_kbt": 0.00011303923647878248,
+    "screen_passed": true
+  },
+  {
+    "lambda_reactant": 0.0,
+    "duration_ps": 1.0,
+    "timestep_fs": 0.25,
+    "max_energy_deviation_over_1p5_kbt": 0.0004684120367467816,
+    "screen_passed": true
+  }
+]

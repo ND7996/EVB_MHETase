@@ -20,7 +20,7 @@ The literature values 18.22 kcal/mol for the steered-work barrier and +2.6 ± 0.
 
 - `WT_OpenMM_Start/` — project workflow, coordinates, atom maps, scripts, parameter records and proposal.
 - `WT_OpenMM_Start/amber_lane/` — compressed OpenMM Systems, force-field/QM provenance, candidate reactive terms, and static audit tools.
-- `Water_Bond_EVB_Test/` — Voth-reference-calibrated two-water H5O2+ restriction in OpenMM, with native energy/force checks and a fast proton-sharing demo. Full bulk-water/experimental validation is separate; the old toy FEP workflow remains historical. Historical autoionization results are separate.
+- `Water_Bond_EVB_Test/` — Voth-reference-calibrated two-water H5O2+ restriction in OpenMM, with native energy/force checks and the original prepare/relax/FEP/diagnose/fit/profile command style. Its sampled PMF is conditional on a fixed named-proton framework. Full bulk-water/experimental validation is separate; the old toy FEP workflow remains historical. Historical autoionization results are separate.
 
 The endpoint XMLs are stored compressed to keep the GitHub checkout small. Linux decompression and static-audit commands are in the Amber-lane README. Large generated working systems, environments, trajectories and analysis outputs belong under the ignored `WT_OpenMM_Start/runs/` folder.
 

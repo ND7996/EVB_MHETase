@@ -63,7 +63,7 @@
     "P_prime": 7.6147671992,
     "alpha": 7.4062624364,
     "r0_oo": 1.8,
-    "native_amplitude_kcal_mol": -21.06426799999996
+    "native_amplitude_kcal_mol": -21.064267999999938
   },
   "coulomb_constant_kcal_angstrom_mol_e2": 332.06371,
   "fixed_state_offset_kcal_mol": 0.0,

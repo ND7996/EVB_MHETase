@@ -2,38 +2,33 @@
 
 All commands run from `Water_Bond_EVB_Test` with the environment active.
 
-## Current Voth-reference-matched cluster
+## Current staged Voth model
 
-```bash
-python scripts/run_voth_water.py --open
-```
+The default command style is `python scripts/water_protocol.py --mode prepare/relax/fep/diagnose/fit/profile` (choose one mode per command). Use `--run` for relaxation, dynamics and fitting, and `--open` for the profile.
 
-| File | Meaning |
+| File | Controls |
 | --- | --- |
-| `inputs/voth_msevb32_cluster_parameters.json` | Source coefficients, units, model scope and source-file hashes. Not a run-length file. |
-| `docs/validation/voth_calibration/calibration.json` | Checked native-reference amplitude fit and held-out errors. Loaded by the quick demo. |
-| `configs/voth_water_scan.json` | Coordinate grids and constrained minimization settings. |
-| `outputs/voth_water*/` | New quick-demo results; each run gets a new directory. |
+| `configs/voth_fep.json` | Current Voth windows, MD lengths, seed(s), temperature/timestep, fixed-framework settings and PMF screens. |
+| `configs/voth_fit.json` | Amplitude/common-origin optimizer starts for native-reference fitting. No target barrier. |
+| `inputs/voth_msevb32_cluster_parameters.json` | Native source coefficients and units. |
+| `configs/voth_water_scan.json` | Optional standalone relaxed potential scan only; no MD time. |
 
-Scan fields:
+For longer Voth MD, increase `production_steps` (default8,000/window) and `equilibration_steps` (default1,000/window). `lambda_windows=21` adds intermediate mappings unless `lambda_schedule` overrides it. `replica_seeds=[101,202]` adds an independent seed. Smaller `sample_interval` records more correlated frames without adding dynamics. Keep `timestep_fs=0.25` until another setting is checked.
 
-- `oo_distances_nm`: the fixed oxygen separations.
-- `delta_max_by_oo_nm`: one matching proton-distance-difference extent for each O–O value.
-- `delta_points`: odd number of points per slice; 61 by default.
-- `max_iterations` and `spectator_gradient_tolerance_kcal_mol_nm`: minimizer controls, not sampling time.
-- `spectator_coordinate_bound_nm`: generous bounds around the assigned oxygens, to keep line searches within the reference domain. Check that final bounds are inactive.
-
-These settings add **no molecular dynamics time**. A denser scan resolves the potential curve more finely; it is not longer equilibrium sampling. Do not replace geometry-dependent coupling with a constant or select a target height by appearance.
-
-Repeat actual native-reference fitting/validation:
-
-```bash
-python scripts/calibrate_voth_water.py --open
+```text
+Total integration (ps) = windows × seeds × (equilibration + production steps) × timestep_fs / 1000
+Production records = windows × seeds × production_steps / sample_interval
 ```
 
-Optional controls: `--jobs 2` sets compiler parallelism; `--tools-dir` chooses the cached source/build directory; `--output-dir` chooses a new calibration destination. First build requires Git, make, C++ and network access. Existing explicit destinations are refused. No physical barrier target is accepted.
+The default requests 47.25 ps and 16,800 records for one seed. `freeze_spectators=true` fixes the native-geometry spectator framework; O positions are fixed at `oo_distance_nm=0.27`. Only H2 moves. This conditional cluster is not full bulk water. Changing those physical constraints requires fresh preparation/relaxation and reassessment of native state closure.
 
-## Historical toy mapping-FEP: longer simulation settings
+`mapping_coupling_bias_scale=1` adds the recorded coupling-assisted sampling bias, which MBAR removes when estimating the real variable-coupling target. The declared finite-cluster wall is included in both potentials; it was inactive in the pilot. Do not change sampling equations or target coefficients just to lower a barrier.
+
+Fit starts default to amplitude magnitudes `[5,10,15,25,35]` crossed with common origins `[-5,0,5]`: 15 combinations. Their objective is native reference energy agreement. The relative state offset remains zero; held-out energies/forces are not used for selecting/tuning starts. All starts should recover the same native model, not different preferred physical barriers.
+
+The static `run_voth_water.py` command still uses `configs/voth_water_scan.json` (odd OO/delta grids, minimizer settings and inactive spectator bounds). It yields potential slices and must not be confused with the staged sampled PMF.
+
+## Retired toy settings
 
 This is a separate software exercise. It does not use the new Voth model. The **file after `--config` controls that FEP run**.
 
@@ -55,4 +50,4 @@ The legacy pilot requests 24.75 ps and 4,400 production records; the longer sing
 
 ## Relation to the full Voth liquid-water model
 
-The cluster backend has two states and no environment. It does not implement dynamic solvent-state search, the general exchange-charge/environment terms, or the complete bulk Hamiltonian. The short native periodic control is not a production transport calculation. There is no supported “longer Voth bulk OpenMM simulation” config in this repository yet. Water coefficients must not be transferred to MHETase.
+The Voth backend has two states and no solvent environment. The staged default additionally fixes the spectator framework. It does not implement dynamic solvent-state search, the general exchange-charge/environment terms, or the complete bulk Hamiltonian. The short native periodic control is not a production transport calculation. There is no supported “longer Voth bulk OpenMM simulation” config in this repository yet. Water coefficients must not be transferred to MHETase.

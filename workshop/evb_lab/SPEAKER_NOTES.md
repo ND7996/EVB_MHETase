@@ -4,7 +4,7 @@
 
 ## 01. From molecular motion to chemical reactions
 
-Welcome participants. Ask who has run molecular dynamics before. State the teaching goal: understand the model, execute a small workflow, and judge what the output can support. The enzyme application in this repository is MHETase deacylation; PETase is a distinct enzyme and would need its own model. The current water example is runnable but physically uncalibrated.
+Welcome participants. Ask who has run molecular dynamics before. State the teaching goal: understand the model, execute a small workflow, and judge what the output can support. The enzyme application in this repository is MHETase deacylation; PETase is a distinct enzyme and would need its own model. The force model is native-reference matched; its staged PMF is conditional on a fixed framework. Experimental/bulk-water validation is separate.
 
 Sources: Repository state: 9 November 2026
 
@@ -46,9 +46,9 @@ Sources: EVB theory; full references in SOURCES.md
 
 ## 08. How we sample: mapping windows
 
-These mapping trajectories sample linear combinations of diagonal state energies, rather than simply moving along the lower EVB surface in one unbiased reactive trajectory. A lambda value is a sampling control, not elapsed reaction time or a proton position. Adjacent-window Zwanzig estimates and ground-state reweighting are used by this workflow. Other EVB implementations can use related or different protocols.
+The current staged sampler uses coupling-assisted mapping: lambda V_R +(1-lambda) V_P -abs(H12) + wall. It is not an unbiased ground-state trajectory or the unassisted Q-style linear potential. The bias improves central support and is removed with per-frame MBAR weights targeting the true lower variable-coupling EVB energy plus the same wall. Different window potentials are legitimate only with the correct reweighting. FEP trajectory hopping times are not physical reaction rates. A lambda value is a sampling control, not elapsed reaction time or a proton position. The new workflow uses multistate likelihood/MBAR reweighting; the legacy/Q-style example uses adjacent-window FEP conventions. Other EVB implementations can use related or different protocols.
 
-Sources: EVBOpenMM sampling/fep.py and analysis/mapping_fep.py; Q6 manual
+Sources: Voth staged sampler; Shirts & Chodera (2008); Q6 manual
 
 ## 09. A broken profile is a sampling warning
 
@@ -98,29 +98,29 @@ Installation must be completed beforehand. Run the current Voth-demo commands in
 
 Sources: HANDS_ON.md; recorded validation evidence
 
-## 17. Reference → calibration → independent checks
+## 17. The same staged commands, Voth by default
 
-Use run_voth_water.py --open for the live demonstration. calibrate_voth_water.py --open repeats the native-reference fit and should be prepared before class because its first run downloads/builds pinned native sources. The fit recovers amplitude -21.064268 kcal/mol from a starting magnitude of 10, plus a shared energy origin numerically zero. Forces are never fitted. Native gas comparison requires an explicitly recorded legacy cut-pair initialization patch; this is not experimental or full bulk-water validation. Existing toy FEP records are never relabeled as Voth results.
+Use the exact staged water_protocol.py commands in HANDS_ON.md. prepare writes the model, relax minimizes diabatic starts, fep runs dynamics, diagnose checks overlap and bins, fit performs native-reference fitting, and profile reweights the sampled EVB target. Voth is the default; the toy needs --model legacy. The sampled case fixes O positions and spectator framework; only H2 moves. A far wall defines a finite cluster domain and was inactive in the pilot. Coupling-assisted mapping improves support and is removed by MBAR, using actual variable H12 per frame. This is not the relaxed potential scan or bulk water. calibrate_voth_water.py --open repeats the native-reference fit and should be prepared before class because its first run downloads/builds pinned native sources. The fit recovers amplitude -21.064268 kcal/mol from a starting magnitude of 10, plus a shared energy origin numerically zero. Forces are never fitted. Native gas comparison requires an explicitly recorded legacy cut-pair initialization patch; this is not experimental or full bulk-water validation. Existing toy FEP records are never relabeled as Voth results.
 
 Sources: calibration.json; native held-out energies and forces
 
-## 18. Mapping-FEP settings: the legacy software exercise
+## 18. Exactly what to edit for longer Voth sampling
 
-These controls apply to the historical toy mapping example, not to run_voth_water.py, which performs coordinate optimization rather than MD. The new Voth scan uses configs/voth_water_scan.json. All legacy FEP step counts are per window and per replica. The supplied longer configuration already exists at configs/convergence_fep.json: 21 windows, 1000 equilibration and 8000 production steps, one seed. Prefer this file and a fresh output directory for comparison. If lambda_schedule exists, it overrides lambda_windows; edit or remove it deliberately. sample_interval controls recording frequency, not simulation duration. Keep timestep 0.5 fs unless the new setting is separately validated.
+These settings now control Voth mapping-FEP, not the retired toy. Step counts are per window and replica. An explicit lambda_schedule overrides lambda_windows. The default pilot uses 21 windows, 1000 equilibration and 8000 production steps, interval10, 0.25 fs, friction5/ps and one seed, 101. More samples do not guarantee convergence. Only H2 moves in the declared fixed framework; do not present this as flexible/bulk water. sample_interval is saving frequency, not simulated duration. The standalone static run_voth_water.py still uses configs/voth_water_scan.json and does no MD.
 
-Sources: configs/trial_fep.json; configs/convergence_fep.json; SETTINGS.md
+Sources: configs/voth_fep.json; SETTINGS.md
 
 ## 19. How much simulation are you asking for?
 
-Fast trial requests 4400 production frames; longer run requests 16800 at interval10. With two seeds total integration and requested samples double. Increasing dt to make the run fast changes the integrator accuracy: the short NVE screen supported 0.5 fs and rejected 1 fs at the endpoints for this toy model. Wall time cannot be inferred solely from simulated ps, especially when transferring to an enzyme.
+These are the current Voth conditional-mapping settings. Simulation time and saved frame count scale with windows, seeds and steps. The sampling bridge is -abs(H12); MBAR explicitly removes it and targets the original lower EVB energy plus the declared far wall. The bridge is not a fitted physical barrier. A short 1 ps NVE screen passed at lambda 1, .5 and 0 for 0.25 fs. This is an integration screen, not a general timestep-convergence or bulk validation. The standalone relaxed coordinate scan requests no MD time.
 
-Sources: Trial configs; saved timestep screen
+Sources: configs/voth_fep.json; staged 0.25 fs NVE screen
 
 ## 20. Read the outputs using their actual meaning
 
-The fast demo reuses a checked native-reference calibration. No new FEP, assumed barrier target or independent-replica free-energy claim is involved. The exported XML contains the matched two-state force model. Native files/hashes and the compatibility patch are recorded by the full calibration command. The plotted coordinate is the real distance difference, not the energy gap. A central peak is not forced to zero; at the shortest O–O distance it is a minimum instead. Individual slice baselines are not activation free energies.
+The staged demo runs real mapping-window dynamics. Its 16800-record pilot had 39 resolved bins, no internal gaps, converged MBAR, minimum neighbor overlap about .104, no detected additional native states and zero wall energy. There is only one seed, so this does not establish repeatability or convergence. Importance-weight ESS is not autocorrelation corrected. Keep gaps visible in other runs. The native fit is independent of the PMF: it never fits a chosen barrier. The exported XML contains the matched two-state force model. Native files/hashes and the compatibility patch are recorded by the full calibration command. The staged PMF is plotted on the energy-gap coordinate. The standalone relaxed potential scan uses delta; the two observables/constraints must not be conflated. A central peak is not forced to zero; at the shortest O–O distance it is a minimum instead. Individual slice baselines are not activation free energies.
 
-Sources: run_voth_water.py; docs/validation/voth_calibration
+Sources: Voth staged sampling.json and sampled PMF
 
 ## 21. The reference model depends on O–O distance
 
@@ -130,7 +130,7 @@ Sources: Native-reference-calibrated scan; fixed O–O and delta
 
 ## 22. What calibration actually fitted
 
-The amplitude multiplies a geometry-dependent function, so it is neither a constant H12 nor a barrier. Fit targets are native potential energies at 15 geometries; the starting amplitude magnitude was 10. Twelve perturbed geometries are held out and forces are not in the objective. Additional relaxed configurations and XML replay are checked. Errors near floating-point precision establish implementation agreement, not physical accuracy, parameter uncertainty or bulk transferability. Native source has a gas-mode warning and needs a documented cut-pair compatibility patch. Source paper quantitative/spectral data have not been independently read here. The coefficients/equations are matched to the versioned official implementation.
+The amplitude multiplies a geometry-dependent function, so it is neither a constant H12 nor a barrier. Fit targets are native potential energies at 15 geometries. Five initial amplitude magnitudes (5, 10, 15, 25, 35) are crossed with common origins (-5, 0, 5), giving 15 optimizer starts. All recover the same native amplitude. Select on training cost only; held-out forces/energies are never used for tuning. A common energy origin is not the relative state offset. Twelve perturbed geometries are held out and forces are not in the objective. Additional relaxed configurations and XML replay are checked. Errors near floating-point precision establish implementation agreement, not physical accuracy, parameter uncertainty or bulk transferability. Native source has a gas-mode warning and needs a documented cut-pair compatibility patch. Source paper quantitative/spectral data have not been independently read here. The coefficients/equations are matched to the versioned official implementation.
 
 Sources: Official Voth RAPTOR source; VOTH_REFERENCE_CALIBRATION.md
 
@@ -154,7 +154,7 @@ Sources: Environment YAML; Q6 README; HANDS_ON.md
 
 ## 26. Quick reference: configuration files
 
-The new parameter JSON contains the complete checked two-water restriction and the config controls its scan grid. The historical toy model is separate. Do not mix their parameters or FEP outputs. configs/trial_relax.json controls minimizer iterations, not FEP duration. configs/fit_targets.template.json stores targets but its physical barrier remains null. If a user passes outputs/configs/fep.json on --config then that file, not the trial file, controls their run.
+The new parameter JSON contains the complete checked two-water restriction and the config controls its scan grid. The native-reference fit and conditional PMF are separate. The historical toy model requires --model legacy. Do not mix their parameters or FEP outputs. configs/trial_relax.json controls minimizer iterations, not FEP duration. configs/fit_targets.template.json stores targets but its physical barrier remains null. If a user passes outputs/configs/fep.json on --config then that file, not the trial file, controls their run.
 
 Sources: SETTINGS.md; active --config argument is authoritative
 

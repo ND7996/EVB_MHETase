@@ -1,0 +1,139 @@
+{
+  "fingerprint": {
+    "parameters_sha256": "63bf4a7d3e823d9476c28674b41899b13dbab013f1e607900dce5ce53f7ea246",
+    "model_driver_sha256": "06ebc2db1d4b9114267f1bd19a66eb17282f77fbd4497286b887b3f52d9ae199"
+  },
+  "model_id": "voth_msevb32_two_water_restriction_v1",
+  "settings": {
+    "model_id": "voth_msevb32_two_water_restriction_v1",
+    "status": "reviewed_ready",
+    "oo_distance_nm": 0.27,
+    "lambda_windows": 21,
+    "equilibration_steps": 1000,
+    "production_steps": 8000,
+    "sample_interval": 10,
+    "temperature_kelvin": 300.0,
+    "timestep_fs": 0.25,
+    "friction_per_ps": 5.0,
+    "replica_seeds": [
+      101
+    ],
+    "platform": "Reference",
+    "cluster_wall_radius_nm": 0.3,
+    "cluster_wall_k_kj_mol_nm2": 100000.0,
+    "minimizer_max_iterations": 10000,
+    "n_gap_bins": 40,
+    "min_points_per_bin": 20,
+    "min_effective_samples_per_bin": 5.0,
+    "note": "Conditional named-proton PMF: fixed O and spectator H framework; only H2 moves. Coupling-assisted mapping U=lambda*VR+(1-lambda)*VP-scale*abs(H12)+far_wall; MBAR removes this sampling bias and targets the actual lower EVB surface. Not bulk water; one seed is a numerical pilot.",
+    "freeze_spectators": true,
+    "mapping_coupling_bias_scale": 1.0,
+    "lambda_schedule": [
+      1.0,
+      0.95,
+      0.9,
+      0.85,
+      0.8,
+      0.75,
+      0.7,
+      0.6499999999999999,
+      0.6,
+      0.55,
+      0.5,
+      0.44999999999999996,
+      0.3999999999999999,
+      0.35,
+      0.29999999999999993,
+      0.25,
+      0.19999999999999996,
+      0.1499999999999999,
+      0.09999999999999998,
+      0.04999999999999993,
+      0.0
+    ]
+  },
+  "states": {
+    "reactant": {
+      "positions_nm": [
+        [
+          -0.135,
+          0.0,
+          0.0
+        ],
+        [
+          -0.17246251335334106,
+          0.08450604460224342,
+          0.041191364616074415
+        ],
+        [
+          -0.034810951465429785,
+          -0.0030434886235353644,
+          1.1976865421004372e-05
+        ],
+        [
+          -0.17246251335334106,
+          -0.08450604460224342,
+          0.041191364616074415
+        ],
+        [
+          0.135,
+          0.0,
+          0.0
+        ],
+        [
+          0.17246251335334106,
+          0.041191364616074415,
+          0.08450604460224342
+        ],
+        [
+          0.17246251335334106,
+          0.041191364616074415,
+          -0.08450604460224342
+        ]
+      ],
+      "energy_before_kj_mol": -47.204246099434016,
+      "energy_after_kj_mol": -65.25957425037753
+    },
+    "product": {
+      "positions_nm": [
+        [
+          -0.135,
+          0.0,
+          0.0
+        ],
+        [
+          -0.17246251335334106,
+          0.08450604460224342,
+          0.041191364616074415
+        ],
+        [
+          0.034810951465429785,
+          1.1976865420995563e-05,
+          -0.0030434886235353826
+        ],
+        [
+          -0.17246251335334106,
+          -0.08450604460224342,
+          0.041191364616074415
+        ],
+        [
+          0.135,
+          0.0,
+          0.0
+        ],
+        [
+          0.17246251335334106,
+          0.041191364616074415,
+          0.08450604460224342
+        ],
+        [
+          0.17246251335334106,
+          0.041191364616074415,
+          -0.08450604460224342
+        ]
+      ],
+      "energy_before_kj_mol": -47.20424609943402,
+      "energy_after_kj_mol": -65.25957425037754
+    }
+  }
+}

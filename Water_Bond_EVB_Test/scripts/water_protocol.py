@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Staged water EVB workflow: prepare, relax, FEP, fit, profile, production.
+"""Staged water protocol: the Voth reference-matched cluster is the default.
 
-This is a generic EVBOpenMM demonstration. All supplied parameters are
-illustrative; production stages require reviewed user-supplied settings and
-reference targets. No stage runs unless selected explicitly.
+prepare/relax/fep/diagnose/fit/profile operate on the Voth restriction. Native-
+reference fitting is separate from sampling/PMF analysis. Use --model legacy
+explicitly for the retired toy implementation retained below for regression.
 """
 from __future__ import annotations
 import argparse, csv, hashlib, json, math, shutil, sys, time, uuid
@@ -599,13 +599,19 @@ def production(fit_path, config_path, args):
 def main():
     global OUT
     p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--model",choices=("voth","legacy"),default="voth",help="Default: Voth reference-matched cluster. Legacy explicitly selects the retired toy backend.")
+    p.add_argument("--open",action="store_true",help="Open the resulting Voth profile in a browser.")
+    p.add_argument("--tools-dir",type=Path,help="Optional native build cache for Voth reference fitting.")
     p.add_argument("--mode",required=True,choices=("prepare","relax","fep","fit","profile","production","diagnose","preview"))
     p.add_argument("--output-dir",type=Path, default=OUT, help="Keep each run in a separate output directory.")
     p.add_argument("--config",type=Path)
     p.add_argument("--fit",type=Path)
-    p.add_argument("--exploratory",action="store_true",help="Attempt fit or plot it despite failed validation; save separately as unvalidated.")
+    p.add_argument("--exploratory",action="store_true",help="Legacy-only exploratory fit flag; Voth profiles already keep unresolved bins visible.")
     p.add_argument("--run",action="store_true",help="Explicitly allow calculation stages after input review.")
     a=p.parse_args()
+    if a.model=="voth":
+        from voth_staged_protocol import run
+        return run(a)
     OUT=a.output_dir.resolve()
     if a.exploratory and a.mode not in ("fit", "profile"):
         p.error("--exploratory is available only for fit and profile")
@@ -624,6 +630,6 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except (ValueError, RuntimeError, FileNotFoundError) as exc:
+    except (ValueError, RuntimeError, FileNotFoundError, FileExistsError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         sys.exit(1)

@@ -46,7 +46,7 @@
 					<Force energy="4.184*voth_A*(1+voth_P*exp(-voth_k*(R-voth_D)^2))*(0.5*(1-tanh(voth_beta*(R-voth_R0)))+voth_Pp*exp(-voth_alpha*(R-voth_r0)))*exp(-voth_gamma*q2);q2=(rd^2+ra^2)/2-R^2/4;R=10*distance(p1,p3);rd=10*distance(p1,p2);ra=10*distance(p3,p2)" forceGroup="0" name="CustomCompoundBondForce" particles="3" type="CustomCompoundBondForce" usesPeriodic="0" version="3">
 						<PerBondParameters/>
 						<GlobalParameters>
-							<Parameter default="-21.06426799999996" name="voth_A"/>
+							<Parameter default="-21.064267999999938" name="voth_A"/>
 							<Parameter default=".1559053906" name="voth_P"/>
 							<Parameter default="5.0664471138" name="voth_k"/>
 							<Parameter default="2.862169005" name="voth_D"/>

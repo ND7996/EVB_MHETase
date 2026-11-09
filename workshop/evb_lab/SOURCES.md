@@ -42,3 +42,11 @@ All new figures are generated locally from equations or recorded data, not copie
 [Repository overview](../../README.md) and [Amber-lane preparation record](../../WT_OpenMM_Start/amber_lane/README.md) define current MHETase readiness. Native water-model reference matching does not parameterize or validate enzyme chemistry. PETase and MHETase are distinct enzymes.
 
 Previous toy profiles/coupling scans and their result figures were removed from the current checkout at the user’s request. They remain in earlier Git revisions; only the new Voth-reference calibration fixtures/figures are bundled now.
+
+## Current staged dynamics and estimator
+
+The original `water_protocol.py --mode ...` interface now defaults to the Voth restriction. Current pilot provenance/profile is in `Water_Bond_EVB_Test/docs/validation/voth_staged/` and copied to `data/voth_fep_*`. The default uses fixed O and native-geometry spectator positions, coupling-assisted mapping and per-frame variable-coupling reweighting with a declared finite-cluster wall (inactive in the pilot). No target barrier or peak shift is applied. `assets/voth_mapping_fep.png` is generated from that recorded pilot by the proposal authoring helper; it is a conditional energy-gap PMF, not the relaxed potential-slice figure.
+
+The MBAR method reference is Shirts and Chodera, “Statistically optimal analysis of samples from multiple equilibrium states,” J. Chem. Phys. 129, 124105 (2008), DOI `10.1063/1.2978177`. The local estimator is tested against analytic Gaussian free energies, target moments and common-shift invariance. Importance-weight ESS is not an autocorrelation-corrected effective sample size. One seed does not establish uncertainty or convergence.
+
+Native-reference fitting now tests 15 starting combinations (five amplitude magnitudes crossed with three common energy origins). Selection uses training cost only, with held-out energies/forces reserved for checks. The current source calibration JSON stores every start and the selected solution.

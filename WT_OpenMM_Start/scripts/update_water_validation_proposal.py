@@ -41,6 +41,26 @@ shutil.copy2(figure,DOCS/'figures/voth_reference_calibration.png')
 (ROOT/'workshop/evb_lab/assets').mkdir(exist_ok=True)
 shutil.copy2(figure,ROOT/'workshop/evb_lab/assets/voth_reference_calibration.png')
 
+# Separate sampled conditional PMF: this is not the relaxed potential figure above.
+staged=WATER/'docs/validation/voth_staged'
+fep_rows=list(csv.DictReader((staged/'evb_profile.csv').open()))
+fig,ax=plt.subplots(figsize=(8,4.5),layout='constrained')
+segments=[]
+for row in fep_rows:
+    if not row['evb_ground_free_energy'].strip():
+        if segments:ax.plot(*zip(*segments),'-o',ms=3,lw=1.8,color='#1769aa');segments=[]
+        continue
+    segments.append((float(row['gap_center']),float(row['evb_ground_free_energy'])))
+if segments:ax.plot(*zip(*segments),'-o',ms=3,lw=1.8,color='#1769aa')
+ax.axvline(0,ls='--',lw=1,color='#666');ax.grid(alpha=.15)
+ax.set(xlabel='Energy-gap coordinate (kcal/mol)',ylabel='Conditional free energy above minimum (kcal/mol)',
+    title='Voth restricted-cluster mapping-FEP — single-seed pilot')
+profile_figure=WATER/'docs/figures/voth_mapping_fep.png'
+fig.savefig(profile_figure,dpi=190);plt.close(fig)
+shutil.copy2(profile_figure,DOCS/'figures/voth_mapping_fep.png')
+shutil.copy2(profile_figure,ROOT/'workshop/evb_lab/assets/voth_mapping_fep.png')
+stage_report=json.loads((staged/'sampling.json').read_text())
+
 paras=[
 'The water test now has an OpenMM implementation of the seven-atom, two-state restriction of the Voth-group EVB3.2 model, calibrated against the versioned native RAPTOR implementation. It contains H5O2+ with charge +1 e. R/P remain alternative localized bonding descriptions rather than assumed metastable physical species. The previous arbitrary toy force field and its ~16 kcal mol−1 mapping-FEP outputs are historical software examples, not results of this new model.',
 'The new backend uses the native state-specific water/hydronium charges, water harmonic and hydronium Morse bonds, angle terms, LJ mixing and special cross-pair interaction, switched diagonal repulsions, and geometry-dependent coupling. For two isolated waters there are no environmental atoms, so the exchange-charge/environment contribution is zero. The implementation converts the native angstrom/kcal conventions to OpenMM units and retains a zero relative state offset. It is not a two-state approximation claimed to reproduce bulk proton transport.',
@@ -51,11 +71,19 @@ f"The native-reference calibration fits a coupling amplitude and a common energy
 'The completed deliverables are now a reference-parameterized OpenMM force model, actual native-reference amplitude recovery, independent energy/force tests, structural scans, reusable calibration/quick-demo commands, and recorded provenance. No physical barrier was selected simply to make a curve look plausible. Water-model coefficients are not transferable to the MHETase reactive region; enzyme preparation, reaction-path parameterization and scientific sampling gates remain separate.'
 ]
 
+
+paras.extend([
+'The original command style is restored with Voth as the default: water_protocol.py --mode prepare, relax, fep, diagnose, fit and profile. The fit stage performs independent multi-start native-reference fitting, not fitting of a sampled barrier. Five starting amplitude magnitudes (5, 10, 15, 25, 35 kcal mol−1) crossed with three common energy origins (−5, 0, 5 kcal mol−1) all recover the same native amplitude. Selection is based only on training cost; held-out forces/energies are not used for tuning.',
+'The staged sampling case is a more constrained conditional ensemble than the relaxed potential slices: oxygens and a native-geometry spectator framework are fixed, and only the named H2 proton moves in three dimensions at 300 K. A declared finite-cluster far wall is included in sampling and target energies. Coupling-assisted mapping uses U_lambda = lambda V_R + (1−lambda) V_P − |H12(x)| + U_wall; MBAR removes that sampling bias using stored per-frame energies and targets the actual lower variable-coupling EVB surface. This is genuine mapping-window dynamics and reweighting, not a renamed coordinate scan or a change in the physical target to lower its barrier.',
+f"The completed staged pilot used 21 windows, 1,000 equilibration plus 8,000 production steps per window, 0.25 fs, friction 5 ps−1 and seed101, requesting 47.25 ps and 16,800 records. It resolved {stage_report['replicas'][0]['resolved_bins']}/40 bins without internal gaps, with minimum neighboring overlap {stage_report['replicas'][0]['minimum_neighbor_overlap']:.3f}, zero detected extra-state violations and zero wall energy. Short 1 ps NVE integration screens passed at three mapping weights. These are numerical checks only: one seed does not establish independent repeatability, and importance-weight ESS does not correct time correlation. The energy-gap-coordinate conditional PMF has a different coordinate, entropy and constraints from the relaxed potential slices; their heights are not identical observables. No peak is forced to zero and no experimental or bulk-water barrier is claimed."
+])
+
 references=[
 'Asmis, K. R. et al. Gas-Phase Infrared Spectrum of the Protonated Water Dimer. Science 2003, 299, 1375–1377. https://doi.org/10.1126/science.1081634. Background citation; article/SI quantitative results not independently verified in this revision.',
 'Kaiser, S.; Yue, Z.; Peng, Y.; Nguyen, T.; Chen, S.; Teng, D.; Voth, G. A. Molecular Dynamics Simulation of Complex Reactivity with the Rapid Approach for Proton Transport and Other Reactions (RAPTOR) Software Package. Journal of Physical Chemistry B 2024, 128, 4959–4974. Bibliography checked in the official source README; full paper not retrieved.',
 'Voth group, RAPTOR native implementation and tests/1H3O_256Wat example, source revision 4e6d4f8081887fff973861fcb846540579de9547. https://github.com/uchicago-voth/raptor. Native-reference energy/force calibration and a short native bulk execution check were completed; no converged bulk sampling or OpenMM bulk implementation is claimed.'
 ]
+references.append('Shirts, M. R.; Chodera, J. D. Statistically optimal analysis of samples from multiple equilibrium states. Journal of Chemical Physics 2008, 129, 124105. https://doi.org/10.1063/1.2978177. Method reference for MBAR; no experimental water target is assigned.')
 path=DOCS/'MHETase_project_proposal_updated.docx'
 doc=Document(path)
 start=next(p for p in doc.paragraphs if p.text.startswith(('Separate water-model workflow check','Water validation:')))
@@ -69,7 +97,9 @@ picture=end.insert_paragraph_before();picture.add_run().add_picture(str(figure),
 end.insert_paragraph_before('Figure 4. Constrained proton-sharing potential slices of the Voth-reference-matched two-water restriction in OpenMM. Delta=0 is marked without shifting a peak. The short O–O slice has a shared-proton minimum; the 0.27 nm slice has a ~2.542 kcal mol−1 central height and the 0.30 nm slice ~18.225 kcal mol−1. Each curve uses its own slice minimum. Spectator bounds are inactive at all optima. These are computed potential differences, not experimental/spectral agreement or bulk-water activation free energies.')
 for paragraph in doc.paragraphs:
  if paragraph.text.startswith('Voth group, RAPTOR native implementation'):
-  paragraph.text=references[-1]
+  paragraph.text=next(r for r in references if r.startswith('Voth group,'))
+profile_picture=end.insert_paragraph_before();profile_picture.add_run().add_picture(str(profile_figure),width=Inches(6.0))
+end.insert_paragraph_before('Figure 5. Sampled conditional energy-gap PMF from the staged Voth mapping-FEP pilot. Oxygens/spectator framework are fixed, H2 moves, and the far wall remains inactive. MBAR reweights the actual per-frame variable coupling and removes the declared sampling bias. There are no internal missing bins in this single-seed run; no interpolation or peak shifting is applied. This conditional free-energy profile is not Figure 4’s relaxed potential slice or a liquid-water activation free energy.')
 existing='\n'.join(p.text for p in doc.paragraphs)
 for reference in references:
  if reference not in existing:doc.add_paragraph(reference)
@@ -83,7 +113,7 @@ for para in doc.paragraphs:
   for run in para.runs:run.font.highlight_color=WD_COLOR_INDEX.YELLOW
 doc.save(DOCS/'MHETase_project_proposal_updated_with_changes_highlighted.docx')
 md=['# Proposal water-validation revision','',*sum(([p,''] for p in paras),[]),
-    '![Constrained diagnostic of the existing illustrative model](figures/voth_reference_calibration.png)','',
+    '![Native-reference potential slices](figures/voth_reference_calibration.png)','','![Conditional mapping-FEP pilot](figures/voth_mapping_fep.png)','',
     '## References','',*references]
 (DOCS/'WATER_VALIDATION_REVISION.md').write_text('\n'.join(md)+'\n')
 print('Updated proposal DOCX, highlighted DOCX, Markdown revision and original diagnostic figures.')
