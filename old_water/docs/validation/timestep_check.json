@@ -1,0 +1,103 @@
+{
+  "model_fingerprint": {
+    "water_test_parameters.json": "f2436be4528edecaffe568b3b0220432d5dff3b1fcef3ef5a7f12c6319ba9db7",
+    "reactant.pdb": "234127b651d6763ae3394441c928f9594d639ee63f489abb4b146f4495d3ea5f",
+    "product.pdb": "06d1e4e5ab744fda4c186b3617d3b11d49590d7e015d79030928cac856f428a5",
+    "atom_mapping.json": "c28c7c38707d665028bd639c278e1b2f617219fba71b434e5b634828dac73290",
+    "driver_sha256": "87f0697b89b0513e0d1d5b64c4d5f351523d396247ef0ad9698ef99a71e3cd48"
+  },
+  "method": "NVE after per-lambda minimization; 300 K initialization, seed 19, Reference platform; energy sampled every 10 fs",
+  "screen": "Maximum energy deviation below 0.05*N_atoms*kBT; an integration screen only, not chemical or sampling validation.",
+  "results": [
+    {
+      "lambda_reactant": 1.0,
+      "timestep_fs": 0.25,
+      "duration_fs": 1000.0,
+      "steps": 4000,
+      "max_total_energy_deviation_kj_mol": 0.06665771824209799,
+      "deviation_per_atom_kbt": 0.003817657502262669,
+      "finite": true,
+      "passes_energy_screen": true
+    },
+    {
+      "lambda_reactant": 1.0,
+      "timestep_fs": 0.5,
+      "duration_fs": 1000.0,
+      "steps": 2000,
+      "max_total_energy_deviation_kj_mol": 0.26654312180652084,
+      "deviation_per_atom_kbt": 0.01526560427624307,
+      "finite": true,
+      "passes_energy_screen": true
+    },
+    {
+      "lambda_reactant": 1.0,
+      "timestep_fs": 1.0,
+      "duration_fs": 1000.0,
+      "steps": 1000,
+      "max_total_energy_deviation_kj_mol": 1.1269286083647785,
+      "deviation_per_atom_kbt": 0.06454207509193038,
+      "finite": true,
+      "passes_energy_screen": false
+    },
+    {
+      "lambda_reactant": 0.5,
+      "timestep_fs": 0.25,
+      "duration_fs": 1000.0,
+      "steps": 4000,
+      "max_total_energy_deviation_kj_mol": 0.047798079073954725,
+      "deviation_per_atom_kbt": 0.0027375178746395124,
+      "finite": true,
+      "passes_energy_screen": true
+    },
+    {
+      "lambda_reactant": 0.5,
+      "timestep_fs": 0.5,
+      "duration_fs": 1000.0,
+      "steps": 2000,
+      "max_total_energy_deviation_kj_mol": 0.20999104910336186,
+      "deviation_per_atom_kbt": 0.012026722863597168,
+      "finite": true,
+      "passes_energy_screen": true
+    },
+    {
+      "lambda_reactant": 0.5,
+      "timestep_fs": 1.0,
+      "duration_fs": 1000.0,
+      "steps": 1000,
+      "max_total_energy_deviation_kj_mol": 0.8231719061756912,
+      "deviation_per_atom_kbt": 0.04714515417179062,
+      "finite": true,
+      "passes_energy_screen": true
+    },
+    {
+      "lambda_reactant": 0.0,
+      "timestep_fs": 0.25,
+      "duration_fs": 1000.0,
+      "steps": 4000,
+      "max_total_energy_deviation_kj_mol": 0.06361774898884676,
+      "deviation_per_atom_kbt": 0.0036435507111455246,
+      "finite": true,
+      "passes_energy_screen": true
+    },
+    {
+      "lambda_reactant": 0.0,
+      "timestep_fs": 0.5,
+      "duration_fs": 1000.0,
+      "steps": 2000,
+      "max_total_energy_deviation_kj_mol": 0.24516588811668782,
+      "deviation_per_atom_kbt": 0.014041275590445488,
+      "finite": true,
+      "passes_energy_screen": true
+    },
+    {
+      "lambda_reactant": 0.0,
+      "timestep_fs": 1.0,
+      "duration_fs": 1000.0,
+      "steps": 1000,
+      "max_total_energy_deviation_kj_mol": 1.168526644554305,
+      "deviation_per_atom_kbt": 0.06692450070034318,
+      "finite": true,
+      "passes_energy_screen": false
+    }
+  ]
+}

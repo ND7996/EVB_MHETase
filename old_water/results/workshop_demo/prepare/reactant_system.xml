@@ -1,0 +1,62 @@
+<?xml version="1.0" ?>
+<System openmmVersion="8.6.1" type="System" version="1">
+	<PeriodicBoxVectors>
+		<A x="2" y="0" z="0"/>
+		<B x="0" y="2" z="0"/>
+		<C x="0" y="0" z="2"/>
+	</PeriodicBoxVectors>
+	<Particles>
+		<Particle mass="15.999"/>
+		<Particle mass="1.008"/>
+		<Particle mass="1.008"/>
+		<Particle mass="1.008"/>
+		<Particle mass="15.999"/>
+		<Particle mass="1.008"/>
+		<Particle mass="1.008"/>
+	</Particles>
+	<Constraints/>
+	<Forces>
+		<Force forceGroup="0" name="HarmonicBondForce" type="HarmonicBondForce" usesPeriodic="0" version="2">
+			<Bonds>
+				<Bond d=".09572" k="450000" p1="0" p2="1"/>
+				<Bond d=".09572" k="450000" p1="0" p2="2"/>
+				<Bond d=".09572" k="450000" p1="0" p2="3"/>
+				<Bond d=".09572" k="450000" p1="4" p2="5"/>
+				<Bond d=".09572" k="450000" p1="4" p2="6"/>
+			</Bonds>
+		</Force>
+		<Force forceGroup="0" name="HarmonicAngleForce" type="HarmonicAngleForce" usesPeriodic="0" version="2">
+			<Angles>
+				<Angle a="2.0943951023931953" k="383" p1="1" p2="0" p3="2"/>
+				<Angle a="2.0943951023931953" k="383" p1="1" p2="0" p3="3"/>
+				<Angle a="2.0943951023931953" k="383" p1="2" p2="0" p3="3"/>
+				<Angle a="1.82422" k="383" p1="5" p2="4" p3="6"/>
+			</Angles>
+		</Force>
+		<Force alpha="0" cutoff="1" dispersionCorrection="1" ewaldTolerance=".0005" exceptionsUsePeriodic="0" forceGroup="0" includeDirectSpace="1" ljAlpha="0" ljnx="0" ljny="0" ljnz="0" method="0" name="NonbondedForce" nx="0" ny="0" nz="0" recipForceGroup="-1" rfDielectric="78.3" switchingDistance="-1" type="NonbondedForce" useSwitchingFunction="0" version="4">
+			<GlobalParameters/>
+			<ParticleOffsets/>
+			<ExceptionOffsets/>
+			<Particles>
+				<Particle eps=".635968" q="-.5" sig=".315075"/>
+				<Particle eps="0" q=".5" sig=".1"/>
+				<Particle eps="0" q=".5" sig=".1"/>
+				<Particle eps="0" q=".5" sig=".1"/>
+				<Particle eps=".635968" q="-.834" sig=".315075"/>
+				<Particle eps="0" q=".417" sig=".1"/>
+				<Particle eps="0" q=".417" sig=".1"/>
+			</Particles>
+			<Exceptions>
+				<Exception eps="0" p1="0" p2="1" q="0" sig="1"/>
+				<Exception eps="0" p1="0" p2="2" q="0" sig="1"/>
+				<Exception eps="0" p1="0" p2="3" q="0" sig="1"/>
+				<Exception eps="0" p1="1" p2="2" q="0" sig="1"/>
+				<Exception eps="0" p1="1" p2="3" q="0" sig="1"/>
+				<Exception eps="0" p1="2" p2="3" q="0" sig="1"/>
+				<Exception eps="0" p1="4" p2="5" q="0" sig="1"/>
+				<Exception eps="0" p1="4" p2="6" q="0" sig="1"/>
+				<Exception eps="0" p1="5" p2="6" q="0" sig="1"/>
+			</Exceptions>
+		</Force>
+	</Forces>
+</System>

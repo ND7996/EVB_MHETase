@@ -1,0 +1,150 @@
+{
+  "replicas": [
+    {
+      "record": "replica_101_raw.json",
+      "resolved_bins": 32,
+      "internal_missing_bins": [
+        33,
+        34,
+        35
+      ],
+      "missing_bin_raw_counts": [
+        {
+          "bin": 33,
+          "raw_total": 20,
+          "per_window": [
+            {
+              "lambda_reactant": 0.49,
+              "raw_count": 6
+            },
+            {
+              "lambda_reactant": 0.445,
+              "raw_count": 14
+            }
+          ]
+        },
+        {
+          "bin": 34,
+          "raw_total": 4,
+          "per_window": [
+            {
+              "lambda_reactant": 0.445,
+              "raw_count": 4
+            }
+          ]
+        },
+        {
+          "bin": 35,
+          "raw_total": 8,
+          "per_window": [
+            {
+              "lambda_reactant": 0.445,
+              "raw_count": 8
+            }
+          ]
+        }
+      ],
+      "internal_missing_gap_centers_kcal_mol": [
+        105.80323276832402,
+        116.74967324426844,
+        127.69611372021281
+      ],
+      "window_count": 66,
+      "sample_count": 66000,
+      "max_edge_hysteresis_kcal_mol": 0.7240860894881282,
+      "ready_for_fit": false,
+      "record_sha256": "1186809757052251093243b1905d83a8a9ae79f1bc4304345bffd13836eb9cc5"
+    },
+    {
+      "record": "replica_202_raw.json",
+      "resolved_bins": 32,
+      "internal_missing_bins": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "missing_bin_raw_counts": [
+        {
+          "bin": 32,
+          "raw_total": 20,
+          "per_window": [
+            {
+              "lambda_reactant": 0.545,
+              "raw_count": 1
+            },
+            {
+              "lambda_reactant": 0.54,
+              "raw_count": 6
+            },
+            {
+              "lambda_reactant": 0.52,
+              "raw_count": 7
+            },
+            {
+              "lambda_reactant": 0.515,
+              "raw_count": 3
+            },
+            {
+              "lambda_reactant": 0.505,
+              "raw_count": 3
+            }
+          ]
+        },
+        {
+          "bin": 33,
+          "raw_total": 6,
+          "per_window": [
+            {
+              "lambda_reactant": 0.52,
+              "raw_count": 2
+            },
+            {
+              "lambda_reactant": 0.505,
+              "raw_count": 4
+            }
+          ]
+        },
+        {
+          "bin": 34,
+          "raw_total": 11,
+          "per_window": [
+            {
+              "lambda_reactant": 0.52,
+              "raw_count": 1
+            },
+            {
+              "lambda_reactant": 0.505,
+              "raw_count": 10
+            }
+          ]
+        },
+        {
+          "bin": 35,
+          "raw_total": 4,
+          "per_window": [
+            {
+              "lambda_reactant": 0.505,
+              "raw_count": 4
+            }
+          ]
+        }
+      ],
+      "internal_missing_gap_centers_kcal_mol": [
+        91.15254244944033,
+        102.20424088691699,
+        113.25593932439364,
+        124.30763776187024
+      ],
+      "window_count": 66,
+      "sample_count": 66000,
+      "max_edge_hysteresis_kcal_mol": 2.28577484197164,
+      "ready_for_fit": false,
+      "record_sha256": "3de6c3740192289e98907e4fa379795bb8e8b1b37e02d745e53e31cc427e27a0"
+    }
+  ],
+  "ready_for_fit": false,
+  "note": "Coverage and forward/reverse checks are necessary diagnostics, not proof of convergence.",
+  "data_kind": "New molecular sampling of the existing illustrative water parameters; not the uploaded historical run.",
+  "settings": "66 nonuniform windows, 2000 equilibration and 10000 production steps/window, interval 10, 300 K, 0.25 fs, seeds 101/202, Reference platform"
+}

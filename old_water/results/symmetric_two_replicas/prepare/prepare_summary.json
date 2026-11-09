@@ -1,0 +1,45 @@
+{
+  "states": [
+    "reactant",
+    "product"
+  ],
+  "atom_counts": {
+    "reactant": 7,
+    "product": 7
+  },
+  "reactive_pairs": [
+    "(('product', 'A', 1, 'H2'), ('product', 'A', 1, 'O1'))",
+    "(('product', 'A', 1, 'H2'), ('product', 'A', 1, 'O2'))"
+  ],
+  "audited_states": [
+    "reactant",
+    "product"
+  ],
+  "test_parameters_only": true,
+  "note": "Static construction/audit only; no OpenMM Context or dynamics.",
+  "input_audit": {
+    "model_id": "symmetric_excess_proton_exchange_v1",
+    "atom_count": 7,
+    "total_charges_e": {
+      "reactant": 1.0,
+      "product": 1.0
+    },
+    "species": {
+      "reactant": [
+        "H3O+",
+        "H2O"
+      ],
+      "product": [
+        "H2O",
+        "H3O+"
+      ]
+    },
+    "model_fingerprint": {
+      "water_test_parameters.json": "f2436be4528edecaffe568b3b0220432d5dff3b1fcef3ef5a7f12c6319ba9db7",
+      "reactant.pdb": "234127b651d6763ae3394441c928f9594d639ee63f489abb4b146f4495d3ea5f",
+      "product.pdb": "06d1e4e5ab744fda4c186b3617d3b11d49590d7e015d79030928cac856f428a5",
+      "atom_mapping.json": "c28c7c38707d665028bd639c278e1b2f617219fba71b434e5b634828dac73290",
+      "driver_sha256": "87f0697b89b0513e0d1d5b64c4d5f351523d396247ef0ad9698ef99a71e3cd48"
+    }
+  }
+}

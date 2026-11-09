@@ -1,0 +1,859 @@
+[
+  {
+    "path": "docs/COMMENT_READINESS_CHECK.md",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/docs/COMMENT_READINESS_CHECK.md",
+    "git_blob": "e3ee2e606735f5d61c4ebf7452ef8ea0f2d48249",
+    "sha256": "8b95ec25165c28685a73f905ab68243a22fc8c0c442f4662e6bc4e8cfe56314b"
+  },
+  {
+    "path": "docs/PHYSICAL_WATER_REFERENCE_REQUIREMENTS.md",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/docs/PHYSICAL_WATER_REFERENCE_REQUIREMENTS.md",
+    "git_blob": "46955267d26138d6658e759add9bab689272e3b7",
+    "sha256": "de89e85ccf8a05dfb9825f900fbcddb3caef7d2ad2431d6001a3c91ae19bc5d6"
+  },
+  {
+    "path": "docs/SUPERVISOR_WATER_REVIEW.md",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/docs/SUPERVISOR_WATER_REVIEW.md",
+    "git_blob": "ee08daf14fd3fe576531ac4ddd55140667eda2b9",
+    "sha256": "0dc5ed55ccbc0e76c07cf1b8565a7a4dd1ee575fc7d945fd01096b7744fdb415"
+  },
+  {
+    "path": "docs/VALIDATION.md",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/docs/VALIDATION.md",
+    "git_blob": "ea70d3178b48c45e8e3c804bc53b3d3952dfd394",
+    "sha256": "d538076f5603d0fcb02af99e6c65fabccd77bf8a15a0e852bbb7c97e3ececd00"
+  },
+  {
+    "path": "docs/WATER_BENCHMARK_REVISION.md",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/docs/WATER_BENCHMARK_REVISION.md",
+    "git_blob": "6bde902e5d4a6dc872bd243e252fcac7972ce23b",
+    "sha256": "e7c2d85aa6b38154f3e056dee3db596cc1653dafdafc4090571d12d3ac390f94"
+  },
+  {
+    "path": "docs/dense_sampling_validation.json",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/docs/dense_sampling_validation.json",
+    "git_blob": "c688a48dffcfa3e58e6b3686f83272d5642f38ec",
+    "sha256": "11420878bddd36a29ff67764f120a6dd8ea8720444f6a3c44e33bf14c66773a0"
+  },
+  {
+    "path": "docs/figures/proton_sharing_diagnostic.png",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/docs/figures/proton_sharing_diagnostic.png",
+    "git_blob": "d7e984a5215d0d5890307a69f11e7f99f901a32c",
+    "sha256": "f17b1e2c955e5fadcbe2b66efa8a112ccef42e65447a1ecde0dc6b0ea902fd39"
+  },
+  {
+    "path": "docs/figures/symmetric_proton_exchange.png",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/docs/figures/symmetric_proton_exchange.png",
+    "git_blob": "17ab06b9047f23e859e21b4d1c2d701d01f19e17",
+    "sha256": "fbc66ab0444842842caf019d43cb08919ff1c91034f8223b07f72a42c76503b2"
+  },
+  {
+    "path": "docs/figures/symmetric_proton_exchange.svg",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/docs/figures/symmetric_proton_exchange.svg",
+    "git_blob": "57d096c9bcf3fc6e879f5808add86df5d010d295",
+    "sha256": "48b758bfdbf97843bdc899f664fffb95f53a452f67a2a6a0fb770e6226a0371b"
+  },
+  {
+    "path": "docs/figures/symmetric_trial_preview.svg",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/docs/figures/symmetric_trial_preview.svg",
+    "git_blob": "e2c6dc3f9146d05a278e9318bbcb529d8d391c4f",
+    "sha256": "6e0837bac8bb2296367f2c53fc832316571afbb68cb658ebd78e8e7b437ed243"
+  },
+  {
+    "path": "docs/figures/timestep_screen.png",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/docs/figures/timestep_screen.png",
+    "git_blob": "d9be5ba2b4bbdbe479d8fd4e1bc1e0c255248db8",
+    "sha256": "51c46447b7b31e13fe4519a023fc8418f176dd04bc6b9fd9c816656adeea2567"
+  },
+  {
+    "path": "docs/validation/convergence_sampling.json",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/docs/validation/convergence_sampling.json",
+    "git_blob": "f0ef0ed67c8e9d877caa9ee2ddeb2ce3f7cdbc6d",
+    "sha256": "9b037ac3c1fdd83339620dffb312f1f4cdfeac3b671f2b6390d6a00dc9b75b40"
+  },
+  {
+    "path": "docs/validation/convergence_unfitted_thermochemistry.txt",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/docs/validation/convergence_unfitted_thermochemistry.txt",
+    "git_blob": "f53d538362e40468ce14fb36886159aa51ee1dad",
+    "sha256": "4f0bc3ae3b5f42ae8d23155d335eff470d0ff61eb6c1bbe6f926a2c3e888550a"
+  },
+  {
+    "path": "docs/validation/model_audit.json",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/docs/validation/model_audit.json",
+    "git_blob": "c7086553cae85eb0d3a6e3008cc1c4c2dc753b4b",
+    "sha256": "27d8545070bcff7fee560b38bca8db57ea85cea17587e63c54a9a5f0cca24847"
+  },
+  {
+    "path": "docs/validation/proton_sharing/potential_scan.csv",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/docs/validation/proton_sharing/potential_scan.csv",
+    "git_blob": "79c922962afc845ef76a6621acdfe2a03fff5564",
+    "sha256": "bae130d3246f09077c94d0e1f37972902c0e886745d718ee7f7121a35ab8435d"
+  },
+  {
+    "path": "docs/validation/proton_sharing/proton_sharing.svg",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/docs/validation/proton_sharing/proton_sharing.svg",
+    "git_blob": "e68325d4bc19732ae40efb75feb4e37649f71794",
+    "sha256": "e4f8808696ff7a093cf6144991e8ec93b8d8c5475f110923b40e66ffb36010d9"
+  },
+  {
+    "path": "docs/validation/proton_sharing/summary.json",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/docs/validation/proton_sharing/summary.json",
+    "git_blob": "24e168941eea50f6d5558511b9d2608f33c67e18",
+    "sha256": "1a16571db1fdc2cc352ba0a27a08b7c5f6ec7d294b0b91b049d4e401842c874b"
+  },
+  {
+    "path": "docs/validation/relaxation_summary.json",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/docs/validation/relaxation_summary.json",
+    "git_blob": "56ffaf98c2648c8ed8c3579da4af25ef99511f79",
+    "sha256": "8fe73868a95463b8db0f8b2454d12b1a3d7c2a341c1dc5a3626d2ea6e380ac0e"
+  },
+  {
+    "path": "docs/validation/replica_1_unfitted_profile.csv",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/docs/validation/replica_1_unfitted_profile.csv",
+    "git_blob": "926ae961b24371444d04286fe6276bfe894fa8d0",
+    "sha256": "9115a71852d05c85b35f46fc0a11474bdc9c3ed0acdb7899996687f012696d41"
+  },
+  {
+    "path": "docs/validation/replica_2_unfitted_profile.csv",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/docs/validation/replica_2_unfitted_profile.csv",
+    "git_blob": "894d44f75a68ce64f6a6f01768450af6a077ac7a",
+    "sha256": "2bed69477c534bb353877eff5178eac3c57805584111f1b335bb671bb919d161"
+  },
+  {
+    "path": "docs/validation/sampling.json",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/docs/validation/sampling.json",
+    "git_blob": "0a0cb6bf8bf5d8d3ac81e1cc5e6b3ac923402466",
+    "sha256": "f3280ca857cdff6b414357e267caf3b3b63c2bb7919f0f2ae4698d0ef474fc70"
+  },
+  {
+    "path": "docs/validation/single_replica_sampling.json",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/docs/validation/single_replica_sampling.json",
+    "git_blob": "e62965bfa45757e6caaf7a440af544332e9acb71",
+    "sha256": "b8339926e21b0d9a5b360393a2173d3d8b251c0f2cc8f9bd25c217c9983b06b5"
+  },
+  {
+    "path": "docs/validation/timestep_check.json",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/docs/validation/timestep_check.json",
+    "git_blob": "db2047f74e08e2f92f72e3f0036048b9fae77b1b",
+    "sha256": "ae86d54699448abf7549de6feadcb82c5cee7bf8d96276a53d9371e86da666b8"
+  },
+  {
+    "path": "docs/validation/voth_reference_source_audit.json",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/docs/validation/voth_reference_source_audit.json",
+    "git_blob": "00af08bbc7c7780066271637174d4515344351dc",
+    "sha256": "9ba9007f3bb43354571648141d41e2ccb4fa2748d68e094b0f4a725df9c7c1aa"
+  },
+  {
+    "path": "results/github_snapshot/outputs/configs/fep.json",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/configs/fep.json",
+    "git_blob": "a28369f6e6ef60225b790106def0527f03c5e4a1",
+    "sha256": "64182d8b247559af37ebb76f97acff4032fc55b9f1c4bc7806e85e6534af204d"
+  },
+  {
+    "path": "results/github_snapshot/outputs/configs/fit_targets.json",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/configs/fit_targets.json",
+    "git_blob": "ae104a9d44ce65d446cc21b56a55d5d35387b5da",
+    "sha256": "71e9dcfe970a85b23411737a076414804698bcb8d396f242e0dc02f88b7adc54"
+  },
+  {
+    "path": "results/github_snapshot/outputs/exploratory_profile/exploratory.json",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/exploratory_profile/exploratory.json",
+    "git_blob": "b101603340a0ebad556ad7e3e7322e249bc40be7",
+    "sha256": "9b1676cabaf7a509af23be4be18f35be3271d3b558a58ae6c4423566b3c51668"
+  },
+  {
+    "path": "results/github_snapshot/outputs/exploratory_profile/exploratory_profile.svg",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/exploratory_profile/exploratory_profile.svg",
+    "git_blob": "43deb724c4e104c4d077ae0b1ddc3e720cca49d5",
+    "sha256": "b4c7e92bcf3126acdfc855a18d19ec16505cb657d0b07ce5f2623d04fb3db33c"
+  },
+  {
+    "path": "results/github_snapshot/outputs/exploratory_profile/replica_1/evb_profile.csv",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/exploratory_profile/replica_1/evb_profile.csv",
+    "git_blob": "21fee2230933247582110d1303deb341b0a04b74",
+    "sha256": "8971541c7332388994e750d301de423e725ff37487eeb13b5625d7de4bb17024"
+  },
+  {
+    "path": "results/github_snapshot/outputs/exploratory_profile/replica_1/evb_profile_meta.json",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/exploratory_profile/replica_1/evb_profile_meta.json",
+    "git_blob": "1fb6cb8e77a2686bbdbad92b5248fa90d8008481",
+    "sha256": "e2d8352facba14839befcdc22ffa4da201e37d90cf74ab60eeb6aa49e415420d"
+  },
+  {
+    "path": "results/github_snapshot/outputs/exploratory_profile/replica_1/evb_thermochemistry.txt",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/exploratory_profile/replica_1/evb_thermochemistry.txt",
+    "git_blob": "a7c8c418840960d045d9b38cdacb4c5b5920390c",
+    "sha256": "65c4e83b24d18ffd51c0f49c253d36b5de3321a265ac5f8db8d14b8d6997743c"
+  },
+  {
+    "path": "results/github_snapshot/outputs/exploratory_profile/replica_1/fep_edges.csv",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/exploratory_profile/replica_1/fep_edges.csv",
+    "git_blob": "ea58666e77e8e98e96375d0f16bed50414fb28c3",
+    "sha256": "494ecd8f6afeb1d483bec42ad7c0ef63fd53cb15de906a1a90f59f4d012e335b"
+  },
+  {
+    "path": "results/github_snapshot/outputs/exploratory_profile/replica_1/fep_windows.csv",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/exploratory_profile/replica_1/fep_windows.csv",
+    "git_blob": "b10325fbb6a83ef4e9afad11ad4ac8682fc5fc07",
+    "sha256": "233a4722a7fdc2386116338a26bfb80c418a5b68d66476f8e48643c295dc961f"
+  },
+  {
+    "path": "results/github_snapshot/outputs/exploratory_profile/replica_1/umbrella_profile.csv",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/exploratory_profile/replica_1/umbrella_profile.csv",
+    "git_blob": "9357ff906eb690a7eb0eeb45014eadd851c7cd69",
+    "sha256": "cb5e7968350dc63c718347b1a0ae2701c983de0862442f3d6cbb18f56969fcc1"
+  },
+  {
+    "path": "results/github_snapshot/outputs/exploratory_profile/replica_2/evb_profile.csv",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/exploratory_profile/replica_2/evb_profile.csv",
+    "git_blob": "0427249f994537ba8fd0b74a2af7432b02689c94",
+    "sha256": "a05f269a731631d1c4fd5ffdb65822303bbe61e3a6021b1bb87b2a8e2aeb97ed"
+  },
+  {
+    "path": "results/github_snapshot/outputs/exploratory_profile/replica_2/evb_profile_meta.json",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/exploratory_profile/replica_2/evb_profile_meta.json",
+    "git_blob": "4d67d99ae122fb56c470e19f3143d030cdca5e53",
+    "sha256": "a9e6b57bd97fea54da651c75edbf31069a98767b81ef62b6fbb3d6b288fa6cdf"
+  },
+  {
+    "path": "results/github_snapshot/outputs/exploratory_profile/replica_2/evb_thermochemistry.txt",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/exploratory_profile/replica_2/evb_thermochemistry.txt",
+    "git_blob": "06910a3ea3980c632d2d1a69e2039765a9bd53c8",
+    "sha256": "3d66537f2fb9440b6f588b718ec5eac860b656ef39c67a7580b3ddb10ed270a9"
+  },
+  {
+    "path": "results/github_snapshot/outputs/exploratory_profile/replica_2/fep_edges.csv",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/exploratory_profile/replica_2/fep_edges.csv",
+    "git_blob": "33a7cea90eb0a76f028b613ae43ef9a3636a54d1",
+    "sha256": "8f27a3e6e22c3588475ad277e5589a081bcd2972958d0981d6499ee7f7bcd870"
+  },
+  {
+    "path": "results/github_snapshot/outputs/exploratory_profile/replica_2/fep_windows.csv",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/exploratory_profile/replica_2/fep_windows.csv",
+    "git_blob": "5af48d5903985dd6da0c58e9502fc16cb3ac239b",
+    "sha256": "84d6fe82d25149d8987238766f0351e16c92a377134fe7e9e3192f5923f87e6a"
+  },
+  {
+    "path": "results/github_snapshot/outputs/exploratory_profile/replica_2/umbrella_profile.csv",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/exploratory_profile/replica_2/umbrella_profile.csv",
+    "git_blob": "e306b79398783ada4aa4b175a64a03051b522102",
+    "sha256": "2d4ac9b8ebbc0db5b0ad3a843522d70a75124e67ab197b2e2d082cb7d55dc247"
+  },
+  {
+    "path": "results/github_snapshot/outputs/fit/fit_candidate.json",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/fit/fit_candidate.json",
+    "git_blob": "4969db73eb32775698c31c30414d948a1ef34917",
+    "sha256": "5bc16dac1022ba1e209ab9c9919398044c174fff92d90777d228b2f4bd5d4b19"
+  },
+  {
+    "path": "results/github_snapshot/outputs/fit/fit_exploratory.json",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/fit/fit_exploratory.json",
+    "git_blob": "b6de3d2019d317e0f600b4b4c7e3f5844ccedb74",
+    "sha256": "8795c3cfaac52ff7a0b5535fa5b9d4ba77e9e96bb77c14cbe00708022593e631"
+  },
+  {
+    "path": "results/github_snapshot/outputs/profile/evb_profile.png",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/profile/evb_profile.png",
+    "git_blob": "1e7b7909a7944d00025f83c91320fdb06a5bfbda",
+    "sha256": "69348f285568694d573527e01590784c2dc0b9459f9c907186d349fb8e370183"
+  },
+  {
+    "path": "results/github_snapshot/outputs/profile/replica_1/evb_profile.csv",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/profile/replica_1/evb_profile.csv",
+    "git_blob": "867654c687fde25d5e2ea794b7119c2bbb0a89ac",
+    "sha256": "1c6addca62de5bbcf44923108899f50abc61358e9d2686a8b341f0aac88a887c"
+  },
+  {
+    "path": "results/github_snapshot/outputs/profile/replica_1/evb_profile_meta.json",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/profile/replica_1/evb_profile_meta.json",
+    "git_blob": "6fba3a2cae5b16780ddc2bfa2c58f8d4b34d9061",
+    "sha256": "36c51b9417047875942fd92c6a5073c5d12c9d8a29e6e942b35661b5e91bda9d"
+  },
+  {
+    "path": "results/github_snapshot/outputs/profile/replica_1/evb_thermochemistry.txt",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/profile/replica_1/evb_thermochemistry.txt",
+    "git_blob": "3650a7f28825c7a154bb8110f37d6a03e5ebbeb0",
+    "sha256": "42a1ce903137975f3a7b4e6275bf2156c4f59b6b2d4797aa3674f140d9dd10e7"
+  },
+  {
+    "path": "results/github_snapshot/outputs/profile/replica_1/fep_edges.csv",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/profile/replica_1/fep_edges.csv",
+    "git_blob": "a6c58750c1d7cc4f3129842640617d9a15e83722",
+    "sha256": "55d87fe290951fe7e443ba5e8b0a440b14d760c87bf9dc97f1685481d0a53676"
+  },
+  {
+    "path": "results/github_snapshot/outputs/profile/replica_1/fep_windows.csv",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/profile/replica_1/fep_windows.csv",
+    "git_blob": "2be7d720ee402b0652472aaa29b7d87902d95f03",
+    "sha256": "1e53b5d2c9591f9640e0c438ad10b161085b281779b2d000a92fa69e23b2ba06"
+  },
+  {
+    "path": "results/github_snapshot/outputs/profile/replica_1/umbrella_profile.csv",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/profile/replica_1/umbrella_profile.csv",
+    "git_blob": "e7de21740af827755e4b8ee85b5faae617996ba9",
+    "sha256": "2d228d1ae79bb96f3b33b24c2285237768b8279a7c1630b3d275fa93228655ad"
+  },
+  {
+    "path": "results/github_snapshot/outputs/profile/replica_2/evb_profile.csv",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/profile/replica_2/evb_profile.csv",
+    "git_blob": "b8c1ba54bd271933ac17a93bb4193d9488ade549",
+    "sha256": "96529ffc5030d24cd0db3e07df4bca6305671d9a31989f0d313bc80303c54415"
+  },
+  {
+    "path": "results/github_snapshot/outputs/profile/replica_2/evb_profile_meta.json",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/profile/replica_2/evb_profile_meta.json",
+    "git_blob": "d648d8a4bc55dd339715f064b9cc3a3c7704f500",
+    "sha256": "10e48d074f128a607452efb0110d28ec2087ab8caf8226a7980f0c3d5b5f5cfd"
+  },
+  {
+    "path": "results/github_snapshot/outputs/profile/replica_2/evb_thermochemistry.txt",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/profile/replica_2/evb_thermochemistry.txt",
+    "git_blob": "488baad638be9a0068326875a0cf13303644868c",
+    "sha256": "f7ad7c12b2ff25dc3403a1f6864921c0644ca89c911d5161cc5d905694aa7412"
+  },
+  {
+    "path": "results/github_snapshot/outputs/profile/replica_2/fep_edges.csv",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/profile/replica_2/fep_edges.csv",
+    "git_blob": "66968f913938fd70847354e167839c9939dc6ddd",
+    "sha256": "47233b0650412c6c4ed2a781966c97b64938f34bdfecfb39e5392318cf91b1de"
+  },
+  {
+    "path": "results/github_snapshot/outputs/profile/replica_2/fep_windows.csv",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/profile/replica_2/fep_windows.csv",
+    "git_blob": "1f1ef21721e2a7cefe09e2b581e9ff665c07c351",
+    "sha256": "4cc7d45be5204d81cc081287f2e093d73066ae503e9d65d15db3e46aa93b51d2"
+  },
+  {
+    "path": "results/github_snapshot/outputs/profile/replica_2/umbrella_profile.csv",
+    "source_commit": "ad01e08",
+    "source_path": "Water_Bond_EVB_Test/outputs/profile/replica_2/umbrella_profile.csv",
+    "git_blob": "f1259c2fe0a41ae44b97c573601cd172f2eeb396",
+    "sha256": "3a7eecd2e8e82c67b96ba6307c518f4013e6c8e6bd9d1ffc77b206bd3f351523"
+  },
+  {
+    "path": "results/history/ecd6318/outputs/configs/fep.json",
+    "source_commit": "ecd63184359001507ad37efc9d42a55b33f0ca0a",
+    "source_path": "Water_Bond_EVB_Test/outputs/configs/fep.json",
+    "git_blob": "a7255971b26863a22b14d9f8af42bc909d932554",
+    "sha256": "1a8b753af2539c5275618e16a71c28b26acf5571088d2fb65e3dba92e4f49767"
+  },
+  {
+    "path": "results/history/f29caa4/outputs/configs/fep.json",
+    "source_commit": "f29caa499f6b40e6674c4022363788622f4ab9b8",
+    "source_path": "Water_Bond_EVB_Test/outputs/configs/fep.json",
+    "git_blob": "1e74a693b0bdcd905ae3539fada638a718db2461",
+    "sha256": "17c61f8e49f1e0a11b25f311d73d3c9d6276df79b04bd7d86e89a005f6c6671e"
+  },
+  {
+    "path": "results/history/f29caa4/outputs/configs/fit_targets.json",
+    "source_commit": "f29caa499f6b40e6674c4022363788622f4ab9b8",
+    "source_path": "Water_Bond_EVB_Test/outputs/configs/fit_targets.json",
+    "git_blob": "8e60f99ff5ae915eea20d30c55d468327b2875b2",
+    "sha256": "d20933bfa1c888182b769402a31dec78203fb1bdb58c38c03a28ced1f443c425"
+  },
+  {
+    "path": "results/history/4cdd176/outputs/configs/fep.json",
+    "source_commit": "4cdd17638a755024e250e82c1b81fcc74f92d7c6",
+    "source_path": "Water_Bond_EVB_Test/outputs/configs/fep.json",
+    "git_blob": "0f1c0aca82661a5125538bc7140f19b0ec9b6387",
+    "sha256": "618f8f68d3c960c7c9a1f9596106cfbc1a9ee7d6443bf82839dcca0b5eb65a06"
+  },
+  {
+    "path": "results/history/0a381ac/outputs/configs/fep.json",
+    "source_commit": "0a381ac24e9106d7ca37fdc5167a3ea09bc6c88c",
+    "source_path": "Water_Bond_EVB_Test/outputs/configs/fep.json",
+    "git_blob": "fb2a2e31e9911e0350505effff0ea545f16d6310",
+    "sha256": "717c30d833d8ffc041b5bb0227156920bff9a345afa8e8e80cb3027cced4ec20"
+  },
+  {
+    "path": "results/history/fac0e05/outputs/configs/fep.json",
+    "source_commit": "fac0e052f87d2fbcbcb20d2257faf248ee6b0f88",
+    "source_path": "Water_Bond_EVB_Test/outputs/configs/fep.json",
+    "git_blob": "2f91044685008f14e52ec3c6392a06dae5e41216",
+    "sha256": "9ec04b6fd0355e7ef596c3d84180f03aad45198ab4916ed060f15e308642f97e"
+  },
+  {
+    "path": "results/history/e8528e4/outputs/configs/fep.json",
+    "source_commit": "e8528e4ec6c1bb15d9f6f8915cebddc93e30b7f1",
+    "source_path": "Water_Bond_EVB_Test/outputs/configs/fep.json",
+    "git_blob": "56d0f9f9fbbf97048b6658ccfb2ccc95924a728f",
+    "sha256": "71749f19a46ac5e46dd3002f7b03010ee97917871887c512e60bb51b8d6bb0fa"
+  },
+  {
+    "path": "results/history/f626934/outputs/configs/fep.json",
+    "source_commit": "f62693460fae0b4f218fe7383351664f979d7a10",
+    "source_path": "Water_Bond_EVB_Test/outputs/configs/fep.json",
+    "git_blob": "f418d808cf75d4b292cbc08b73716c4cc1002376",
+    "sha256": "fd4fd3ae4a6537e1e68a280c437120a50b38f8c313153077fa2d500ddf828ab3"
+  },
+  {
+    "path": "results/history/b85db33/outputs/configs/fep.json",
+    "source_commit": "b85db331263f9e5dcb59fa687d41b6d14a229105",
+    "source_path": "Water_Bond_EVB_Test/outputs/configs/fep.json",
+    "git_blob": "aac818ca4a903002bd95b6cf3b52af106639c851",
+    "sha256": "86f02983e845874448092c2fb9986b365b25ad85e78dd7122af1810f88f1acb8"
+  },
+  {
+    "path": "results/history/07a4488/outputs/configs/fep.json",
+    "source_commit": "07a44885b4969d264700026ca36c9f609e336472",
+    "source_path": "Water_Bond_EVB_Test/outputs/configs/fep.json",
+    "git_blob": "9f44e93d5d4a2603580731c751a4bfe61323403a",
+    "sha256": "24f5f2512d1b087a4e16304a3412a7e28953ff2ec3c06c64b24484d735ffb82e"
+  },
+  {
+    "path": "results/history/f553176/outputs/configs/fit_targets.json",
+    "source_commit": "f553176ded379b3c852e7cc7881cb18b1bf2215d",
+    "source_path": "Water_Bond_EVB_Test/outputs/configs/fit_targets.json",
+    "git_blob": "f665264215180be27f029816505d0f542572d28e",
+    "sha256": "b1387a82b2709151757c18c71a9c7c57ac54f0bbac7701e8e47e9c55fbb2a783"
+  },
+  {
+    "path": "results/symmetric_two_replicas/diagnostics/sampling.json",
+    "source_workspace_path": "/workspace/setup/symmetric-water-validation/diagnostics/sampling.json",
+    "sha256": "05c94f1e08e2ee5e671bb9d7c588e46feb8edd925f66321093fad8d28868afdd"
+  },
+  {
+    "path": "results/symmetric_two_replicas/diagnostics.log",
+    "source_workspace_path": "/workspace/setup/symmetric-water-validation/diagnostics.log",
+    "sha256": "05c94f1e08e2ee5e671bb9d7c588e46feb8edd925f66321093fad8d28868afdd"
+  },
+  {
+    "path": "results/symmetric_two_replicas/fep/fep_run_summary.json",
+    "source_workspace_path": "/workspace/setup/symmetric-water-validation/fep/fep_run_summary.json",
+    "sha256": "54f95bdaff3f1b05f2b82df2fc65b6e3e71ccccf666bf932f6194d0d57b37fdc"
+  },
+  {
+    "path": "results/symmetric_two_replicas/fep/replica_101_raw.json",
+    "source_workspace_path": "/workspace/setup/symmetric-water-validation/fep/replica_101_raw.json",
+    "sha256": "7faf60dacafd1654ed6b1d86f86747671547b6cf9a05f03baa19c65666525605"
+  },
+  {
+    "path": "results/symmetric_two_replicas/fep/replica_202_raw.json",
+    "source_workspace_path": "/workspace/setup/symmetric-water-validation/fep/replica_202_raw.json",
+    "sha256": "32eaa60cfa565100cd35c92280f939f9cc6dc39ca461e742d4782c3bdab00ee1"
+  },
+  {
+    "path": "results/symmetric_two_replicas/fep.log",
+    "source_workspace_path": "/workspace/setup/symmetric-water-validation/fep.log",
+    "sha256": "9c1ed230943a148958abf1ad4b13871bc86d99852e9c8f8fedc92246ebfdeea5"
+  },
+  {
+    "path": "results/symmetric_two_replicas/model_audit.json",
+    "source_workspace_path": "/workspace/setup/symmetric-water-validation/model_audit.json",
+    "sha256": "27d8545070bcff7fee560b38bca8db57ea85cea17587e63c54a9a5f0cca24847"
+  },
+  {
+    "path": "results/symmetric_two_replicas/model_audit.log",
+    "source_workspace_path": "/workspace/setup/symmetric-water-validation/model_audit.log",
+    "sha256": "27d8545070bcff7fee560b38bca8db57ea85cea17587e63c54a9a5f0cca24847"
+  },
+  {
+    "path": "results/symmetric_two_replicas/prepare/prepare_summary.json",
+    "source_workspace_path": "/workspace/setup/symmetric-water-validation/prepare/prepare_summary.json",
+    "sha256": "be4ffec555237c130e1e361dc625c6037252a08bc0cd7a4035a48aadfbe50e4a"
+  },
+  {
+    "path": "results/symmetric_two_replicas/prepare/product_system.xml",
+    "source_workspace_path": "/workspace/setup/symmetric-water-validation/prepare/product_system.xml",
+    "sha256": "2b5923a2a70c7cb99cf0946dc639dc7d965761e68a1874a9560660153963b08f"
+  },
+  {
+    "path": "results/symmetric_two_replicas/prepare/reactant_system.xml",
+    "source_workspace_path": "/workspace/setup/symmetric-water-validation/prepare/reactant_system.xml",
+    "sha256": "d21a41286c3b0c673c91ddad6768c52810ea280cbd9b9c42a7cbf9c351a9e805"
+  },
+  {
+    "path": "results/symmetric_two_replicas/preview/preview.json",
+    "source_workspace_path": "/workspace/setup/symmetric-water-validation/preview/preview.json",
+    "sha256": "29b2c840d4e30bd9fabe40410ab62b66186cb4c0a837179d24241c37c7e54920"
+  },
+  {
+    "path": "results/symmetric_two_replicas/preview/replica_1/evb_profile.csv",
+    "source_workspace_path": "/workspace/setup/symmetric-water-validation/preview/replica_1/evb_profile.csv",
+    "sha256": "9252e3eca216a106f08407c3fda72a0b72df2dafa02fac00d97bb169c9465d15"
+  },
+  {
+    "path": "results/symmetric_two_replicas/preview/replica_1/evb_profile_meta.json",
+    "source_workspace_path": "/workspace/setup/symmetric-water-validation/preview/replica_1/evb_profile_meta.json",
+    "sha256": "929ab5f6d4b89578b41efa848f61c90fe95d7de29e8fb11a0fcded6d6ec32624"
+  },
+  {
+    "path": "results/symmetric_two_replicas/preview/replica_1/evb_thermochemistry.txt",
+    "source_workspace_path": "/workspace/setup/symmetric-water-validation/preview/replica_1/evb_thermochemistry.txt",
+    "sha256": "8db29edb3ac48d52aebff52957dc25aa6f041800c520bff739dbf46c9428777c"
+  },
+  {
+    "path": "results/symmetric_two_replicas/preview/replica_2/evb_profile.csv",
+    "source_workspace_path": "/workspace/setup/symmetric-water-validation/preview/replica_2/evb_profile.csv",
+    "sha256": "bd593a42df6ffa7967201b1bb9e6576f6cd87542727ddda6a65d059c03a8d998"
+  },
+  {
+    "path": "results/symmetric_two_replicas/preview/replica_2/evb_profile_meta.json",
+    "source_workspace_path": "/workspace/setup/symmetric-water-validation/preview/replica_2/evb_profile_meta.json",
+    "sha256": "d9cb2a3ac0bff23bf4a1841736f0270baf62fff527c59f332c627421510d6d0f"
+  },
+  {
+    "path": "results/symmetric_two_replicas/preview/replica_2/evb_thermochemistry.txt",
+    "source_workspace_path": "/workspace/setup/symmetric-water-validation/preview/replica_2/evb_thermochemistry.txt",
+    "sha256": "6e14de7ea554559fec957fad43412d6ddc49ac2a0e26683b0bb104279bb7e925"
+  },
+  {
+    "path": "results/symmetric_two_replicas/preview/unfitted_profile.svg",
+    "source_workspace_path": "/workspace/setup/symmetric-water-validation/preview/unfitted_profile.svg",
+    "sha256": "6e0837bac8bb2296367f2c53fc832316571afbb68cb658ebd78e8e7b437ed243"
+  },
+  {
+    "path": "results/symmetric_two_replicas/relax/product_relaxed.pdb",
+    "source_workspace_path": "/workspace/setup/symmetric-water-validation/relax/product_relaxed.pdb",
+    "sha256": "9aedde4debaec53432e462ff64f5d00a7547d918c4fbfdc4faca87d110263be5"
+  },
+  {
+    "path": "results/symmetric_two_replicas/relax/product_system.xml",
+    "source_workspace_path": "/workspace/setup/symmetric-water-validation/relax/product_system.xml",
+    "sha256": "2b5923a2a70c7cb99cf0946dc639dc7d965761e68a1874a9560660153963b08f"
+  },
+  {
+    "path": "results/symmetric_two_replicas/relax/reactant_relaxed.pdb",
+    "source_workspace_path": "/workspace/setup/symmetric-water-validation/relax/reactant_relaxed.pdb",
+    "sha256": "75fbffcb5de6aeb8b7743635a5694315c057c90b83e022250e4d9a0b08e6d8dc"
+  },
+  {
+    "path": "results/symmetric_two_replicas/relax/reactant_system.xml",
+    "source_workspace_path": "/workspace/setup/symmetric-water-validation/relax/reactant_system.xml",
+    "sha256": "d21a41286c3b0c673c91ddad6768c52810ea280cbd9b9c42a7cbf9c351a9e805"
+  },
+  {
+    "path": "results/symmetric_two_replicas/relax/relaxation_summary.json",
+    "source_workspace_path": "/workspace/setup/symmetric-water-validation/relax/relaxation_summary.json",
+    "sha256": "2be884bad1cb2f6088f32359a723680b48da7d3811b0a6b971e36620a9ea9e87"
+  },
+  {
+    "path": "results/symmetric_two_replicas/timestep_check.json",
+    "source_workspace_path": "/workspace/setup/symmetric-water-validation/timestep_check.json",
+    "sha256": "ae86d54699448abf7549de6feadcb82c5cee7bf8d96276a53d9371e86da666b8"
+  },
+  {
+    "path": "results/symmetric_single_replica/diagnostics/sampling.json",
+    "source_workspace_path": "/workspace/setup/single-water-j6fxbw4k/diagnostics/sampling.json",
+    "sha256": "6368cf88aa1d7d90603bb4d7eccf40da3b0e14f15d733655b007e2188dcb45c2"
+  },
+  {
+    "path": "results/symmetric_single_replica/exploratory_profile/exploratory.json",
+    "source_workspace_path": "/workspace/setup/single-water-j6fxbw4k/exploratory_profile/exploratory.json",
+    "sha256": "7cd4cc9156bea9e946a6eb2a456bb8d85008b813bfe97073f13f450322d4b76a"
+  },
+  {
+    "path": "results/symmetric_single_replica/exploratory_profile/exploratory_profile.svg",
+    "source_workspace_path": "/workspace/setup/single-water-j6fxbw4k/exploratory_profile/exploratory_profile.svg",
+    "sha256": "8c374f28d75f67807d37167780e4087ceabe53e0f050560df4738bd70220e3f0"
+  },
+  {
+    "path": "results/symmetric_single_replica/exploratory_profile/replica_1/evb_profile.csv",
+    "source_workspace_path": "/workspace/setup/single-water-j6fxbw4k/exploratory_profile/replica_1/evb_profile.csv",
+    "sha256": "3f36395fce52d442fdcb1d183a2eba13af9b09ac9d857c83daf23f38452512db"
+  },
+  {
+    "path": "results/symmetric_single_replica/exploratory_profile/replica_1/evb_profile_meta.json",
+    "source_workspace_path": "/workspace/setup/single-water-j6fxbw4k/exploratory_profile/replica_1/evb_profile_meta.json",
+    "sha256": "30c7644890b4a098c2520ad6d73d5b66fd4f44dbbbef38cea29067bcaf1e4ef8"
+  },
+  {
+    "path": "results/symmetric_single_replica/exploratory_profile/replica_1/evb_thermochemistry.txt",
+    "source_workspace_path": "/workspace/setup/single-water-j6fxbw4k/exploratory_profile/replica_1/evb_thermochemistry.txt",
+    "sha256": "28f3dba298df5c4402ca0a3de778eee467dcc7349819c76c70293e845e29f567"
+  },
+  {
+    "path": "results/symmetric_single_replica/exploratory_profile/replica_1/fep_edges.csv",
+    "source_workspace_path": "/workspace/setup/single-water-j6fxbw4k/exploratory_profile/replica_1/fep_edges.csv",
+    "sha256": "0f34a94711776b87bd4030019599962311458825fd1eddf111ac6eb8201af089"
+  },
+  {
+    "path": "results/symmetric_single_replica/exploratory_profile/replica_1/fep_windows.csv",
+    "source_workspace_path": "/workspace/setup/single-water-j6fxbw4k/exploratory_profile/replica_1/fep_windows.csv",
+    "sha256": "f7c8968d434b8f2b2eb1f045dee9058b839c652220369cf0c7e69febe6089119"
+  },
+  {
+    "path": "results/symmetric_single_replica/exploratory_profile/replica_1/umbrella_profile.csv",
+    "source_workspace_path": "/workspace/setup/single-water-j6fxbw4k/exploratory_profile/replica_1/umbrella_profile.csv",
+    "sha256": "ac93992f8e177bb62995113cfd3b36fb1e3feaa653154b187c047ed5ef7846b2"
+  },
+  {
+    "path": "results/symmetric_single_replica/fep/fep_run_summary.json",
+    "source_workspace_path": "/workspace/setup/single-water-j6fxbw4k/fep/fep_run_summary.json",
+    "sha256": "a0a08b9b7c925e4d5063e6f818e4d19ea6e8eadc1dbd62edea728b9b4dc9396e"
+  },
+  {
+    "path": "results/symmetric_single_replica/fep/replica_101_raw.json",
+    "source_workspace_path": "/workspace/setup/single-water-j6fxbw4k/fep/replica_101_raw.json",
+    "sha256": "2fd23a52c37cca6a12d084e4aad599d25bf7a537b5627396dea0a54d6acd7bb2"
+  },
+  {
+    "path": "results/symmetric_single_replica/fit/fit_exploratory.json",
+    "source_workspace_path": "/workspace/setup/single-water-j6fxbw4k/fit/fit_exploratory.json",
+    "sha256": "6c67133846f4e44a3a8b0f8da231ae8b44552912e672240c7e8b36e3e7df23db"
+  },
+  {
+    "path": "results/symmetric_single_replica/low_barrier_fit.log",
+    "source_workspace_path": "/workspace/setup/single-water-j6fxbw4k/low_barrier_fit.log",
+    "sha256": "45f2734b8c1402445c7fae2fdc4b1a7d32187c15d4a1f485d75af2483af18f76"
+  },
+  {
+    "path": "results/symmetric_single_replica/preview/preview.json",
+    "source_workspace_path": "/workspace/setup/single-water-j6fxbw4k/preview/preview.json",
+    "sha256": "29b2c840d4e30bd9fabe40410ab62b66186cb4c0a837179d24241c37c7e54920"
+  },
+  {
+    "path": "results/symmetric_single_replica/preview/replica_1/evb_profile.csv",
+    "source_workspace_path": "/workspace/setup/single-water-j6fxbw4k/preview/replica_1/evb_profile.csv",
+    "sha256": "9252e3eca216a106f08407c3fda72a0b72df2dafa02fac00d97bb169c9465d15"
+  },
+  {
+    "path": "results/symmetric_single_replica/preview/replica_1/evb_profile_meta.json",
+    "source_workspace_path": "/workspace/setup/single-water-j6fxbw4k/preview/replica_1/evb_profile_meta.json",
+    "sha256": "929ab5f6d4b89578b41efa848f61c90fe95d7de29e8fb11a0fcded6d6ec32624"
+  },
+  {
+    "path": "results/symmetric_single_replica/preview/replica_1/evb_thermochemistry.txt",
+    "source_workspace_path": "/workspace/setup/single-water-j6fxbw4k/preview/replica_1/evb_thermochemistry.txt",
+    "sha256": "8db29edb3ac48d52aebff52957dc25aa6f041800c520bff739dbf46c9428777c"
+  },
+  {
+    "path": "results/symmetric_single_replica/preview/unfitted_profile.svg",
+    "source_workspace_path": "/workspace/setup/single-water-j6fxbw4k/preview/unfitted_profile.svg",
+    "sha256": "1ec388dba909065c769b78e6352029f7fa291e7225addb26980b62dfb8ea2c4c"
+  },
+  {
+    "path": "results/symmetric_single_replica/relax/product_relaxed.pdb",
+    "source_workspace_path": "/workspace/setup/single-water-j6fxbw4k/relax/product_relaxed.pdb",
+    "sha256": "9aedde4debaec53432e462ff64f5d00a7547d918c4fbfdc4faca87d110263be5"
+  },
+  {
+    "path": "results/symmetric_single_replica/relax/product_system.xml",
+    "source_workspace_path": "/workspace/setup/single-water-j6fxbw4k/relax/product_system.xml",
+    "sha256": "2b5923a2a70c7cb99cf0946dc639dc7d965761e68a1874a9560660153963b08f"
+  },
+  {
+    "path": "results/symmetric_single_replica/relax/reactant_relaxed.pdb",
+    "source_workspace_path": "/workspace/setup/single-water-j6fxbw4k/relax/reactant_relaxed.pdb",
+    "sha256": "75fbffcb5de6aeb8b7743635a5694315c057c90b83e022250e4d9a0b08e6d8dc"
+  },
+  {
+    "path": "results/symmetric_single_replica/relax/reactant_system.xml",
+    "source_workspace_path": "/workspace/setup/single-water-j6fxbw4k/relax/reactant_system.xml",
+    "sha256": "d21a41286c3b0c673c91ddad6768c52810ea280cbd9b9c42a7cbf9c351a9e805"
+  },
+  {
+    "path": "results/symmetric_single_replica/relax/relaxation_summary.json",
+    "source_workspace_path": "/workspace/setup/single-water-j6fxbw4k/relax/relaxation_summary.json",
+    "sha256": "2be884bad1cb2f6088f32359a723680b48da7d3811b0a6b971e36620a9ea9e87"
+  },
+  {
+    "path": "results/symmetric_21_windows/diagnostics/sampling.json",
+    "source_workspace_path": "/workspace/setup/water-convergence-check/diagnostics/sampling.json",
+    "sha256": "63a9e62bcd108f9c947306bf6940d9b32473a8d0b849a4ea122d0f23dd65f8d8"
+  },
+  {
+    "path": "results/symmetric_21_windows/fep/fep_run_summary.json",
+    "source_workspace_path": "/workspace/setup/water-convergence-check/fep/fep_run_summary.json",
+    "sha256": "90d8e1707aabdf6be9ffaf7e0d5bb72a633ae08e7e39995a8a15b38cfffc4b2f"
+  },
+  {
+    "path": "results/symmetric_21_windows/fep/replica_101_raw.json",
+    "source_workspace_path": "/workspace/setup/water-convergence-check/fep/replica_101_raw.json",
+    "sha256": "e4710049a2c43136795c7a03bbcf3cde84d85f31da33dc938940939a258609eb"
+  },
+  {
+    "path": "results/symmetric_21_windows/preview/preview.json",
+    "source_workspace_path": "/workspace/setup/water-convergence-check/preview/preview.json",
+    "sha256": "29b2c840d4e30bd9fabe40410ab62b66186cb4c0a837179d24241c37c7e54920"
+  },
+  {
+    "path": "results/symmetric_21_windows/preview/replica_1/evb_profile.csv",
+    "source_workspace_path": "/workspace/setup/water-convergence-check/preview/replica_1/evb_profile.csv",
+    "sha256": "d240bcb1bfb4baa590925971d54217df552e701a362a759a020345f67a1beb07"
+  },
+  {
+    "path": "results/symmetric_21_windows/preview/replica_1/evb_profile_meta.json",
+    "source_workspace_path": "/workspace/setup/water-convergence-check/preview/replica_1/evb_profile_meta.json",
+    "sha256": "c67af9d95dead107ab43db56ad029bbeb6384a12556a30a8eacecd1f7b4089d2"
+  },
+  {
+    "path": "results/symmetric_21_windows/preview/replica_1/evb_thermochemistry.txt",
+    "source_workspace_path": "/workspace/setup/water-convergence-check/preview/replica_1/evb_thermochemistry.txt",
+    "sha256": "4f0bc3ae3b5f42ae8d23155d335eff470d0ff61eb6c1bbe6f926a2c3e888550a"
+  },
+  {
+    "path": "results/symmetric_21_windows/preview/unfitted_profile.svg",
+    "source_workspace_path": "/workspace/setup/water-convergence-check/preview/unfitted_profile.svg",
+    "sha256": "499b1fb78441529ae448764f1cd4ad315208db35eb642011348bfbfb87300003"
+  },
+  {
+    "path": "results/symmetric_21_windows/relax/product_relaxed.pdb",
+    "source_workspace_path": "/workspace/setup/water-convergence-check/relax/product_relaxed.pdb",
+    "sha256": "9aedde4debaec53432e462ff64f5d00a7547d918c4fbfdc4faca87d110263be5"
+  },
+  {
+    "path": "results/symmetric_21_windows/relax/product_system.xml",
+    "source_workspace_path": "/workspace/setup/water-convergence-check/relax/product_system.xml",
+    "sha256": "2b5923a2a70c7cb99cf0946dc639dc7d965761e68a1874a9560660153963b08f"
+  },
+  {
+    "path": "results/symmetric_21_windows/relax/reactant_relaxed.pdb",
+    "source_workspace_path": "/workspace/setup/water-convergence-check/relax/reactant_relaxed.pdb",
+    "sha256": "75fbffcb5de6aeb8b7743635a5694315c057c90b83e022250e4d9a0b08e6d8dc"
+  },
+  {
+    "path": "results/symmetric_21_windows/relax/reactant_system.xml",
+    "source_workspace_path": "/workspace/setup/water-convergence-check/relax/reactant_system.xml",
+    "sha256": "d21a41286c3b0c673c91ddad6768c52810ea280cbd9b9c42a7cbf9c351a9e805"
+  },
+  {
+    "path": "results/symmetric_21_windows/relax/relaxation_summary.json",
+    "source_workspace_path": "/workspace/setup/water-convergence-check/relax/relaxation_summary.json",
+    "sha256": "2be884bad1cb2f6088f32359a723680b48da7d3811b0a6b971e36620a9ea9e87"
+  },
+  {
+    "path": "results/workshop_demo/diagnostics/sampling.json",
+    "source_workspace_path": "/workspace/setup/workshop-demo-nyc4o4e5/diagnostics/sampling.json",
+    "sha256": "297515f077998bda1425069bad14ef44b6e0bab58333d14ff31412776f77654f"
+  },
+  {
+    "path": "results/workshop_demo/fep/fep_run_summary.json",
+    "source_workspace_path": "/workspace/setup/workshop-demo-nyc4o4e5/fep/fep_run_summary.json",
+    "sha256": "a0a08b9b7c925e4d5063e6f818e4d19ea6e8eadc1dbd62edea728b9b4dc9396e"
+  },
+  {
+    "path": "results/workshop_demo/fep/replica_101_raw.json",
+    "source_workspace_path": "/workspace/setup/workshop-demo-nyc4o4e5/fep/replica_101_raw.json",
+    "sha256": "2fd23a52c37cca6a12d084e4aad599d25bf7a537b5627396dea0a54d6acd7bb2"
+  },
+  {
+    "path": "results/workshop_demo/model_audit.json",
+    "source_workspace_path": "/workspace/setup/workshop-demo-nyc4o4e5/model_audit.json",
+    "sha256": "27d8545070bcff7fee560b38bca8db57ea85cea17587e63c54a9a5f0cca24847"
+  },
+  {
+    "path": "results/workshop_demo/prepare/prepare_summary.json",
+    "source_workspace_path": "/workspace/setup/workshop-demo-nyc4o4e5/prepare/prepare_summary.json",
+    "sha256": "be4ffec555237c130e1e361dc625c6037252a08bc0cd7a4035a48aadfbe50e4a"
+  },
+  {
+    "path": "results/workshop_demo/prepare/product_system.xml",
+    "source_workspace_path": "/workspace/setup/workshop-demo-nyc4o4e5/prepare/product_system.xml",
+    "sha256": "2b5923a2a70c7cb99cf0946dc639dc7d965761e68a1874a9560660153963b08f"
+  },
+  {
+    "path": "results/workshop_demo/prepare/reactant_system.xml",
+    "source_workspace_path": "/workspace/setup/workshop-demo-nyc4o4e5/prepare/reactant_system.xml",
+    "sha256": "d21a41286c3b0c673c91ddad6768c52810ea280cbd9b9c42a7cbf9c351a9e805"
+  },
+  {
+    "path": "results/workshop_demo/preview/preview.json",
+    "source_workspace_path": "/workspace/setup/workshop-demo-nyc4o4e5/preview/preview.json",
+    "sha256": "29b2c840d4e30bd9fabe40410ab62b66186cb4c0a837179d24241c37c7e54920"
+  },
+  {
+    "path": "results/workshop_demo/preview/replica_1/evb_profile.csv",
+    "source_workspace_path": "/workspace/setup/workshop-demo-nyc4o4e5/preview/replica_1/evb_profile.csv",
+    "sha256": "9252e3eca216a106f08407c3fda72a0b72df2dafa02fac00d97bb169c9465d15"
+  },
+  {
+    "path": "results/workshop_demo/preview/replica_1/evb_profile_meta.json",
+    "source_workspace_path": "/workspace/setup/workshop-demo-nyc4o4e5/preview/replica_1/evb_profile_meta.json",
+    "sha256": "929ab5f6d4b89578b41efa848f61c90fe95d7de29e8fb11a0fcded6d6ec32624"
+  },
+  {
+    "path": "results/workshop_demo/preview/replica_1/evb_thermochemistry.txt",
+    "source_workspace_path": "/workspace/setup/workshop-demo-nyc4o4e5/preview/replica_1/evb_thermochemistry.txt",
+    "sha256": "8db29edb3ac48d52aebff52957dc25aa6f041800c520bff739dbf46c9428777c"
+  },
+  {
+    "path": "results/workshop_demo/preview/unfitted_profile.svg",
+    "source_workspace_path": "/workspace/setup/workshop-demo-nyc4o4e5/preview/unfitted_profile.svg",
+    "sha256": "1ec388dba909065c769b78e6352029f7fa291e7225addb26980b62dfb8ea2c4c"
+  },
+  {
+    "path": "results/workshop_demo/relax/product_relaxed.pdb",
+    "source_workspace_path": "/workspace/setup/workshop-demo-nyc4o4e5/relax/product_relaxed.pdb",
+    "sha256": "9aedde4debaec53432e462ff64f5d00a7547d918c4fbfdc4faca87d110263be5"
+  },
+  {
+    "path": "results/workshop_demo/relax/product_system.xml",
+    "source_workspace_path": "/workspace/setup/workshop-demo-nyc4o4e5/relax/product_system.xml",
+    "sha256": "2b5923a2a70c7cb99cf0946dc639dc7d965761e68a1874a9560660153963b08f"
+  },
+  {
+    "path": "results/workshop_demo/relax/reactant_relaxed.pdb",
+    "source_workspace_path": "/workspace/setup/workshop-demo-nyc4o4e5/relax/reactant_relaxed.pdb",
+    "sha256": "75fbffcb5de6aeb8b7743635a5694315c057c90b83e022250e4d9a0b08e6d8dc"
+  },
+  {
+    "path": "results/workshop_demo/relax/reactant_system.xml",
+    "source_workspace_path": "/workspace/setup/workshop-demo-nyc4o4e5/relax/reactant_system.xml",
+    "sha256": "d21a41286c3b0c673c91ddad6768c52810ea280cbd9b9c42a7cbf9c351a9e805"
+  },
+  {
+    "path": "results/workshop_demo/relax/relaxation_summary.json",
+    "source_workspace_path": "/workspace/setup/workshop-demo-nyc4o4e5/relax/relaxation_summary.json",
+    "sha256": "ca0eac256b1abec34ba0a932b7460af383c3d96ee9b125bdab751622cff0c0fc"
+  },
+  {
+    "path": "results/workshop_demo/workshop_validation.log",
+    "source_workspace_path": "/workspace/setup/workshop-demo-nyc4o4e5/workshop_validation.log",
+    "sha256": "b2211c5cbea1b9f38c81ef8fecdbf947a3ad07d2c2d4948dafc869c47d24604f"
+  }
+]

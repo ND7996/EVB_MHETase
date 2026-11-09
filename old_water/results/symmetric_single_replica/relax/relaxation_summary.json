@@ -1,0 +1,24 @@
+{
+  "states": {
+    "reactant": {
+      "energy_before_kj_mol": -102.76860339229587,
+      "energy_after_kj_mol": -108.21104783528558,
+      "minimizer_max_iterations": 5000,
+      "pdb": "/workspace/setup/symmetric-water-validation/relax/reactant_relaxed.pdb"
+    },
+    "product": {
+      "energy_before_kj_mol": -102.76860339229593,
+      "energy_after_kj_mol": -108.21104783528565,
+      "minimizer_max_iterations": 5000,
+      "pdb": "/workspace/setup/symmetric-water-validation/relax/product_relaxed.pdb"
+    }
+  },
+  "parameters_test_only": true,
+  "model_fingerprint": {
+    "water_test_parameters.json": "f2436be4528edecaffe568b3b0220432d5dff3b1fcef3ef5a7f12c6319ba9db7",
+    "reactant.pdb": "234127b651d6763ae3394441c928f9594d639ee63f489abb4b146f4495d3ea5f",
+    "product.pdb": "06d1e4e5ab744fda4c186b3617d3b11d49590d7e015d79030928cac856f428a5",
+    "atom_mapping.json": "c28c7c38707d665028bd639c278e1b2f617219fba71b434e5b634828dac73290",
+    "driver_sha256": "87f0697b89b0513e0d1d5b64c4d5f351523d396247ef0ad9698ef99a71e3cd48"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "source": "https://github.com/uchicago-voth/raptor",
+  "commit": "4e6d4f8081887fff973861fcb846540579de9547",
+  "reviewed_files_sha256": {
+    "README.md": "9e59a9c457678d59537858a059e8595921344442d1c8ebc0d00b3a17ff6e72a7",
+    "INSTALLATION": "e67af05014b6a5ec9f15b2d7624a36ee8624b1d86474794f32de000ff7bd812a",
+    "MANUAL.pdf": "481f9aea97d75ffc5b4e4c6699db7fc6d98029a6f27b8e58b4e7639c936f3f86",
+    "tests/1H3O_256Wat/1HCl256Water.data": "a159bb80e0e989d11eb768262c9cc54de31d7c399f6c6fcf76deb790ce3b4964",
+    "tests/1H3O_256Wat/evb.cfg": "dcb661f0d92aadc1d5ee609e75d22cc93908a1bc4ecf43d678e044cc9f3e70bc",
+    "tests/1H3O_256Wat/evb_single.par": "db11b70b08679cd052abf1c2492397839195dd52e87734ec99d825ba95945be3",
+    "tests/1H3O_256Wat/md_init.lmp": "d6f3bb73c590671b2326c718abe805d2a68c4212edc6ab4e7971e806f6ec9e0e",
+    "tests/1H3O_256Wat/bond_coeff.inp": "c1fd2908be047c09a9b35dad509758fc69806f449d59588dc26018b37edd1207",
+    "tests/1H3O_256Wat/pair_coeff.inp": "0ce8aba1a81efdcc8f6008c88c6979d356fbd3a96ce19ca7fb0e2c2e6f6b75c5"
+  },
+  "source_example": "tests/1H3O_256Wat",
+  "atom_count": 770,
+  "atom_type_counts": {
+    "1": 255,
+    "2": 510,
+    "3": 1,
+    "4": 3,
+    "5": 1
+  },
+  "net_initial_data_charge_e": 0.0,
+  "composition_interpretation": "255 H2O + 1 H3O+ + 1 Cl-; 256 oxygen centers total, not an isolated H5O2+ cluster.",
+  "model": "Source evb.cfg defines EVB32; evb_single.par labels WATER EVB3.2 with coordinate-dependent coupling and exchange-charge terms.",
+  "boundary_and_units": "md_init.lmp: periodic p p p; real units (angstrom, femtosecond, kcal/mol); lj/cut/coul/long 9.0 and PPPM 1e-5.",
+  "execution_status": "Inspected native source example and manual only. LAMMPS/RAPTOR was not compiled or run; no OpenMM port or numerical agreement is claimed.",
+  "source_consistency_note": "README and INSTALLATION name different historical compatible LAMMPS releases and package folders; the develop-2025 branch targets a distinct newer LAMMPS commit. Review a matched build rather than combining snippets.",
+  "license_note": "Follow upstream license and non-profit-use terms; no upstream implementation or force-field files are redistributed in this repository."
+}

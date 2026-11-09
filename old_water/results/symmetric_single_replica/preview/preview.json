@@ -1,0 +1,7 @@
+{
+  "diagnostic_only": true,
+  "fitted": false,
+  "fixed_coupling_kcal_mol": 2.390057361376673,
+  "fixed_product_offset_kcal_mol": 0.0,
+  "note": "Unfitted diagnostic preview of available bins. Missing bins remain gaps. No convergence or calibrated barrier is claimed."
+}

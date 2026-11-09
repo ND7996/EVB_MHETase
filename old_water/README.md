@@ -41,10 +41,14 @@ python scripts/scan_water_couplings.py --run-dir outputs/proton_exchange_trial -
 
 These scans reuse the same FEP records. They are sensitivity checks, not physical calibration, and inadequate overlap can make reweighting unreliable. Missing bins remain gaps. The unfitted preview works with one replica; scientific fitting requires appropriate reference targets and sampling checks.
 
-Outputs stay inside `old_water/outputs/`; the Voth workflow remains in `Water_Bond_EVB_Test/`. No previous simulation results are restored. Inputs under `inputs/legacy_autoionization/` are historical six-atom inputs and are not used by the commands above.
+Outputs stay inside `old_water/outputs/`; the Voth workflow remains in `Water_Bond_EVB_Test/`. Previous profiles, raw records where available, figures, fits and diagnostics are preserved in [results/README.md](results/README.md). Inputs under `inputs/legacy_autoionization/` are historical six-atom inputs and are not used by the commands above.
 
 ## Tests
 
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+## Saved profiles and results
+
+Open the [results index](results/README.md) for all recovered profile images, CSVs, raw FEP records, diagnostics, fit outputs and historical versions.
