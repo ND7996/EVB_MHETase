@@ -128,6 +128,41 @@ python scripts/water_protocol.py --mode preview --output-dir outputs/proton_exch
 
 This uses 21 windows and 1,000 equilibration / 8,000 production steps per window, still with one seed and 0.5 fs. Compare with the fast pilot using the same fixed preview parameters. The executed comparison improved maximum edge disagreement from 0.541 to 0.143 kcal/mol and moved the diagnostic reaction difference from −0.308 to −0.075 kcal/mol. The unfitted barrier remained ~16 kcal/mol. More sampling does not make an unvalidated high barrier physically correct; see the reference-requirements document below.
 
+## Compare multiple couplings without rerunning dynamics
+
+This is a **diagnostic sensitivity scan**, not a fit or physical calibration. It reuses the completed mapping records, keeps the symmetric state offset exactly zero, and writes separate profile CSVs/SVGs, a summary CSV and an offline HTML gallery. It does not change model parameters or the original records. No Matplotlib is needed.
+
+From `Water_Bond_EVB_Test`, activate your working environment and select the directory containing your completed FEP run:
+
+```bash
+conda activate water-evb-smoke
+cd /home/hp/nayanika/github/EVB_MHETase/Water_Bond_EVB_Test
+
+# Replace this path if your completed run used another output directory.
+export RUN_DIR="outputs/proton_exchange_convergence"
+
+python scripts/water_protocol.py --mode diagnose --output-dir "$RUN_DIR" --config configs/trial_diagnostics.json
+python scripts/scan_water_couplings.py --run-dir "$RUN_DIR" --couplings 2.390057361376673 5 10 15 --output-dir "$RUN_DIR/coupling_scan_01"
+xdg-open "$RUN_DIR/coupling_scan_01/index.html"
+```
+
+If diagnose reports failed coverage, the scan can still be used for an explicitly incomplete diagnostic; it does not repair missing bins or validate reweighting. Use the top-level diagnostic flags as described above.
+
+For another set of combinations, change the `--couplings` numbers and use a **new output folder**:
+
+```bash
+python scripts/scan_water_couplings.py --run-dir "$RUN_DIR" --couplings 12 14 16 18 20 --output-dir "$RUN_DIR/coupling_scan_02"
+xdg-open "$RUN_DIR/coupling_scan_02/index.html"
+```
+
+Every listed coupling is combined with every replica in that run. All coupling arguments are **kcal/mol**, whereas `inputs/water_test_parameters.json` stores the illustrative H12 in **kJ/mol**. For reference, 10 kJ/mol = 2.390057 kcal/mol. These lists are illustrative scan choices, not recommended physical parameters. Existing scan folders are refused to prevent overwriting earlier comparisons.
+
+Look in `summary.csv` for `barrier_kcal_mol`, `reaction_dg_kcal_mol`, `ts_gap_kcal_mol`, `has_barrier` and warnings. Each case includes raw profile CSVs and thermochemistry text for every replica. Blank transition-state coordinates mean **no TS was detected**, not a peak at zero. The gallery plots set each curve's own minimum to zero; use the summary for reactant-referenced barriers.
+
+Keep binning and sampling thresholds unchanged across coupling comparisons. The horizontal gap is not shifted to force a peak to zero, and missing bins remain disconnected. In the recorded 21-window run, the TS gap is about +0.063 kcal/mol within bins approximately 4.28 kcal/mol wide, already consistent with zero at that resolution. Symmetry alone does not guarantee a central maximum: the calibrated model might instead favor a shared-proton minimum.
+
+This scan adds **no dynamics**, so it should be much faster than another FEP run. Changing H12 in post-processing is possible because these records were sampled on the diagonal mapping potentials. Large changes can still produce unreliable reweighting or different basin shapes; inspect coverage, warnings and independent results rather than selecting the smallest barrier. Physical selection of H12 still requires a matched reference and validated diagonal potentials. Do not change charges, reactive terms, temperature or offsets and reuse these samples as if the model were unchanged.
+
 ## Before scientific fitting
 
 For this symmetric model, the fitter now holds the state offset at exactly zero rather than optimizing an inherited large shift. Only the coupling is varied. Exploratory analysis can use one replica, but this cannot establish independent repeatability.
