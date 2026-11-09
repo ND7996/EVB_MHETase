@@ -17,6 +17,8 @@ from plot_water_profile import plot
 
 
 
+DEFAULT_COUPLINGS = [10/4.184, 5, 10, 12, 14, 15, 16, 18, 20, 22, 24]
+
 def _checked_paths(run_dir):
     previous = protocol.OUT
     try:
@@ -78,7 +80,7 @@ def create_destination(run_dir, requested=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run-dir', type=Path, help='Completed run or its fep/ folder. Default: discover one compatible completed run under project outputs/.')
-    parser.add_argument('--couplings', type=float, nargs='+', default=[10/4.184, 5, 10, 15], help='H12 values in kcal/mol; alpha is always zero.')
+    parser.add_argument('--couplings', type=float, nargs='+', default=DEFAULT_COUPLINGS, help='H12 values in kcal/mol; alpha is always zero.')
     parser.add_argument('--output-dir', type=Path, help='New output directory; by default create a numbered coupling_scan folder without overwriting earlier scans.')
     parser.add_argument('--open', action='store_true', help='Open the saved HTML gallery in the default browser.')
     parser.add_argument('--n-gap-bins', type=int, default=40)

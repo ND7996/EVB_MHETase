@@ -215,7 +215,7 @@
       "0–5 min: activate environment, imports, reaction audit.",
       "5–15 min: prepare, relax, and run one replica.",
       "15–23 min: diagnose and open the unfitted SVG.",
-      "23–30 min: inspect longer-run settings and discuss limits."
+      "23–30 min: scan couplings and inspect longer-run settings."
     ],
     "notes": "Installation must be completed beforehand. Run the exact commands in HANDS_ON.md. Skip the optional timestep experiment during the 30-minute class; explain its saved evidence instead. Do not wait more than five minutes on an installation or compute problem: switch to bundled profiles. Fast trial was about 33 seconds and longer comparison about 115 seconds on the validation machine; other hardware may differ.",
     "section": "LIVE DEMONSTRATION",
@@ -270,8 +270,8 @@
     "body": [
       "diagnose: inspect missing bins and edge disagreement.",
       "preview: generate an SVG with fixed illustrative parameters.",
-      "One replica can pass sampling_checks_passed.",
-      "Top-level ready_for_fit stays false without repeatability."
+      "The dashed gap=0 line is a reference, not a forced peak.",
+      "One replica can pass sampling screens; repeatability is untested."
     ],
     "notes": "Show diagnostics/sampling.json. Its individual-replica ready_for_fit field reflects local screens; use top-level readiness for workflow decisions. A false top-level value in a one-replica class is expected, even if no bins are missing. Preview is allowed without fitting and its output remains explicitly unfitted. Gaps are left disconnected, not interpolated. Numerical thresholds are screens rather than proofs of convergence.",
     "section": "LIVE DEMONSTRATION",
@@ -294,18 +294,18 @@
     "takeaway": "Continuous profile ≠ physically calibrated water barrier."
   },
   {
-    "title": "Calibration requires a matched reference",
+    "title": "Scan coupling; calibrate against a reference",
     "body": [
-      "Choose the same reaction, environment, and barrier definition.",
-      "For symmetric exchange: α = 0; ΔG° should approach zero.",
-      "A few-kcal literature statement is not a universal target.",
-      "Current physical barrier target remains unset."
+      "Compare 11 H₁₂ values using existing mapping samples.",
+      "The offset stays zero; dashed line marks gap = 0.",
+      "The peak is not shifted or forced onto zero.",
+      "A lower barrier still needs a matching physical reference."
     ],
-    "notes": "The cited Guthrie paper and its supplementary tables must be matched to the actual reaction. Intrinsic Marcus barriers, electronic barriers and activation free energies are not interchangeable. Publisher/SI access was blocked during earlier work; no matching table value has been verified. Do not claim this toy model meets those comments. Coupling can be fitted to a chosen number, but that alone does not validate forces, environment or transferability.",
+    "notes": "Run python scripts/scan_water_couplings.py --run-dir outputs/lab_demo --open. Default H12 list: 2.390057, 5, 10, 12, 14, 15, 16, 18, 20, 22, 24 kcal/mol. Existing records are reanalyzed without new dynamics or parameter-file edits. Results go into a numbered coupling_scan folder with an HTML gallery and summary CSV. The plot explicitly marks the unshifted gap zero. TS at +0.063 is consistent with the approximately 4.28 kcal/mol bin width in the recorded comparison. A central maximum is not guaranteed by symmetry alone. The cited Guthrie paper and its supplementary tables must be matched to the actual reaction. Intrinsic Marcus barriers, electronic barriers and activation free energies are not interchangeable. Publisher/SI access was blocked during earlier work; no matching table value has been verified. Do not claim this toy model meets those comments. Coupling can be fitted to a chosen number, but that alone does not validate forces, environment or transferability.",
     "section": "INTERPRETATION",
-    "figure": null,
-    "source": "Guthrie, JACS 1996, DOI 10.1021/ja9618614; reference-requirements document",
-    "takeaway": null
+    "figure": "coupling_sensitivity.png",
+    "source": "Recorded coupling sensitivity; Guthrie DOI 10.1021/ja9618614",
+    "takeaway": "Sensitivity only — do not select a coupling by appearance."
   },
   {
     "title": "Transfer the workflow to PETase / MHETase",

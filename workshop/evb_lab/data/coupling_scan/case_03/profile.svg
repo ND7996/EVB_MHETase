@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="sans-serif" font-size="15" fill="#222">
+<text x="500" y="30" text-anchor="middle">UNFITTED sensitivity: H12=10 kcal/mol; alpha=0</text>
+<path d="M 100.00 70 v 460" stroke="#eee"/>
+<text data-axis="x" data-value="-85.6323" x="100.00" y="555" text-anchor="middle">-85.6</text>
+<path d="M 305.00 70 v 460" stroke="#eee"/>
+<text data-axis="x" data-value="-42.8161" x="305.00" y="555" text-anchor="middle">-42.8</text>
+<path d="M 510.00 70 v 460" stroke="#eee"/>
+<text data-axis="x" data-value="0" x="510.00" y="555" text-anchor="middle">0</text>
+<path d="M 715.00 70 v 460" stroke="#eee"/>
+<text data-axis="x" data-value="42.8161" x="715.00" y="555" text-anchor="middle">42.8</text>
+<path d="M 920.00 70 v 460" stroke="#eee"/>
+<text data-axis="x" data-value="85.6323" x="920.00" y="555" text-anchor="middle">85.6</text>
+<path d="M 100 530.00 h 820" stroke="#eee"/>
+<text x="85" y="535.00" text-anchor="end">0.0</text>
+<path d="M 100 438.00 h 820" stroke="#eee"/>
+<text x="85" y="443.00" text-anchor="end">2.2</text>
+<path d="M 100 346.00 h 820" stroke="#eee"/>
+<text x="85" y="351.00" text-anchor="end">4.5</text>
+<path d="M 100 254.00 h 820" stroke="#eee"/>
+<text x="85" y="259.00" text-anchor="end">6.7</text>
+<path d="M 100 162.00 h 820" stroke="#eee"/>
+<text x="85" y="167.00" text-anchor="end">9.0</text>
+<path d="M 100 70.00 h 820" stroke="#eee"/>
+<text x="85" y="75.00" text-anchor="end">11.2</text>
+<path id="energy-gap-zero" d="M 510.00 70 v 460" stroke="#666" stroke-dasharray="6 5"/>
+<text x="510.00" y="58" text-anchor="middle" font-size="12">gap = 0</text>
+<path d="M 100 70 v 460 h 820" fill="none" stroke="#222"/>
+<circle cx="141.57" cy="504.51" r="2.5" fill="#1769aa"/>
+<circle cx="162.06" cy="522.71" r="2.5" fill="#1769aa"/>
+<circle cx="182.54" cy="526.88" r="2.5" fill="#1769aa"/>
+<circle cx="203.03" cy="523.08" r="2.5" fill="#1769aa"/>
+<circle cx="223.51" cy="519.58" r="2.5" fill="#1769aa"/>
+<circle cx="244.00" cy="511.12" r="2.5" fill="#1769aa"/>
+<circle cx="264.48" cy="496.96" r="2.5" fill="#1769aa"/>
+<circle cx="284.97" cy="472.38" r="2.5" fill="#1769aa"/>
+<circle cx="305.45" cy="445.50" r="2.5" fill="#1769aa"/>
+<circle cx="325.94" cy="411.73" r="2.5" fill="#1769aa"/>
+<circle cx="346.42" cy="378.72" r="2.5" fill="#1769aa"/>
+<circle cx="366.91" cy="336.33" r="2.5" fill="#1769aa"/>
+<circle cx="387.39" cy="294.16" r="2.5" fill="#1769aa"/>
+<circle cx="407.88" cy="251.32" r="2.5" fill="#1769aa"/>
+<circle cx="428.36" cy="210.90" r="2.5" fill="#1769aa"/>
+<circle cx="448.85" cy="172.88" r="2.5" fill="#1769aa"/>
+<circle cx="469.33" cy="139.21" r="2.5" fill="#1769aa"/>
+<circle cx="489.82" cy="118.03" r="2.5" fill="#1769aa"/>
+<circle cx="510.30" cy="111.82" r="2.5" fill="#1769aa"/>
+<circle cx="530.79" cy="117.42" r="2.5" fill="#1769aa"/>
+<circle cx="551.27" cy="140.14" r="2.5" fill="#1769aa"/>
+<circle cx="571.76" cy="171.41" r="2.5" fill="#1769aa"/>
+<circle cx="592.24" cy="212.89" r="2.5" fill="#1769aa"/>
+<circle cx="612.73" cy="254.02" r="2.5" fill="#1769aa"/>
+<circle cx="633.21" cy="295.14" r="2.5" fill="#1769aa"/>
+<circle cx="653.70" cy="341.62" r="2.5" fill="#1769aa"/>
+<circle cx="674.18" cy="383.31" r="2.5" fill="#1769aa"/>
+<circle cx="694.67" cy="420.49" r="2.5" fill="#1769aa"/>
+<circle cx="715.15" cy="452.75" r="2.5" fill="#1769aa"/>
+<circle cx="735.64" cy="480.14" r="2.5" fill="#1769aa"/>
+<circle cx="756.12" cy="501.19" r="2.5" fill="#1769aa"/>
+<circle cx="776.61" cy="517.07" r="2.5" fill="#1769aa"/>
+<circle cx="797.09" cy="524.67" r="2.5" fill="#1769aa"/>
+<circle cx="817.58" cy="528.19" r="2.5" fill="#1769aa"/>
+<circle cx="838.06" cy="530.00" r="2.5" fill="#1769aa"/>
+<circle cx="858.55" cy="522.90" r="2.5" fill="#1769aa"/>
+<circle cx="879.03" cy="510.32" r="2.5" fill="#1769aa"/>
+<polyline points="141.57,504.51 162.06,522.71 182.54,526.88 203.03,523.08 223.51,519.58 244.00,511.12 264.48,496.96 284.97,472.38 305.45,445.50 325.94,411.73 346.42,378.72 366.91,336.33 387.39,294.16 407.88,251.32 428.36,210.90 448.85,172.88 469.33,139.21 489.82,118.03 510.30,111.82 530.79,117.42 551.27,140.14 571.76,171.41 592.24,212.89 612.73,254.02 633.21,295.14 653.70,341.62 674.18,383.31 694.67,420.49 715.15,452.75 735.64,480.14 756.12,501.19 776.61,517.07 797.09,524.67 817.58,528.19 838.06,530.00 858.55,522.90 879.03,510.32" fill="none" stroke="#1769aa" stroke-width="2"/>
+<text x="115" y="95" fill="#1769aa">replica_101</text>
+<text x="510" y="600" text-anchor="middle">Energy-gap coordinate (kcal/mol)</text>
+<text x="25" y="300" text-anchor="middle" transform="rotate(-90 25 300)">Free energy above each profile minimum (kcal/mol)</text>
+<text x="500" y="635" text-anchor="middle" font-size="12">Missing bins remain gaps. Each replica has its own zero; this is not a reactant-referenced barrier plot.</text>
+</g></svg>

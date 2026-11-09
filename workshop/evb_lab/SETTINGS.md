@@ -116,3 +116,13 @@ Requested saved production frames
 | Longer example above, same settings / two seeds | 189 ps | 33,600 |
 
 Wall-clock time depends on atom count, compute platform, hardware, force complexity and analysis overhead. The seven-atom validation examples took about 33 and 115 seconds for the one-seed runs. This provides no enzyme runtime estimate or fixed three-hour guarantee.
+
+## Coupling sensitivity without new dynamics
+
+From `Water_Bond_EVB_Test`:
+
+```bash
+python scripts/scan_water_couplings.py --run-dir outputs/lab_demo --open
+```
+
+`--couplings` overrides the default 11-value list (2.390057, 5, 10, 12, 14, 15, 16, 18, 20, 22, 24 kcal/mol). The symmetric offset stays zero. This changes post-processing assumptions only; it is not longer sampling or a calibrated parameter change. Each scan preserves earlier results in a new numbered folder. Explicit run selection avoids mixing the pilot and convergence experiments. Saved SVGs include the true gap-zero tick/line without translating data or the peak.

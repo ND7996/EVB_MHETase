@@ -142,7 +142,7 @@ slide('The 30-minute practical',[
  '0–5 min: activate environment, imports, reaction audit.',
  '5–15 min: prepare, relax, and run one replica.',
  '15–23 min: diagnose and open the unfitted SVG.',
- '23–30 min: inspect longer-run settings and discuss limits.'],
+ '23–30 min: scan couplings and inspect longer-run settings.'],
  'Installation must be completed beforehand. Run the exact commands in HANDS_ON.md. Skip the optional timestep experiment during the 30-minute class; explain its saved evidence instead. Do not wait more than five minutes on an installation or compute problem: switch to bundled profiles. Fast trial was about 33 seconds and longer comparison about 115 seconds on the validation machine; other hardware may differ.',section='LIVE DEMONSTRATION',source='HANDS_ON.md; recorded validation evidence')
 slide('Live workflow: audit → relax → sample',[
  'Run from Water_Bond_EVB_Test in a fresh output directory.',
@@ -165,8 +165,8 @@ slide('How much simulation are you asking for?',[
 slide('Diagnose first; then view the preview',[
  'diagnose: inspect missing bins and edge disagreement.',
  'preview: generate an SVG with fixed illustrative parameters.',
- 'One replica can pass sampling_checks_passed.',
- 'Top-level ready_for_fit stays false without repeatability.'],
+ 'The dashed gap=0 line is a reference, not a forced peak.',
+ 'One replica can pass sampling screens; repeatability is untested.'],
  'Show diagnostics/sampling.json. Its individual-replica ready_for_fit field reflects local screens; use top-level readiness for workflow decisions. A false top-level value in a one-replica class is expected, even if no bins are missing. Preview is allowed without fitting and its output remains explicitly unfitted. Gaps are left disconnected, not interpolated. Numerical thresholds are screens rather than proofs of convergence.',section='LIVE DEMONSTRATION',source='water_protocol.py diagnose and preview; saved sampling JSON')
 slide('What actually changed in the profile?',[
  '21-window run: no internal missing bins.',
@@ -174,12 +174,12 @@ slide('What actually changed in the profile?',[
  'Reaction difference: −0.308 → −0.075 kcal/mol.',
  'Barrier: 16.21 → 16.36 kcal/mol, still uncalibrated.'],
  'These are actual stored results, not a synthetic or fitted few-kcal curve. Same seed, force model, fixed 2.390057 kcal/mol coupling and zero offset; profile binning rules unchanged though sampled ranges differ. The overlays set each reactant-basin minimum to zero. More data improve coverage and some numerical diagnostics, but do not repair an incorrect potential. One same-seed comparison is not an independent uncertainty estimate.',section='INTERPRETATION',figure='recorded_profiles.png',source='Bundled data/*.csv; Water_Bond_EVB_Test/docs/validation',takeaway='Continuous profile ≠ physically calibrated water barrier.')
-slide('Calibration requires a matched reference',[
- 'Choose the same reaction, environment, and barrier definition.',
- 'For symmetric exchange: α = 0; ΔG° should approach zero.',
- 'A few-kcal literature statement is not a universal target.',
- 'Current physical barrier target remains unset.'],
- 'The cited Guthrie paper and its supplementary tables must be matched to the actual reaction. Intrinsic Marcus barriers, electronic barriers and activation free energies are not interchangeable. Publisher/SI access was blocked during earlier work; no matching table value has been verified. Do not claim this toy model meets those comments. Coupling can be fitted to a chosen number, but that alone does not validate forces, environment or transferability.',section='INTERPRETATION',source='Guthrie, JACS 1996, DOI 10.1021/ja9618614; reference-requirements document')
+slide('Scan coupling; calibrate against a reference',[
+ 'Compare 11 H₁₂ values using existing mapping samples.',
+ 'The offset stays zero; dashed line marks gap = 0.',
+ 'The peak is not shifted or forced onto zero.',
+ 'A lower barrier still needs a matching physical reference.'],
+ 'Run python scripts/scan_water_couplings.py --run-dir outputs/lab_demo --open. Default H12 list: 2.390057, 5, 10, 12, 14, 15, 16, 18, 20, 22, 24 kcal/mol. Existing records are reanalyzed without new dynamics or parameter-file edits. Results go into a numbered coupling_scan folder with an HTML gallery and summary CSV. The plot explicitly marks the unshifted gap zero. TS at +0.063 is consistent with the approximately 4.28 kcal/mol bin width in the recorded comparison. A central maximum is not guaranteed by symmetry alone. The cited Guthrie paper and its supplementary tables must be matched to the actual reaction. Intrinsic Marcus barriers, electronic barriers and activation free energies are not interchangeable. Publisher/SI access was blocked during earlier work; no matching table value has been verified. Do not claim this toy model meets those comments. Coupling can be fitted to a chosen number, but that alone does not validate forces, environment or transferability.',section='INTERPRETATION',figure='coupling_sensitivity.png',source='Recorded coupling sensitivity; Guthrie DOI 10.1021/ja9618614',takeaway='Sensitivity only — do not select a coupling by appearance.')
 slide('Transfer the workflow to PETase / MHETase',[
  'Define the catalytic step, protonation states, and atom map.',
  'Prepare matched, solvated R/P systems and reactive terms.',

@@ -12,7 +12,7 @@ A **30-minute introductory talk and 30-minute practical** for laboratory researc
 - [References and evidence](SOURCES.md).
 - [Validation record](VALIDATION.md) — practical rerun and artifact checks.
 
-The practical uses the existing **seven-atom symmetric H5O2+ exchange software test**, one replica, Reference platform. It needs no GPU, Q installation, Matplotlib or `six`. It demonstrates construction, mapping-FEP, diagnostics and an unfitted profile. It does not produce a physically calibrated water barrier, validate enzyme parameters, or teach Q through a second executable exercise.
+The practical uses the existing **seven-atom symmetric H5O2+ exchange software test**, one replica, Reference platform. It needs no GPU, Q installation, Matplotlib or `six`. It demonstrates construction, mapping-FEP, diagnostics, an unfitted profile and a fast 11-value coupling-sensitivity scan with an explicit energy-gap-zero reference. It does not produce a physically calibrated water barrier, validate enzyme parameters, or teach Q through a second executable exercise.
 
 The recorded profile is around 16 kcal/mol with illustrative parameters. We discuss why that is not a validated water result. No arbitrary low target is supplied to make it appear correct. The transfer to PETase/MHETase is a workflow roadmap; current MHETase candidates remain unready for production.
 

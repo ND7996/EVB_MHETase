@@ -34,7 +34,9 @@ def plot(profile_dir, destination, *, title="Water EVB profile — software demo
         return
     xs = [x for _, points in curves for x, _ in points]
     ys = [y for _, points in curves for _, y in points if y is not None]
-    xmin, xmax = min(xs), max(xs)
+    # Symmetric display limits expose the physical zero without moving any samples.
+    radius = max(abs(min(xs)), abs(max(xs)), 1.0)
+    xmin, xmax = -radius, radius
     ymax = max(max(ys)*1.1, 1.0)
     xmax = max(xmax, xmin+1)
     width, height = 1000, 650
@@ -45,15 +47,20 @@ def plot(profile_dir, destination, *, title="Water EVB profile — software demo
            '<rect width="100%" height="100%" fill="white"/>',
            '<g font-family="sans-serif" font-size="15" fill="#222">',
            f'<text x="500" y="30" text-anchor="middle">{html.escape(title)}</text>']
-    for i in range(6):
-        x = xmin+(xmax-xmin)*i/5
+    for i in range(5):
+        x = xmin+(xmax-xmin)*i/4
         px, _ = xy(x, 0)
+        label = '0' if i == 2 else f'{x:.1f}'
+        svg += [f'<path d="M {px:.2f} {top} v {ph}" stroke="#eee"/>',
+                f'<text data-axis="x" data-value="{x:g}" x="{px:.2f}" y="555" text-anchor="middle">{label}</text>']
+    for i in range(6):
         y = ymax*i/5
         _, py = xy(xmin, y)
-        svg += [f'<path d="M {px:.2f} {top} v {ph}" stroke="#eee"/>',
-                f'<path d="M {left} {py:.2f} h {pw}" stroke="#eee"/>',
-                f'<text x="{px:.2f}" y="555" text-anchor="middle">{x:.1f}</text>',
+        svg += [f'<path d="M {left} {py:.2f} h {pw}" stroke="#eee"/>',
                 f'<text x="85" y="{py+5:.2f}" text-anchor="end">{y:.1f}</text>']
+    zero_x, _ = xy(0, 0)
+    svg += [f'<path id="energy-gap-zero" d="M {zero_x:.2f} {top} v {ph}" stroke="#666" stroke-dasharray="6 5"/>',
+            f'<text x="{zero_x:.2f}" y="58" text-anchor="middle" font-size="12">gap = 0</text>']
     svg.append(f'<path d="M {left} {top} v {ph} h {pw}" fill="none" stroke="#222"/>')
     colors = ['#1769aa', '#e66b00', '#16833a', '#943fac']
     for i, (name, points) in enumerate(curves):

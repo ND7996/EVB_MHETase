@@ -133,7 +133,25 @@ If `xdg-open` is unavailable, open the SVG with a browser or transfer the file t
 
 An unfitted preview is allowed with one replica and incomplete sampling. A smooth curve or plausible barrier does not establish physical validity. The fixed coupling here is illustrative; the physical calibration target remains unset. No fitting is required for this exercise.
 
-## 23–30 minutes: where to change run length
+## 23–30 minutes: compare couplings and find run-length settings
+
+Run one command on the samples you just collected:
+
+```bash
+python scripts/scan_water_couplings.py --run-dir outputs/lab_demo --open
+```
+
+This tests 11 H12 values: **2.390057, 5, 10, 12, 14, 15, 16, 18, 20, 22, 24 kcal/mol**, always with alpha zero. It adds no dynamics and makes no model-file changes. A new numbered `coupling_scan` folder contains a gallery and `summary.csv`. Using `--run-dir outputs/lab_demo` avoids ambiguity if several experiments exist.
+
+The horizontal axis explicitly marks **gap = 0** with a dashed line and symmetric display limits; the samples and detected peak are not moved. A small nonzero peak coordinate can reflect finite sampling and bin resolution. The vertical curve is referenced to its own minimum; use the summary CSV for reactant-referenced barriers. A low barrier from changing coupling is a sensitivity result, not evidence of a physically validated parameter.
+
+For a custom combination, the only change is the list:
+
+```bash
+python scripts/scan_water_couplings.py --run-dir outputs/lab_demo --couplings 12 14 16 18 20 22 24 --open
+```
+
+Then inspect run-length settings:
 
 Open **`configs/trial_fep.json`**. Find these keys:
 
@@ -167,6 +185,7 @@ From the workshop folder, open `assets/recorded_profiles.png` in any viewer and 
 
 - `data/pilot_11_windows.csv` and `data/longer_21_windows.csv` in a spreadsheet/text editor.
 - `data/pilot_sampling.json` and `data/longer_sampling.json` in a text editor.
+- `data/coupling_scan/index.html` for the recorded 11-value sensitivity gallery and `data/coupling_scan/summary.csv` for barriers, reaction differences and TS coordinates.
 
 CSV values are recorded simulation outputs, not invented points. The PNG subtracts each profile's reactant-basin minimum for the overlay and leaves missing bin indices disconnected. Its ~16 kcal/mol barrier is labeled **unfitted**, not a valid physical water result. Profiles use the same fixed illustrative coupling and zero state offset. Seed 101 in the two different schedules is a sensitivity comparison, not two independent replicas.
 

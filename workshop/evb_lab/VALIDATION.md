@@ -19,3 +19,7 @@ No chemical-model or simulation-code changes were made for the teaching pack. Th
 - Profile images are generated from bundled CSVs; no interpolation of missing bins.
 - Synthetic analytic and overlap figures are labeled as teaching examples.
 - Git whitespace check passed.
+
+## Axis and expanded-scan update
+
+Reran all 11 default couplings on the existing 21-window records, without new MD. Every profile retains the original gap coordinate and explicitly draws a zero tick/reference line. The summary includes all 11 coupling/replica combinations; alpha remains zero. A regression test confirms that an input peak at x=1 is not recentered to x=0. All 32 regression tests pass. The PowerPoint, PDF, speaker notes, hands-on instructions and saved-data gallery were rebuilt/updated for this change. Low scan barriers remain sensitivity outputs, not physical validation.

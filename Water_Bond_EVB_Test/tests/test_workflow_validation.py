@@ -50,6 +50,26 @@ class FitValidationTests(unittest.TestCase):
             plot(root, destination)
             self.assertEqual(destination.read_text().count('<polyline'), 2)
 
+    def test_energy_gap_axis_marks_zero_without_recentering_points(self):
+        import xml.etree.ElementTree as ET
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            replica = root/'replica_1'
+            replica.mkdir()
+            (replica/'evb_profile.csv').write_text(
+                'gap_center,evb_ground_free_energy\n-3,0\n1,2\n5,0\n')
+            destination = root/'plot.svg'
+            plot(root, destination)
+            svg = ET.fromstring(destination.read_text())
+            tags = {'s':'http://www.w3.org/2000/svg'}
+            zero = svg.find("s:g/s:path[@id='energy-gap-zero']", tags)
+            self.assertIsNotNone(zero)
+            tick = svg.find("s:g/s:text[@data-axis='x'][@data-value='0']", tags)
+            self.assertEqual(tick.text,'0')
+            points = svg.findall('s:g/s:circle', tags)
+            # Symmetric [-5,5] limits put the original x=1 peak at 592, not at zero (510).
+            self.assertAlmostEqual(float(points[1].attrib['cx']),592.)
+
     def test_defined_mean_cannot_hide_failed_replica(self):
         result = dict(optimizer={'success': True}, best_dg_dagger_kcal_mol=20.0,
                       best_dg0_kcal_mol=0.0,

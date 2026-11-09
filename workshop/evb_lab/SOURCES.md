@@ -43,3 +43,7 @@ Both recorded profiles use the same illustrative coupling 2.390057 kcal/mol and 
 ## Enzyme readiness sources
 
 [Repository overview](../../README.md), [Amber-lane readiness and parameter provenance](../../WT_OpenMM_Start/amber_lane/README.md), and [water supervisor-review record](../../Water_Bond_EVB_Test/docs/SUPERVISOR_WATER_REVIEW.md). Do not equate supplied endpoint candidates with reviewed production-ready EVB inputs. PETase and MHETase are separate enzymes; only the staged methodology transfers without rebuilding the scientific model.
+
+## Coupling-scan update
+
+`data/coupling_scan/` contains the 11-value zero-offset post-processing scan on the recorded 21-window seed101 data, including raw profiles, thermochemistry, source hashes, CSV summary and an offline SVG gallery. No new dynamics or optimizer fitting were performed. Couplings are 2.390057, 5, 10, 12, 14, 15, 16, 18, 20, 22 and 24 kcal/mol. These are sensitivity choices, not physical recommendations. `assets/coupling_sensitivity.png` overlays four representative cases, referenced to each reactant basin, without interpolating missing bins. The explicit gap=0 line and symmetric display limits do not shift the underlying data. The SVG gallery references each profile to its own minimum and its CSV reports reactant-referenced barriers.

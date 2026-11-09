@@ -109,7 +109,7 @@ The preview needs no Matplotlib or `six`. It uses the fixed illustrative couplin
 - Both endpoints minimized from about −102.769 to −108.211 kJ/mol.
 - The 0.5 fs integration screen passed; 1 fs failed at the endpoints.
 - Earlier two-replica validation completed: 4,400 frames each, 36 resolved bins, **no internal missing bins**. Maximum neighboring-window forward/reverse disagreement was 0.541 and 0.516 kcal/mol.
-- 31 regression tests pass, including single-replica handling, prevention of old/new model mixing, and rejection of invalid charges or angles.
+- 32 regression tests pass, including single-replica handling, prevention of old/new model mixing, and rejection of invalid charges or angles.
 - The current single-replica FEP pilot completed in approximately 33 seconds on the validation machine; diagnostics and preview plotting also passed. This is a measured example, not a runtime guarantee for another machine. Evidence: `docs/validation/single_replica_sampling.json`.
 
 Evidence is in `docs/validation/`. This pilot's fixed-parameter preview has numerical barrier estimates near 16 kcal/mol. **Those are uncalibrated toy-model outputs, not physical water barriers** and not agreement with the supervisor's literature recommendation. Do not tune them to a convenient number just to make the plot look right.
@@ -128,39 +128,15 @@ python scripts/water_protocol.py --mode preview --output-dir outputs/proton_exch
 
 This uses 21 windows and 1,000 equilibration / 8,000 production steps per window, still with one seed and 0.5 fs. Compare with the fast pilot using the same fixed preview parameters. The executed comparison improved maximum edge disagreement from 0.541 to 0.143 kcal/mol and moved the diagnostic reaction difference from −0.308 to −0.075 kcal/mol. The unfitted barrier remained ~16 kcal/mol. More sampling does not make an unvalidated high barrier physically correct; see the reference-requirements document below.
 
-## Compare multiple couplings without rerunning dynamics
-
-This is a **diagnostic sensitivity scan**, not a fit or physical calibration. It reuses the completed mapping records, keeps the symmetric state offset exactly zero, and writes separate profile CSVs/SVGs, a summary CSV and an offline HTML gallery. It does not change model parameters or the original records. No Matplotlib is needed.
-
-With the environment already active, run this **one command** from `Water_Bond_EVB_Test`:
-
-```bash
-python scripts/scan_water_couplings.py --open
-```
-
-The script finds a compatible completed FEP run under the project's `outputs/`, checks its model fingerprint, and scans **2.390057, 5, 10 and 15 kcal/mol** with offset zero. It prints the selected run, creates a new numbered `coupling_scan` folder inside it, and opens the results in your browser. You do not need to set `RUN_DIR`, find raw files manually, or supply an output folder. Repeating the command preserves earlier scans. On a cluster without a browser, the saved HTML/SVG files can be opened on your own computer.
-
-For another combination, change only the numbers:
-
-```bash
-python scripts/scan_water_couplings.py --couplings 12 14 16 18 20 --open
-```
-
-If several compatible runs exist, the script lists a ready-to-copy command for each rather than silently choosing one. Select the experiment you intended, for example:
+## Compare couplings
 
 ```bash
 python scripts/scan_water_couplings.py --run-dir outputs/proton_exchange_convergence --open
 ```
 
-`--run-dir outputs` is also valid for records directly in `outputs/fep/`; the script accepts the `fep/` folder itself too. For outputs stored outside the project, supply their path explicitly. Old-model or incomplete runs are rejected; auto-discovery cannot create missing FEP samples. If the selected run has sparse coverage, the scan remains an incomplete diagnostic, not a repaired or validated profile.
-
-Every listed coupling is combined with every replica in the selected run. All coupling arguments are **kcal/mol**, whereas `inputs/water_test_parameters.json` stores the illustrative H12 in **kJ/mol**. For reference, 10 kJ/mol = 2.390057 kcal/mol. These lists are illustrative choices, not recommended physical parameters. You may still supply `--output-dir` explicitly; an existing explicit destination is refused.
-
-Look in `summary.csv` for `barrier_kcal_mol`, `reaction_dg_kcal_mol`, `ts_gap_kcal_mol`, `has_barrier` and warnings. Each case includes raw profile CSVs and thermochemistry text for every replica. Blank transition-state coordinates mean **no TS was detected**, not a peak at zero. The gallery plots set each curve's own minimum to zero; use the summary for reactant-referenced barriers.
-
-Keep binning and sampling thresholds unchanged across coupling comparisons. The horizontal gap is not shifted to force a peak to zero, and missing bins remain disconnected. In the recorded 21-window run, the TS gap is about +0.063 kcal/mol within bins approximately 4.28 kcal/mol wide, already consistent with zero at that resolution. Symmetry alone does not guarantee a central maximum: the calibrated model might instead favor a shared-proton minimum.
-
-This scan adds **no dynamics**, so it should be much faster than another FEP run. Changing H12 in post-processing is possible because these records were sampled on the diagonal mapping potentials. Large changes can still produce unreliable reweighting or different basin shapes; inspect coverage, warnings and independent results rather than selecting the smallest barrier. Physical selection of H12 still requires a matched reference and validated diagonal potentials. Do not change charges, reactive terms, temperature or offsets and reuse these samples as if the model were unchanged.
+```bash
+python scripts/scan_water_couplings.py --run-dir outputs/proton_exchange_convergence --couplings 12 14 16 18 20 22 24 --open
+```
 
 ## Before scientific fitting
 

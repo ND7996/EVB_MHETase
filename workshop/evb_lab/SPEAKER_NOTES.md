@@ -128,11 +128,11 @@ These are actual stored results, not a synthetic or fitted few-kcal curve. Same 
 
 Sources: Bundled data/*.csv; Water_Bond_EVB_Test/docs/validation
 
-## 22. Calibration requires a matched reference
+## 22. Scan coupling; calibrate against a reference
 
-The cited Guthrie paper and its supplementary tables must be matched to the actual reaction. Intrinsic Marcus barriers, electronic barriers and activation free energies are not interchangeable. Publisher/SI access was blocked during earlier work; no matching table value has been verified. Do not claim this toy model meets those comments. Coupling can be fitted to a chosen number, but that alone does not validate forces, environment or transferability.
+Run python scripts/scan_water_couplings.py --run-dir outputs/lab_demo --open. Default H12 list: 2.390057, 5, 10, 12, 14, 15, 16, 18, 20, 22, 24 kcal/mol. Existing records are reanalyzed without new dynamics or parameter-file edits. Results go into a numbered coupling_scan folder with an HTML gallery and summary CSV. The plot explicitly marks the unshifted gap zero. TS at +0.063 is consistent with the approximately 4.28 kcal/mol bin width in the recorded comparison. A central maximum is not guaranteed by symmetry alone. The cited Guthrie paper and its supplementary tables must be matched to the actual reaction. Intrinsic Marcus barriers, electronic barriers and activation free energies are not interchangeable. Publisher/SI access was blocked during earlier work; no matching table value has been verified. Do not claim this toy model meets those comments. Coupling can be fitted to a chosen number, but that alone does not validate forces, environment or transferability.
 
-Sources: Guthrie, JACS 1996, DOI 10.1021/ja9618614; reference-requirements document
+Sources: Recorded coupling sensitivity; Guthrie DOI 10.1021/ja9618614
 
 ## 23. Transfer the workflow to PETase / MHETase
 

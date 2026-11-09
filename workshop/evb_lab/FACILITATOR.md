@@ -6,7 +6,7 @@
 - Present slides 1–24; keep 25–28 for questions. Aim for foundations 10 min, Q/OpenMM 5 min, demo/settings 9 min, interpretation/enzyme roadmap 6 min.
 - Verify the pinned EVBOpenMM installation with the exact participant commands on the teaching machines. Run the full fast sequence once into a new directory. Have an SVG viewer and the saved PNG ready.
 - Ensure each pair has a terminal and separate output directory. If necessary provide prepared machines or the saved-data route, rather than sharing write access to someone else's results.
-- Pre-open `HANDS_ON.md`, `configs/trial_fep.json`, `configs/convergence_fep.json`, the mechanism figure, saved sampling JSON and `assets/recorded_profiles.png`.
+- Pre-open `HANDS_ON.md`, `configs/trial_fep.json`, `configs/convergence_fep.json`, the mechanism figure, saved sampling JSON , `assets/recorded_profiles.png`, and the saved coupling gallery at `data/coupling_scan/index.html`.
 - Explain that scientific calibration is unfinished. Do not advertise a validated low water barrier or a runnable enzyme production model. No Q live demo is included.
 
 ## Suggested delivery
@@ -16,6 +16,8 @@ Use the mechanism to ask “which atom changes bond?” before showing the Hamil
 For Q, show the pipeline comparison and acknowledge its established EVB workflow. Describe OpenMM's flexibility without claiming that a newer engine validates the chemistry. Mention explicitly that both model and conventions must match before translating a Q parameter set.
 
 During the practical, use the five-minute fallback rule: if a pair cannot import packages or the run stalls, switch to the saved profile and diagnostic files. Return to installation problems after the workshop. A successful teaching session is not contingent on all laptops compiling or downloading software during class.
+
+During the final seven minutes, scan the existing `outputs/lab_demo` samples using `python scripts/scan_water_couplings.py --run-dir outputs/lab_demo --open`. Show the default 11 couplings and the zero-offset constraint. Point to the explicit x-axis zero and explain that it is a reference line, not a forced TS position. Use the saved gallery if local post-processing is unavailable. No new dynamics are needed for the scan.
 
 ## Answer key
 
@@ -35,6 +37,7 @@ During the practical, use the five-minute fallback rule: if a pair cannot import
 | Increase timestep? | Changes numerical integration; cannot be used as an unvalidated runtime shortcut. |
 | One seed passes sampling but top-level readiness is false? | Repeatability is untested; one-seed preview remains allowed. |
 | No gaps but still ~16 kcal/mol? | Numerical coverage improved; the illustrative potential/coupling is not physically calibrated. |
+| Why is zero marked on x? | It is the unshifted energy-gap origin. Neither the samples nor the TS are translated to put the peak there. |
 | Can we interpolate empty bins? | Keep missing data visible and improve sampling. Interpolation does not supply thermodynamic evidence. |
 | Is the shifted state offset identical to reaction ΔG? | Not generally; the sampled free energy also reflects force fields/environment/entropy. |
 | Do we fit to 3 just because water should be low? | No. Match exact species, environment, observable and reference first. |
