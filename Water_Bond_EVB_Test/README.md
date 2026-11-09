@@ -115,7 +115,7 @@ There is no default physical barrier target. `configs/fit_targets.template.json`
 
 A quantitative benchmark needs a validated reactive model and reference calculations for the same cluster or bulk system, environment, coordinate and thermodynamic definition. The Guthrie paper suggested in the comments concerns intrinsic proton-transfer barriers; its values cannot be treated as universal targets for any water model. Voth's review discusses proton solvation/transport and multistate EVB in aqueous systems; this seven-atom toy is not an implementation of that bulk-water model.
 
-Supervisor-comment mapping, remaining work and source references: [SUPERVISOR_WATER_REVIEW.md](docs/SUPERVISOR_WATER_REVIEW.md).
+Supervisor-comment mapping, remaining work and source references: [SUPERVISOR_WATER_REVIEW.md](docs/SUPERVISOR_WATER_REVIEW.md). For the full comment inventory and the distinction between runnable software and unresolved scientific/proposal items, see [COMMENT_READINESS_CHECK.md](docs/COMMENT_READINESS_CHECK.md).
 
 ## Tests
 
