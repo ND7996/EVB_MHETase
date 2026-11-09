@@ -29,3 +29,5 @@ The endpoint XMLs are stored compressed to keep the GitHub checkout small. Linux
 A [30-minute EVB/OpenMM/Q presentation and 30-minute practical](workshop/evb_lab/README.md) includes an editable PowerPoint, PDF, speaker notes, installation instructions, exact longer-run settings, saved-result fallback and the current water/enzyme limitations.
 
 The updated proposal includes the [water-validation revision and new diagnostic figure](WT_OpenMM_Start/project_docs/WATER_VALIDATION_REVISION.md), distinguishing native-reference calibration from experimental and full bulk-water validation.
+
+The previous compiler-free, illustrative seven-atom water test is preserved separately in [old_water](old_water/README.md).

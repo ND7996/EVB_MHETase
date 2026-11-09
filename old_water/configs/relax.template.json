@@ -1,0 +1,6 @@
+{
+  "schema": "water_evb_endpoint_relaxation_v1",
+  "status": "blocked_pending_input_review",
+  "minimizer_max_iterations": 5000,
+  "note": "Separate pure-state R/P energy minimizations for workflow smoke testing. Supplied water parameters are illustrative."
+}

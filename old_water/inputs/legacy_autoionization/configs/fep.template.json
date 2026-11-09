@@ -1,0 +1,13 @@
+{
+  "schema": "water_evb_mapping_fep_v1",
+  "status": "blocked_pending_protocol_review",
+  "lambda_windows": 11,
+  "equilibration_steps": 1000,
+  "production_steps": 10000,
+  "sample_interval": 10,
+  "temperature_kelvin": 300.0,
+  "timestep_fs": 0.25,
+  "friction_per_ps": 1.0,
+  "replica_seeds": [101, 202],
+  "note": "These are an editable pilot template, not validated or converged production settings. Change status to reviewed_ready only after review."
+}

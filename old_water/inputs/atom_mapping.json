@@ -1,0 +1,76 @@
+{
+  "model_id": "symmetric_excess_proton_exchange_v1",
+  "atom_order": [
+    "O1",
+    "H1",
+    "H2",
+    "H3",
+    "O2",
+    "H4",
+    "H5"
+  ],
+  "mapping_rule": "Same atom name, chain A, residue 1 in both states.",
+  "reactant_bonds_zero_based": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      6
+    ]
+  ],
+  "product_bonds_zero_based": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      6
+    ]
+  ],
+  "broken": [
+    "O1",
+    "H2"
+  ],
+  "formed": [
+    "O2",
+    "H2"
+  ],
+  "species": {
+    "reactant": [
+      "H3O+",
+      "H2O"
+    ],
+    "product": [
+      "H2O",
+      "H3O+"
+    ]
+  },
+  "expected_total_charge_e": 1.0
+}
