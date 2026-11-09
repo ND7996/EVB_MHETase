@@ -1,0 +1,17 @@
+{
+  "schema": "water_evb_mapping_fep_v1",
+  "status": "reviewed_ready",
+  "lambda_windows": 21,
+  "equilibration_steps": 1000,
+  "production_steps": 8000,
+  "sample_interval": 10,
+  "temperature_kelvin": 300.0,
+  "timestep_fs": 0.5,
+  "friction_per_ps": 1.0,
+  "replica_seeds": [
+    101
+  ],
+  "note": "Single-replica numerical convergence comparison against the 11-window pilot. Longer sampling and more windows do not validate the illustrative potential or supply a physical barrier target.",
+  "model_id": "symmetric_excess_proton_exchange_v1",
+  "platform": "Reference"
+}

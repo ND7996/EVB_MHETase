@@ -114,11 +114,29 @@ The preview needs no Matplotlib or `six`. It uses the fixed illustrative couplin
 
 Evidence is in `docs/validation/`. This pilot's fixed-parameter preview has numerical barrier estimates near 16 kcal/mol. **Those are uncalibrated toy-model outputs, not physical water barriers** and not agreement with the supervisor's literature recommendation. Do not tune them to a convenient number just to make the plot look right.
 
+## More windows and longer sampling
+
+To check numerical sensitivity, keep the model unchanged and run the denser configuration in a fresh directory:
+
+```bash
+python scripts/water_protocol.py --mode prepare --output-dir outputs/proton_exchange_convergence
+python scripts/water_protocol.py --mode relax --output-dir outputs/proton_exchange_convergence --config configs/trial_relax.json --run
+python scripts/water_protocol.py --mode fep --output-dir outputs/proton_exchange_convergence --config configs/convergence_fep.json --run
+python scripts/water_protocol.py --mode diagnose --output-dir outputs/proton_exchange_convergence --config configs/trial_diagnostics.json
+python scripts/water_protocol.py --mode preview --output-dir outputs/proton_exchange_convergence
+```
+
+This uses 21 windows and 1,000 equilibration / 8,000 production steps per window, still with one seed and 0.5 fs. Compare with the fast pilot using the same fixed preview parameters. The executed comparison improved maximum edge disagreement from 0.541 to 0.143 kcal/mol and moved the diagnostic reaction difference from −0.308 to −0.075 kcal/mol. The unfitted barrier remained ~16 kcal/mol. More sampling does not make an unvalidated high barrier physically correct; see the reference-requirements document below.
+
 ## Before scientific fitting
+
+For this symmetric model, the fitter now holds the state offset at exactly zero rather than optimizing an inherited large shift. Only the coupling is varied. Exploratory analysis can use one replica, but this cannot establish independent repeatability.
 
 There is no default physical barrier target. `configs/fit_targets.template.json` leaves it unset. Its zero reaction-energy entry records the symmetry expectation only; it is not a fitted or experimentally validated observable.
 
 A quantitative benchmark needs a validated reactive model and reference calculations for the same cluster or bulk system, environment, coordinate and thermodynamic definition. The Guthrie paper suggested in the comments concerns intrinsic proton-transfer barriers; its values cannot be treated as universal targets for any water model. Voth's review discusses proton solvation/transport and multistate EVB in aqueous systems; this seven-atom toy is not an implementation of that bulk-water model.
+
+The requested Guthrie supplementary table has not yet been verified because publisher access returned 403. Required species/conditions/barrier-definition checks are recorded in [PHYSICAL_WATER_REFERENCE_REQUIREMENTS.md](docs/PHYSICAL_WATER_REFERENCE_REQUIREMENTS.md). No arbitrary few-kcal/mol target is substituted.
 
 Supervisor-comment mapping, remaining work and source references: [SUPERVISOR_WATER_REVIEW.md](docs/SUPERVISOR_WATER_REVIEW.md). For the full comment inventory and the distinction between runnable software and unresolved scientific/proposal items, see [COMMENT_READINESS_CHECK.md](docs/COMMENT_READINESS_CHECK.md).
 

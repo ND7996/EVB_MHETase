@@ -90,7 +90,7 @@ class FitValidationTests(unittest.TestCase):
                 path.write_text('{}')
             data = dict(status='exploratory_unvalidated', exploratory=True,
                 best_couplings_kcal_mol={'product:reactant': 20.},
-                best_offsets_kcal_mol={'product': 50.},
+                best_offsets_kcal_mol={'product': 0.},
                 best_dg_dagger_kcal_mol=None, best_dg0_kcal_mol=None,
                 source_sha256={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in records})
             fit = root/'fit.json'

@@ -362,7 +362,11 @@ def _fit_values(path, exploratory=False):
         if errors:
             raise RuntimeError("Fit is not usable: " + "; ".join(errors) + ". Rerun diagnose and fit; changing status alone cannot repair it.")
         _validate_targets(fit.get("targets", {}))
-    paths = _record_paths(min_replicas=2)
+    if PARAMS.get("exchange_permutation_zero_based"):
+        offset=fit.get("best_offsets_kcal_mol", {}).get("product")
+        if not _finite(offset) or abs(offset)>1e-8:
+            raise RuntimeError("This symmetric model requires a zero state offset; rerun fitting with the corrected symmetry constraint.")
+    paths = _record_paths(min_replicas=1 if exploratory else 2)
     expected = fit.get("source_sha256", {})
     if not expected or any(expected.get(p.name) != hashlib.sha256(p.read_bytes()).hexdigest() for p in paths):
         raise RuntimeError("FEP records differ from the fitted records or have no provenance; rerun fit.")
@@ -477,19 +481,23 @@ def fit(config_path, args):
     if not report["ready_for_fit"] and not exploratory:
         raise RuntimeError("Sampling is not ready for fitting; see diagnostics/sampling.json. "
                            "Improve lambda coverage and equilibration rather than interpolating missing bins.")
-    raw_paths = _record_paths(min_replicas=2)
+    raw_paths = _record_paths(min_replicas=1 if exploratory else 2)
     replicas = [_read_records(p) for p in raw_paths]
+    symmetric = bool(PARAMS.get("exchange_permutation_zero_based"))
+    if symmetric and abs(float(cfg["target_dg0_kcal_mol"])) > 1e-8:
+        raise ValueError("The symmetric model requires a zero reaction-energy target; do not break symmetry with a state offset.")
     evb = _build_evb()
     result = evb.fit_evb_parameters_replicas(replicas,
+        diabatic_offset_pattern=[] if symmetric else ["product"],
         initial_couplings_kcal_mol={("reactant", "product"): float(cfg.get("initial_coupling_kcal_mol", 5.0))},
-        initial_offsets_kcal_mol={"product": float(cfg.get("initial_offset_kcal_mol", 60.0))},
+        initial_offsets_kcal_mol={} if symmetric else {"product": float(cfg.get("initial_offset_kcal_mol", 0.0))},
         coupling_bounds_kcal_mol=tuple(cfg.get("coupling_bounds_kcal_mol", [0.0, 40.0])),
         offset_bounds_kcal_mol=tuple(cfg.get("offset_bounds_kcal_mol", [-150.0, 150.0])),
         coupling_pattern=[("reactant","product")],
         target_dg_dagger_kcal_mol=float(cfg["target_dg_dagger_kcal_mol"]),
         target_dg0_kcal_mol=float(cfg["target_dg0_kcal_mol"]),
         temperature=float(cfg["temperature_kelvin"]), n_gap_bins=int(cfg["n_gap_bins"]),
-        min_points_per_bin=int(cfg["min_points_per_bin"]), minimum_replicas_per_bin=2,
+        min_points_per_bin=int(cfg["min_points_per_bin"]), minimum_replicas_per_bin=len(replicas),
         input_energy_unit="kJ/mol")
     payload = {
         "schema": "water_evb_fit_candidate_v1", "status": "candidate_unreviewed",
@@ -498,7 +506,8 @@ def fit(config_path, args):
         "n_gap_bins": int(cfg["n_gap_bins"]),
         "min_points_per_bin": int(cfg["min_points_per_bin"]),
         "best_couplings_kcal_mol": {f"{a}:{b}":v for (a,b),v in result["best_couplings_kcal_mol"].items()},
-        "best_offsets_kcal_mol": result["best_offsets_kcal_mol"],
+        "best_offsets_kcal_mol": {"product": 0.0, **result["best_offsets_kcal_mol"]},
+        "symmetric_offset_fixed": symmetric,
         "best_dg_dagger_kcal_mol": result["best_dg_dagger_kcal_mol"],
         "best_dg0_kcal_mol": result["best_dg0_kcal_mol"],
         "objective_kcal2_mol2": result["objective_kcal2_mol2"],
@@ -516,12 +525,17 @@ def fit(config_path, args):
         if any(min(abs(v-lo), abs(v-hi)) < 1e-3 for v in values):
             payload.setdefault("validation_errors", []).append(f"Fitted parameter reached {key}; review model and fit bounds")
     payload["target_provenance"] = cfg.get("target_provenance", "unspecified")
+    payload["reference"] = cfg.get("reference")
+    payload["replica_count"] = len(replicas)
+    payload["sampling_checks_passed"] = report.get("sampling_checks_passed", report["ready_for_fit"])
     payload["target_tolerance_kcal_mol"] = float(cfg.get("target_tolerance_kcal_mol", 1.0))
     payload["source_sha256"] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in raw_paths}
     errors = _fit_errors(payload, payload["target_tolerance_kcal_mol"])
     errors.extend(target_errors)
-    if not report["ready_for_fit"]:
+    if not report.get("sampling_checks_passed", report["ready_for_fit"]):
         errors.append("Sampling diagnostics failed; profile coverage or overlap is insufficient.")
+    if len(replicas) < 2:
+        errors.append("Only one replica: independent repeatability has not been validated.")
     payload["validation_errors"] = errors
     if exploratory:
         payload.update(status="exploratory_unvalidated", exploratory=True,
@@ -543,7 +557,7 @@ def profile(fit_path, args):
     fitdata = _fit_values(fit_path, exploratory=exploratory)
     hij = fitdata["best_couplings_kcal_mol"]["product:reactant"]
     alpha = fitdata["best_offsets_kcal_mol"]["product"]
-    raw_paths = _record_paths(min_replicas=2)
+    raw_paths = _record_paths(min_replicas=1 if exploratory else 2)
     evb = _build_evb()
     out = OUT/("exploratory_profile" if exploratory else "profile")
     for idx, path in enumerate(raw_paths):
