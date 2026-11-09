@@ -16,3 +16,5 @@ These are preserved results, not a new simulation or a Voth calibration. Origina
 Raw records are included where available in the saved workspace runs. The original six-atom raw FEP records were not tracked in the recovered Git history. Files that existed only on your laptop cannot be recovered from this workspace. Historical absolute paths in metadata identify the original run locations.
 
 The seven-atom scripts in `old_water/scripts` cannot analyze six-atom records. Keep these archived results separate from new runs, which write to `old_water/outputs`. Missing regions in archived plots remain missing. None of these illustrative profiles establishes a physical water barrier.
+
+The [11 original coupling case studies](../case_studies/README.md) include individual plots, CSVs, metadata, thermochemistry and the complete HTML comparison viewer.

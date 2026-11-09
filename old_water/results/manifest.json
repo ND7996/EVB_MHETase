@@ -855,5 +855,353 @@
     "path": "results/workshop_demo/workshop_validation.log",
     "source_workspace_path": "/workspace/setup/workshop-demo-nyc4o4e5/workshop_validation.log",
     "sha256": "b2211c5cbea1b9f38c81ef8fecdbf947a3ad07d2c2d4948dafc869c47d24604f"
+  },
+  {
+    "path": "case_studies/assets/coupling_sensitivity.png",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/assets/coupling_sensitivity.png",
+    "sha256": "fb63e6cc33236e5ad484a1888c14a9a146f7f49b66c0d3e869e391e412d39da8"
+  },
+  {
+    "path": "case_studies/assets/evb_mixing.png",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/assets/evb_mixing.png",
+    "sha256": "cb18b52e9e7da5903ec7d032d4d4f043a3394a79f97d4317d017c285ec94fb38"
+  },
+  {
+    "path": "case_studies/assets/mechanism.png",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/assets/mechanism.png",
+    "sha256": "fbc66ab0444842842caf019d43cb08919ff1c91034f8223b07f72a42c76503b2"
+  },
+  {
+    "path": "case_studies/assets/proton_sharing_diagnostic.png",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/assets/proton_sharing_diagnostic.png",
+    "sha256": "f17b1e2c955e5fadcbe2b66efa8a112ccef42e65447a1ecde0dc6b0ea902fd39"
+  },
+  {
+    "path": "case_studies/assets/recorded_profiles.png",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/assets/recorded_profiles.png",
+    "sha256": "5405cf423db3ea36e05a4ed5ac731b5724d9aa3c91a3462a4d9e591811ac70c5"
+  },
+  {
+    "path": "case_studies/assets/recorded_profiles.svg",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/assets/recorded_profiles.svg",
+    "sha256": "1da16630e1a69bac9494d36da01133b0a5954a801b25c5a5a354943fe06c2262"
+  },
+  {
+    "path": "case_studies/assets/window_overlap.png",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/assets/window_overlap.png",
+    "sha256": "80536cb9bbd84a348c28f1917fb9647ee8a9009e9165d3019654790710a14b1b"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_01/profile.svg",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_01/profile.svg",
+    "sha256": "7ded8715c2bffc066ebf8ff546f5ed2a9e1135554c11b8678888af873ad5ebb4"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_01/replica_101/evb_profile.csv",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_01/replica_101/evb_profile.csv",
+    "sha256": "788024ff47b24dffde85a9d843d11ae3f31fd2308724307c117fbe9389d5232f"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_01/replica_101/evb_profile_meta.json",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_01/replica_101/evb_profile_meta.json",
+    "sha256": "c67af9d95dead107ab43db56ad029bbeb6384a12556a30a8eacecd1f7b4089d2"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_01/replica_101/evb_thermochemistry.txt",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_01/replica_101/evb_thermochemistry.txt",
+    "sha256": "4f0bc3ae3b5f42ae8d23155d335eff470d0ff61eb6c1bbe6f926a2c3e888550a"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_02/profile.svg",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_02/profile.svg",
+    "sha256": "51c00cb61175c6e672b59adec0e9b77b4e693403c47d5f9747dffd806108d2a4"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_02/replica_101/evb_profile.csv",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_02/replica_101/evb_profile.csv",
+    "sha256": "ffc5a1b8267576e8d0d68fdc208fdf0c54b6b72821d6d3d79537971d167f5d14"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_02/replica_101/evb_profile_meta.json",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_02/replica_101/evb_profile_meta.json",
+    "sha256": "65100317789cedab223b8681da7ca192e692ad8041d8d1ef7191da3a96768f08"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_02/replica_101/evb_thermochemistry.txt",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_02/replica_101/evb_thermochemistry.txt",
+    "sha256": "efd0d4d81d8c7b6f7d711d777a2f7c0127bb30dbb9f4f7e99efef529ce9a112a"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_03/profile.svg",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_03/profile.svg",
+    "sha256": "ab7f771b35f67b790261d15391c85051b7279c88f806e140c641f7693162bcef"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_03/replica_101/evb_profile.csv",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_03/replica_101/evb_profile.csv",
+    "sha256": "9eabc1839437381ccd47d75ee87ed3cde916ea74600fc5b9fda5c765457e3263"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_03/replica_101/evb_profile_meta.json",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_03/replica_101/evb_profile_meta.json",
+    "sha256": "57614003c8456dbe7144616fd0616087894f85b48de0ee96359adb379b71e9fe"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_03/replica_101/evb_thermochemistry.txt",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_03/replica_101/evb_thermochemistry.txt",
+    "sha256": "a0738b8e3b3d27b1bd8eb050101e5106b06ec677e25c33a6121fd6e31a443ad1"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_04/profile.svg",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_04/profile.svg",
+    "sha256": "b19c08f2f56bfe11537b567dbb34e425fcf6e533996fe403e5c905ea41902562"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_04/replica_101/evb_profile.csv",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_04/replica_101/evb_profile.csv",
+    "sha256": "44e1cff47a0fa90b9cfe8ad9f8f23a3db935d1ac7f19750e244efb5a2301ec50"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_04/replica_101/evb_profile_meta.json",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_04/replica_101/evb_profile_meta.json",
+    "sha256": "e87fef96eac7dafef0d49527a68fff22507be725096f684a50bc44f65122d39d"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_04/replica_101/evb_thermochemistry.txt",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_04/replica_101/evb_thermochemistry.txt",
+    "sha256": "f79756b7fa0bdc628e6bc7af6ea69d7ebfe63280264e55b2b97b7ee191b49149"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_05/profile.svg",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_05/profile.svg",
+    "sha256": "fc31d54b4a8935518a8ff3f63b0ef931f397a0286159de91f624950145493d70"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_05/replica_101/evb_profile.csv",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_05/replica_101/evb_profile.csv",
+    "sha256": "b9e113859c5a4edac3bb56b6ba7233c9fe60daf869f103e3bc6eb0261c0580a1"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_05/replica_101/evb_profile_meta.json",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_05/replica_101/evb_profile_meta.json",
+    "sha256": "3e784805d681b6b2d93848450f66aaba71b86337f9e750a9e5cf1c0b1a8c8372"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_05/replica_101/evb_thermochemistry.txt",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_05/replica_101/evb_thermochemistry.txt",
+    "sha256": "37957eb5a3d4dd91d539ab6abbe4fa1fe47301214f5ff099c33ebb6fe26a1301"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_06/profile.svg",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_06/profile.svg",
+    "sha256": "831ffcd1498d7fed6adc9c53e43655d2e4bfdaf074a57cf4ec3cdb32b1f8d9f5"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_06/replica_101/evb_profile.csv",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_06/replica_101/evb_profile.csv",
+    "sha256": "e516eb0ded1c032bd286ad2f27def854428b0c6998bdc050bd7b7f265c5ea237"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_06/replica_101/evb_profile_meta.json",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_06/replica_101/evb_profile_meta.json",
+    "sha256": "89d1c5b9482b70c1467dd64370c4525adb9cbbf91c05a9760f7fcce960b90ae3"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_06/replica_101/evb_thermochemistry.txt",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_06/replica_101/evb_thermochemistry.txt",
+    "sha256": "7d633e12c4d53d0ae4e64b3c2a858bda8a51a1a2f23a669168e30b2c1f4983be"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_07/profile.svg",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_07/profile.svg",
+    "sha256": "57a78998b8c8260f0221434bc801f90d1cdc2aecdd641fe50fc51117b94fc815"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_07/replica_101/evb_profile.csv",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_07/replica_101/evb_profile.csv",
+    "sha256": "5fd817f63d10de403d630e6d9874e8191e2edba0abb295841bfd09bfb37f3ccd"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_07/replica_101/evb_profile_meta.json",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_07/replica_101/evb_profile_meta.json",
+    "sha256": "f4612a14f6fd31804bd27ae3022384239afc98790c5f7e23d1a3d18e92234366"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_07/replica_101/evb_thermochemistry.txt",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_07/replica_101/evb_thermochemistry.txt",
+    "sha256": "9265d0d9f20dc07dcbde9c9d9029ba70cc846582cd9e5ef3bc880b4e3d8eeed0"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_08/profile.svg",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_08/profile.svg",
+    "sha256": "1063515cf0337f20bd1ed9d93fadad50a371bf3afae7b33116e01cbd3a099cb6"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_08/replica_101/evb_profile.csv",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_08/replica_101/evb_profile.csv",
+    "sha256": "915501643f287296eeae2f672014ec0a2a02adddb9d3be9fd00b86387dd715db"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_08/replica_101/evb_profile_meta.json",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_08/replica_101/evb_profile_meta.json",
+    "sha256": "5b42cb585bed48112165d5eb1dcd1304f8615194aa1ca2ccdeb286128eab4194"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_08/replica_101/evb_thermochemistry.txt",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_08/replica_101/evb_thermochemistry.txt",
+    "sha256": "a104fd42f0b1a0b22ecda56b57b580cf18043ddfe57f791f418b66643bf2ddcd"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_09/profile.svg",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_09/profile.svg",
+    "sha256": "a29eae8eaf7470d5a897b0c5e1aeaf05a3fdf4764f31fd09f9014ad5aca7703c"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_09/replica_101/evb_profile.csv",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_09/replica_101/evb_profile.csv",
+    "sha256": "433af3a7aadc10020ecc6cfb8cd64b8c4db6e2ccb14cb12168bc506497edef24"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_09/replica_101/evb_profile_meta.json",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_09/replica_101/evb_profile_meta.json",
+    "sha256": "ed4db97035d8999d66877d5b9eeebdcd5d77a76ddc5f5902e39fd0d88acf9e18"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_09/replica_101/evb_thermochemistry.txt",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_09/replica_101/evb_thermochemistry.txt",
+    "sha256": "4f3e3c4e42c18f158c56c2fffdb4bcfd85ae37c68027eabc75c025625811ffc6"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_10/profile.svg",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_10/profile.svg",
+    "sha256": "463f5830fadf5cb51f3eb4a66c55fa00bcdc545f25c534ad85fedaccf93150bc"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_10/replica_101/evb_profile.csv",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_10/replica_101/evb_profile.csv",
+    "sha256": "58d305713107c927bbce3d0e3a84c365287b7c4c66c1cd30973912d5b53d89fc"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_10/replica_101/evb_profile_meta.json",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_10/replica_101/evb_profile_meta.json",
+    "sha256": "664ddde595a8356ae80a93469e1a1ba8348981858a8cb43b1b19af7a92914b32"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_10/replica_101/evb_thermochemistry.txt",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_10/replica_101/evb_thermochemistry.txt",
+    "sha256": "222a3b3af4fe54ec35cf396607a72cb4cabbde3f784ef38fd6eacbe6b7aba37e"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_11/profile.svg",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_11/profile.svg",
+    "sha256": "05a30374c6ab3a3e0ce7f4ee3e9b9dd4761aef3cc2fdd9600d07709971663277"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_11/replica_101/evb_profile.csv",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_11/replica_101/evb_profile.csv",
+    "sha256": "302022866edbd72bd23f356861c7857c9e5aa528cf42f3652ffcc222ee136615"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_11/replica_101/evb_profile_meta.json",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_11/replica_101/evb_profile_meta.json",
+    "sha256": "cc9fd38c84f7163a0b706c8a6393157812a5cc98463054ee323a4955e1a57c11"
+  },
+  {
+    "path": "case_studies/coupling_scan/case_11/replica_101/evb_thermochemistry.txt",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/case_11/replica_101/evb_thermochemistry.txt",
+    "sha256": "dac3799546f7a078412051b82568acd8badcc72b2949d5008cf53725a5507465"
+  },
+  {
+    "path": "case_studies/coupling_scan/index.html",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/index.html",
+    "sha256": "8552afb60c4740124205d20ac1a428d7aaeb7a380757c8d934308e95a208c284"
+  },
+  {
+    "path": "case_studies/coupling_scan/scan.json",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/scan.json",
+    "sha256": "b66b52084f5e930116b815eab462b2bae77f8a34770e0ac4826fb0cd2383c806"
+  },
+  {
+    "path": "case_studies/coupling_scan/summary.csv",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/coupling_scan/summary.csv",
+    "sha256": "37b06c110c8a6cf1278a0819efc6d6e071346a87ed0122696bce9c13ee320bb6"
+  },
+  {
+    "path": "case_studies/comparison_data/longer_21_windows.csv",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/longer_21_windows.csv",
+    "sha256": "d240bcb1bfb4baa590925971d54217df552e701a362a759a020345f67a1beb07"
+  },
+  {
+    "path": "case_studies/comparison_data/longer_sampling.json",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/longer_sampling.json",
+    "sha256": "9b037ac3c1fdd83339620dffb312f1f4cdfeac3b671f2b6390d6a00dc9b75b40"
+  },
+  {
+    "path": "case_studies/comparison_data/pilot_11_windows.csv",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/pilot_11_windows.csv",
+    "sha256": "9115a71852d05c85b35f46fc0a11474bdc9c3ed0acdb7899996687f012696d41"
+  },
+  {
+    "path": "case_studies/comparison_data/pilot_sampling.json",
+    "source_commit": "ad01e08",
+    "source_path": "workshop/evb_lab/data/pilot_sampling.json",
+    "sha256": "b8339926e21b0d9a5b360393a2173d3d8b251c0f2cc8f9bd25c217c9983b06b5"
   }
 ]
