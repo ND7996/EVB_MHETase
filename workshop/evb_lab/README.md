@@ -2,7 +2,7 @@
 
 A **30-minute introductory talk and 30-minute practical** for laboratory researchers. No previous EVB experience is assumed; basic terminal use helps. Complete installation before the session.
 
-- [Editable PowerPoint](EVB_lab_workshop.pptx) — 24 talk slides and 4 appendix slides, with embedded speaker notes.
+- [Editable PowerPoint](EVB_lab_workshop.pptx) — 24 talk slides and 5 appendix slides, with embedded speaker notes.
 - [Presentation PDF](EVB_lab_workshop.pdf) — share or present without PowerPoint.
 - [Speaker notes](SPEAKER_NOTES.md) — explanations, caveats and timing.
 - [Hands-on instructions and installation](HANDS_ON.md) — commands, expected output, troubleshooting and saved-result fallback.
@@ -18,7 +18,7 @@ The recorded profile is around 16 kcal/mol with illustrative parameters. We disc
 
 ## Presenting
 
-Use slides 1–24 for the 30-minute talk. Slides 25–28 are reference material. Then give participants `HANDS_ON.md`; installation is pre-work. If computing takes too long, use the bundled profiles rather than using the entire practical for troubleshooting.
+Use slides 1–24 for the 30-minute talk. Slides 25–29 are reference material. Then give participants `HANDS_ON.md`; installation is pre-work. If computing takes too long, use the bundled profiles rather than using the entire practical for troubleshooting.
 
 ## Rebuilding the materials
 
@@ -30,3 +30,7 @@ python workshop/evb_lab/scripts/build_materials.py
 ```
 
 The PowerPoint contains editable text and embedded images; its notes are also available in Markdown. Scientific figures are generated from the recorded CSVs or clearly labeled analytic/schematic teaching examples. No external images or publisher figures are required.
+
+## Physical-water scope revision
+
+The current cluster is a software/structural diagnostic, with R/P treated as diabatic bonding descriptions rather than established physical basins. The new proton-sharing command, appendix slide 29 and [benchmark revision](../../Water_Bond_EVB_Test/docs/WATER_BENCHMARK_REVISION.md) document the current potential's failure and the separate Voth bulk-water reference route. No spectrum, physical cluster calibration, native bulk simulation or OpenMM MS-EVB reproduction is claimed.

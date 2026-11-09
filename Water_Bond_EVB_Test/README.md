@@ -1,4 +1,4 @@
-# Symmetric water proton-exchange software test
+# H5O2+ proton sharing and EVB software checks
 
 This revised test follows the water-specific feedback in `WT_OpenMM_Start/project_docs/MHETase_proposal_comment_ranges_yellow.docx`. It uses **seven atoms and one excess proton**:
 
@@ -11,9 +11,9 @@ Break O1–H2; form O2–H2. Total charge = +1 e in both states.
 
 ![Seven-atom reaction and atom labels](docs/figures/symmetric_proton_exchange.png)
 
-The composition is H5O2+ (a hydronium–water dimer). This is an isolated, nonperiodic **illustrative cluster**, not bulk water or a calibrated proton-transfer benchmark. The two endpoints have equivalent oxygen environments under an atom permutation. Equal endpoint energies are a symmetry check; a sampled reaction free energy approaching zero is a qualitative control, not a measured bulk-water property. The force constants, hydronium charges/angles, Morse terms, soft-pair terms and coupling remain toy values.
+The composition is H5O2+ (a hydronium–water dimer). This is an isolated, nonperiodic **illustrative cluster**, not bulk water or a calibrated proton-transfer benchmark. R and P are localized **diabatic bonding descriptions**, not established physical reactant/product basins. The two endpoint descriptions have equivalent oxygen environments under an atom permutation. Equal endpoint energies are a symmetry check; a symmetric potential is a software control, not proof of two physical basins or a bulk-water reaction free energy. The force constants, hydronium charges/angles, Morse terms, soft-pair terms and coupling remain toy values.
 
-The old six-atom reaction made hydroxide and hydronium from two neutral waters (autoionization). That is a different reaction. Its latest inputs are archived under `inputs/legacy_autoionization/`; its old results and fit files do not apply to this model. No enzyme files were changed for this revision.
+The old six-atom reaction made hydroxide and hydronium from two neutral waters (autoionization). That is a different reaction. Its latest inputs are archived under `inputs/legacy_autoionization/`; its old results and fit files do not apply to this model. No enzyme simulation inputs were changed for this revision.
 
 ## Atom identities
 
@@ -45,7 +45,15 @@ For an existing environment, activate it; environment recreation is unnecessary.
 
 Validation used Python 3.12, OpenMM 8.6.1 and EVBOpenMM commit `dedf301eb9b0021a4be200327cea53f5b7f034c6`. Other revisions may differ.
 
-## Run the revised test
+## Check proton sharing first
+
+```bash
+python scripts/check_proton_sharing.py --open
+```
+
+The plot uses the structural coordinate `delta = r(O1,H2) - r(O2,H2)` at fixed O–O distances. This is an uncalibrated potential-energy diagnostic, not FEP or an IR calculation. The existing toy model still gives an unfavorable center; no parameter has been changed to force agreement. Physical cluster calibration and the separate Voth bulk-water benchmark remain pending. Results, source access and the implementation plan are recorded in [WATER_BENCHMARK_REVISION.md](docs/WATER_BENCHMARK_REVISION.md).
+
+## Run the illustrative mapping software test
 
 All commands below run from `Water_Bond_EVB_Test`. Use the **new output directory** shown here. Input/driver hashes now stop old six-atom records or old relaxed systems from being mixed with the seven-atom model.
 
@@ -109,7 +117,7 @@ The preview needs no Matplotlib or `six`. It uses the fixed illustrative couplin
 - Both endpoints minimized from about −102.769 to −108.211 kJ/mol.
 - The 0.5 fs integration screen passed; 1 fs failed at the endpoints.
 - Earlier two-replica validation completed: 4,400 frames each, 36 resolved bins, **no internal missing bins**. Maximum neighboring-window forward/reverse disagreement was 0.541 and 0.516 kcal/mol.
-- 32 regression tests pass, including single-replica handling, prevention of old/new model mixing, and rejection of invalid charges or angles.
+- 37 regression tests pass, including single-replica handling, prevention of old/new model mixing, and rejection of invalid charges or angles.
 - The current single-replica FEP pilot completed in approximately 33 seconds on the validation machine; diagnostics and preview plotting also passed. This is a measured example, not a runtime guarantee for another machine. Evidence: `docs/validation/single_replica_sampling.json`.
 
 Evidence is in `docs/validation/`. This pilot's fixed-parameter preview has numerical barrier estimates near 16 kcal/mol. **Those are uncalibrated toy-model outputs, not physical water barriers** and not agreement with the supervisor's literature recommendation. Do not tune them to a convenient number just to make the plot look right.

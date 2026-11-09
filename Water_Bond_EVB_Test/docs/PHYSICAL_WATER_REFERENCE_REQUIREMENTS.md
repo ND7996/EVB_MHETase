@@ -60,3 +60,7 @@ With the same fixed illustrative coupling (2.390057 kcal/mol) and zero offset:
 The longer FEP run took about 115 seconds on the validation machine. The improved overlap and near-zero reaction difference do not make the ~16 kcal/mol barrier a physical water result. The comparison supports separating the model-calibration problem from the already-resolved internal-bin gap. A single seed is not an independent uncertainty study. No few-kcal/mol fit result is presented as a verified reference or prediction.
 
 See `validation/convergence_sampling.json` and `validation/convergence_unfitted_thermochemistry.txt` for the longer-run diagnostics. The physical barrier remains unset until the supervisor-suggested supplementary tables can be checked against the exact modeled reaction.
+
+## Revised interpretation and reference route
+
+R/P are diabatic descriptions, not established physical metastable basins. Symmetry does not require a central transition state; proton sharing and its O–O dependence must be assessed first. The new structural-coordinate diagnostic and the distinct Voth MS-EVB bulk-water reference route are documented in [WATER_BENCHMARK_REVISION.md](WATER_BENCHMARK_REVISION.md). No physical barrier target has been assigned from the unverified Asmis spectroscopy citation or by selecting a convenient coupling.

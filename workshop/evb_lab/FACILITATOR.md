@@ -3,7 +3,7 @@
 ## Before the session
 
 - Plan **30 minutes talk + 30 minutes practical**. Installation is homework or a prepared lab environment.
-- Present slides 1–24; keep 25–28 for questions. Aim for foundations 10 min, Q/OpenMM 5 min, demo/settings 9 min, interpretation/enzyme roadmap 6 min.
+- Present slides 1–24; keep 25–29 for questions. Aim for foundations 10 min, Q/OpenMM 5 min, demo/settings 9 min, interpretation/enzyme roadmap 6 min.
 - Verify the pinned EVBOpenMM installation with the exact participant commands on the teaching machines. Run the full fast sequence once into a new directory. Have an SVG viewer and the saved PNG ready.
 - Ensure each pair has a terminal and separate output directory. If necessary provide prepared machines or the saved-data route, rather than sharing write access to someone else's results.
 - Pre-open `HANDS_ON.md`, `configs/trial_fep.json`, `configs/convergence_fep.json`, the mechanism figure, saved sampling JSON , `assets/recorded_profiles.png`, and the saved coupling gallery at `data/coupling_scan/index.html`.
@@ -28,7 +28,7 @@ During the final seven minutes, scan the existing `outputs/lab_demo` samples usi
 | Is OpenMM itself an EVB force field? | No; EVBOpenMM supplies the added model/workflow in this exercise. |
 | Which proton moves? | H2: O1–H2 breaks and O2–H2 forms. |
 | Are these two neutral waters? | No. Seven atoms, H5O2+, total charge +1; hydronium/water exchange. |
-| Why should reaction ΔG approach zero? | Equivalent endpoint environments and exact exchange symmetry, subject to finite sampling. This does not set the activation barrier. |
+| What does endpoint symmetry establish? | The diabatic descriptions are equivalent under exchange. Separate physical basins and a central barrier are not established; symmetry alone does not define a physical reaction ΔG. |
 | What does λ mean? | Weight of diagonal state energies in the mapping potential, not reaction time or a proton position. |
 | Which file controls run length? | The JSON passed to FEP with `--config`, normally `configs/trial_fep.json` or supplied `configs/convergence_fep.json`. |
 | Increase `production_steps`? | More sampled integration per window. |
@@ -64,3 +64,7 @@ PETase and MHETase are distinct. This repository's enzyme project is WT MHETase 
 ## After the session
 
 Ask each pair to submit the exact config path, model identity, seed, sample count, missing-bin list, readiness interpretation and one scientific limitation. This small report tests understanding more usefully than rewarding the smoothest plot.
+
+## Physical interpretation revision
+
+Show appendix slide 29 if the audience asks whether a low fitted barrier validates water chemistry. R/P label diabatic descriptions and do not prove two stable physical basins. The new `check_proton_sharing.py` demonstrates why the existing potential needs revision: inspect actual proton-distance difference and O–O dependence, not just where a binned energy-gap peak appears. The Asmis full text/SI and quantitative cluster calibration remain unavailable. The Voth group's official RAPTOR example is a documented prospective bulk reference, with a multistate model and periodic solvent/counterion; it has not been simulated here or ported to OpenMM. Do not present the native-source audit as a completed physical benchmark.

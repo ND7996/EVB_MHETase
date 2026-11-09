@@ -129,9 +129,9 @@ slide('Choose the implementation for the question',[
 slide('Our exact water reaction: seven atoms',[
  'H₃O⁺(O1) + H₂O(O2) ⇌ H₂O(O1) + H₃O⁺(O2)',
  'Proton H2 transfers: break O1–H2; form O2–H2.',
- 'Composition H₅O₂⁺; charge +1 in both states.',
+ 'Charge +1; R/P are bonding descriptions, not proven basins.',
  'Isolated cluster software test; not bulk-water transport.'],
- 'Show the atom labels and ask participants to identify the moving proton. Spectator hydrogens remain on their original oxygens. This is not the old neutral-water autoionization reaction 2 H2O → OH− + H3O+. Equivalent endpoint environments justify alpha = 0. Bulk water, other proton-relay mechanisms, and literature intrinsic barriers are distinct systems.',section='LIVE DEMONSTRATION',figure='mechanism.png',source='Water_Bond_EVB_Test inputs and model audit')
+ 'Show the atom labels and ask participants to identify the moving proton. Spectator hydrogens remain on their original oxygens. This is not the old neutral-water autoionization reaction 2 H2O → OH− + H3O+. Equivalent endpoint environments justify alpha = 0, but do not establish two physical basins or a central transition state. The new primary structural-coordinate check examines proton sharing and O–O dependence; the current toy potential fails that intended physical check. A bulk-water test requires a distinct documented model such as the Voth MS-EVB reference, not this cluster. Bulk water, other proton-relay mechanisms, and literature intrinsic barriers are distinct systems.',section='LIVE DEMONSTRATION',figure='mechanism.png',source='Water_Bond_EVB_Test inputs and model audit')
 slide('Install before the practical',[
  'Conda + Git + Python 3.12.',
  'OpenMM 8.6.1, NumPy, SciPy, and pip via environment.yml.',
@@ -215,7 +215,15 @@ slide('References and reproducibility',[
  'Q: Marelius et al. (1998); Q6 README and manual.',
  'OpenMM: Eastman et al. (2017); OpenMM documentation.',
  'Software versions, source links, and access limits: SOURCES.md.'],
- 'Q6 source/manual was checked at d993af2a20623fcf9dc867341fb6902d395c0ec9; EVBOpenMM at dedf301eb9b0021a4be200327cea53f5b7f034c6. OpenMM validation used 8.6.1, Python3.12. The Guthrie SI table has not been verified. Attribute the synthetic EVB and overlap figures as teaching schematics; recorded profile figures derive from the bundled software-test data. Slides 25–28 are optional reference slides.',section='APPENDIX',source='SOURCES.md; workshop data provenance')
+ 'Q6 source/manual was checked at d993af2a20623fcf9dc867341fb6902d395c0ec9; EVBOpenMM at dedf301eb9b0021a4be200327cea53f5b7f034c6. OpenMM validation used 8.6.1, Python3.12. The Guthrie SI table has not been verified. Attribute the synthetic EVB and overlap figures as teaching schematics; recorded profile figures derive from the bundled software-test data. Slides 25–29 are optional reference slides.',section='APPENDIX',source='SOURCES.md; workshop data provenance')
+
+slide('Physical water validation: cluster ≠ liquid',[
+ 'First check delta = r(O1,H2) − r(O2,H2) at fixed O–O.',
+ 'Current toy potential fails; a central minimum is not imposed.',
+ 'Bulk reference: Voth MS-EVB via documented RAPTOR model.',
+ 'Native reproduction and an OpenMM port remain pending.'],
+ 'Run python scripts/check_proton_sharing.py --open before treating a mapping profile as a physical barrier. The figure shows constrained potential-energy slices, not free energies or spectra. At O–O=0.24 nm the current illustrative model has a concave center about 13.224 kcal/mol above the slice minimum. At 0.27 and 0.30 nm the minimum is at the chosen grid boundary, so basin positions are unresolved. The Asmis paper and SI have not been retrieved; no quantitative match is claimed. The Voth-group official RAPTOR source/manual was inspected at commit 4e6d4f8081887fff973861fcb846540579de9547: the native example has 770 atoms, 255 waters, one hydronium and one chloride, periodic long-range electrostatics, EVB3.2 geometry-dependent coupling and exchange-charge terms. This is a prospective bulk-water reference, not a model already ported to OpenMM or run here. A physical liquid-water test must assess solvation, proton-sharing structure, charge delocalization/transport and independent uncertainty. Do not fit a universal few-kcal target or copy just one published parameter.',
+ section='APPENDIX',figure='proton_sharing_diagnostic.png',source='Recorded structural scan; official Voth RAPTOR source/manual; reference audit')
 
 # Correct parameter filename by reading the actual builder rather than guessing.
 import re
@@ -281,7 +289,7 @@ for i,s in enumerate(SLIDES,1):
  sl.notes_slide.notes_text_frame.text=s['notes']+'\n\nSources: '+s['source']
  pdf.showPage()
 prs.save(ROOT/'EVB_lab_workshop.pptx'); pdf.save()
-notes=['# Speaker notes — EVB with OpenMM and Q','', '30-minute talk + 30-minute practical. Slides 1–24 form the talk; 25–28 are appendix references. Installation is pre-work.','']
+notes=['# Speaker notes — EVB with OpenMM and Q','', '30-minute talk + 30-minute practical. Slides 1–24 form the talk; 25–29 are appendix references. Installation is pre-work.','']
 for i,s in enumerate(SLIDES,1):
  notes += [f'## {i:02d}. {s["title"]}','',s['notes'],'','Sources: '+s['source'],'']
 (ROOT/'SPEAKER_NOTES.md').write_text('\n'.join(notes))

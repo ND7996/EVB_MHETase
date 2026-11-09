@@ -99,6 +99,16 @@ Use a new output directory for a new experiment; if `outputs/lab_demo` already c
 
 **Check:** seven atoms per state, conserved charge +1, two reactive pairs, and agreement under endpoint exchange. Endpoint energy symmetry tests the implementation, not chemical accuracy.
 
+Before treating an endpoint as a physical basin, run the structural-coordinate check:
+
+```bash
+python scripts/check_proton_sharing.py --open
+```
+
+It needs no FEP records. The plot evaluates delta = r(O1,H2) − r(O2,H2) at fixed O–O distances, with spectator relaxation. It is a **potential-energy diagnostic**, not an activation free energy or IR spectrum. The current illustrative model still has an unfavorable center; this is recorded as a physical-model failure, not fixed by selecting a convenient coupling. Failed optimizations and grid-edge minima must be inspected. R/P remain diabatic descriptions; symmetry does not prove separate stable basins.
+
+The following mapping exercise remains a software practical. A real liquid-water benchmark instead needs a validated reference model; the [Voth native-source route](../../Water_Bond_EVB_Test/docs/WATER_BENCHMARK_REVISION.md) has been inspected but not run or ported to OpenMM.
+
 ## 5–15 minutes: relax and run one replica
 
 ```bash

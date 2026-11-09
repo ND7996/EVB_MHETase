@@ -126,3 +126,11 @@ python scripts/scan_water_couplings.py --run-dir outputs/lab_demo --open
 ```
 
 `--couplings` overrides the default 11-value list (2.390057, 5, 10, 12, 14, 15, 16, 18, 20, 22, 24 kcal/mol). The symmetric offset stays zero. This changes post-processing assumptions only; it is not longer sampling or a calibrated parameter change. Each scan preserves earlier results in a new numbered folder. Explicit run selection avoids mixing the pilot and convergence experiments. Saved SVGs include the true gap-zero tick/line without translating data or the peak.
+
+## Structural proton-sharing check
+
+```bash
+python scripts/check_proton_sharing.py --open
+```
+
+`configs/proton_sharing_scan.json` controls `oo_distances_nm`, `delta_max_nm`, odd `delta_points`, spectator relaxation and optimizer limits. These grid choices are diagnostics, not paper-derived physical parameters. The actual charge/bond/coupling model remains unchanged. Outputs are potential-energy slices, not free-energy barriers; never force a central minimum, infer a basin from a grid-edge minimum or claim spectral agreement from this plot. A bulk Voth MS-EVB benchmark is a distinct model/workflow and remains pending.
