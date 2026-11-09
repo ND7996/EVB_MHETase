@@ -7,13 +7,28 @@ import openmm
 from openmm import unit
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import water_protocol
-from voth_staged_protocol import config,system,geometry,validate_relaxed,fingerprint,MODEL
+from voth_staged_protocol import config,system,geometry,validate_relaxed,fingerprint,MODEL,write
 from voth_water_model import PARAMS,Evaluator
 from voth_mbar import solve,target_weights
 from run_voth_water import load_calibration
 
 
 class VothStagesTests(unittest.TestCase):
+    def test_records_serialize_numpy_scalars_and_preserve_valid_file_on_error(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p=Path(folder)/'replica_raw.json'
+            payload={'windows':[{'samples':[{'native_two_state_closure':np.bool_(True),
+                'energy':np.float64(1.25),'step':np.int64(10)}]}]}
+            write(p,payload)
+            saved=json.loads(p.read_text())
+            self.assertIs(saved['windows'][0]['samples'][0]['native_two_state_closure'],True)
+            self.assertEqual(saved['windows'][0]['samples'][0]['step'],10)
+            original=p.read_text()
+            with self.assertRaises(ValueError):write(p,{'energy':float('nan')})
+            self.assertEqual(p.read_text(),original)
+            with self.assertRaises(TypeError):write(p,{'bad':object()})
+            self.assertEqual(p.read_text(),original)
+
     def test_original_command_defaults_to_voth(self):
         with patch.object(sys,'argv',['water_protocol.py','--mode','prepare']),patch('voth_staged_protocol.run',return_value=0) as run:
             self.assertEqual(water_protocol.main(),0)

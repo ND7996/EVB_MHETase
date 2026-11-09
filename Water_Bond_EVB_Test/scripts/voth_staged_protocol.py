@@ -32,9 +32,18 @@ def geometry(oo,delta):
         [oo/2,0,0],[oo/2+a,c,b],[oo/2+a,c,-b]])
 
 
+def json_scalar(value):
+    if isinstance(value,np.generic):return value.item()
+    raise TypeError(f'Object of type {type(value).__name__} is not JSON serializable')
+
+
 def write(path,data):
+    # Serialize before touching the destination; replace only a complete file.
+    encoded=json.dumps(data,indent=2,allow_nan=False,default=json_scalar)+'\n'
     path.parent.mkdir(parents=True,exist_ok=True)
-    path.write_text(json.dumps(data,indent=2,allow_nan=False)+'\n')
+    temporary=path.with_name(path.name+'.tmp')
+    temporary.write_text(encoded)
+    temporary.replace(path)
 
 
 def read(path):return json.loads(path.read_text())
@@ -183,7 +192,7 @@ def fep(out,cfg,cal,adiabatic=False):
                 closure=(all(np.linalg.norm(positions[i]-positions[j])>.25 for i,j in ((1,4),(3,4),(5,0),(6,0)))
                     and max(np.linalg.norm(positions[2]-positions[o]) for o in (0,4))<.25)
                 delta=float(np.linalg.norm(positions[0]-positions[2])-np.linalg.norm(positions[4]-positions[2]))
-                samples.append({'md_step':step,'vr_kj_mol':vr,'vp_kj_mol':vp,'h12_kj_mol':h,'common_wall_kj_mol':common,'delta_nm':delta,'native_two_state_closure':closure})
+                samples.append({'md_step':step,'vr_kj_mol':vr,'vp_kj_mol':vp,'h12_kj_mol':h,'common_wall_kj_mol':common,'delta_nm':delta,'native_two_state_closure':bool(closure)})
             records.append({'index':index,'lambda_reactant':lam,'samples':samples})
             print(f'Voth seed {seed}: window {index+1}/{len(schedule)} complete',flush=True)
         write(target/f'replica_{seed}_raw.json',{'schema':'voth_mapping_records_v1','model_id':MODEL,'fingerprint':fingerprint(),
