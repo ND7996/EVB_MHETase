@@ -1,0 +1,394 @@
+[
+  {
+    "title": "From molecular motion to chemical reactions",
+    "body": [
+      "EVB with OpenMM and Q",
+      "Erasmus laboratory workshop",
+      "30-minute introduction + 30-minute practical",
+      "Water software test → a route toward enzyme studies"
+    ],
+    "notes": "Welcome participants. Ask who has run molecular dynamics before. State the teaching goal: understand the model, execute a small workflow, and judge what the output can support. The enzyme application in this repository is MHETase deacylation; PETase is a distinct enzyme and would need its own model. The current water example is runnable but physically uncalibrated.",
+    "section": "WELCOME",
+    "figure": null,
+    "source": "Repository state: 9 November 2026",
+    "takeaway": null
+  },
+  {
+    "title": "What you will be able to do",
+    "body": [
+      "Explain EVB without treating it as a black box.",
+      "Distinguish OpenMM, EVBOpenMM, and Q.",
+      "Run, diagnose, and view a seven-atom example.",
+      "Find the exact file and parameters for longer sampling."
+    ],
+    "notes": "Agenda: slides 1–9 foundations (~10 min), 10–13 software comparison (~5 min), 14–20 demonstration and settings (~9 min), 21–24 interpretation and enzyme transfer (~6 min). Appendix slides are reference material rather than extra speaking time. Installation happens before the practical.",
+    "section": "WELCOME",
+    "figure": null,
+    "source": "EVB theory; full references in SOURCES.md",
+    "takeaway": null
+  },
+  {
+    "title": "Why ordinary MD does not describe this reaction",
+    "body": [
+      "Molecular dynamics moves atoms using forces from a potential.",
+      "A usual fixed-topology force field keeps a chosen bond graph.",
+      "A proton-transfer reaction changes that graph and its charges.",
+      "We need a reactive model as well as molecular sampling."
+    ],
+    "notes": "MD is a sampling procedure, not automatically a chemistry model. Standard biomolecular force fields usually keep covalent topology fixed. OpenMM supports custom interactions, but installing it does not automatically supply a reactive potential. Do not confuse reaction free energy with binding free energy.",
+    "section": "FOUNDATIONS",
+    "figure": null,
+    "source": "OpenMM user guide; EVB reviews",
+    "takeaway": null
+  },
+  {
+    "title": "EVB: mix alternative bonding descriptions",
+    "body": [
+      "Empirical Valence Bond = EVB.",
+      "State R describes reactant-like bonds and charges.",
+      "State P describes product-like bonds and charges.",
+      "Coupling mixes these descriptions into a reactive energy surface."
+    ],
+    "notes": "A diabatic state is a chemical bonding description, not a separate set of atoms and not necessarily an excited electronic state. Both energies are evaluated at the same nuclear coordinates. EVB uses empirically parameterized force-field-like diagonal energies and a coupling. It is not a full electronic-structure calculation at every MD step.",
+    "section": "FOUNDATIONS",
+    "figure": null,
+    "source": "EVB theory; full references in SOURCES.md",
+    "takeaway": null
+  },
+  {
+    "title": "The smallest EVB Hamiltonian",
+    "body": [
+      "H(x) = [[V_R(x), H₁₂], [H₁₂, V_P(x) + α]]",
+      "V_R and V_P: energies of the two bonding descriptions.",
+      "α: relative state energy offset; H₁₂: mixing strength.",
+      "The lower eigenvalue E₋ gives the reactive EVB potential."
+    ],
+    "notes": "One state offset is chosen as the energy reference. The lower eigenvalue is (V_R + V_P + alpha)/2 minus sqrt((V_R − V_P − alpha)^2/4 + H12^2). Alpha influences thermodynamics but is not generally numerically identical to the reaction free energy; entropy and environmental sampling also contribute. A constant H12 is the simple case; coordinate-dependent couplings are possible. Here symmetric exchange requires alpha = 0.",
+    "section": "FOUNDATIONS",
+    "figure": null,
+    "source": "EVB theory; full references in SOURCES.md",
+    "takeaway": null
+  },
+  {
+    "title": "Mixing changes the potential surface",
+    "body": [
+      "Uncoupled descriptions cross.",
+      "Coupling produces a smooth lower surface.",
+      "Changing H₁₂ changes mixing and the barrier.",
+      "A lower curve alone does not validate the chemistry."
+    ],
+    "notes": "This figure is a deliberately synthetic analytic example in arbitrary units. Do not read a physical water barrier from it. Increasing coupling lowers the lower eigenvalue especially near the crossing; the resulting barrier relative to a basin depends on the full model. Potential energy and sampled free energy are different quantities.",
+    "section": "FOUNDATIONS",
+    "figure": "evb_mixing.png",
+    "source": "EVB theory; full references in SOURCES.md",
+    "takeaway": "Analytic illustration; not measured simulation results."
+  },
+  {
+    "title": "Potential energy is not free energy",
+    "body": [
+      "E(x): energy of one molecular configuration.",
+      "G(ξ): free energy after sampling many configurations.",
+      "ΔG‡ = G_transition region − G_reactant basin.",
+      "ΔG° = G_product basin − G_reactant basin."
+    ],
+    "notes": "A reaction-coordinate free-energy profile includes environmental and configurational contributions integrated over other degrees of freedom. The peak of an energy-minimized scan is not automatically an activation free energy. Basin definitions, projection and binning affect extracted numerical values. A projected barrier is not automatically a rate constant; dynamical recrossing and proton quantum effects may matter.",
+    "section": "FOUNDATIONS",
+    "figure": null,
+    "source": "EVB theory; full references in SOURCES.md",
+    "takeaway": null
+  },
+  {
+    "title": "How we sample: mapping windows",
+    "body": [
+      "For this sampler: Uλ = λ V_R + (1 − λ) V_P.",
+      "λ runs from 1 (R weighting) to 0 (P weighting).",
+      "Equilibrate and sample each intermediate window.",
+      "Use FEP and reweighting to reconstruct the EVB profile."
+    ],
+    "notes": "These mapping trajectories sample linear combinations of diagonal state energies, rather than simply moving along the lower EVB surface in one unbiased reactive trajectory. A lambda value is a sampling control, not elapsed reaction time or a proton position. Adjacent-window Zwanzig estimates and ground-state reweighting are used by this workflow. Other EVB implementations can use related or different protocols.",
+    "section": "FOUNDATIONS",
+    "figure": null,
+    "source": "EVBOpenMM sampling/fep.py and analysis/mapping_fep.py; Q6 manual",
+    "takeaway": null
+  },
+  {
+    "title": "A broken profile is a sampling warning",
+    "body": [
+      "Energy-gap coordinate: ξ = V_R − V_P in saved records.",
+      "Overlapping windows connect the sampled regions.",
+      "Too few usable samples leave unresolved bins.",
+      "Add sampling where needed; do not draw invented bridges."
+    ],
+    "notes": "The pinned sampler uses coefficients [1, −1]. Reactant-like geometries tend to have negative gap because V_R is lower. A nonzero state offset changes the shifted gap convention. Sign conventions vary across tools and must be documented. This figure is schematic, not raw histograms. More windows help overlap; longer dynamics help local equilibration, but neither guarantees convergence or a correct force field.",
+    "section": "FOUNDATIONS",
+    "figure": "window_overlap.png",
+    "source": "Pinned EVBOpenMM system.py; Q6 manual, Qfep6 section",
+    "takeaway": null
+  },
+  {
+    "title": "OpenMM: the simulation engine",
+    "body": [
+      "OpenMM is a toolkit for molecular simulation.",
+      "Python controls systems, forces, integrators, and analysis.",
+      "Supported platforms include CPU and GPU backends.",
+      "EVBOpenMM adds the EVB model and workflow used here."
+    ],
+    "notes": "OpenMM has a high-performance core and a Python API. A System defines particles and forces; an Integrator defines propagation; a Context combines these with a compute platform. GPU availability depends on installation, drivers, precision and force support. This seven-atom tutorial deliberately uses Reference; GPU speedup is not promised. EVBOpenMM is a separate project, not the name of a built-in OpenMM force field.",
+    "section": "Q AND OPENMM",
+    "figure": null,
+    "source": "OpenMM user guide; Eastman et al., 2017; EVBOpenMM source",
+    "takeaway": null
+  },
+  {
+    "title": "Q: a package built for free-energy work",
+    "body": [
+      "Q supports EVB, FEP, and other molecular-simulation methods.",
+      "Qprep6: topology and system preparation.",
+      "Qdyn6: dynamics and energy sampling.",
+      "Qfep6: free-energy and EVB profile analysis."
+    ],
+    "notes": "Q here means the molecular dynamics package developed in the Åqvist/Kamerlin community, not a synonym for quantum mechanics. The reviewed Q6 source is largely Fortran with serial and MPI build options. Qprep uses libraries/parameters and produces topology; Qdyn uses MD and FEP definitions; Qfep analyzes energy files and applies offsets/couplings. The Q6 manual documents both spherical and periodic boundaries and more than two EVB states.",
+    "section": "Q AND OPENMM",
+    "figure": null,
+    "source": "Q6 README and manual, commit d993af2; Marelius et al., 1998",
+    "takeaway": null
+  },
+  {
+    "title": "EVB with Q versus EVB with OpenMM",
+    "body": [
+      "Shared physics: bonding states, offsets, coupling, sampling.",
+      "Q: Qprep → Qdyn → Qfep; specialized file-based workflow.",
+      "Here: Python builders → OpenMM → EVBOpenMM analysis.",
+      "Same method does not guarantee identical numerical results."
+    ],
+    "notes": "Compare the EVB method independently from its implementation. Both can support mapped FEP and EVB reconstruction, but available features and conventions must be checked at specific versions. OpenMM offers programmable custom forces and accelerated platforms; Q supplies a longstanding specialized EVB/FEP workflow. No claim is made that this repository has reproduced a Q result. Cross-engine validation requires matched Hamiltonians and energy/force tests, not just matching alpha and H12.",
+    "section": "Q AND OPENMM",
+    "figure": null,
+    "source": "Q6 manual; pinned EVBOpenMM source; see COMPARISON.md",
+    "takeaway": null
+  },
+  {
+    "title": "Choose the implementation for the question",
+    "body": [
+      "Existing validated Q model? Preserve its conventions first.",
+      "Need Python integration or custom forces? Assess OpenMM.",
+      "Compare force terms, units, electrostatics, and boundaries.",
+      "Benchmark correctness before discussing speed."
+    ],
+    "notes": "Q parameters cannot simply be copied into an OpenMM System. Check harmonic prefactors, angle/torsion forms, LJ sigma versus radius conventions, mixing rules, exclusions and 1–4 scaling, soft reactive pairs, constraints, boundary conditions and energy-gap sign. Q6 also supports periodic boundaries; OpenMM is not restricted to PME. MPI availability is not the same as verified GPU acceleration. This workshop runs only the OpenMM route; the Q comparison is instructional, not a second tested practical.",
+    "section": "Q AND OPENMM",
+    "figure": null,
+    "source": "Q6 force-field and boundary documentation; COMPARISON.md",
+    "takeaway": null
+  },
+  {
+    "title": "Our exact water reaction: seven atoms",
+    "body": [
+      "H₃O⁺(O1) + H₂O(O2) ⇌ H₂O(O1) + H₃O⁺(O2)",
+      "Proton H2 transfers: break O1–H2; form O2–H2.",
+      "Composition H₅O₂⁺; charge +1 in both states.",
+      "Isolated cluster software test; not bulk-water transport."
+    ],
+    "notes": "Show the atom labels and ask participants to identify the moving proton. Spectator hydrogens remain on their original oxygens. This is not the old neutral-water autoionization reaction 2 H2O → OH− + H3O+. Equivalent endpoint environments justify alpha = 0. Bulk water, other proton-relay mechanisms, and literature intrinsic barriers are distinct systems.",
+    "section": "LIVE DEMONSTRATION",
+    "figure": "mechanism.png",
+    "source": "Water_Bond_EVB_Test inputs and model audit",
+    "takeaway": null
+  },
+  {
+    "title": "Install before the practical",
+    "body": [
+      "Conda + Git + Python 3.12.",
+      "OpenMM 8.6.1, NumPy, SciPy, and pip via environment.yml.",
+      "Install the separately pinned EVBOpenMM checkout with pip.",
+      "An SVG viewer is enough; Q and Matplotlib are optional."
+    ],
+    "notes": "Use HANDS_ON.md for exact Conda commands, the verified upstream EVBOpenMM source and pinned commit. Do not use the authoring environment to install dependencies into a participant system. Reuse a healthy existing environment. No GPU or CUDA toolkit is required for the Reference-platform lab. No Matplotlib, six or python-pptx is needed to run and view the main exercise. A network is needed for initial installation, not for the installed local exercise.",
+    "section": "LIVE DEMONSTRATION",
+    "figure": null,
+    "source": "Water_Bond_EVB_Test/environment.yml; HANDS_ON.md",
+    "takeaway": null
+  },
+  {
+    "title": "The 30-minute practical",
+    "body": [
+      "0–5 min: activate environment, imports, reaction audit.",
+      "5–15 min: prepare, relax, and run one replica.",
+      "15–23 min: diagnose and open the unfitted SVG.",
+      "23–30 min: inspect longer-run settings and discuss limits."
+    ],
+    "notes": "Installation must be completed beforehand. Run the exact commands in HANDS_ON.md. Skip the optional timestep experiment during the 30-minute class; explain its saved evidence instead. Do not wait more than five minutes on an installation or compute problem: switch to bundled profiles. Fast trial was about 33 seconds and longer comparison about 115 seconds on the validation machine; other hardware may differ.",
+    "section": "LIVE DEMONSTRATION",
+    "figure": null,
+    "source": "HANDS_ON.md; recorded validation evidence",
+    "takeaway": null
+  },
+  {
+    "title": "Live workflow: audit → relax → sample",
+    "body": [
+      "Run from Water_Bond_EVB_Test in a fresh output directory.",
+      "prepare + audit: atom mapping, topology, charge, symmetry.",
+      "relax: independently minimize the two endpoints.",
+      "fep: collect state energies across 11 mapping windows."
+    ],
+    "notes": "Keep the commands visible in HANDS_ON.md rather than retyping them from memory. Use outputs/lab_demo for the first trial. Show inputs/water_test_parameters.json only after confirming its actual path in the guide; the scientific parameter definition must remain unchanged during a sampling exercise. Raw files have model fingerprints; do not mix old autoionization or different model outputs.",
+    "section": "LIVE DEMONSTRATION",
+    "figure": null,
+    "source": "water_protocol.py; audit_water_model.py",
+    "takeaway": null
+  },
+  {
+    "title": "Exactly what to edit for longer sampling",
+    "body": [
+      "File: Water_Bond_EVB_Test/configs/trial_fep.json",
+      "production_steps: 4000 → 8000 or more per window.",
+      "equilibration_steps: 500 → 1000; lambda_windows: 11 → 21.",
+      "replica_seeds: [101] → [101, 202] for repeatability."
+    ],
+    "notes": "All step counts are per window and per replica. The supplied longer configuration already exists at configs/convergence_fep.json: 21 windows, 1000 equilibration and 8000 production steps, one seed. Prefer this file and a fresh output directory for comparison. If lambda_schedule exists, it overrides lambda_windows; edit or remove it deliberately. sample_interval controls recording frequency, not simulation duration. Keep timestep 0.5 fs unless the new setting is separately validated.",
+    "section": "LIVE DEMONSTRATION",
+    "figure": null,
+    "source": "configs/trial_fep.json; configs/convergence_fep.json; SETTINGS.md",
+    "takeaway": null
+  },
+  {
+    "title": "How much simulation are you asking for?",
+    "body": [
+      "Time = windows × replicas × (equilibration + production) × dt.",
+      "Fast trial: 11 × 1 × 4500 × 0.5 fs = 24.75 ps.",
+      "Longer comparison: 21 × 1 × 9000 × 0.5 fs = 94.5 ps.",
+      "Saved frames are correlated; frame count ≠ independent samples."
+    ],
+    "notes": "Fast trial requests 4400 production frames; longer run requests 16800 at interval10. With two seeds total integration and requested samples double. Increasing dt to make the run fast changes the integrator accuracy: the short NVE screen supported 0.5 fs and rejected 1 fs at the endpoints for this toy model. Wall time cannot be inferred solely from simulated ps, especially when transferring to an enzyme.",
+    "section": "LIVE DEMONSTRATION",
+    "figure": null,
+    "source": "Trial configs; saved timestep screen",
+    "takeaway": null
+  },
+  {
+    "title": "Diagnose first; then view the preview",
+    "body": [
+      "diagnose: inspect missing bins and edge disagreement.",
+      "preview: generate an SVG with fixed illustrative parameters.",
+      "One replica can pass sampling_checks_passed.",
+      "Top-level ready_for_fit stays false without repeatability."
+    ],
+    "notes": "Show diagnostics/sampling.json. Its individual-replica ready_for_fit field reflects local screens; use top-level readiness for workflow decisions. A false top-level value in a one-replica class is expected, even if no bins are missing. Preview is allowed without fitting and its output remains explicitly unfitted. Gaps are left disconnected, not interpolated. Numerical thresholds are screens rather than proofs of convergence.",
+    "section": "LIVE DEMONSTRATION",
+    "figure": null,
+    "source": "water_protocol.py diagnose and preview; saved sampling JSON",
+    "takeaway": null
+  },
+  {
+    "title": "What actually changed in the profile?",
+    "body": [
+      "21-window run: no internal missing bins.",
+      "Edge disagreement: 0.541 → 0.143 kcal/mol.",
+      "Reaction difference: −0.308 → −0.075 kcal/mol.",
+      "Barrier: 16.21 → 16.36 kcal/mol, still uncalibrated."
+    ],
+    "notes": "These are actual stored results, not a synthetic or fitted few-kcal curve. Same seed, force model, fixed 2.390057 kcal/mol coupling and zero offset; profile binning rules unchanged though sampled ranges differ. The overlays set each reactant-basin minimum to zero. More data improve coverage and some numerical diagnostics, but do not repair an incorrect potential. One same-seed comparison is not an independent uncertainty estimate.",
+    "section": "INTERPRETATION",
+    "figure": "recorded_profiles.png",
+    "source": "Bundled data/*.csv; Water_Bond_EVB_Test/docs/validation",
+    "takeaway": "Continuous profile ≠ physically calibrated water barrier."
+  },
+  {
+    "title": "Calibration requires a matched reference",
+    "body": [
+      "Choose the same reaction, environment, and barrier definition.",
+      "For symmetric exchange: α = 0; ΔG° should approach zero.",
+      "A few-kcal literature statement is not a universal target.",
+      "Current physical barrier target remains unset."
+    ],
+    "notes": "The cited Guthrie paper and its supplementary tables must be matched to the actual reaction. Intrinsic Marcus barriers, electronic barriers and activation free energies are not interchangeable. Publisher/SI access was blocked during earlier work; no matching table value has been verified. Do not claim this toy model meets those comments. Coupling can be fitted to a chosen number, but that alone does not validate forces, environment or transferability.",
+    "section": "INTERPRETATION",
+    "figure": null,
+    "source": "Guthrie, JACS 1996, DOI 10.1021/ja9618614; reference-requirements document",
+    "takeaway": null
+  },
+  {
+    "title": "Transfer the workflow to PETase / MHETase",
+    "body": [
+      "Define the catalytic step, protonation states, and atom map.",
+      "Prepare matched, solvated R/P systems and reactive terms.",
+      "Validate reference chemistry before transferring calibration.",
+      "Then sample replicas, test convergence, and compare variants."
+    ],
+    "notes": "PETase hydrolyzes PET and MHETase hydrolyzes MHET; they are distinct enzymes. The current repository focuses on WT MHETase deacylation. A serine-hydrolase mechanism can involve acylation, deacylation, tetrahedral intermediates and histidine-mediated proton relay. The required number of states depends on the chosen elementary step and evidence; do not assume a two-state water toy captures it. Compare like-for-like WT/mutant models and maintain a consistent parameterization policy.",
+    "section": "ENZYME ROADMAP",
+    "figure": null,
+    "source": "Repository README; WT_OpenMM_Start/amber_lane/README.md",
+    "takeaway": null
+  },
+  {
+    "title": "What is ready, and what still needs work?",
+    "body": [
+      "Ready: small runnable workflow, mapping audit, diagnostics, plotting.",
+      "Water: physical potential and literature calibration still pending.",
+      "MHETase: endpoint candidates exist; preparation is incomplete.",
+      "Deliverable today: reproducible execution and critical interpretation."
+    ],
+    "notes": "For MHETase the supplied endpoint Systems contain 84699 particles each with matching mapped masses and total charge −10 e. Important blockers: large initial forces/geometry contacts, absent explicit neutralizing ions, two aromatic improper warnings, incomplete reactive soft-pair/cutoff parameters, path fidelity and unfitted EVB parameters. Do not launch enzyme production from these files. Ask participants to name one sampling check and one chemistry check before starting the practical.",
+    "section": "ENZYME ROADMAP",
+    "figure": null,
+    "source": "WT_OpenMM_Start/amber_lane/README.md; physical-reference requirements",
+    "takeaway": null
+  },
+  {
+    "title": "Quick reference: installations",
+    "body": [
+      "Main lab: Conda, Git, Python, OpenMM, NumPy, SciPy, pip, EVBOpenMM.",
+      "Viewing: browser or SVG-capable image viewer.",
+      "Optional figures: Matplotlib; optional enzyme viewer: PyMOL/VMD.",
+      "Q comparison only: separate Q6 build, gfortran; MPI if selected."
+    ],
+    "notes": "This appendix is a checklist. See HANDS_ON.md for complete commands and import checks. Q is not required for the OpenMM exercise. A separate validated Q practical would require force-field libraries, topology and FEP files for the same reaction, not only a compiler. GPU drivers are optional for this Reference-platform exercise. Build slide files only if authoring: python-pptx, reportlab, matplotlib and Pillow.",
+    "section": "APPENDIX",
+    "figure": null,
+    "source": "Environment YAML; Q6 README; HANDS_ON.md",
+    "takeaway": null
+  },
+  {
+    "title": "Quick reference: configuration files",
+    "body": [
+      "configs/trial_fep.json: fast dynamics and sampling controls.",
+      "configs/convergence_fep.json: supplied longer comparison.",
+      "configs/trial_diagnostics.json: bin / overlap screening.",
+      "inputs/water_test_parameters.json: chemical model, not run length."
+    ],
+    "notes": "The exact chemical-model path is verified by the build script before generation. Do not modify charges, Morse terms or coupling to create apparent sampling convergence. configs/trial_relax.json controls minimizer iterations, not FEP duration. configs/fit_targets.template.json stores targets but its physical barrier remains null. If a user passes outputs/configs/fep.json on --config then that file, not the trial file, controls their run.",
+    "section": "APPENDIX",
+    "figure": null,
+    "source": "SETTINGS.md; active --config argument is authoritative",
+    "takeaway": null
+  },
+  {
+    "title": "Quick reference: troubleshooting",
+    "body": [
+      "Import error? Check active Conda environment and pip installation.",
+      "Old model hash? Use fresh outputs and repeat preparation.",
+      "Missing bins? Inspect overlap; add targeted windows / sampling.",
+      "High barrier with good sampling? Reassess the physical model."
+    ],
+    "notes": "Use python -m pip check and inspect imported module paths. EVBOPENMM_SRC is an installation path only once the package is installed. No six.moves or matplotlib import is needed for the main SVG. Validate JSON with python -m json.tool; no trailing commas or extra brackets. Avoid changing thresholds or smoothing simply to pass a diagnostic. Commands and fallback evidence are in the practical guide.",
+    "section": "APPENDIX",
+    "figure": null,
+    "source": "HANDS_ON.md troubleshooting",
+    "takeaway": null
+  },
+  {
+    "title": "References and reproducibility",
+    "body": [
+      "EVB: Warshel & Weiss (1980); Åqvist & Warshel (1993).",
+      "Q: Marelius et al. (1998); Q6 README and manual.",
+      "OpenMM: Eastman et al. (2017); OpenMM documentation.",
+      "Software versions, source links, and access limits: SOURCES.md."
+    ],
+    "notes": "Q6 source/manual was checked at d993af2a20623fcf9dc867341fb6902d395c0ec9; EVBOpenMM at dedf301eb9b0021a4be200327cea53f5b7f034c6. OpenMM validation used 8.6.1, Python3.12. The Guthrie SI table has not been verified. Attribute the synthetic EVB and overlap figures as teaching schematics; recorded profile figures derive from the bundled software-test data. Slides 25–28 are optional reference slides.",
+    "section": "APPENDIX",
+    "figure": null,
+    "source": "SOURCES.md; workshop data provenance",
+    "takeaway": null
+  }
+]

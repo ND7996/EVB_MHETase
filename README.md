@@ -23,3 +23,7 @@ The literature values 18.22 kcal/mol for the steered-work barrier and +2.6 ± 0.
 - `Water_Bond_EVB_Test/` — seven-atom symmetric hydronium/water proton-exchange software test. See its README for the revised model, supervisor-comment response, timestep check and pilot validation. Historical autoionization results are separate.
 
 The endpoint XMLs are stored compressed to keep the GitHub checkout small. Linux decompression and static-audit commands are in the Amber-lane README. Large generated working systems, environments, trajectories and analysis outputs belong under the ignored `WT_OpenMM_Start/runs/` folder.
+
+## Laboratory workshop
+
+A [30-minute EVB/OpenMM/Q presentation and 30-minute practical](workshop/evb_lab/README.md) includes an editable PowerPoint, PDF, speaker notes, installation instructions, exact longer-run settings, saved-result fallback and the current water/enzyme limitations.

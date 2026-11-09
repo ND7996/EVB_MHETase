@@ -1,0 +1,21 @@
+# Workshop validation
+
+Checked on 9 November 2026 against the prepared repository and the installed Python 3.12 / OpenMM 8.6.1 environment, with EVBOpenMM revision `dedf301eb9b0021a4be200327cea53f5b7f034c6`.
+
+## Practical command sequence
+
+Repeated the participant commands in a new output directory: prepare, model audit, endpoint relaxation, fast FEP, diagnose, and preview. Every stage exited successfully and the SVG was created. FEP took 31.48 seconds on this machine; all six stages totaled approximately 35 seconds, excluding inspection and discussion. Installation was already complete; this is not a promise for other machines.
+
+Results: one seed (101), 11 windows, 4,400 samples, 36 resolved bins, no internal missing bins, maximum edge disagreement 0.540593 kcal/mol. Top-level sampling checks passed; fit readiness remained false because there was only one replica, as explained in the practical.
+
+No chemical-model or simulation-code changes were made for the teaching pack. The earlier 21-window comparison is represented by its recorded CSV/JSON evidence; it was not rerun just to create the slides. The Q comparison was checked against source/manual documentation; no equivalent Q simulation or Q/OpenMM numerical agreement is claimed.
+
+## Artifact checks
+
+- PowerPoint opens as a valid archive: 28 slides, each with speaker notes.
+- PDF has 28 pages; inspected a rendered montage of all slides and checked text boundaries.
+- All PowerPoint elements remain within slide bounds.
+- Local links in workshop Markdown resolve and embedded JSON examples parse.
+- Profile images are generated from bundled CSVs; no interpolation of missing bins.
+- Synthetic analytic and overlap figures are labeled as teaching examples.
+- Git whitespace check passed.

@@ -109,7 +109,7 @@ The preview needs no Matplotlib or `six`. It uses the fixed illustrative couplin
 - Both endpoints minimized from about −102.769 to −108.211 kJ/mol.
 - The 0.5 fs integration screen passed; 1 fs failed at the endpoints.
 - Earlier two-replica validation completed: 4,400 frames each, 36 resolved bins, **no internal missing bins**. Maximum neighboring-window forward/reverse disagreement was 0.541 and 0.516 kcal/mol.
-- 23 regression tests pass, including single-replica handling, prevention of old/new model mixing, and rejection of invalid charges or angles.
+- 26 regression tests pass, including single-replica handling, prevention of old/new model mixing, and rejection of invalid charges or angles.
 - The current single-replica FEP pilot completed in approximately 33 seconds on the validation machine; diagnostics and preview plotting also passed. This is a measured example, not a runtime guarantee for another machine. Evidence: `docs/validation/single_replica_sampling.json`.
 
 Evidence is in `docs/validation/`. This pilot's fixed-parameter preview has numerical barrier estimates near 16 kcal/mol. **Those are uncalibrated toy-model outputs, not physical water barriers** and not agreement with the supervisor's literature recommendation. Do not tune them to a convenient number just to make the plot look right.
@@ -147,3 +147,7 @@ python -m unittest discover -s tests -v
 ```
 
 The optional `tests/validate_analytic_workflow.py` uses its own explicitly synthetic harmonic data and 20/0 targets to test optimizer plumbing. Those targets are not water or enzyme references.
+
+## Teaching materials
+
+For a lab demonstration, use the [30-minute introduction and 30-minute practical](../workshop/evb_lab/README.md), including installation, Q/OpenMM comparison, speaker notes and exact sampling-config edits.
