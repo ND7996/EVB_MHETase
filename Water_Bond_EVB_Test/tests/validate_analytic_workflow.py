@@ -10,6 +10,7 @@ print(f'Analytic regression output: {root}', flush=True)
 out=root/'fep';out.mkdir(parents=True,exist_ok=True)
 cfg=json.loads((PROJECT/'configs'/'fit_targets.template.json').read_text())
 cfg['status']='reviewed_ready'
+cfg.update(target_dg_dagger_kcal_mol=20., target_dg0_kcal_mol=0., target_provenance='analytic_harmonic_regression_only')
 cfg['initial_offset_kcal_mol']=0.
 cfg['initial_coupling_kcal_mol']=10.
 (root/'fit.json').write_text(json.dumps(cfg))

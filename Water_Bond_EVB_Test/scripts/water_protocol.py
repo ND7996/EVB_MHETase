@@ -12,7 +12,7 @@ from pathlib import Path
 import openmm
 from openmm import app, unit
 from evbopenmm.models import FEPWindowRecord, FEPSampleRecord
-from water_evb_trial import ROOT, P as PARAMS, build as _build_evb
+from water_evb_trial import ROOT, P as PARAMS, build as _build_evb, model_fingerprint, validate_inputs
 
 CONFIGS = ROOT / "configs"
 OUT = ROOT / "outputs"
@@ -41,6 +41,8 @@ def _read_records(path):
 def _write_records(path, records, seed, config):
     payload = {
         "schema": "water_evb_mapping_fep_records_v1",
+        "model_fingerprint": model_fingerprint(),
+        "model_id": PARAMS.get("model_id"),
         "seed": int(seed),
         "state_names": ["reactant", "product"],
         "run_settings": config,
@@ -82,6 +84,7 @@ def prepare():
         "audited_states": list(audit),
         "test_parameters_only": True,
         "note": "Static construction/audit only; no OpenMM Context or dynamics.",
+        "input_audit": validate_inputs(),
     })
     print(f"Prepared and audited. See {out}")
 
@@ -99,7 +102,7 @@ def relax(config_path, args):
     for name in evb.state_names:
         state = evb.states[name]
         integrator = openmm.VerletIntegrator(0.001 * unit.picoseconds)
-        sim = app.Simulation(state.topology, systems[name], integrator)
+        sim = app.Simulation(state.topology, systems[name], integrator, openmm.Platform.getPlatformByName(cfg.get("platform", "Reference")))
         sim.context.setPositions(state.positions)
         e0 = sim.context.getState(getEnergy=True).getPotentialEnergy().value_in_unit(unit.kilojoules_per_mole)
         sim.minimizeEnergy(maxIterations=iterations)
@@ -112,11 +115,14 @@ def relax(config_path, args):
         summaries[name] = {"energy_before_kj_mol": e0, "energy_after_kj_mol": e1,
                            "minimizer_max_iterations": iterations, "pdb": str(pdb_path)}
         del sim, integrator
-    _write_json(out / "relaxation_summary.json", {"states": summaries, "parameters_test_only": True})
+    _write_json(out / "relaxation_summary.json", {"states": summaries, "parameters_test_only": True, "model_fingerprint": model_fingerprint()})
     print(f"Relaxed endpoints independently. See {out}")
 
 def _build_relaxed_evb():
     relax_dir = OUT / "relax"
+    summary = relax_dir / "relaxation_summary.json"
+    if not summary.exists() or _read_json(summary).get("model_fingerprint") != model_fingerprint():
+        raise RuntimeError("Relaxed endpoints belong to an older/different model. Run prepare and relax in a fresh output directory.")
     pdbs = {n: relax_dir / f"{n}_relaxed.pdb" for n in ("reactant", "product")}
     xmls = {n: relax_dir / f"{n}_system.xml" for n in ("reactant", "product")}
     if not all(p.is_file() for p in (*pdbs.values(), *xmls.values())):
@@ -408,6 +414,9 @@ def _record_paths():
         paths = sorted((OUT/"fep").glob("replica_*_raw.json"))
     if len(paths) < 2 or any(not p.is_file() for p in paths):
         raise FileNotFoundError("At least two completed FEP replicas are required in the selected output directory.")
+    for path in paths:
+        if _read_json(path).get("model_fingerprint") != model_fingerprint():
+            raise RuntimeError("FEP records belong to an older/different water model. Preserve them as historical results; rerun the revised trial in a fresh output directory.")
     return paths
 
 def diagnose(config_path):

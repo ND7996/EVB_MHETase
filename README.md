@@ -20,6 +20,6 @@ The literature values 18.22 kcal/mol for the steered-work barrier and +2.6 ± 0.
 
 - `WT_OpenMM_Start/` — project workflow, coordinates, atom maps, scripts, parameter records and proposal.
 - `WT_OpenMM_Start/amber_lane/` — compressed OpenMM Systems, force-field/QM provenance, candidate reactive terms, and static audit tools.
-- `Water_Bond_EVB_Test/` — isolated water autoionization software trial. Its saved profile is unresolved and is not a physical barrier result.
+- `Water_Bond_EVB_Test/` — seven-atom symmetric hydronium/water proton-exchange software test. See its README for the revised model, supervisor-comment response, timestep check and pilot validation. Historical autoionization results are separate.
 
 The endpoint XMLs are stored compressed to keep the GitHub checkout small. Linux decompression and static-audit commands are in the Amber-lane README. Large generated working systems, environments, trajectories and analysis outputs belong under the ignored `WT_OpenMM_Start/runs/` folder.

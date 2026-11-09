@@ -1,39 +1,39 @@
-# Two-water EVB software trial
+# Symmetric water proton-exchange software test
 
-This folder is a small **software trial** for the EVBOpenMM reaction-state mapping and FEP workflow. It is not a validated physical model and it does not reproduce the Guthrie proton-switch reaction or the MHETase reaction.
-
-## What this trial represents
-
-The six mapped atoms describe water autoionization:
+This revised test follows the water-specific feedback in `WT_OpenMM_Start/project_docs/MHETase_proposal_comment_ranges_yellow.docx`. It uses **seven atoms and one excess proton**:
 
 ```text
-Reactant: H2O(O1; H1,H2) + H2O(O2; H3,H4)
-Product:  OH−(O1; H1) + H3O+(O2; H2,H3,H4)
-Bond broken: O1–H2       Bond formed: O2–H2
+R: H3O+(O1; H1,H2,H3) + H2O(O2; H4,H5)
+P: H2O(O1; H1,H3)    + H3O+(O2; H2,H4,H5)
+
+Break O1–H2; form O2–H2. Total charge = +1 e in both states.
 ```
 
-The transfer moves a proton from one water oxygen to another and creates hydroxide and hydronium. It is therefore not a neutral-water proton relay. Product charges are set to sum to zero in the trial input, matching the neutral reactant total. All other force-field, reactive-bond, and coupling values remain illustrative software-test values. Charge balance makes the input internally consistent at the net-charge level; it does **not** make it a validated water potential. Do not interpret its fitted barrier or reaction free energy as a physical result.
+![Seven-atom reaction and atom labels](docs/figures/symmetric_proton_exchange.png)
 
-## Files supplied
+The composition is H5O2+ (a hydronium–water dimer). This is an isolated, nonperiodic **illustrative cluster**, not bulk water or a calibrated proton-transfer benchmark. The two endpoints have equivalent oxygen environments under an atom permutation. Equal endpoint energies are a symmetry check; a sampled reaction free energy approaching zero is a qualitative control, not a measured bulk-water property. The force constants, hydronium charges/angles, Morse terms, soft-pair terms and coupling remain toy values.
 
-- `inputs/reactant.pdb`, `inputs/product.pdb`: endpoint geometries and connectivity, with identical atom names/order.
-- `inputs/atom_mapping.json`: correspondence and the one broken/one formed bond.
-- `inputs/water_test_parameters.json`: toy state parameters, including charge-balanced endpoint totals.
-- `configs/trial_relax.json`: runnable endpoint-minimization settings.
-- `configs/trial_fep.json`: runnable two-replica mapping-FEP trial settings.
-- `configs/trial_diagnostics.json`: profile-coverage and hysteresis checks.
-- `scripts/water_evb_trial.py`, `scripts/water_protocol.py`: EVBOpenMM trial and staged workflow drivers.
-- `environment.yml`: Linux Conda environment.
+The old six-atom reaction made hydroxide and hydronium from two neutral waters (autoionization). That is a different reaction. Its latest inputs are archived under `inputs/legacy_autoionization/`; its old results and fit files do not apply to this model. No enzyme files were changed for this revision.
 
-The trial ends at FEP diagnostics. Fitting an EVB profile requires an appropriate reference barrier and reaction free energy for the **same model, species, and conditions**, plus adequate sampling. The current two-water inputs have no validated matching reference set, so there is no physical fit-target file and no justified “correct profile” to generate yet. The Guthrie ~1 and ~5 kcal/mol values describe selected intrinsic/apparent activation barriers in specified contexts; they are not reaction free energies or universal targets. They cannot be inserted as this cluster's targets without matching the reaction and conditions.
+## Atom identities
 
-## Linux setup
+| Label | Role |
+| --- | --- |
+| O1 | Initial hydronium oxygen; becomes the water oxygen. |
+| O2 | Initial water oxygen; becomes the hydronium oxygen. |
+| H2 | Transferred excess proton, bonded to O1 in R and O2 in P. |
+| H1, H3 | Remain bonded to O1. |
+| H4, H5 | Remain bonded to O2. |
 
-Install Conda in Linux (or inside WSL2), then open a Linux terminal. Replace the example checkout paths below. `EVBOPENMM_SRC` must point to the separate EVBOpenMM checkout root, not its `src` subfolder.
+These water-test labels are unrelated to the enzyme's acyl-carbon/carbonyl atom names.
+
+## Conda setup
+
+Use your existing Conda environment if it already imports OpenMM and EVBOpenMM. For a new setup:
 
 ```bash
-export MHETASE_ROOT="/path/to/EVB_MHETase"
-export EVBOPENMM_SRC="/path/to/EVBOpenMM"
+export MHETASE_ROOT="/home/hp/nayanika/github/EVB_MHETase"
+export EVBOPENMM_SRC="/home/hp/nayanika/github/EVBOpenMM"
 cd "$MHETASE_ROOT/Water_Bond_EVB_Test"
 conda env create --name water-evb-trial --file environment.yml
 conda activate water-evb-trial
@@ -41,52 +41,86 @@ python -m pip install -e "$EVBOPENMM_SRC"
 python -m pip check
 ```
 
-If the environment already exists, use `conda env update --name water-evb-trial --file environment.yml` and then activate it. The environment file installs Python, OpenMM, NumPy, SciPy, and pip; the editable pip command installs the separate EVBOpenMM source checkout.
+For an existing environment, activate it; environment recreation is unnecessary. `EVBOPENMM_SRC` identifies the checkout for installation. Once the package is installed correctly, running the scripts no longer requires that variable to be set.
 
-Confirm that imports resolve to the intended environment and source checkout:
+Validation used Python 3.12, OpenMM 8.6.1 and EVBOpenMM commit `dedf301eb9b0021a4be200327cea53f5b7f034c6`. Other revisions may differ.
 
-```bash
-python -c 'import openmm, evbopenmm; print("OpenMM", openmm.__version__); print("EVBOpenMM", evbopenmm.__file__)'
-```
+## Run the revised test
 
-## Run the trial in order
+All commands below run from `Water_Bond_EVB_Test`. Use the **new output directory** shown here. Input/driver hashes now stop old six-atom records or old relaxed systems from being mixed with the seven-atom model.
 
-All outputs below go to a new `outputs/water_trial/` directory so the earlier diagnostic records are left untouched. These commands are provided for you to run; they have not been run as part of preparing this folder.
-
-### 1. Build and audit both endpoint systems
+### 1. Prepare and audit
 
 ```bash
-python scripts/water_protocol.py --mode prepare --output-dir outputs/water_trial
+python scripts/water_protocol.py --mode prepare --output-dir outputs/proton_exchange_trial
+python scripts/audit_water_model.py --output outputs/proton_exchange_trial/model_audit.json
 ```
 
-Check `outputs/water_trial/prepare/prepare_summary.json`. Confirm both states have six atoms, both are listed as audited, and the reactive pairs correspond to O1–H2 breaking and O2–H2 forming.
+Confirm seven atoms in each state, two reactive pairs, charge +1 in each endpoint, and matching exchange energies. The audit constructs OpenMM Contexts to compare energies but runs no dynamics.
 
-### 2. Minimize reactant and product separately
+### 2. Minimize the endpoints
 
 ```bash
-python scripts/water_protocol.py --mode relax --output-dir outputs/water_trial --config configs/trial_relax.json --run
+python scripts/water_protocol.py --mode relax --output-dir outputs/proton_exchange_trial --config configs/trial_relax.json --run
 ```
 
-Inspect `outputs/water_trial/relax/relaxation_summary.json`, both relaxed PDBs, and the serialized state systems. Stop if either endpoint fails, has non-finite energy, or the atom mapping/connectivity is unexpected.
+Review `relax/relaxation_summary.json` and the relaxed PDBs. Both endpoint energies should be finite and decrease. Matching energies are expected from the symmetric parameter definition; they do not prove physical accuracy.
 
-### 3. Sample the mapping-FEP windows
+### 3. Check the timestep
 
 ```bash
-python scripts/water_protocol.py --mode fep --output-dir outputs/water_trial --config configs/trial_fep.json --run
+python scripts/check_water_timestep.py --output outputs/proton_exchange_trial/timestep_check.json
 ```
 
-This creates two raw replica files under `outputs/water_trial/fep/`. The included settings are a pilot execution setup, not established convergence settings. A completed run only shows that the calculation path executes; it does not establish adequate overlap or thermodynamic convergence.
+This compares 0.25, 0.5 and 1 fs for the same 1 ps physical duration at three fixed mapping weights, after minimization and 300 K velocity initialization. It uses NVE dynamics to screen total-energy error; the pilot below uses Langevin dynamics.
 
-### 4. Check sampling coverage
+The saved check supports **0.5 fs** for this toy model: it passed the chosen energy-deviation screen at all three weights. At 1 fs, both endpoint weights failed. This short integration screen is not a production timestep-convergence study or chemistry validation.
+
+![Timestep screen](docs/figures/timestep_screen.png)
+
+### 4. Run the fast mapping-FEP pilot
 
 ```bash
-python scripts/water_protocol.py --mode diagnose --output-dir outputs/water_trial --config configs/trial_diagnostics.json
+python scripts/water_protocol.py --mode fep --output-dir outputs/proton_exchange_trial --config configs/trial_fep.json --run
 ```
 
-Read `outputs/water_trial/diagnostics/sampling.json`. It must report no unresolved internal energy-gap bins and acceptable forward/reverse agreement before a fit is attempted. If it fails, increase sampling and/or improve window placement, then rerun FEP and diagnose again. More lambda windows alone may not solve poor sampling in the transition region.
+Current trial settings: 11 windows, 500 equilibration and 4,000 production steps per window, 0.5 fs, 300 K, interval 10, seeds 101/202, Reference platform. This requests 4,400 frames per replica and 24.75 ps total integration per replica. Recorded frames are correlated; their count is not an effective sample size.
 
-## After the trial
+For longer sampling, edit `configs/trial_fep.json`. Preserve the reaction definition and validate any changed integration settings. No simulation duration by itself guarantees convergence.
 
-Do not use a convenient barrier number to force a profile. First define whether the intended scientific system is an isolated cluster, bulk aqueous autoionization, or a specified solute-to-solute proton switch. Then obtain a reference barrier **and** reaction free energy for that same system and conditions, parameterize the states with a validated model, and demonstrate sampling convergence. Only then create a reviewed fit-target configuration and proceed to fitting/profile analysis. The separate `fit_targets.template.json` is synthetic software-test material, not a valid physical target for this two-water calculation.
+### 5. Diagnose and view the unfitted result
 
-The trial is deliberately not a production run. It does not include an accepted EVB fit, a physical profile, or a chemistry claim.
+```bash
+python scripts/water_protocol.py --mode diagnose --output-dir outputs/proton_exchange_trial --config configs/trial_diagnostics.json
+python scripts/water_protocol.py --mode preview --output-dir outputs/proton_exchange_trial
+xdg-open outputs/proton_exchange_trial/preview/unfitted_profile.svg
+```
+
+The preview needs no Matplotlib or `six`. It uses the fixed illustrative coupling and zero state offset, leaves missing bins disconnected, and is labeled unfitted. A successful coverage check is a minimum data-quality screen, not permission to claim a physical barrier.
+
+## What was verified
+
+- Seven mapped atoms, correct molecular identities, charge +1 in R and P, and no angle across a broken bond.
+- Pure endpoint energies agree within numerical precision; three mirrored mapping-energy checks also agree.
+- Both endpoints minimized from about −102.769 to −108.211 kJ/mol.
+- The 0.5 fs integration screen passed; 1 fs failed at the endpoints.
+- Both 11-window pilots completed: 4,400 frames each, 36 resolved bins, **no internal missing bins**. Maximum neighboring-window forward/reverse disagreement was 0.541 and 0.516 kcal/mol.
+- 21 regression tests passed, including prevention of old/new model mixing and rejection of invalid charges or angles.
+
+Evidence is in `docs/validation/`. This pilot's fixed-parameter preview has numerical barrier estimates near 16 kcal/mol. **Those are uncalibrated toy-model outputs, not physical water barriers** and not agreement with the supervisor's literature recommendation. Do not tune them to a convenient number just to make the plot look right.
+
+## Before scientific fitting
+
+There is no default physical barrier target. `configs/fit_targets.template.json` leaves it unset. Its zero reaction-energy entry records the symmetry expectation only; it is not a fitted or experimentally validated observable.
+
+A quantitative benchmark needs a validated reactive model and reference calculations for the same cluster or bulk system, environment, coordinate and thermodynamic definition. The Guthrie paper suggested in the comments concerns intrinsic proton-transfer barriers; its values cannot be treated as universal targets for any water model. Voth's review discusses proton solvation/transport and multistate EVB in aqueous systems; this seven-atom toy is not an implementation of that bulk-water model.
+
+Supervisor-comment mapping, remaining work and source references: [SUPERVISOR_WATER_REVIEW.md](docs/SUPERVISOR_WATER_REVIEW.md).
+
+## Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The optional `tests/validate_analytic_workflow.py` uses its own explicitly synthetic harmonic data and 20/0 targets to test optimizer plumbing. Those targets are not water or enzyme references.

@@ -1,15 +1,17 @@
 {
-  "warning": "Charge-balanced illustrative software-trial parameters only; the force field, state charges, reactive terms and coupling are not validated against quantum chemistry or experiment.",
+  "warning": "Seven-atom symmetric H3O+ + H2O exchange software test only. Charge and exchange symmetry are checked; all parameters remain illustrative, with no physical barrier claim.",
   "atom_order": [
     "O1",
     "H1",
     "H2",
-    "O2",
     "H3",
-    "H4"
+    "O2",
+    "H4",
+    "H5"
   ],
   "masses_da": [
     15.999,
+    1.008,
     1.008,
     1.008,
     15.999,
@@ -26,12 +28,16 @@
       2
     ],
     [
-      3,
-      4
+      0,
+      3
     ],
     [
-      3,
+      4,
       5
+    ],
+    [
+      4,
+      6
     ]
   ],
   "product_bonds_zero_based": [
@@ -40,16 +46,20 @@
       1
     ],
     [
-      3,
+      0,
+      3
+    ],
+    [
+      4,
       2
     ],
     [
-      3,
-      4
+      4,
+      5
     ],
     [
-      3,
-      5
+      4,
+      6
     ]
   ],
   "bond_length_nm": 0.09572,
@@ -62,9 +72,10 @@
   "states": {
     "reactant": {
       "charges_e": [
-        -0.834,
-        0.417,
-        0.417,
+        -0.5,
+        0.5,
+        0.5,
+        0.5,
         -0.834,
         0.417,
         0.417
@@ -74,21 +85,34 @@
           1,
           0,
           2,
-          1.82422
+          2.0943951023931953
         ],
         [
-          4,
+          1,
+          0,
           3,
+          2.0943951023931953
+        ],
+        [
+          2,
+          0,
+          3,
+          2.0943951023931953
+        ],
+        [
           5,
+          4,
+          6,
           1.82422
         ]
       ]
     },
     "product": {
       "charges_e": [
-        -1.0,
-        0.0,
+        -0.834,
+        0.417,
         0.5,
+        0.417,
         -0.5,
         0.5,
         0.5
@@ -97,26 +121,26 @@
         [
           1,
           0,
-          2,
+          3,
           1.82422
         ],
         [
           2,
-          3,
           4,
-          2.094395
+          5,
+          2.0943951023931953
         ],
         [
           2,
-          3,
-          5,
-          2.094395
+          4,
+          6,
+          2.0943951023931953
         ],
         [
-          4,
-          3,
           5,
-          2.094395
+          4,
+          6,
+          2.0943951023931953
         ]
       ]
     }
@@ -140,5 +164,36 @@
     "H12_kj_mol": 10.0,
     "mu_per_kj2_mol2": 0.0,
     "alpha_kj_mol": 0.0
-  }
+  },
+  "model_id": "symmetric_excess_proton_exchange_v1",
+  "elements": [
+    "O",
+    "H",
+    "H",
+    "H",
+    "O",
+    "H",
+    "H"
+  ],
+  "exchange_permutation_zero_based": [
+    4,
+    5,
+    2,
+    6,
+    0,
+    1,
+    3
+  ],
+  "expected_total_charge_e": 1.0,
+  "species": {
+    "reactant": [
+      "H3O+",
+      "H2O"
+    ],
+    "product": [
+      "H2O",
+      "H3O+"
+    ]
+  },
+  "geometry_note": "Illustrative nonperiodic cluster with O-O=0.25 nm at the starting endpoints. Hydronium uses the existing toy 120-degree angle; this is not a validated hydronium potential or bulk-water model."
 }
