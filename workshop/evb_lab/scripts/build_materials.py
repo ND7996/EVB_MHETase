@@ -57,7 +57,7 @@ slide('From molecular motion to chemical reactions',[
 slide('What you will be able to do',[
  'Explain EVB without treating it as a black box.',
  'Distinguish OpenMM, EVBOpenMM, and Q.',
- 'Run, diagnose, and view a seven-atom example.',
+ 'Run and inspect a reference-matched seven-atom model.',
  'Find the exact file and parameters for longer sampling.'],
  'Agenda: slides 1–9 foundations (~10 min), 10–13 software comparison (~5 min), 14–20 demonstration and settings (~9 min), 21–24 interpretation and enzyme transfer (~6 min). Appendix slides are reference material rather than extra speaking time. Installation happens before the practical.',section='WELCOME')
 slide('Why ordinary MD does not describe this reaction',[
@@ -136,50 +136,50 @@ slide('Install before the practical',[
  'Conda + Git + Python 3.12.',
  'OpenMM 8.6.1, NumPy, SciPy, and pip via environment.yml.',
  'Install the separately pinned EVBOpenMM checkout with pip.',
- 'An SVG viewer is enough; Q and Matplotlib are optional.'],
+ 'C++ and make are needed only for a native reference rebuild.'],
  'Use HANDS_ON.md for exact Conda commands, the verified upstream EVBOpenMM source and pinned commit. Do not use the authoring environment to install dependencies into a participant system. Reuse a healthy existing environment. No GPU or CUDA toolkit is required for the Reference-platform lab. No Matplotlib, six or python-pptx is needed to run and view the main exercise. A network is needed for initial installation, not for the installed local exercise.',section='LIVE DEMONSTRATION',source='Water_Bond_EVB_Test/environment.yml; HANDS_ON.md')
 slide('The 30-minute practical',[
- '0–5 min: activate environment, imports, reaction audit.',
- '5–15 min: prepare, relax, and run one replica.',
- '15–23 min: diagnose and open the unfitted SVG.',
- '23–30 min: scan couplings and inspect longer-run settings.'],
- 'Installation must be completed beforehand. Run the exact commands in HANDS_ON.md. Skip the optional timestep experiment during the 30-minute class; explain its saved evidence instead. Do not wait more than five minutes on an installation or compute problem: switch to bundled profiles. Fast trial was about 33 seconds and longer comparison about 115 seconds on the validation machine; other hardware may differ.',section='LIVE DEMONSTRATION',source='HANDS_ON.md; recorded validation evidence')
-slide('Live workflow: audit → relax → sample',[
- 'Run from Water_Bond_EVB_Test in a fresh output directory.',
- 'prepare + audit: atom mapping, topology, charge, symmetry.',
- 'relax: independently minimize the two endpoints.',
- 'fep: collect state energies across 11 mapping windows.'],
- 'Keep the commands visible in HANDS_ON.md rather than retyping them from memory. Use outputs/lab_demo for the first trial. Show inputs/water_evb_test_params.json only after confirming its actual path in the guide; the scientific parameter definition must remain unchanged during a sampling exercise. Raw files have model fingerprints; do not mix old autoionization or different model outputs.',section='LIVE DEMONSTRATION',source='water_protocol.py; audit_water_model.py')
-slide('Exactly what to edit for longer sampling',[
- 'File: Water_Bond_EVB_Test/configs/trial_fep.json',
+ '0–5 min: activate environment and identify the model.',
+ '5–15 min: run the checked Voth-cluster demo.',
+ '15–23 min: inspect O–O dependence and reference errors.',
+ '23–30 min: inspect settings and discuss scope.'],
+ 'Installation must be completed beforehand. Run the current Voth-demo commands in HANDS_ON.md, with native compilation done as pre-work if repeating calibration. Skip the optional timestep experiment during the 30-minute class; explain its saved evidence instead. Do not wait more than five minutes on an installation or compute problem: switch to bundled profiles. The old toy FEP timing examples do not predict the new native-build cost; the prebuilt-calibration OpenMM scan needs no native compilation. Other hardware may differ.',section='LIVE DEMONSTRATION',source='HANDS_ON.md; recorded validation evidence')
+slide('Reference → calibration → independent checks',[
+ 'Generate native reference energies at 15 configurations.',
+ 'Fit geometric coupling amplitude; keep state offset zero.',
+ 'Check 12 held-out configurations and 5 relaxed checkpoints.',
+ 'Replay the checked OpenMM model without a native build.'],
+ 'Use run_voth_water.py --open for the live demonstration. calibrate_voth_water.py --open repeats the native-reference fit and should be prepared before class because its first run downloads/builds pinned native sources. The fit recovers amplitude -21.064268 kcal/mol from a starting magnitude of 10, plus a shared energy origin numerically zero. Forces are never fitted. Native gas comparison requires an explicitly recorded legacy cut-pair initialization patch; this is not experimental or full bulk-water validation. Existing toy FEP records are never relabeled as Voth results.',section='LIVE DEMONSTRATION',source='calibration.json; native held-out energies and forces')
+slide('Mapping-FEP settings: the legacy software exercise',[
+ 'Legacy toy file: configs/trial_fep.json',
  'production_steps: 4000 → 8000 or more per window.',
  'equilibration_steps: 500 → 1000; lambda_windows: 11 → 21.',
  'replica_seeds: [101] → [101, 202] for repeatability.'],
- 'All step counts are per window and per replica. The supplied longer configuration already exists at configs/convergence_fep.json: 21 windows, 1000 equilibration and 8000 production steps, one seed. Prefer this file and a fresh output directory for comparison. If lambda_schedule exists, it overrides lambda_windows; edit or remove it deliberately. sample_interval controls recording frequency, not simulation duration. Keep timestep 0.5 fs unless the new setting is separately validated.',section='LIVE DEMONSTRATION',source='configs/trial_fep.json; configs/convergence_fep.json; SETTINGS.md')
+ 'These controls apply to the historical toy mapping example, not to run_voth_water.py, which performs coordinate optimization rather than MD. The new Voth scan uses configs/voth_water_scan.json. All legacy FEP step counts are per window and per replica. The supplied longer configuration already exists at configs/convergence_fep.json: 21 windows, 1000 equilibration and 8000 production steps, one seed. Prefer this file and a fresh output directory for comparison. If lambda_schedule exists, it overrides lambda_windows; edit or remove it deliberately. sample_interval controls recording frequency, not simulation duration. Keep timestep 0.5 fs unless the new setting is separately validated.',section='LIVE DEMONSTRATION',source='configs/trial_fep.json; configs/convergence_fep.json; SETTINGS.md')
 slide('How much simulation are you asking for?',[
  'Time = windows × replicas × (equilibration + production) × dt.',
  'Fast trial: 11 × 1 × 4500 × 0.5 fs = 24.75 ps.',
  'Longer comparison: 21 × 1 × 9000 × 0.5 fs = 94.5 ps.',
  'Saved frames are correlated; frame count ≠ independent samples.'],
  'Fast trial requests 4400 production frames; longer run requests 16800 at interval10. With two seeds total integration and requested samples double. Increasing dt to make the run fast changes the integrator accuracy: the short NVE screen supported 0.5 fs and rejected 1 fs at the endpoints for this toy model. Wall time cannot be inferred solely from simulated ps, especially when transferring to an enzyme.',section='LIVE DEMONSTRATION',source='Trial configs; saved timestep screen')
-slide('Diagnose first; then view the preview',[
- 'diagnose: inspect missing bins and edge disagreement.',
- 'preview: generate an SVG with fixed illustrative parameters.',
- 'The dashed gap=0 line is a reference, not a forced peak.',
- 'One replica can pass sampling screens; repeatability is untested.'],
- 'Show diagnostics/sampling.json. Its individual-replica ready_for_fit field reflects local screens; use top-level readiness for workflow decisions. A false top-level value in a one-replica class is expected, even if no bins are missing. Preview is allowed without fitting and its output remains explicitly unfitted. Gaps are left disconnected, not interpolated. Numerical thresholds are screens rather than proofs of convergence.',section='LIVE DEMONSTRATION',source='water_protocol.py diagnose and preview; saved sampling JSON')
-slide('What actually changed in the profile?',[
- '21-window run: no internal missing bins.',
- 'Edge disagreement: 0.541 → 0.143 kcal/mol.',
- 'Reaction difference: −0.308 → −0.075 kcal/mol.',
- 'Barrier: 16.21 → 16.36 kcal/mol, still uncalibrated.'],
- 'These are actual stored results, not a synthetic or fitted few-kcal curve. Same seed, force model, fixed 2.390057 kcal/mol coupling and zero offset; profile binning rules unchanged though sampled ranges differ. The overlays set each reactant-basin minimum to zero. More data improve coverage and some numerical diagnostics, but do not repair an incorrect potential. One same-seed comparison is not an independent uncertainty estimate.',section='INTERPRETATION',figure='recorded_profiles.png',source='Bundled data/*.csv; Water_Bond_EVB_Test/docs/validation',takeaway='Continuous profile ≠ physically calibrated water barrier.')
-slide('Scan coupling; calibrate against a reference',[
- 'Compare 11 H₁₂ values using existing mapping samples.',
- 'The offset stays zero; dashed line marks gap = 0.',
- 'The peak is not shifted or forced onto zero.',
- 'A lower barrier still needs a matching physical reference.'],
- 'Run python scripts/scan_water_couplings.py --run-dir outputs/lab_demo --open. Default H12 list: 2.390057, 5, 10, 12, 14, 15, 16, 18, 20, 22, 24 kcal/mol. Existing records are reanalyzed without new dynamics or parameter-file edits. Results go into a numbered coupling_scan folder with an HTML gallery and summary CSV. The plot explicitly marks the unshifted gap zero. TS at +0.063 is consistent with the approximately 4.28 kcal/mol bin width in the recorded comparison. A central maximum is not guaranteed by symmetry alone. The cited Guthrie paper and its supplementary tables must be matched to the actual reaction. Intrinsic Marcus barriers, electronic barriers and activation free energies are not interchangeable. Publisher/SI access was blocked during earlier work; no matching table value has been verified. Do not claim this toy model meets those comments. Coupling can be fitted to a chosen number, but that alone does not validate forces, environment or transferability.',section='INTERPRETATION',figure='coupling_sensitivity.png',source='Recorded coupling sensitivity; Guthrie DOI 10.1021/ja9618614',takeaway='Sensitivity only — do not select a coupling by appearance.')
+slide('Read the outputs using their actual meaning',[
+ 'calibration.json: amplitude and held-out energy/force errors.',
+ 'potential_scan_summary.json: center shape and optimizer status.',
+ 'proton_sharing.svg: delta axis with an explicit zero.',
+ 'These curves are potential slices, not bulk-water PMFs.'],
+ 'The fast demo reuses a checked native-reference calibration. No new FEP, assumed barrier target or independent-replica free-energy claim is involved. The exported XML contains the matched two-state force model. Native files/hashes and the compatibility patch are recorded by the full calibration command. The plotted coordinate is the real distance difference, not the energy gap. A central peak is not forced to zero; at the shortest O–O distance it is a minimum instead. Individual slice baselines are not activation free energies.',section='LIVE DEMONSTRATION',source='run_voth_water.py; docs/validation/voth_calibration')
+slide('The reference model depends on O–O distance',[
+ '0.24 nm: shared-proton center is the slice minimum.',
+ '0.27 nm: center is ~2.542 kcal/mol above the slice minima.',
+ '0.30 nm: the corresponding height is ~18.225 kcal/mol.',
+ 'These are constrained potential differences, not universal barriers.'],
+ 'These are actual Voth-reference-matched model outputs with all 183 spectator optimizations passing and no active spectator bounds. The grid extent is increased at longer O–O distance so the minima are resolved. Each curve fixes O positions and the axial bridging proton, then relaxes four spectator H atoms. It is a classical local potential slice, not a free-energy PMF, spectrum, quantum proton distribution or unconstrained equilibrium. The increase at 0.30 nm is not an enzyme target or failed attempt to force all water barriers low. Exact constraint/environment definitions matter.',section='INTERPRETATION',figure='voth_reference_calibration.png',source='Native-reference-calibrated scan; fixed O–O and delta',takeaway='No barrier was fitted to a convenient few-kcal number.')
+slide('What calibration actually fitted',[
+ 'Amplitude A: −21.064268 kcal/mol in H12(R,q).',
+ 'A common energy zero was fitted; relative state offset = 0.',
+ 'Held-out energies and forces match native RAPTOR.',
+ 'This is model-reference recovery, not a new experiment fit.'],
+ 'The amplitude multiplies a geometry-dependent function, so it is neither a constant H12 nor a barrier. Fit targets are native potential energies at 15 geometries; the starting amplitude magnitude was 10. Twelve perturbed geometries are held out and forces are not in the objective. Additional relaxed configurations and XML replay are checked. Errors near floating-point precision establish implementation agreement, not physical accuracy, parameter uncertainty or bulk transferability. Native source has a gas-mode warning and needs a documented cut-pair compatibility patch. Source paper quantitative/spectral data have not been independently read here. The coefficients/equations are matched to the versioned official implementation.',section='INTERPRETATION',source='Official Voth RAPTOR source; VOTH_REFERENCE_CALIBRATION.md')
 slide('Transfer the workflow to PETase / MHETase',[
  'Define the catalytic step, protonation states, and atom map.',
  'Prepare matched, solvated R/P systems and reactive terms.',
@@ -188,9 +188,9 @@ slide('Transfer the workflow to PETase / MHETase',[
  'PETase hydrolyzes PET and MHETase hydrolyzes MHET; they are distinct enzymes. The current repository focuses on WT MHETase deacylation. A serine-hydrolase mechanism can involve acylation, deacylation, tetrahedral intermediates and histidine-mediated proton relay. The required number of states depends on the chosen elementary step and evidence; do not assume a two-state water toy captures it. Compare like-for-like WT/mutant models and maintain a consistent parameterization policy.',section='ENZYME ROADMAP',source='Repository README; WT_OpenMM_Start/amber_lane/README.md')
 slide('What is ready, and what still needs work?',[
  'Ready: small runnable workflow, mapping audit, diagnostics, plotting.',
- 'Water: physical potential and literature calibration still pending.',
+ 'Water: cluster reference matching done; experiment/bulk pending.',
  'MHETase: endpoint candidates exist; preparation is incomplete.',
- 'Deliverable today: reproducible execution and critical interpretation.'],
+ 'Deliverable today: reproducible reference matching and scope.'],
  'For MHETase the supplied endpoint Systems contain 84699 particles each with matching mapped masses and total charge −10 e. Important blockers: large initial forces/geometry contacts, absent explicit neutralizing ions, two aromatic improper warnings, incomplete reactive soft-pair/cutoff parameters, path fidelity and unfitted EVB parameters. Do not launch enzyme production from these files. Ask participants to name one sampling check and one chemistry check before starting the practical.',section='ENZYME ROADMAP',source='WT_OpenMM_Start/amber_lane/README.md; physical-reference requirements')
 slide('Quick reference: installations',[
  'Main lab: Conda, Git, Python, OpenMM, NumPy, SciPy, pip, EVBOpenMM.',
@@ -199,11 +199,11 @@ slide('Quick reference: installations',[
  'Q comparison only: separate Q6 build, gfortran; MPI if selected.'],
  'This appendix is a checklist. See HANDS_ON.md for complete commands and import checks. Q is not required for the OpenMM exercise. A separate validated Q practical would require force-field libraries, topology and FEP files for the same reaction, not only a compiler. GPU drivers are optional for this Reference-platform exercise. Build slide files only if authoring: python-pptx, reportlab, matplotlib and Pillow.',section='APPENDIX',source='Environment YAML; Q6 README; HANDS_ON.md')
 slide('Quick reference: configuration files',[
- 'configs/trial_fep.json: fast dynamics and sampling controls.',
- 'configs/convergence_fep.json: supplied longer comparison.',
- 'configs/trial_diagnostics.json: bin / overlap screening.',
- 'inputs/water_pair_toy_params.json: chemical model, not run length.'],
- 'The exact chemical-model path is verified by the build script before generation. Do not modify charges, Morse terms or coupling to create apparent sampling convergence. configs/trial_relax.json controls minimizer iterations, not FEP duration. configs/fit_targets.template.json stores targets but its physical barrier remains null. If a user passes outputs/configs/fep.json on --config then that file, not the trial file, controls their run.',section='APPENDIX',source='SETTINGS.md; active --config argument is authoritative')
+ 'configs/voth_water_scan.json: OO/delta grids and minimization.',
+ 'inputs/voth_msevb32_cluster_parameters.json: source coefficients.',
+ 'docs/validation/voth_calibration/: checked calibration and data.',
+ 'configs/trial_fep.json: legacy toy dynamics only.'],
+ 'The new parameter JSON contains the complete checked two-water restriction and the config controls its scan grid. The historical toy model is separate. Do not mix their parameters or FEP outputs. configs/trial_relax.json controls minimizer iterations, not FEP duration. configs/fit_targets.template.json stores targets but its physical barrier remains null. If a user passes outputs/configs/fep.json on --config then that file, not the trial file, controls their run.',section='APPENDIX',source='SETTINGS.md; active --config argument is authoritative')
 slide('Quick reference: troubleshooting',[
  'Import error? Check active Conda environment and pip installation.',
  'Old model hash? Use fresh outputs and repeat preparation.',
@@ -217,13 +217,12 @@ slide('References and reproducibility',[
  'Software versions, source links, and access limits: SOURCES.md.'],
  'Q6 source/manual was checked at d993af2a20623fcf9dc867341fb6902d395c0ec9; EVBOpenMM at dedf301eb9b0021a4be200327cea53f5b7f034c6. OpenMM validation used 8.6.1, Python3.12. The Guthrie SI table has not been verified. Attribute the synthetic EVB and overlap figures as teaching schematics; recorded profile figures derive from the bundled software-test data. Slides 25–29 are optional reference slides.',section='APPENDIX',source='SOURCES.md; workshop data provenance')
 
-slide('Physical water validation: cluster ≠ liquid',[
- 'First check delta = r(O1,H2) − r(O2,H2) at fixed O–O.',
- 'Current toy potential fails; a central minimum is not imposed.',
- 'Bulk reference: Voth MS-EVB via documented RAPTOR model.',
- 'Native reproduction and an OpenMM port remain pending.'],
- 'Run python scripts/check_proton_sharing.py --open before treating a mapping profile as a physical barrier. The figure shows constrained potential-energy slices, not free energies or spectra. At O–O=0.24 nm the current illustrative model has a concave center about 13.224 kcal/mol above the slice minimum. At 0.27 and 0.30 nm the minimum is at the chosen grid boundary, so basin positions are unresolved. The Asmis paper and SI have not been retrieved; no quantitative match is claimed. The Voth-group official RAPTOR source/manual was inspected at commit 4e6d4f8081887fff973861fcb846540579de9547: the native example has 770 atoms, 255 waters, one hydronium and one chloride, periodic long-range electrostatics, EVB3.2 geometry-dependent coupling and exchange-charge terms. This is a prospective bulk-water reference, not a model already ported to OpenMM or run here. A physical liquid-water test must assess solvation, proton-sharing structure, charge delocalization/transport and independent uncertainty. Do not fit a universal few-kcal target or copy just one published parameter.',
- section='APPENDIX',figure='proton_sharing_diagnostic.png',source='Recorded structural scan; official Voth RAPTOR source/manual; reference audit')
+slide('Reference calibration does not equal bulk validation',[
+ 'Two-water model matches native energies and forces.',
+ 'Native gas comparison requires a recorded compatibility patch.',
+ 'A 100-step native bulk control is an execution check only.',
+ 'Experimental and full bulk OpenMM validation remain pending.'],
+ 'The Voth implementation source at 4e6d4f8 and LAMMPS at 7d5fc35 were built reproducibly. The seven-atom restriction has no environment, hence no exchange-charge/environment contribution. Native comparison checks exactly two states and restores a legacy cut-pair initializer while retaining the upstream gas-mode warning. The unmodified periodic 770-atom example ran 100 NVE steps at 0.5 fs (0.05 ps), initially using 26 states; this is not equilibrium/transport validation. The complete multistate solvent model is not ported to OpenMM. Experimental cluster spectra and nuclear quantum behavior need separate references/treatment. Do not transfer water coefficients to MHETase.',section='APPENDIX',figure='voth_reference_calibration.png',source='Native build/calibration records; full scope in VOTH_REFERENCE_CALIBRATION.md')
 
 # Correct parameter filename by reading the actual builder rather than guessing.
 import re

@@ -1,39 +1,22 @@
-# Hands-on: audit, sample and view an EVB software test
+# Thirty-minute practical: a Voth-reference-matched OpenMM water model
 
-**Duration: 30 minutes, after installation.** Work in pairs if needed. Aim to understand the reaction, run one small replica, interpret diagnostics, and find the settings for longer runs. This is a numerical/software exercise, not a physical water-barrier measurement.
+Install before class. The primary exercise uses the **seven-atom, two-state restriction** of Voth EVB3.2, not the earlier toy FEP model. The plotted quantities are constrained potential energies, not liquid-water free energies or spectra.
 
-## Before the workshop: install once
+## Before class: installation
 
-Required: a Linux machine or the lab's prepared Linux environment, Git, Conda, a terminal and an SVG-capable browser/viewer. Windows participants should use the instructor's tested Linux/WSL environment rather than translating commands during class. Internet access is needed for installation. A GPU is not required.
+Required for the fast exercise: Conda, Git, Python 3.12, OpenMM 8.6.1, NumPy, SciPy, the existing EVBOpenMM installation used by the shared workflow helpers, and an SVG-capable browser/viewer. No GPU, Q, Matplotlib or `six` is needed. Linux is the tested environment; prepare a tested lab/WSL installation in advance for other systems.
 
-| Component | Why it is needed | How installed |
-| --- | --- | --- |
-| Python 3.12 | Workflow scripts | Conda environment YAML |
-| OpenMM 8.6.1 | Forces, integration and simulation Contexts | Conda environment YAML |
-| NumPy | Numeric operations | Conda environment YAML |
-| SciPy | Fitting support and dependency consistency | Conda environment YAML |
-| pip | Install the separate EVB package | Conda environment YAML |
-| EVBOpenMM | State construction, mapping sampling and EVB analysis | Editable pip install below |
-| SVG viewer | View the unfitted result | Browser or operating-system viewer |
-
-Q is not required to run this exercise. Matplotlib is only needed to regenerate the optional saved-data figure; PowerPoint-generation packages are for the material author only. There is no `six.moves` dependency in the main SVG workflow. Do not install GPU drivers or CUDA for this small Reference-platform practical.
-
-### Existing working installation
-
-If the existing `water-evb-smoke` environment already works:
+Existing working environment:
 
 ```bash
-conda activate water-evb-smoke
+conda activate water-evb-trial
 cd /home/hp/nayanika/github/EVB_MHETase/Water_Bond_EVB_Test
-python -m pip check
-python -c "import openmm, evbopenmm; print('OpenMM:', openmm.__version__); print('EVBOpenMM:', evbopenmm.__file__)"
+python -c "import openmm, evbopenmm; print(openmm.__version__); print(evbopenmm.__file__)"
 ```
 
-Other participants must replace the checkout path with their own. Use `conda env list` to find available environments. You do not need to recreate a healthy environment.
+Replace the path and environment name with your own. `water-evb-smoke` is also suitable if that is your working environment. A healthy environment need not be recreated.
 
-### Fresh installation for participants
-
-The following creates a dedicated workshop checkout under `$HOME/evb-lab`. Use another new directory if that directory already exists. Install Miniconda/Miniforge and Git beforehand using your lab's approved instructions. Conda must be initialized in the shell.
+For a new Linux installation, from a fresh directory:
 
 ```bash
 mkdir -p "$HOME/evb-lab"
@@ -43,181 +26,110 @@ git clone https://github.com/Martin-Floor/EVBOpenMM.git
 cd EVBOpenMM
 git checkout dedf301eb9b0021a4be200327cea53f5b7f034c6
 cd ../EVB_MHETase/Water_Bond_EVB_Test
-conda env create --name evb-lab --file environment.yml
-conda activate evb-lab
+conda env create --name water-evb-trial --file environment.yml
+conda activate water-evb-trial
 python -m pip install -e "$HOME/evb-lab/EVBOpenMM"
 python -m pip check
-python -c "import openmm, evbopenmm; print('OpenMM:', openmm.__version__); print('EVBOpenMM:', evbopenmm.__file__)"
 ```
 
-`--name evb-lab` explicitly names the environment. The YAML uses conda-forge and nodefaults. The pinned EVBOpenMM commit is the revision tested for this workflow; newer revisions need rechecking. The upstream source used here is Martin-Floor/EVBOpenMM. An existing local EVBOpenMM checkout at the same tested revision can be installed instead. Once installed, runtime commands do not require `EVBOPENMM_SRC`.
+### Optional pre-work: repeat native-reference calibration
 
-Pre-work is successful when imports and `pip check` pass. Make sure you can open the supplied [saved profile image](assets/recorded_profiles.png) before class. Instructor: test installation on the teaching machines in advance; dependency downloads do not belong in the 30-minute practical.
-
-## 0–5 minutes: identify the chemistry and audit
-
-Activate your installed environment. Every simulation command below is run from **`Water_Bond_EVB_Test`**, not the repository root. Use the appropriate path:
+The fast demo below reuses the checked calibration in Git and needs no native build. To reproduce the actual fitting/validation, install build tools if necessary, then run:
 
 ```bash
-# Original project machine:
-conda activate water-evb-smoke
-cd /home/hp/nayanika/github/EVB_MHETase/Water_Bond_EVB_Test
+conda install -c conda-forge cxx-compiler make git
+python scripts/calibrate_voth_water.py --open
 ```
 
-For the fresh installation instead:
+This downloads pinned RAPTOR/LAMMPS sources, compiles a serial native reference once, fits against native energies and validates held-out energies/forces. Initial compilation takes minutes and should be completed **before** the 30-minute practical. Build logs/source licenses and the documented gas-route compatibility patch remain under `outputs/voth_reference_tools`. This is not a Q installation or a full bulk-water OpenMM model. The build helper honors Conda's `CXX` setting and needs no MPI/GPU development packages.
 
-```bash
-conda activate evb-lab
-cd "$HOME/evb-lab/EVB_MHETase/Water_Bond_EVB_Test"
-```
+## 0–5 minutes: define the model
 
-Record versions and inspect the fast config:
-
-```bash
-python -c "import openmm, evbopenmm; print(openmm.__version__); print(evbopenmm.__file__)"
-git rev-parse HEAD
-python -m json.tool configs/trial_fep.json
-```
-
-The same seven atoms occur in both states:
+Seven atoms: O1, H1, H2, H3, O2, H4, H5; total charge +1. Alternative diabatic descriptions:
 
 ```text
 R: H3O+(O1; H1,H2,H3) + H2O(O2; H4,H5)
 P: H2O(O1; H1,H3)    + H3O+(O2; H2,H4,H5)
-
-H2 moves from O1 to O2. Charge = +1 e in both states.
 ```
 
-Open `../workshop/evb_lab/assets/mechanism.png` or the slide showing the mechanism. The model is an isolated cluster, not a simulation of bulk water. Because endpoint environments are equivalent, the model fixes the state offset α to zero.
+H2 is the bridging proton. These are bonding descriptions, not proof of separate physical basins. The real coordinate used in this exercise is:
+
+```text
+delta = r(O1,H2) - r(O2,H2)
+R_OO  = r(O1,O2)
+```
+
+Delta=0 means equal proton–oxygen distances; it need not be a transition state. The relative state offset is zero by exchange symmetry.
+
+## 5–15 minutes: run and view
+
+From `Water_Bond_EVB_Test` with the environment active:
 
 ```bash
-python scripts/water_protocol.py --mode prepare --output-dir outputs/lab_demo
-python scripts/audit_water_model.py --output outputs/lab_demo/model_audit.json
+python scripts/run_voth_water.py --open
 ```
 
-Use a new output directory for a new experiment; if `outputs/lab_demo` already contains earlier work, replace that directory name in **every** command with a new name. Do not delete or overwrite someone else's results.
+The script loads the checked calibration, verifies model/parameter hashes, performs the configured constrained minimizations, saves a numbered `outputs/voth_water` folder and opens `proton_sharing.svg`. It runs no FEP, native compilation or molecular dynamics. There is no `RUN_DIR` to set and no completed old FEP data is needed.
 
-**Check:** seven atoms per state, conserved charge +1, two reactive pairs, and agreement under endpoint exchange. Endpoint energy symmetry tests the implementation, not chemical accuracy.
+The new force model uses native charges, water harmonic/hydronium Morse bonds, angle terms, LJ rules/special pair, switched repulsions and **geometry-dependent coupling**. The reference fit recovered amplitude −21.064268 kcal/mol. This amplitude is neither a constant H12 nor a barrier.
 
-Before treating an endpoint as a physical basin, run the structural-coordinate check:
+Oxygens and axial proton are fixed at each grid point; spectator H atoms relax. The generous spectator bounds are inactive at all recorded optima. Each curve is zeroed at its own slice minimum. The x=0 reference is shown without translating the data or forcing a peak there.
+
+## 15–23 minutes: inspect and interpret
+
+Open the printed output directory and inspect:
+
+- `potential_scan_summary.json`: center curvature/height, minimum location, grid-edge and convergence flags.
+- `potential_scan.csv`: actual delta values and potential energies.
+- `calibration.json`: native source/build provenance, fitted amplitude, held-out errors and scope flags.
+- `voth_cluster_system.xml`: serialized two-state OpenMM model, not a complete bulk-water model.
+
+Recorded results:
+
+| Fixed O–O | Interpretation |
+| --- | --- |
+| 0.24 nm | Shared-proton center is the slice minimum. |
+| 0.27 nm | Center lies about 2.542 kcal/mol above off-center minima. |
+| 0.30 nm | Center lies about 18.225 kcal/mol above off-center minima. |
+
+All minima lie within their grids. These are model-derived potential differences at different constraints, not a universal activation free energy for water. No few-kcal target was fitted. The larger height at stretched O–O does not contradict the smaller height at 0.27 nm: they are different constrained slices.
+
+The native fit used **15 energy configurations**. **12 separate perturbed configurations** were held out and their forces were never fitted. Maximum held-out energy and force errors were ~4.6e−14 kcal/mol and ~5.3e−13 kcal mol−1 Å−1; five relaxed checkpoints also agree. This establishes implementation/reference agreement, not experimental accuracy or statistical parameter uncertainty.
+
+## 23–30 minutes: change the scan and discuss transfer
+
+Open `configs/voth_water_scan.json`. It controls O–O distances, matching delta extents, an odd number of grid points, optimizer limits and spectator bounds. It does **not** control MD time.
+
+For a controlled comparison, copy it locally, change `delta_points` from 61 to 81, then run:
 
 ```bash
-python scripts/check_proton_sharing.py --open
+mkdir -p outputs/configs
+cp configs/voth_water_scan.json outputs/configs/voth_scan.json
+# Edit outputs/configs/voth_scan.json before the next command.
+python scripts/run_voth_water.py --config outputs/configs/voth_scan.json --open
 ```
 
-It needs no FEP records. The plot evaluates delta = r(O1,H2) − r(O2,H2) at fixed O–O distances, with spectator relaxation. It is a **potential-energy diagnostic**, not an activation free energy or IR spectrum. The current illustrative model still has an unfavorable center; this is recorded as a physical-model failure, not fixed by selecting a convenient coupling. Failed optimizations and grid-edge minima must be inspected. R/P remain diabatic descriptions; symmetry does not prove separate stable basins.
+Do not alter published coefficients or coupling to make a curve look attractive. Read [SETTINGS.md](SETTINGS.md) for the exact file map and separate historical mapping-FEP duration controls.
 
-The following mapping exercise remains a software practical. A real liquid-water benchmark instead needs a validated reference model; the [Voth native-source route](../../Water_Bond_EVB_Test/docs/WATER_BENCHMARK_REVISION.md) has been inspected but not run or ported to OpenMM.
+Discuss: Why can the symmetric point be a minimum? Why does O–O distance matter? What is the difference between matching a native model, matching an experimental spectrum and validating a liquid-water PMF? Which additional terms/state-selection machinery would be needed for bulk solvent or MHETase?
 
-## 5–15 minutes: relax and run one replica
+## Saved-result fallback
 
-```bash
-python scripts/water_protocol.py --mode relax --output-dir outputs/lab_demo --config configs/trial_relax.json --run
-python -m json.tool outputs/lab_demo/relax/relaxation_summary.json
-python scripts/water_protocol.py --mode fep --output-dir outputs/lab_demo --config configs/trial_fep.json --run
-```
+If installation or post-processing stalls for more than five minutes, use `assets/voth_reference_calibration.png`, `data/voth_calibration.json`, `data/voth_scan_summary.json`, `data/voth_potential_scan.csv` and `data/voth_reference_validation.csv`. No simulation installation is needed to inspect these. They are recorded outputs, not invented curves.
 
-Review finite, decreasing minimization energies before proceeding with sampling. The fast run uses 11 windows, 500 equilibration + 4,000 production steps **per window**, 0.5 fs and one seed, 101. It requests 4,400 production frames. That is 24.75 ps total integration, not an estimate of physical proton-transfer time.
+## Optional mapping-FEP exercise
 
-A measured validation-machine run took about 33 seconds; this is not a promise for your hardware. If computation or installation consumes more than five minutes, use the saved-result route below and return to debugging later. Do not launch MHETase as an alternative demo.
-
-The optional NVE timestep experiment in the water README is not required during this practical. Discuss its saved result: 0.5 fs passed a short screen; 1 fs failed at the endpoints for this model. This is not a general prescription for other systems.
-
-## 15–23 minutes: diagnose and view
-
-```bash
-python scripts/water_protocol.py --mode diagnose --output-dir outputs/lab_demo --config configs/trial_diagnostics.json
-python -m json.tool outputs/lab_demo/diagnostics/sampling.json
-python scripts/water_protocol.py --mode preview --output-dir outputs/lab_demo
-xdg-open outputs/lab_demo/preview/unfitted_profile.svg
-```
-
-If `xdg-open` is unavailable, open the SVG with a browser or transfer the file to the local computer from a cluster. The browser does not need an internet connection to view a local SVG.
-
-**Interpretation:**
-
-- `internal_missing_bins`: unresolved interior profile bins. Do not fill them with interpolation.
-- `max_edge_hysteresis_kcal_mol`: neighboring-window forward/reverse disagreement screen. Lower is helpful but is not a confidence interval or proof of convergence.
-- Top-level `sampling_checks_passed`: the available records passed the configured screens.
-- Top-level `ready_for_fit`: requires at least two replicas as well as screens. It stays **false** in this single-replica class, even if sampling checks pass. Individual-replica readiness fields do not replace the top-level decision.
-
-An unfitted preview is allowed with one replica and incomplete sampling. A smooth curve or plausible barrier does not establish physical validity. The fixed coupling here is illustrative; the physical calibration target remains unset. No fitting is required for this exercise.
-
-## 23–30 minutes: compare couplings and find run-length settings
-
-Run one command on the samples you just collected:
-
-```bash
-python scripts/scan_water_couplings.py --run-dir outputs/lab_demo --open
-```
-
-This tests 11 H12 values: **2.390057, 5, 10, 12, 14, 15, 16, 18, 20, 22, 24 kcal/mol**, always with alpha zero. It adds no dynamics and makes no model-file changes. A new numbered `coupling_scan` folder contains a gallery and `summary.csv`. Using `--run-dir outputs/lab_demo` avoids ambiguity if several experiments exist.
-
-The horizontal axis explicitly marks **gap = 0** with a dashed line and symmetric display limits; the samples and detected peak are not moved. A small nonzero peak coordinate can reflect finite sampling and bin resolution. The vertical curve is referenced to its own minimum; use the summary CSV for reactant-referenced barriers. A low barrier from changing coupling is a sensitivity result, not evidence of a physically validated parameter.
-
-For a custom combination, the only change is the list:
-
-```bash
-python scripts/scan_water_couplings.py --run-dir outputs/lab_demo --couplings 12 14 16 18 20 22 24 --open
-```
-
-Then inspect run-length settings:
-
-Open **`configs/trial_fep.json`**. Find these keys:
-
-| Key | Fast trial | Supplied longer comparison | Meaning |
-| --- | ---: | ---: | --- |
-| `lambda_windows` | 11 | 21 | Intermediate mapping states, including endpoints |
-| `equilibration_steps` | 500 | 1,000 | Discarded equilibration per window |
-| `production_steps` | 4,000 | 8,000 | Recorded dynamics per window |
-| `sample_interval` | 10 | 10 | Steps between saved samples |
-| `timestep_fs` | 0.5 | 0.5 | Integration step; do not increase without validation |
-| `replica_seeds` | `[101]` | `[101]` | One run; add 202 for another replica |
-
-Use the already supplied `configs/convergence_fep.json` for the longer comparison rather than editing during class. It increases requested integration to 94.5 ps and frames to 16,800. If time remains, run the optional comparison in a fresh directory:
-
-```bash
-python scripts/water_protocol.py --mode prepare --output-dir outputs/lab_demo_longer
-python scripts/water_protocol.py --mode relax --output-dir outputs/lab_demo_longer --config configs/trial_relax.json --run
-python scripts/water_protocol.py --mode fep --output-dir outputs/lab_demo_longer --config configs/convergence_fep.json --run
-python scripts/water_protocol.py --mode diagnose --output-dir outputs/lab_demo_longer --config configs/trial_diagnostics.json
-python scripts/water_protocol.py --mode preview --output-dir outputs/lab_demo_longer
-xdg-open outputs/lab_demo_longer/preview/unfitted_profile.svg
-```
-
-Otherwise inspect the saved comparison. Do not wait for it at the expense of interpretation. Read [SETTINGS.md](SETTINGS.md) for precise editing examples, explicit-schedule precedence and two-replica settings.
-
-**Answer together:** Which changes increase simulation time? Why does reducing `sample_interval` not add dynamics? Why can the reaction difference approach zero while the barrier remains unphysical? What additional checks would you require for an enzyme?
-
-## Saved-result route: no MD installation required
-
-From the workshop folder, open `assets/recorded_profiles.png` in any viewer and inspect:
-
-- `data/pilot_11_windows.csv` and `data/longer_21_windows.csv` in a spreadsheet/text editor.
-- `data/pilot_sampling.json` and `data/longer_sampling.json` in a text editor.
-- `data/coupling_scan/index.html` for the recorded 11-value sensitivity gallery and `data/coupling_scan/summary.csv` for barriers, reaction differences and TS coordinates.
-
-CSV values are recorded simulation outputs, not invented points. The PNG subtracts each profile's reactant-basin minimum for the overlay and leaves missing bin indices disconnected. Its ~16 kcal/mol barrier is labeled **unfitted**, not a valid physical water result. Profiles use the same fixed illustrative coupling and zero state offset. Seed 101 in the two different schedules is a sensitivity comparison, not two independent replicas.
-
-Optional regeneration, if Matplotlib is installed in a separate plotting environment:
-
-```bash
-# From repository root:
-python workshop/evb_lab/scripts/plot_saved_profiles.py
-```
+The old `trial_fep.json` and `convergence_fep.json` commands still run the historical toy model only. They illustrate sampling windows and diagnostics but **do not run the new Voth force model**. See the [historical workflow](../../Water_Bond_EVB_Test/docs/LEGACY_MAPPING_WORKFLOW.md). Do not combine those raw records or fitted constants with the new model.
 
 ## Troubleshooting
 
-| Symptom | Action |
+| Problem | Action |
 | --- | --- |
-| `No module named openmm` or `evbopenmm` | Activate the intended environment, check `which python`, then repeat import and pip checks. Install EVBOpenMM into that same Python with `python -m pip install -e /path/to/EVBOpenMM`. |
-| `Set EVBOPENMM_SRC` on an old checkout | Update the project to the workshop revision and install the pinned EVBOpenMM package. Setting a path alone does not install a missing package. |
-| `six.moves` / Matplotlib error | Main preview uses standard-library SVG. It does not import Matplotlib; use the provided `preview` command. |
-| JSON `Extra data` | Run `python -m json.tool your_config.json`; keep one JSON object with no stray `]`, trailing comma or conflict markers. |
-| Model fingerprint mismatch | Use a fresh output directory and rerun prepare, relax and FEP with the same model. |
-| Single-replica `ready_for_fit: false` | Expected in this class. Use preview and discuss missing repeatability; do not alter readiness flags. |
-| Missing bins | Inspect coverage, add windows and/or equilibration/production; keep gaps visible. |
-| High barrier after coverage improves | Review chemistry, force field and matched reference. More frames alone do not calibrate the potential. |
-| Runtime exceeds class budget | Use saved results, record the machine/config and debug after class. |
+| Missing Python modules | Activate the working environment and use `python -m pip check`; install EVBOpenMM into that same Python. |
+| Native tools unavailable | Use the checked fast demo; install compiler/make/Git only for native calibration pre-work. |
+| Hash mismatch or failed/incomplete calibration | Use the matching checkout or repeat `calibrate_voth_water.py`; do not change status flags manually. |
+| Browser unavailable on a cluster | Open the saved SVG on a desktop computer. |
+| Failed minimization or a grid-edge minimum | Inspect optimizer status/gradient and grid coverage before interpreting a height. |
+| Old six/toy-model results | Keep them historical; the new backend does not reuse their FEP data. |
 
-Keep output folders and edited run configs local. Do not force-add generated output to Git or resolve a Git conflict during the practical.
+Scope: native gas comparison requires the explicitly documented compatibility patch and retains the upstream gas-mode warning. Full experimental cluster calibration and complete multistate bulk-water validation remain separate. See [the calibration record](../../Water_Bond_EVB_Test/docs/VOTH_REFERENCE_CALIBRATION.md).

@@ -1,36 +1,35 @@
 # EVB with OpenMM and Q: laboratory workshop
 
-A **30-minute introductory talk and 30-minute practical** for laboratory researchers. No previous EVB experience is assumed; basic terminal use helps. Complete installation before the session.
+**30-minute introduction + 30-minute practical**, starting from basic concepts. The current practical uses the Voth-reference-calibrated two-water OpenMM restriction, not the historical toy FEP profile.
 
-- [Editable PowerPoint](EVB_lab_workshop.pptx) — 24 talk slides and 5 appendix slides, with embedded speaker notes.
-- [Presentation PDF](EVB_lab_workshop.pdf) — share or present without PowerPoint.
-- [Speaker notes](SPEAKER_NOTES.md) — explanations, caveats and timing.
-- [Hands-on instructions and installation](HANDS_ON.md) — commands, expected output, troubleshooting and saved-result fallback.
-- [Exactly which file and parameters to change](SETTINGS.md) — longer simulations, windows, replicas and recording frequency.
-- [Q versus OpenMM comparison](COMPARISON.md) — differences in workflow, model conventions and validation.
-- [Instructor checklist and answer key](FACILITATOR.md).
-- [References and evidence](SOURCES.md).
-- [Validation record](VALIDATION.md) — practical rerun and artifact checks.
+- [Editable PowerPoint](EVB_lab_workshop.pptx): 24 talk slides and 5 appendix slides, with notes.
+- [Presentation PDF](EVB_lab_workshop.pdf).
+- [Speaker notes](SPEAKER_NOTES.md).
+- [Hands-on and installation](HANDS_ON.md).
+- [Exact settings/files](SETTINGS.md), including separate legacy FEP duration controls.
+- [Q/OpenMM comparison](COMPARISON.md).
+- [Instructor checklist and answers](FACILITATOR.md).
+- [Sources](SOURCES.md) and [validation](VALIDATION.md).
 
-The practical uses the existing **seven-atom symmetric H5O2+ exchange software test**, one replica, Reference platform. It needs no GPU, Q installation, Matplotlib or `six`. It demonstrates construction, mapping-FEP, diagnostics, an unfitted profile and a fast 11-value coupling-sensitivity scan with an explicit energy-gap-zero reference. It does not produce a physically calibrated water barrier, validate enzyme parameters, or teach Q through a second executable exercise.
-
-The recorded profile is around 16 kcal/mol with illustrative parameters. We discuss why that is not a validated water result. No arbitrary low target is supplied to make it appear correct. The transfer to PETase/MHETase is a workflow roadmap; current MHETase candidates remain unready for production.
-
-## Presenting
-
-Use slides 1–24 for the 30-minute talk. Slides 25–29 are reference material. Then give participants `HANDS_ON.md`; installation is pre-work. If computing takes too long, use the bundled profiles rather than using the entire practical for troubleshooting.
-
-## Rebuilding the materials
-
-Only the material author needs `python-pptx`, `reportlab`, `matplotlib`, `numpy`, and `Pillow`, plus DejaVu Sans fonts at the paths in the builder. In an authoring environment:
+With the working environment active, from `Water_Bond_EVB_Test`:
 
 ```bash
-python workshop/evb_lab/scripts/plot_saved_profiles.py
+python scripts/run_voth_water.py --open
+```
+
+This replays the checked calibration, performs constrained proton-sharing scans and opens the SVG. It needs no native compilation, prior FEP data, GPU, Q or Matplotlib. To repeat actual native-reference fitting, prepare `python scripts/calibrate_voth_water.py --open` before class; its first run builds pinned RAPTOR/LAMMPS and needs Git, make, C++ and network access.
+
+The new model reproduces native energies and forces at checked geometries. It shows a shared-proton minimum at 0.24 nm and a ~2.542 kcal/mol potential-slice height at 0.27 nm, with strong O–O dependence. This is **implementation/reference calibration**, not experimental cluster calibration or a complete bulk-water OpenMM model. The native gas comparison uses a documented compatibility patch. See [the full calibration/scope record](../../Water_Bond_EVB_Test/docs/VOTH_REFERENCE_CALIBRATION.md).
+
+Saved current results are in `assets/voth_reference_calibration.png` and `data/voth_*`. Previous toy coupling/FEP results were removed; only the current Voth reference/scan evidence is bundled. MHETase production is not ready.
+
+## Rebuilding teaching files
+
+Author-only dependencies: `python-docx`, `python-pptx`, `reportlab`, `numpy`, `matplotlib`, `Pillow` and the specified DejaVu Sans fonts. The proposal authoring helper generates the current figure from stored data:
+
+```bash
+python WT_OpenMM_Start/scripts/update_water_validation_proposal.py
 python workshop/evb_lab/scripts/build_materials.py
 ```
 
-The PowerPoint contains editable text and embedded images; its notes are also available in Markdown. Scientific figures are generated from the recorded CSVs or clearly labeled analytic/schematic teaching examples. No external images or publisher figures are required.
-
-## Physical-water scope revision
-
-The current cluster is a software/structural diagnostic, with R/P treated as diabatic bonding descriptions rather than established physical basins. The new proton-sharing command, appendix slide 29 and [benchmark revision](../../Water_Bond_EVB_Test/docs/WATER_BENCHMARK_REVISION.md) document the current potential's failure and the separate Voth bulk-water reference route. No spectrum, physical cluster calibration, native bulk simulation or OpenMM MS-EVB reproduction is claimed.
+The first command also refreshes the proposal DOCX/figure; PDF export of the proposal uses LibreOffice separately. Participant execution needs none of these authoring packages.

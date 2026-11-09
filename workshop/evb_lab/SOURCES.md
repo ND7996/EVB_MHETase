@@ -1,55 +1,44 @@
-# References, implementation checks and figure provenance
+# Sources and figure/data provenance
 
-Prepared 9 November 2026. Sources distinguish established methods, checked implementation behavior, recorded numerical results, and unresolved physical references.
+## EVB, Q and OpenMM
 
-## Methods background
+- Warshel, A.; Weiss, R. M. J. Am. Chem. Soc. 102, 6218–6226 (1980): foundational EVB paper.
+- Åqvist, J.; Warshel, A. Chem. Rev. 93, 2523–2544 (1993), and Kamerlin, S. C. L.; Warshel, A. WIREs Comput. Mol. Sci. 1, 30–45 (2011): EVB background reviews.
+- Marelius et al. “Q: a molecular dynamics program for free energy calculations and empirical valence bond simulations in biomolecular systems,” J. Mol. Graph. Model. 16, 213–225 (1998), [DOI 10.1016/S1093-3263(98)80006-5](https://doi.org/10.1016/S1093-3263(98)80006-5).
+- [Q6 README and manual](https://github.com/qusers/Q6/tree/d993af2a20623fcf9dc867341fb6902d395c0ec9), actually inspected at this revision. Supports the documented Qprep/Qdyn/Qfep, boundaries, mapping/coupling and multistate comparison. No Q/OpenMM equivalence run is claimed.
+- Eastman et al. “OpenMM 7: Rapid development of high performance algorithms for molecular dynamics,” PLoS Comput. Biol. 13, e1005659 (2017), [DOI 10.1371/journal.pcbi.1005659](https://doi.org/10.1371/journal.pcbi.1005659). Background architecture paper, not the installed version.
+- [OpenMM user guide](https://docs.openmm.org/latest/userguide/) is the canonical installation/API reference; its site returned proxy 403 during preparation. Runtime validation uses OpenMM 8.6.1/Python 3.12.
+- [EVBOpenMM source](https://github.com/Martin-Floor/EVBOpenMM/tree/dedf301eb9b0021a4be200327cea53f5b7f034c6), inspected and installed for the legacy workflow/shared helpers. The current Voth force kernel is an independent direct OpenMM implementation, not a claim that a full bulk MS-EVB model is a built-in EVBOpenMM feature.
 
-1. Warshel, A.; Weiss, R. M. J. Am. Chem. Soc. **102**, 6218–6226 (1980). Original EVB foundation; bibliographic citation is also listed in the EVBOpenMM README.
-2. Åqvist, J.; Warshel, A. Chem. Rev. **93**, 2523–2544 (1993). EVB treatment of chemical reactions in solution and proteins.
-3. Kamerlin, S. C. L.; Warshel, A. WIREs Comput. Mol. Sci. **1**, 30–45 (2011). EVB methodology review.
-4. Marelius, J.; Kolmodin, K.; Feierberg, I.; Åqvist, J. *Q: a molecular dynamics program for free energy calculations and empirical valence bond simulations in biomolecular systems*. J. Mol. Graph. Model. **16**, 213–225 (1998). [DOI: 10.1016/S1093-3263(98)80006-5](https://doi.org/10.1016/S1093-3263(98)80006-5). Citation checked against the Q6 source bibliography; publisher article was not independently retrieved.
-5. Eastman, P. et al. *OpenMM 7: Rapid development of high performance algorithms for molecular dynamics*. PLoS Comput. Biol. **13**, e1005659 (2017). [DOI: 10.1371/journal.pcbi.1005659](https://doi.org/10.1371/journal.pcbi.1005659). Background architecture paper, not the version used in this practical.
+## Selected Voth reference
 
-## Software and documentation checked
+- [Official Voth-group RAPTOR source](https://github.com/uchicago-voth/raptor/tree/4e6d4f8081887fff973861fcb846540579de9547), commit `4e6d4f8081887fff973861fcb846540579de9547`. README, manual, installation files and native parameter/force sources were retrieved and inspected. The current work also builds and runs the native implementation.
+- Native source parameters: `tests/1H3O_256Wat/{evb_single.par,bond_coeff.inp,pair_coeff.inp}`; repulsion and coupling equations: `EXTRA-RAPTOR/{EVB_rep_hydronium.cpp,EVB_offdiag_pt.cpp}`. File hashes are stored and verified in `inputs/voth_msevb32_cluster_parameters.json`.
+- The README cites Kaiser et al., “Molecular Dynamics Simulation of Complex Reactivity with the Rapid Approach for Proton Transport and Other Reactions (RAPTOR) Software Package,” J. Phys. Chem. B 128, 4959–4974 (2024), and Yamashita et al., “Computationally Efficient Multiconfigurational Reactive Molecular Dynamics,” J. Chem. Theory Comput. 8, 4863–4875 (2012). These bibliography entries were checked in the official README; publisher full papers were not independently retrieved.
+- Native repulsion-source comments identify the related equations at J. Phys. Chem. B 112, 467 (2008) and the midpoint-coordinate correction at 112, 7146 (2008). The implementation follows the pinned code, not an unverified transcription of a paper table.
+- Voth, “Computer simulation of proton solvation and transport in aqueous and biomolecular systems,” Acc. Chem. Res. 39, 143–150 (2006), [DOI 10.1021/ar0402098](https://doi.org/10.1021/ar0402098), supplies background. The tested EVB3.2 parameter variant is taken from the versioned native source, not assigned to that review's publication date.
+- Native engine is LAMMPS `stable_23Jun2022`, commit `7d5fc356fefa1dd31d64b1cc856134b165febb8a`. A single-complex gas cut-pair initializer compatibility patch is explicitly recorded; coefficients are unchanged and upstream's gas-mode warning remains. Full bulk/SCI support is not inferred from it.
 
-- [Q6 official source](https://github.com/qusers/Q6), inspected at `d993af2a20623fcf9dc867341fb6902d395c0ec9`.
-- [Q6 README at that revision](https://github.com/qusers/Q6/blob/d993af2a20623fcf9dc867341fb6902d395c0ec9/README.md): scope and serial/MPI build prerequisites.
-- [Q6 manual source](https://github.com/qusers/Q6/blob/d993af2a20623fcf9dc867341fb6902d395c0ec9/documentation/manuals/qman.tex): Qprep, Qdyn, Qfep; force-field conventions; spherical/periodic boundaries; mapping, coupling and multistate analysis. Read the method, not copied numerical settings or any typographic equation errors.
-- [Q6 manual PDF](https://github.com/qusers/Q6/blob/d993af2a20623fcf9dc867341fb6902d395c0ec9/documentation/manuals/qman.pdf).
-- [OpenMM user guide](https://docs.openmm.org/latest/userguide/): canonical installation, API and platform reference. The documentation host returned a proxy 403 during preparation; use the official guide for machine-specific updates. Local OpenMM 8.6.1 and source/API behavior underlie the runnable validation.
-- [EVBOpenMM source](https://github.com/Martin-Floor/EVBOpenMM/tree/dedf301eb9b0021a4be200327cea53f5b7f034c6), pinned tested revision. Inspected `system.py`, `sampling/fep.py`, `analysis/mapping_fep.py` and analysis energetics/profile code. The default water sampler uses gap coefficients `[1, -1]`; signs should be verified in code rather than inferred from a general tutorial.
-- Python 3.12 and OpenMM 8.6.1 are the tested versions. EVBOpenMM is a separate package and is not presented here as a built-in OpenMM feature or a published cross-engine validation.
+See [VOTH_REFERENCE_CALIBRATION.md](../../Water_Bond_EVB_Test/docs/VOTH_REFERENCE_CALIBRATION.md) for actual fitting, held-out energy/force checks, geometry-dependent results and limits. It is model-reference calibration, not experimental cluster calibration or complete liquid-water OpenMM validation.
 
-## Physical water reference still requiring verification
+## Other literature and access limits
 
-Guthrie, J. P. *Intrinsic Barriers for Proton Transfer Reactions Involving Electronegative Atoms, and the Water Mediated Proton Switch: An Analysis in Terms of Marcus Theory*. JACS **118**(51), 12886–12890 (1996), [DOI: 10.1021/ja9618614](https://doi.org/10.1021/ja9618614), as cited in the supervisor-annotated proposal. [Supervisor-supplied publisher link](https://pubs.acs.org/jacsat/article-abstract/118/51/12886/68523/Intrinsic-Barriers-for-Proton-Transfer-Reactions?redirectedFrom=fulltext).
+Asmis et al., “Gas-Phase Infrared Spectrum of the Protonated Water Dimer,” Science 299, 1375–1377 (2003), [DOI 10.1126/science.1081634](https://doi.org/10.1126/science.1081634), is a separate spectroscopy reference. Publisher/DOI/attempted author-copy requests returned proxy 403. No spectral table or experimental numerical target from it has been independently checked or fitted here.
 
-ACS/Figshare access returned 403 during the scientific follow-up. **No matching supplementary-table value has been verified or used as a physical calibration target.** The talk does not claim that an isolated H5O2+ cluster must match any unspecified few-kcal/mol number from this paper. Species, solvent, temperature, intrinsic-versus-apparent barrier definition and reaction identity must be checked. See [the physical-reference requirements](../../Water_Bond_EVB_Test/docs/PHYSICAL_WATER_REFERENCE_REQUIREMENTS.md).
+Guthrie, JACS 118, 12886–12890 (1996), [DOI 10.1021/ja9618614](https://doi.org/10.1021/ja9618614), was suggested in earlier supervisor comments for intrinsic proton-transfer barriers. Its SI table remains unverified here and is not used as a universal target for the isolated cluster. Hynes-specific numerical references were not selected without checking a source. The present implemented route is Voth's versioned model.
 
-Voth's aqueous-proton review cited in project discussions: [DOI: 10.1021/ar0402098](https://doi.org/10.1021/ar0402098). The current cluster is not a calibrated bulk-water multistate EVB model.
+## Figures and data
 
-## Figures and stored data
+- `assets/evb_mixing.png`: analytic two-state teaching curves in arbitrary units, not an MD free energy.
+- `assets/window_overlap.png`: schematic distributions, not observed histograms.
+- `assets/mechanism.png`: labeled diabatic bond descriptions from the repository; not proof of physical endpoint basins.
+- `assets/voth_reference_calibration.png`: original plot of the recorded Voth-restriction potential slices, generated by `WT_OpenMM_Start/scripts/update_water_validation_proposal.py`. Curves are referenced to their own slice minima and show the true delta zero. They are not PMFs or spectra.
+- `data/voth_*`: copies of current calibration/scan/validation evidence from `Water_Bond_EVB_Test/docs/validation/voth_calibration`. Native training and held-out coordinates/energies/forces and serialized XML are in that original folder.
 
-- `assets/mechanism.png`: repository-generated seven-atom mechanism, copied from `Water_Bond_EVB_Test/docs/figures/symmetric_proton_exchange.png`. Atom labels correspond to current inputs, not enzyme labels.
-- `assets/evb_mixing.png`: synthetic two-state analytic illustration, arbitrary units; generated by `scripts/build_materials.py`. It is not an MD free-energy profile.
-- `assets/window_overlap.png`: schematic overlapping Gaussian distributions for teaching, generated by the same script. Not observed window histograms.
-- `data/pilot_11_windows.csv`: recorded seed-101, 11-window profile copied from `Water_Bond_EVB_Test/docs/validation/replica_1_unfitted_profile.csv`.
-- `data/longer_21_windows.csv`: recorded seed-101, 21-window profile from the executed convergence experiment at `/workspace/setup/water-convergence-check/preview/replica_1/evb_profile.csv`. Bundled here for reproducibility when that local path is unavailable.
-- `data/*sampling.json`: copied saved pilot and longer-run diagnostics. Model/settings and numerical evidence are discussed in [FACILITATOR.md](FACILITATOR.md).
-- `assets/recorded_profiles.png` / `.svg`: plotted from those CSVs by `scripts/plot_saved_profiles.py`, each shifted to its own reactant-basin minimum. Missing bin indices remain disconnected. No invented samples or smoothing.
+All new figures are generated locally from equations or recorded data, not copied publisher figures. The source build retains upstream licenses; no native force-field code distribution is substituted for its source/provenance record.
 
-Both recorded profiles use the same illustrative coupling 2.390057 kcal/mol and zero offset. The fast run uses 500/4,000 steps per window; the longer one 1,000/8,000, with 0.5 fs and seed101. Changing schedules with the same seed is not an independent-replica validation.
+## Enzyme status
 
-## Enzyme readiness sources
+[Repository overview](../../README.md) and [Amber-lane preparation record](../../WT_OpenMM_Start/amber_lane/README.md) define current MHETase readiness. Native water-model reference matching does not parameterize or validate enzyme chemistry. PETase and MHETase are distinct enzymes.
 
-[Repository overview](../../README.md), [Amber-lane readiness and parameter provenance](../../WT_OpenMM_Start/amber_lane/README.md), and [water supervisor-review record](../../Water_Bond_EVB_Test/docs/SUPERVISOR_WATER_REVIEW.md). Do not equate supplied endpoint candidates with reviewed production-ready EVB inputs. PETase and MHETase are separate enzymes; only the staged methodology transfers without rebuilding the scientific model.
-
-## Coupling-scan update
-
-`data/coupling_scan/` contains the 11-value zero-offset post-processing scan on the recorded 21-window seed101 data, including raw profiles, thermochemistry, source hashes, CSV summary and an offline SVG gallery. No new dynamics or optimizer fitting were performed. Couplings are 2.390057, 5, 10, 12, 14, 15, 16, 18, 20, 22 and 24 kcal/mol. These are sensitivity choices, not physical recommendations. `assets/coupling_sensitivity.png` overlays four representative cases, referenced to each reactant basin, without interpolating missing bins. The explicit gap=0 line and symmetric display limits do not shift the underlying data. The SVG gallery references each profile to its own minimum and its CSV reports reactant-referenced barriers.
-
-## Proton-sharing and Voth reference update
-
-The new appendix figure is generated from `Water_Bond_EVB_Test/docs/validation/proton_sharing/potential_scan.csv` by `WT_OpenMM_Start/scripts/update_water_validation_proposal.py`. All 123 constrained optimizations met the recorded criteria; a concave center diagnoses the existing illustrative potential, not a real-water activation barrier. Oxygen/proton coordinates are constrained; spectator H atoms are locally optimized. Slice edge minima are marked unresolved.
-
-The [official Voth-group RAPTOR source](https://github.com/uchicago-voth/raptor/tree/4e6d4f8081887fff973861fcb846540579de9547), manual and native single-proton example were retrieved and inspected. Versioned file hashes, atom counts, charge and execution status are in [voth_reference_source_audit.json](../../Water_Bond_EVB_Test/docs/validation/voth_reference_source_audit.json). The source README cites Kaiser et al., J. Phys. Chem. B 128, 4959–4974 (2024). The native source example was not compiled/run, and no equivalent OpenMM model is claimed. The Asmis Science 299, 1375–1377 (2003) DOI 10.1126/science.1081634 full text/SI remains inaccessible here, so no numerical or spectral result from it has been independently verified. Hynes-specific quantitative references remain to be selected and checked. See the [benchmark-revision record](../../Water_Bond_EVB_Test/docs/WATER_BENCHMARK_REVISION.md) for completed work and remaining gates.
+Previous toy profiles/coupling scans and their result figures were removed from the current checkout at the user’s request. They remain in earlier Git revisions; only the new Voth-reference calibration fixtures/figures are bundled now.

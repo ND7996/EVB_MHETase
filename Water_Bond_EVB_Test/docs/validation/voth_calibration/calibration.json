@@ -1,0 +1,73 @@
+{
+  "schema": "voth_two_water_reference_calibration_v1",
+  "reference_agreement_passed": true,
+  "workflow_status": "complete",
+  "model_id": "voth_msevb32_two_water_restriction_v1",
+  "scope": "Nonperiodic seven-atom, two-state restriction of the Voth RAPTOR EVB3.2 model. No environment atoms: exchange-charge/environment contribution is identically zero. Not the full bulk-water model and not an experimental cluster fit.",
+  "native_build": {
+    "raptor_commit": "4e6d4f8081887fff973861fcb846540579de9547",
+    "lammps_commit": "7d5fc356fefa1dd31d64b1cc856134b165febb8a",
+    "binary_sha256": "04f849185e2232c31087350a97b585abe9caac4919c1dd2885493234125f2a2b",
+    "compatibility_patch": "  else if(strcmp(force->pair_style,\"lj/cut/coul/cut\")==0)\n  {\n    // Local validation patch: restore the legacy cut-pair initialization for\n    // a SINGLE isolated two-water complex only. Not a bulk/SCI extension.\n    PairLJCutCoulCut* ptrPair = (PairLJCutCoulCut*)(force->pair);\n    ptrLJ1 = ptrPair->lj3;\n    ptrLJ2 = ptrPair->lj4;\n    cut_coulsq = ptrPair->cut_coul_global * ptrPair->cut_coul_global;\n    cut_ljsq = ptrPair->cut_ljsq[1][1];\n    ptrA = ptrPair->lj1;\n    ptrB = ptrPair->lj2;\n    evb_engine->flag_EFFPAIR_SUPP = 0;\n    p_style = 0;\n  }\n",
+    "patch_scope": "Single isolated reactive complex only; upstream gas-phase warning retained. No bulk or experimental cluster validation implied."
+  },
+  "parameters_sha256": "63bf4a7d3e823d9476c28674b41899b13dbab013f1e607900dce5ce53f7ea246",
+  "model_driver_sha256": "06ebc2db1d4b9114267f1bd19a66eb17282f77fbd4497286b887b3f52d9ae199",
+  "fitted_amplitude_kcal_mol": -21.06426799999996,
+  "native_amplitude_kcal_mol": -21.064268,
+  "shared_energy_origin_kcal_mol": -7.012127286436772e-15,
+  "diabatic_state_offset_kcal_mol": 0.0,
+  "fit_success": true,
+  "metrics": {
+    "training": {
+      "n_geometries": 15,
+      "energy_rmse_kcal_mol": 1.6970174457933073e-14,
+      "energy_max_abs_kcal_mol": 3.197442310920451e-14,
+      "force_rmse_kcal_mol_angstrom": 1.222763726207457e-13,
+      "force_max_abs_kcal_mol_angstrom": 3.836930773104541e-13
+    },
+    "held_out": {
+      "n_geometries": 12,
+      "energy_rmse_kcal_mol": 2.5547033531368186e-14,
+      "energy_max_abs_kcal_mol": 4.618527782440651e-14,
+      "force_rmse_kcal_mol_angstrom": 1.5544744066888603e-13,
+      "force_max_abs_kcal_mol_angstrom": 5.258016244624741e-13
+    }
+  },
+  "fit_target": "Native RAPTOR absolute potential energies at 15 geometries; no physical barrier target. Twelve distinct bent/perturbed geometries held out; forces never fitted.",
+  "physical_bulk_validation": false,
+  "experimental_cluster_calibration": false,
+  "caveat": "Two-state, seven-atom nonperiodic restriction with no environment: exchange-charge/environment interaction is zero. Native gas comparison uses an explicitly recorded compatibility patch and upstream warns gas mode is not fully tested. Agreement is implementation/reference calibration, not experiment, bulk transport or a universal water barrier.",
+  "relaxed_checkpoint_validation": [
+    {
+      "oo_nm": 0.24,
+      "delta_nm": 0.0,
+      "energy_error_kcal_mol": 0.0,
+      "max_force_error_kcal_mol_angstrom": 2.930988785010413e-14
+    },
+    {
+      "oo_nm": 0.27,
+      "delta_nm": -0.056,
+      "energy_error_kcal_mol": 3.907985046680551e-14,
+      "max_force_error_kcal_mol_angstrom": 1.7053025658242404e-13
+    },
+    {
+      "oo_nm": 0.27,
+      "delta_nm": 0.0,
+      "energy_error_kcal_mol": 2.4868995751603507e-14,
+      "max_force_error_kcal_mol_angstrom": 1.9184653865522705e-13
+    },
+    {
+      "oo_nm": 0.3,
+      "delta_nm": -0.09999999999999999,
+      "energy_error_kcal_mol": 7.105427357601002e-15,
+      "max_force_error_kcal_mol_angstrom": 6.288303211476887e-13
+    },
+    {
+      "oo_nm": 0.3,
+      "delta_nm": 0.0,
+      "energy_error_kcal_mol": -1.3211653993039363e-14,
+      "max_force_error_kcal_mol_angstrom": 6.679101716144942e-13
+    }
+  ]
+}

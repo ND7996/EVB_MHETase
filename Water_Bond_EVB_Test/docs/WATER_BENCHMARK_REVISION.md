@@ -1,4 +1,9 @@
-# Revised water validation: cluster diagnostics and a bulk-water reference
+# Historical toy diagnostic and bulk-reference planning
+
+Historical toy-result files mentioned below were removed from the current checkout at the user’s request. The current model and retained native-reference fixtures are described in [VOTH_REFERENCE_CALIBRATION.md](VOTH_REFERENCE_CALIBRATION.md).
+
+
+This record describes the earlier toy-model diagnostic. The current two-water backend is now [Voth-reference-calibrated](VOTH_REFERENCE_CALIBRATION.md); the complete bulk-water implementation/experimental validation remains separate.
 
 ## Scope correction
 
@@ -53,4 +58,4 @@ The source README cites Kaiser et al., “Molecular Dynamics Simulation of Compl
 4. Compare proton-sharing/O–O distributions, proton-solvation structure and appropriate charge-delocalization observables. For transport, use the center of excess charge and review periodic unwrapping, finite-size/concentration effects, thermostat influence and statistically supported sampling.
 5. Use independent repeats/block uncertainty; distinguish classical from nuclear-quantum predictions. If reporting a PMF, define its coordinate(s), conditioning and basin interpretation before extracting any barrier. There is no universal “few kcal/mol” target across these different systems.
 
-**Status:** the new cluster diagnostic and native-source audit are completed. A physically calibrated cluster force field, a native bulk-water simulation and a validated OpenMM bulk-water implementation are **not completed**. MHETase inputs were not modified; water parameters are not transferable to enzyme reaction chemistry.
+**Historical status before the reference-calibration implementation:** the toy cluster diagnostic and native-source audit were completed. A physically calibrated cluster force field, a native bulk-water simulation and a validated OpenMM bulk-water implementation are **not completed**. MHETase inputs were not modified; water parameters are not transferable to enzyme reaction chemistry.

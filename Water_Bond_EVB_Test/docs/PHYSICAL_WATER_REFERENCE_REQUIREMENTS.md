@@ -1,5 +1,8 @@
 # What is required to call this a physical water benchmark
 
+Historical toy-result files mentioned below were removed from the current checkout at the user’s request. The current model and retained native-reference fixtures are described in [VOTH_REFERENCE_CALIBRATION.md](VOTH_REFERENCE_CALIBRATION.md).
+
+
 ## Exact current reaction
 
 The seven-atom model is the isolated H5O2+ cluster, represented by two equivalent localized bonding descriptions:
@@ -64,3 +67,7 @@ See `validation/convergence_sampling.json` and `validation/convergence_unfitted_
 ## Revised interpretation and reference route
 
 R/P are diabatic descriptions, not established physical metastable basins. Symmetry does not require a central transition state; proton sharing and its O–O dependence must be assessed first. The new structural-coordinate diagnostic and the distinct Voth MS-EVB bulk-water reference route are documented in [WATER_BENCHMARK_REVISION.md](WATER_BENCHMARK_REVISION.md). No physical barrier target has been assigned from the unverified Asmis spectroscopy citation or by selecting a convenient coupling.
+
+## Current implementation status
+
+The toy-model limitations above are retained as historical context. The new [Voth-reference-calibrated two-water restriction](VOTH_REFERENCE_CALIBRATION.md) now replaces arbitrary constants for the main water test, with native held-out energy/force agreement. It is a versioned-model implementation calibration, not an experimental gas-cluster calibration or a complete bulk-water proton-transport model. Those physical-validation questions remain distinct.

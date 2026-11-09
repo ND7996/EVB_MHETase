@@ -1,5 +1,8 @@
 # Comment and run-readiness check — 9 November 2026
 
+Historical toy-result files mentioned below were removed from the current checkout at the user’s request. The current model and retained native-reference fixtures are described in [VOTH_REFERENCE_CALIBRATION.md](VOTH_REFERENCE_CALIBRATION.md).
+
+
 ## Run readiness
 
 **Yes: the seven-atom symmetric hydronium/water software test is runnable.** Use the revised README and a fresh `outputs/proton_exchange_trial` directory. Preparation, endpoint minimization, the timestep screen, two pilot FEP replicas, diagnostics and unfitted preview have been exercised. Input/driver hashes match the saved validation evidence. The bulk-water benchmark and a quantitatively calibrated physical barrier are not complete.

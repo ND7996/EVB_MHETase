@@ -1,0 +1,71 @@
+<?xml version="1.0" ?>
+<System openmmVersion="8.6.1" type="System" version="1">
+	<PeriodicBoxVectors>
+		<A x="2" y="0" z="0"/>
+		<B x="0" y="2" z="0"/>
+		<C x="0" y="0" z="2"/>
+	</PeriodicBoxVectors>
+	<Particles>
+		<Particle mass="15.9994"/>
+		<Particle mass="1.008"/>
+		<Particle mass="1.008"/>
+		<Particle mass="1.008"/>
+		<Particle mass="15.9994"/>
+		<Particle mass="1.008"/>
+		<Particle mass="1.008"/>
+	</Particles>
+	<Constraints/>
+	<Forces>
+		<Force energy="(VR+VP-sqrt((VR-VP)^2+4*H^2))/2" forceGroup="0" name="CustomCVForce" type="CustomCVForce" version="0">
+			<GlobalParameters/>
+			<EnergyParameterDerivatives/>
+			<CollectiveVariables>
+				<CollectiveVariable name="VR">
+					<Force energy="4.184*(79.086356*(1-exp(-2.083387*((10*distance(p1,p2))-0.98)))^2+79.086356*(1-exp(-2.083387*((10*distance(p1,p3))-0.98)))^2+79.086356*(1-exp(-2.083387*((10*distance(p1,p4))-0.98)))^2+38.7434*(angle(p2,p1,p3)-1.9500022680464526)^2+38.7434*(angle(p2,p1,p4)-1.9500022680464526)^2+38.7434*(angle(p3,p1,p4)-1.9500022680464526)^2+529.581*((10*distance(p5,p6))-1.012)^2+529.581*((10*distance(p5,p7))-1.012)^2+37.95*(angle(p6,p5,p7)-1.9764108449583786)^2+87.133517504/(10*distance(p1,p5))+4*0.1237998806402898*((3.1419975448699997/(10*distance(p1,p5)))^12-(3.1419975448699997/(10*distance(p1,p5)))^6)+-43.566758752/(10*distance(p1,p6))+4*3.0*((1.6/(10*distance(p1,p6)))^12-(1.6/(10*distance(p1,p6)))^6)+-43.566758752/(10*distance(p1,p7))+4*3.0*((1.6/(10*distance(p1,p7)))^12-(1.6/(10*distance(p1,p7)))^6)+-119.80858656800001/(10*distance(p2,p5))+4*0.002507625300957063*((1.582743935685/(10*distance(p2,p5)))^12-(1.582743935685/(10*distance(p2,p5)))^6)+59.904293284000005/(10*distance(p2,p6))+59.904293284000005/(10*distance(p2,p7))+-119.80858656800001/(10*distance(p3,p5))+4*0.002507625300957063*((1.582743935685/(10*distance(p3,p5)))^12-(1.582743935685/(10*distance(p3,p5)))^6)+59.904293284000005/(10*distance(p3,p6))+59.904293284000005/(10*distance(p3,p7))+-119.80858656800001/(10*distance(p4,p5))+4*0.002507625300957063*((1.582743935685/(10*distance(p4,p5)))^12-(1.582743935685/(10*distance(p4,p5)))^6)+59.904293284000005/(10*distance(p4,p6))+59.904293284000005/(10*distance(p4,p7))+9.917841*exp(-1.1021518134*((10*distance(p1,p5))-2.4))*exp(-2.0066249392*(((10*distance(p1,p2))^2+(10*distance(p5,p2))^2)/2-(10*distance(p1,p5))^2/4))*select(step((10*distance(p1,p5))-2.97944),0,select(step((10*distance(p1,p5))-2.58747),1-(((10*distance(p1,p5))-2.58747)^2*(3*2.97944-2.58747-2*(10*distance(p1,p5))))/(2.97944-2.58747)^3,1))+5.0917317226*exp(-8.9920022993*((10*distance(p5,p2))-1.0))*select(step((10*distance(p5,p2))-2.594177),0,select(step((10*distance(p5,p2))-1.591925),1-(((10*distance(p5,p2))-1.591925)^2*(3*2.594177-1.591925-2*(10*distance(p5,p2))))/(2.594177-1.591925)^3,1))+9.917841*exp(-1.1021518134*((10*distance(p1,p5))-2.4))*exp(-2.0066249392*(((10*distance(p1,p3))^2+(10*distance(p5,p3))^2)/2-(10*distance(p1,p5))^2/4))*select(step((10*distance(p1,p5))-2.97944),0,select(step((10*distance(p1,p5))-2.58747),1-(((10*distance(p1,p5))-2.58747)^2*(3*2.97944-2.58747-2*(10*distance(p1,p5))))/(2.97944-2.58747)^3,1))+5.0917317226*exp(-8.9920022993*((10*distance(p5,p3))-1.0))*select(step((10*distance(p5,p3))-2.594177),0,select(step((10*distance(p5,p3))-1.591925),1-(((10*distance(p5,p3))-1.591925)^2*(3*2.594177-1.591925-2*(10*distance(p5,p3))))/(2.594177-1.591925)^3,1))+9.917841*exp(-1.1021518134*((10*distance(p1,p5))-2.4))*exp(-2.0066249392*(((10*distance(p1,p4))^2+(10*distance(p5,p4))^2)/2-(10*distance(p1,p5))^2/4))*select(step((10*distance(p1,p5))-2.97944),0,select(step((10*distance(p1,p5))-2.58747),1-(((10*distance(p1,p5))-2.58747)^2*(3*2.97944-2.58747-2*(10*distance(p1,p5))))/(2.97944-2.58747)^3,1))+5.0917317226*exp(-8.9920022993*((10*distance(p5,p4))-1.0))*select(step((10*distance(p5,p4))-2.594177),0,select(step((10*distance(p5,p4))-1.591925),1-(((10*distance(p5,p4))-1.591925)^2*(3*2.594177-1.591925-2*(10*distance(p5,p4))))/(2.594177-1.591925)^3,1)))" forceGroup="0" name="CustomCompoundBondForce" particles="7" type="CustomCompoundBondForce" usesPeriodic="0" version="3">
+						<PerBondParameters/>
+						<GlobalParameters/>
+						<EnergyParameterDerivatives/>
+						<Bonds>
+							<Bond p1="0" p2="1" p3="2" p4="3" p5="4" p6="5" p7="6"/>
+						</Bonds>
+						<Functions/>
+					</Force>
+				</CollectiveVariable>
+				<CollectiveVariable name="VP">
+					<Force energy="4.184*(79.086356*(1-exp(-2.083387*((10*distance(p5,p3))-0.98)))^2+79.086356*(1-exp(-2.083387*((10*distance(p5,p6))-0.98)))^2+79.086356*(1-exp(-2.083387*((10*distance(p5,p7))-0.98)))^2+38.7434*(angle(p3,p5,p6)-1.9500022680464526)^2+38.7434*(angle(p3,p5,p7)-1.9500022680464526)^2+38.7434*(angle(p6,p5,p7)-1.9500022680464526)^2+529.581*((10*distance(p1,p2))-1.012)^2+529.581*((10*distance(p1,p4))-1.012)^2+37.95*(angle(p2,p1,p4)-1.9764108449583786)^2+87.133517504/(10*distance(p5,p1))+4*0.1237998806402898*((3.1419975448699997/(10*distance(p5,p1)))^12-(3.1419975448699997/(10*distance(p5,p1)))^6)+-43.566758752/(10*distance(p5,p2))+4*3.0*((1.6/(10*distance(p5,p2)))^12-(1.6/(10*distance(p5,p2)))^6)+-43.566758752/(10*distance(p5,p4))+4*3.0*((1.6/(10*distance(p5,p4)))^12-(1.6/(10*distance(p5,p4)))^6)+-119.80858656800001/(10*distance(p3,p1))+4*0.002507625300957063*((1.582743935685/(10*distance(p3,p1)))^12-(1.582743935685/(10*distance(p3,p1)))^6)+59.904293284000005/(10*distance(p3,p2))+59.904293284000005/(10*distance(p3,p4))+-119.80858656800001/(10*distance(p6,p1))+4*0.002507625300957063*((1.582743935685/(10*distance(p6,p1)))^12-(1.582743935685/(10*distance(p6,p1)))^6)+59.904293284000005/(10*distance(p6,p2))+59.904293284000005/(10*distance(p6,p4))+-119.80858656800001/(10*distance(p7,p1))+4*0.002507625300957063*((1.582743935685/(10*distance(p7,p1)))^12-(1.582743935685/(10*distance(p7,p1)))^6)+59.904293284000005/(10*distance(p7,p2))+59.904293284000005/(10*distance(p7,p4))+9.917841*exp(-1.1021518134*((10*distance(p5,p1))-2.4))*exp(-2.0066249392*(((10*distance(p5,p3))^2+(10*distance(p1,p3))^2)/2-(10*distance(p5,p1))^2/4))*select(step((10*distance(p5,p1))-2.97944),0,select(step((10*distance(p5,p1))-2.58747),1-(((10*distance(p5,p1))-2.58747)^2*(3*2.97944-2.58747-2*(10*distance(p5,p1))))/(2.97944-2.58747)^3,1))+5.0917317226*exp(-8.9920022993*((10*distance(p1,p3))-1.0))*select(step((10*distance(p1,p3))-2.594177),0,select(step((10*distance(p1,p3))-1.591925),1-(((10*distance(p1,p3))-1.591925)^2*(3*2.594177-1.591925-2*(10*distance(p1,p3))))/(2.594177-1.591925)^3,1))+9.917841*exp(-1.1021518134*((10*distance(p5,p1))-2.4))*exp(-2.0066249392*(((10*distance(p5,p6))^2+(10*distance(p1,p6))^2)/2-(10*distance(p5,p1))^2/4))*select(step((10*distance(p5,p1))-2.97944),0,select(step((10*distance(p5,p1))-2.58747),1-(((10*distance(p5,p1))-2.58747)^2*(3*2.97944-2.58747-2*(10*distance(p5,p1))))/(2.97944-2.58747)^3,1))+5.0917317226*exp(-8.9920022993*((10*distance(p1,p6))-1.0))*select(step((10*distance(p1,p6))-2.594177),0,select(step((10*distance(p1,p6))-1.591925),1-(((10*distance(p1,p6))-1.591925)^2*(3*2.594177-1.591925-2*(10*distance(p1,p6))))/(2.594177-1.591925)^3,1))+9.917841*exp(-1.1021518134*((10*distance(p5,p1))-2.4))*exp(-2.0066249392*(((10*distance(p5,p7))^2+(10*distance(p1,p7))^2)/2-(10*distance(p5,p1))^2/4))*select(step((10*distance(p5,p1))-2.97944),0,select(step((10*distance(p5,p1))-2.58747),1-(((10*distance(p5,p1))-2.58747)^2*(3*2.97944-2.58747-2*(10*distance(p5,p1))))/(2.97944-2.58747)^3,1))+5.0917317226*exp(-8.9920022993*((10*distance(p1,p7))-1.0))*select(step((10*distance(p1,p7))-2.594177),0,select(step((10*distance(p1,p7))-1.591925),1-(((10*distance(p1,p7))-1.591925)^2*(3*2.594177-1.591925-2*(10*distance(p1,p7))))/(2.594177-1.591925)^3,1)))" forceGroup="0" name="CustomCompoundBondForce" particles="7" type="CustomCompoundBondForce" usesPeriodic="0" version="3">
+						<PerBondParameters/>
+						<GlobalParameters/>
+						<EnergyParameterDerivatives/>
+						<Bonds>
+							<Bond p1="0" p2="1" p3="2" p4="3" p5="4" p6="5" p7="6"/>
+						</Bonds>
+						<Functions/>
+					</Force>
+				</CollectiveVariable>
+				<CollectiveVariable name="H">
+					<Force energy="4.184*voth_A*(1+voth_P*exp(-voth_k*(R-voth_D)^2))*(0.5*(1-tanh(voth_beta*(R-voth_R0)))+voth_Pp*exp(-voth_alpha*(R-voth_r0)))*exp(-voth_gamma*q2);q2=(rd^2+ra^2)/2-R^2/4;R=10*distance(p1,p3);rd=10*distance(p1,p2);ra=10*distance(p3,p2)" forceGroup="0" name="CustomCompoundBondForce" particles="3" type="CustomCompoundBondForce" usesPeriodic="0" version="3">
+						<PerBondParameters/>
+						<GlobalParameters>
+							<Parameter default="-21.06426799999996" name="voth_A"/>
+							<Parameter default=".1559053906" name="voth_P"/>
+							<Parameter default="5.0664471138" name="voth_k"/>
+							<Parameter default="2.862169005" name="voth_D"/>
+							<Parameter default="5.2394128815" name="voth_beta"/>
+							<Parameter default="2.9425969088" name="voth_R0"/>
+							<Parameter default="7.6147671992" name="voth_Pp"/>
+							<Parameter default="7.4062624364" name="voth_alpha"/>
+							<Parameter default="1.8" name="voth_r0"/>
+							<Parameter default="1.78317" name="voth_gamma"/>
+						</GlobalParameters>
+						<EnergyParameterDerivatives/>
+						<Bonds>
+							<Bond p1="0" p2="2" p3="4"/>
+						</Bonds>
+						<Functions/>
+					</Force>
+				</CollectiveVariable>
+			</CollectiveVariables>
+			<Functions/>
+		</Force>
+	</Forces>
+</System>

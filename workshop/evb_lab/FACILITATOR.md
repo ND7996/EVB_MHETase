@@ -1,70 +1,57 @@
 # Instructor checklist and answer key
 
-## Before the session
+## Session structure
 
-- Plan **30 minutes talk + 30 minutes practical**. Installation is homework or a prepared lab environment.
-- Present slides 1–24; keep 25–29 for questions. Aim for foundations 10 min, Q/OpenMM 5 min, demo/settings 9 min, interpretation/enzyme roadmap 6 min.
-- Verify the pinned EVBOpenMM installation with the exact participant commands on the teaching machines. Run the full fast sequence once into a new directory. Have an SVG viewer and the saved PNG ready.
-- Ensure each pair has a terminal and separate output directory. If necessary provide prepared machines or the saved-data route, rather than sharing write access to someone else's results.
-- Pre-open `HANDS_ON.md`, `configs/trial_fep.json`, `configs/convergence_fep.json`, the mechanism figure, saved sampling JSON , `assets/recorded_profiles.png`, and the saved coupling gallery at `data/coupling_scan/index.html`.
-- Explain that scientific calibration is unfinished. Do not advertise a validated low water barrier or a runnable enzyme production model. No Q live demo is included.
+**30-minute talk + 30-minute practical.** Slides 1–24 are the talk; 25–29 are appendix material. Installation and native compilation, if requested, are pre-work. The live command `python scripts/run_voth_water.py --open` reuses the checked calibration and needs no compiler or FEP records.
 
-## Suggested delivery
+- Verify the working Conda environment and quick command on the teaching machines.
+- If demonstrating the actual calibration, run `calibrate_voth_water.py` beforehand so its native reference build is cached. Missing build tools can be installed with Conda's `cxx-compiler`, `make` and `git` packages.
+- Pre-open `HANDS_ON.md`, `configs/voth_water_scan.json`, the calibration JSON, saved image and source/scope record.
+- Use separate output folders per pair; repeated quick commands number their own folders.
+- Use the five-minute fallback rule: inspect saved data instead of spending the class on installation.
 
-Use the mechanism to ask “which atom changes bond?” before showing the Hamiltonian in detail. Relate two bonding drawings to two diagonal energy functions at the same coordinates. Keep the eigenvalue derivation in speaker notes; focus on offset versus coupling and potential versus free energy.
+## What changed scientifically
 
-For Q, show the pipeline comparison and acknowledge its established EVB workflow. Describe OpenMM's flexibility without claiming that a newer engine validates the chemistry. Mention explicitly that both model and conventions must match before translating a Q parameter set.
+The main example now uses native Voth EVB3.2 coefficients/equations in a two-water OpenMM restriction. Coupling is geometry dependent; the calibration fits its amplitude to native energies and independently checks forces. This is not the earlier constant-coupling scan or an empirical fit to 3 kcal/mol. The old toy FEP exercise remains optional/historical and its outputs cannot be mixed with the new model.
 
-During the practical, use the five-minute fallback rule: if a pair cannot import packages or the run stalls, switch to the saved profile and diagnostic files. Return to installation problems after the workshop. A successful teaching session is not contingent on all laptops compiling or downloading software during class.
+Actual reference recovery: 15 training energies, 12 perturbed held-out configurations, forces never fitted, five extra relaxed checkpoints. Amplitude −21.064268 kcal/mol, common energy origin numerically zero, state offset exactly zero. Held-out maximum errors ~4.6e−14 kcal/mol and ~5.3e−13 kcal mol−1 Å−1 establish implementation agreement, not physical uncertainty.
 
-During the final seven minutes, scan the existing `outputs/lab_demo` samples using `python scripts/scan_water_couplings.py --run-dir outputs/lab_demo --open`. Show the default 11 couplings and the zero-offset constraint. Point to the explicit x-axis zero and explain that it is a reference line, not a forced TS position. Use the saved gallery if local post-processing is unavailable. No new dynamics are needed for the scan.
+Native calibration uses a documented patch restoring a legacy cut-pair initializer for a single isolated complex; the upstream gas-mode warning remains. The complete native bulk example also ran a 100-step execution control before that patch, not a statistical/transport validation. Full bulk OpenMM and experimental spectra remain unvalidated.
 
 ## Answer key
 
 | Question | Expected answer |
 | --- | --- |
-| What is EVB? | An empirically parameterized reactive model that mixes alternative valence-bond descriptions via a Hamiltonian. |
-| Is Q a quantum electronic-structure program here? | No; it is the Q molecular dynamics/free-energy package. |
-| Is OpenMM itself an EVB force field? | No; EVBOpenMM supplies the added model/workflow in this exercise. |
-| Which proton moves? | H2: O1–H2 breaks and O2–H2 forms. |
-| Are these two neutral waters? | No. Seven atoms, H5O2+, total charge +1; hydronium/water exchange. |
-| What does endpoint symmetry establish? | The diabatic descriptions are equivalent under exchange. Separate physical basins and a central barrier are not established; symmetry alone does not define a physical reaction ΔG. |
-| What does λ mean? | Weight of diagonal state energies in the mapping potential, not reaction time or a proton position. |
-| Which file controls run length? | The JSON passed to FEP with `--config`, normally `configs/trial_fep.json` or supplied `configs/convergence_fep.json`. |
-| Increase `production_steps`? | More sampled integration per window. |
-| Decrease `sample_interval`? | More correlated saved frames at unchanged integration length. |
-| Increase `lambda_windows`? | More mapping states and more total requested dynamics, unless an explicit schedule overrides it. |
-| Increase timestep? | Changes numerical integration; cannot be used as an unvalidated runtime shortcut. |
-| One seed passes sampling but top-level readiness is false? | Repeatability is untested; one-seed preview remains allowed. |
-| No gaps but still ~16 kcal/mol? | Numerical coverage improved; the illustrative potential/coupling is not physically calibrated. |
-| Why is zero marked on x? | It is the unshifted energy-gap origin. Neither the samples nor the TS are translated to put the peak there. |
-| Can we interpolate empty bins? | Keep missing data visible and improve sampling. Interpolation does not supply thermodynamic evidence. |
-| Is the shifted state offset identical to reaction ΔG? | Not generally; the sampled free energy also reflects force fields/environment/entropy. |
-| Do we fit to 3 just because water should be low? | No. Match exact species, environment, observable and reference first. |
-| Can we now run PETase/MHETase production? | No. Only the staged workflow transfers; enzyme preparation and model/calibration remain incomplete. |
+| What is EVB? | A reactive Hamiltonian mixing alternative bonding descriptions. |
+| What is Q here? | The Q molecular dynamics/free-energy package, not shorthand for a quantum electronic-structure calculation. |
+| Does OpenMM alone provide EVB chemistry? | No; a force model and sampling/analysis implementation are needed. |
+| What are R/P in the cluster? | Diabatic bond graphs, not proof of separate physical metastable basins. |
+| Which atom moves? | H2, between O1 and O2; total charge +1. |
+| What does delta=0 mean? | Equal O–H distances. It can be a minimum rather than a TS. |
+| Why is H12 not the fitted amplitude alone? | The amplitude multiplies O–O/proton-position functions. |
+| What was actually fitted? | An amplitude and common energy zero against native potential energies; no target barrier and no state-offset adjustment. |
+| Why use held-out forces? | They independently test gradients and units rather than merely matching a few energies. |
+| What does the 0.27 nm height mean? | A ~2.542 kcal/mol constrained potential difference, not a universal water activation free energy. |
+| Why is the 0.30 nm value much larger? | It is a different stretched O–O slice of the same model. Geometry/constraints matter. |
+| Which file changes the current scan? | `configs/voth_water_scan.json`; odd grid count, OO/delta arrays and minimizer settings. |
+| Does a denser grid mean longer MD? | No. The current demo performs coordinate optimization, not dynamics. |
+| Which file changes legacy FEP length? | The file explicitly passed to legacy FEP with `--config`, normally `configs/trial_fep.json`. |
+| Does a smaller sample interval add dynamics? | No; it saves more correlated frames. |
+| Is the full Voth bulk model now ported? | No. The two-water restriction lacks dynamic solvent-state search and environmental terms. |
+| Can the water parameters be used in MHETase? | No. Enzyme chemistry/reference preparation is separate. |
 
-## Demonstrated numerical results
+## Recorded coordinate-scan results
 
-| Metric, seed 101 | Pilot | Longer comparison |
-| --- | ---: | ---: |
-| Windows | 11 | 21 |
-| Equilibration / production steps per window | 500 / 4,000 | 1,000 / 8,000 |
-| Recorded frames | 4,400 | 16,800 |
-| Internal missing bins | 0 | 0 |
-| Max edge disagreement, kcal/mol | 0.5406 | 0.1431 |
-| Unfitted barrier, kcal/mol | 16.2123 | 16.3645 |
-| Unfitted reaction difference, kcal/mol | −0.3077 | −0.0753 |
+| Fixed O–O | Center relative to slice minimum |
+| --- | ---: |
+| 0.24 nm | 0; locally convex shared-proton center |
+| 0.27 nm | 2.542 kcal/mol; locally concave center |
+| 0.30 nm | 18.225 kcal/mol; locally concave center |
 
-Same model, zero offset, illustrative coupling 2.390057 kcal/mol, 0.5 fs. These are same-seed numerical comparisons, not independent uncertainty estimates or physical validation. Saved JSON paths have been normalized; new raw records remain under local run output, not bundled with the workshop.
+All 183 spectator minimizations met the recorded criteria and none activated its generous coordinate bounds. Minima lie inside the selected grids. Curves are classical constrained potentials, not PMFs, spectra or nuclear-quantum proton distributions.
 
-## Enzyme discussion
+## Transfer to enzyme studies
 
-PETase and MHETase are distinct. This repository's enzyme project is WT MHETase deacylation. Its endpoint Systems and atom map exist, but missing preparation/calibration includes geometry/large initial forces, ion/electrostatic setup, improper-term warnings, reactive soft-pair/cutoff values, reaction-path/state adequacy and EVB calibration. Do not give participants the enzyme builder as an executable next step with current incomplete inputs. Use the project/Amber-lane README for the readiness record.
+The transferable procedure is chemical definition → documented potential → native/reference energy-force checks → appropriate sampling → uncertainty and interpretation. PETase and MHETase are distinct. This repository's WT MHETase deacylation inputs remain candidates, with geometry/forces, ion/electrostatics, improper warnings, reactive terms and reaction-path validation unresolved. Do not give participants enzyme production commands as a ready next step.
 
-## After the session
-
-Ask each pair to submit the exact config path, model identity, seed, sample count, missing-bin list, readiness interpretation and one scientific limitation. This small report tests understanding more usefully than rewarding the smoothest plot.
-
-## Physical interpretation revision
-
-Show appendix slide 29 if the audience asks whether a low fitted barrier validates water chemistry. R/P label diabatic descriptions and do not prove two stable physical basins. The new `check_proton_sharing.py` demonstrates why the existing potential needs revision: inspect actual proton-distance difference and O–O dependence, not just where a binned energy-gap peak appears. The Asmis full text/SI and quantitative cluster calibration remain unavailable. The Voth group's official RAPTOR example is a documented prospective bulk reference, with a multistate model and periodic solvent/counterion; it has not been simulated here or ported to OpenMM. Do not present the native-source audit as a completed physical benchmark.
+Ask each pair to report model identity, reference-calibration evidence, one constraint affecting its profile, and one missing physical validation. A low numerical barrier alone is not a successful answer.

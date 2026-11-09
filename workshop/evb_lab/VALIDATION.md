@@ -1,29 +1,25 @@
-# Workshop validation
+# Validation of the current workshop
 
-Checked on 9 November 2026 against the prepared repository and the installed Python 3.12 / OpenMM 8.6.1 environment, with EVBOpenMM revision `dedf301eb9b0021a4be200327cea53f5b7f034c6`.
+Prepared on the tested Python 3.12 / OpenMM 8.6.1 environment. Existing EVBOpenMM helpers use revision `dedf301eb9b0021a4be200327cea53f5b7f034c6`; the new force kernel is a separate direct OpenMM implementation.
 
-## Practical command sequence
+## Current Voth-reference path
 
-Repeated the participant commands in a new output directory: prepare, model audit, endpoint relaxation, fast FEP, diagnose, and preview. Every stage exited successfully and the SVG was created. FEP took 31.48 seconds on this machine; all six stages totaled approximately 35 seconds, excluding inspection and discussion. Installation was already complete; this is not a promise for other machines.
+- A clean pinned LAMMPS/RAPTOR serial build succeeded. The calibration workflow subsequently completed against that build.
+- Actual native reference energies/forces were generated for 15 training and 12 held-out geometries. Forces were never fitted.
+- Amplitude recovery gives −21.064268 kcal/mol; the common energy origin is numerically zero and the state offset is fixed zero.
+- Held-out maximum discrepancies are ~4.6e−14 kcal/mol and ~5.3e−13 kcal mol−1 Å−1. Five relaxed scan checkpoints also agree.
+- All 183 spectator optimizations passed, none activated the generous bounds, and all slice minima are inside the selected grids.
+- The OpenMM-only replay command succeeded without a native build or existing FEP data. Serialized XML replay is checked against a native frame.
+- Model/parameter hashes, changed-source rejection, held-out forces, scope flags and source-file checks are covered by tests. All **45 regression tests pass**.
 
-Results: one seed (101), 11 windows, 4,400 samples, 36 resolved bins, no internal missing bins, maximum edge disagreement 0.540593 kcal/mol. Top-level sampling checks passed; fit readiness remained false because there was only one replica, as explained in the practical.
+The native gas comparison restores a documented legacy cut-pair initializer and retains the upstream gas-mode warning. This is implementation/reference matching, not experimental cluster or bulk-water validation. The native periodic 770-atom example also completed 100 NVE steps before that patch; this is only an execution control.
 
-No chemical-model or simulation-code changes were made for the teaching pack. The earlier 21-window comparison is represented by its recorded CSV/JSON evidence; it was not rerun just to create the slides. The Q comparison was checked against source/manual documentation; no equivalent Q simulation or Q/OpenMM numerical agreement is claimed.
+## Materials
 
-## Artifact checks
+The 29-slide PowerPoint/PDF includes 24 talk slides and 5 appendix slides. Speaker notes, hands-on commands, settings and source records now distinguish the new model from the optional legacy FEP exercise. The proposal DOCX/PDF and new water figure are regenerated from recorded calibration outputs.
 
-- PowerPoint opens as a valid archive: 29 slides, each with speaker notes.
-- PDF has 29 pages; inspected a rendered montage of all slides and checked text boundaries.
-- All PowerPoint elements remain within slide bounds.
-- Local links in workshop Markdown resolve and embedded JSON examples parse.
-- Profile images are generated from bundled CSVs; no interpolation of missing bins.
-- Synthetic analytic and overlap figures are labeled as teaching examples.
-- Git whitespace check passed.
+The saved current workshop data are copied from `Water_Bond_EVB_Test/docs/validation/voth_calibration`. Historic toy profile/coupling-scan result files were removed at the user’s request; they are not bundled as current Voth evidence.
 
-## Axis and expanded-scan update
+## Scope
 
-Reran all 11 default couplings on the existing 21-window records, without new MD. Every profile retains the original gap coordinate and explicitly draws a zero tick/reference line. The summary includes all 11 coupling/replica combinations; alpha remains zero. A regression test confirms that an input peak at x=1 is not recentered to x=0. All 32 regression tests pass. The PowerPoint, PDF, speaker notes, hands-on instructions and saved-data gallery were rebuilt/updated for this change. Low scan barriers remain sensitivity outputs, not physical validation.
-
-## Proton-sharing / reference-scope revision
-
-The structural-coordinate script ran successfully for three O–O separations and 41 delta points each; all 123 spectator optimizations met the recorded criteria. It did not alter force-field parameters or force a central minimum. The resulting failures and grid-edge limits are reported explicitly. Five additional tests cover the physical coordinate, exchange geometry, mixing-force derivative and honest curvature classification; all 37 regression tests pass. Workshop files now contain 24 talk slides and 5 appendix slides. The Voth native-source audit documents model/composition differences and no claim of a completed native simulation or an OpenMM port. Asmis and selected paper/SI quantitative validation remain pending.
+No Q-equivalent simulation, experimental IR spectrum, converged bulk PMF/diffusion study or full bulk-water OpenMM model is claimed. MHETase remains a separate preparation/path/calibration task.

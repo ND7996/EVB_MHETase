@@ -9,12 +9,12 @@
 | State changes | Q FEP definitions specify state-dependent charges and interactions | Mapped state systems and custom/reactive force construction in EVBOpenMM |
 | Sampling | Qdyn6 across mapping states; energy files analyzed later | `collect_mapping_fep_samples` across lambda windows; raw JSON records in the water driver |
 | Analysis | Qfep6: adjacent-window FEP and EVB reconstruction with offsets/couplings | EVBOpenMM analysis methods called from Python; water driver adds diagnostics and SVG output |
-| Hamiltonian | Diabatic energies, relative offsets and off-diagonal coupling; multistate supported | Same broad EVB concepts; this water exercise uses two states and constant coupling |
+| Hamiltonian | Diabatic energies, relative offsets and off-diagonal coupling; multistate supported | Same broad EVB concepts; the historical toy uses two states/constant coupling; the current Voth cluster restriction uses geometry-dependent coupling |
 | Software control | Compiled code, input files and scripts | Python-facing API and compiled OpenMM kernels |
 | Computing | Reviewed Q6 source provides serial/CPU and MPI build routes; check the chosen release | OpenMM platforms can include Reference, CPU, CUDA, OpenCL or HIP depending on build; not all are installed or validated here |
 | Solvent/boundaries | Q6 manual documents spherical and periodic boundaries | OpenMM supports varied boundaries/forces; this water test is isolated and nonperiodic |
 | Reproducibility | Record version, force-field files, topology, FEP definitions and energy analysis settings | Record both package versions, parameter/input hashes, seeds, config, compute platform and analysis settings |
-| This workshop | Conceptual comparison; no validated Q execution practical is supplied | Executable seven-atom example with saved evidence |
+| This workshop | Conceptual comparison; no validated Q execution practical is supplied | Reference-matched seven-atom OpenMM potential test with saved native energy/force evidence; legacy FEP is separate |
 
 Neither implementation is automatically more physically accurate. GPU capability does not establish correctness, and speed should be measured on equivalent systems and validated protocols. The small Reference-platform test is not a hardware benchmark. We have not run an equivalent Q system or demonstrated cross-engine numerical agreement.
 
@@ -53,3 +53,7 @@ The OpenMM practical installation is given in [HANDS_ON.md](HANDS_ON.md). Q6 is 
 ## Source checks
 
 Q6 README and `documentation/manuals/qman.tex` were reviewed at commit `d993af2a20623fcf9dc867341fb6902d395c0ec9`. The manual documents Qprep/Qdyn/Qfep, mapping potentials, energy-gap binning, offset/coupling functions, multiple states and both boundary types. EVBOpenMM was inspected at `dedf301eb9b0021a4be200327cea53f5b7f034c6`. See [SOURCES.md](SOURCES.md) for direct source links and literature.
+
+## Current practical versus the legacy EVBOpenMM exercise
+
+The main practical now uses an independent OpenMM CustomCV two-state restriction of the Voth EVB3.2 model. It reproduces native RAPTOR energies/forces for an isolated two-water complex and recovers the native geometric-coupling amplitude from reference energies. The native single-complex gas comparison uses an explicit compatibility patch. It is not a full multistate bulk-water OpenMM port. `run_voth_water.py` performs potential-coordinate scans, not mapping-FEP; the EVBOpenMM/toy mapping examples remain historical optional exercises. The comparison of underlying EVB concepts is unchanged, but do not apply the old constant-coupling sampler labels to the new backend. See [the calibration record](../../Water_Bond_EVB_Test/docs/VOTH_REFERENCE_CALIBRATION.md).

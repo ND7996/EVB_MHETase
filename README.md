@@ -20,7 +20,7 @@ The literature values 18.22 kcal/mol for the steered-work barrier and +2.6 ± 0.
 
 - `WT_OpenMM_Start/` — project workflow, coordinates, atom maps, scripts, parameter records and proposal.
 - `WT_OpenMM_Start/amber_lane/` — compressed OpenMM Systems, force-field/QM provenance, candidate reactive terms, and static audit tools.
-- `Water_Bond_EVB_Test/` — seven-atom H5O2+ software model, now with a structural proton-sharing diagnostic and a separate prospective Voth bulk-water reference route. The current toy potential is not physically calibrated; see its README and benchmark-revision record. Historical autoionization results are separate.
+- `Water_Bond_EVB_Test/` — Voth-reference-calibrated two-water H5O2+ restriction in OpenMM, with native energy/force checks and a fast proton-sharing demo. Full bulk-water/experimental validation is separate; the old toy FEP workflow remains historical. Historical autoionization results are separate.
 
 The endpoint XMLs are stored compressed to keep the GitHub checkout small. Linux decompression and static-audit commands are in the Amber-lane README. Large generated working systems, environments, trajectories and analysis outputs belong under the ignored `WT_OpenMM_Start/runs/` folder.
 
@@ -28,4 +28,4 @@ The endpoint XMLs are stored compressed to keep the GitHub checkout small. Linux
 
 A [30-minute EVB/OpenMM/Q presentation and 30-minute practical](workshop/evb_lab/README.md) includes an editable PowerPoint, PDF, speaker notes, installation instructions, exact longer-run settings, saved-result fallback and the current water/enzyme limitations.
 
-The updated proposal includes the [water-validation revision and new diagnostic figure](WT_OpenMM_Start/project_docs/WATER_VALIDATION_REVISION.md), distinguishing completed software checks from the pending physical cluster/bulk-water models.
+The updated proposal includes the [water-validation revision and new diagnostic figure](WT_OpenMM_Start/project_docs/WATER_VALIDATION_REVISION.md), distinguishing native-reference calibration from experimental and full bulk-water validation.

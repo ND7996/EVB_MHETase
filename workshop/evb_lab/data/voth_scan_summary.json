@@ -1,0 +1,35 @@
+[
+  {
+    "oo_nm": 0.24,
+    "center_neighborhood": "locally_convex_near_center",
+    "center_curvature_kcal_mol_nm2": 2274.3881067519524,
+    "center_above_slice_minimum_kcal_mol": 0.0,
+    "minimum_delta_nm": 0.0,
+    "minimum_at_grid_edge": false,
+    "max_exchange_asymmetry_kcal_mol": 3.552713678800501e-14,
+    "any_spectator_bounds_active": false,
+    "all_points_converged": true
+  },
+  {
+    "oo_nm": 0.27,
+    "center_neighborhood": "locally_concave_near_center",
+    "center_curvature_kcal_mol_nm2": -3172.331063514505,
+    "center_above_slice_minimum_kcal_mol": 2.5423151044070273,
+    "minimum_delta_nm": -0.056,
+    "minimum_at_grid_edge": false,
+    "max_exchange_asymmetry_kcal_mol": 2.842170943040401e-14,
+    "any_spectator_bounds_active": false,
+    "all_points_converged": true
+  },
+  {
+    "oo_nm": 0.3,
+    "center_neighborhood": "locally_concave_near_center",
+    "center_curvature_kcal_mol_nm2": -13426.389039385815,
+    "center_above_slice_minimum_kcal_mol": 18.225121444795597,
+    "minimum_delta_nm": -0.09999999999999999,
+    "minimum_at_grid_edge": false,
+    "max_exchange_asymmetry_kcal_mol": 2.6645352591003757e-14,
+    "any_spectator_bounds_active": false,
+    "all_points_converged": true
+  }
+]
