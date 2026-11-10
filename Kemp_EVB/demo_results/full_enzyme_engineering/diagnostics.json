@@ -1,0 +1,37 @@
+{
+  "production_complete": true,
+  "sample_counts": [
+    5,
+    5,
+    5
+  ],
+  "edges": [
+    {
+      "left_window": 0,
+      "right_window": 1,
+      "sample_counts": [
+        5,
+        5
+      ],
+      "gap_histogram_overlap": 0.0,
+      "forward_deltaG_kj_mol": 781.067297607414,
+      "reverse_deltaG_kj_mol": 493.96855691580583,
+      "hysteresis_kj_mol": 287.0987406916082
+    },
+    {
+      "left_window": 1,
+      "right_window": 2,
+      "sample_counts": [
+        5,
+        5
+      ],
+      "gap_histogram_overlap": 0.0,
+      "forward_deltaG_kj_mol": 125.51381280782942,
+      "reverse_deltaG_kj_mol": -798.907734573264,
+      "hysteresis_kj_mol": 924.4215473810934
+    }
+  ],
+  "calibrated": false,
+  "convergence_established": false,
+  "note": "Histogram overlap and forward/reverse FEP are necessary checks, not proof of convergence. Samples may be correlated; no independent-replica uncertainty is inferred."
+}

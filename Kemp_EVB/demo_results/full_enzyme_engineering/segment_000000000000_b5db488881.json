@@ -1,0 +1,8 @@
+{
+  "trajectory": "trajectory_000000000000_b5db488881.dcd",
+  "trace": "trace_000000000000_b5db488881.csv",
+  "start_step": 0,
+  "last_committed_step": 0,
+  "context_step_at_exit": 0,
+  "note": "Frames beyond last_committed_step can overlap a resumed segment after an interruption."
+}

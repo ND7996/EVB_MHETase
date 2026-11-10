@@ -76,7 +76,7 @@ def state_system(data,fep,state):
     for row in fep['change_charges']:q[qmap[int(row[0])]]=float(row[state+1])
     def lj(a,b):
         if a==0 or b==0:return 1.,0.
-        return (a/b)**(1/3)*.1,(b*b/(4*a*a))*4.184
+        return (a/b)**(1/3)*.1,(b**4/(4*a*a))*4.184
     for charge,c in zip(q,coeff):nb.addParticle(charge,*lj(c[0],c[1]))
     # Preserve compact native host exceptions; rebuild all exceptions involving
     # Q atoms from each state's graph to follow bond/angle/1-4 changes.
@@ -179,8 +179,18 @@ def build(case,out):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--case',choices=CASES,default=CASES[0]);p.add_argument('--output-dir',type=Path,default=ROOT/'runs/full_enzyme_validation');p.add_argument('--mode',choices=('validate','trial'),default='validate')
-    a=p.parse_args();evb,data,meta=build(a.case,a.output_dir)
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--case',choices=CASES);p.add_argument('--output-dir',type=Path)
+    p.add_argument('--mode',choices=('validate','trial','prepare','relax','equilibrate','production','run','diagnose'),default='validate')
+    p.add_argument('--config',type=Path);p.add_argument('--resume',action='store_true')
+    p.add_argument('--max-runtime-seconds',type=float)
+    a=p.parse_args()
+    if a.max_runtime_seconds is not None and (not math.isfinite(a.max_runtime_seconds) or a.max_runtime_seconds<=0):p.error('--max-runtime-seconds must be positive and finite')
+    if a.mode not in ('validate','trial'):
+        from full_workflow import run
+        return run(a)
+    a.case=a.case or CASES[0];a.output_dir=a.output_dir or ROOT/'runs/full_enzyme_validation'
+    evb,data,meta=build(a.case,a.output_dir)
     integrator=mm.LangevinMiddleIntegrator(300.,1.,.0001);integrator.setRandomNumberSeed(101)
     platform=mm.Platform.getPlatformByName('CPU')
     simulation=app.Simulation(evb.states['R'].topology,evb.evb_scaffold,integrator,platform,{'Threads':'2'})

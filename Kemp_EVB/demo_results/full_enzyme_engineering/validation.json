@@ -16,9 +16,9 @@
   "force_finite_difference_check": {
     "particle_zero_based": 4001,
     "component": "x",
-    "analytic_kj_mol_nm": 1704.5643402590304,
-    "numerical_kj_mol_nm": 1704.6466067586152,
-    "absolute_error_kj_mol_nm": 0.08226649958487542,
+    "analytic_kj_mol_nm": 1993.6423126711397,
+    "numerical_kj_mol_nm": 1993.6721163321636,
+    "absolute_error_kj_mol_nm": 0.029803661023834138,
     "scope": "one coordinate; not independent native Hamiltonian parity"
   },
   "input_sha256": {
@@ -26,29 +26,24 @@
     "inputs/q6/Des27_7_IN/Des27_7_IN.pdb.gz": "db4ae6a082e7010e2299b103a149ba3ea2701bba69f0c1e948db20c02886f91c",
     "inputs/q6/Des27_7_IN/Des27_7_IN.top.gz": "4099e3dfe16e06b81f269abe4767d0e9b2b910b64cc728e8cdfbacac96648f9f"
   },
-  "driver_sha256": "e7ded4ec60986d8fed3e4d62d50cf88002d8a188a8b945f360045e7f8e4adaad",
+  "driver_sha256": "fbea77d09cc43776e33d31f8773f7ee61df56e8c49bc655eb75b805c587982e3",
   "checks": [
     {
       "lambda_R": 1.0,
-      "potential_energy_kj_mol": -32212.343770701038,
-      "max_force_kj_mol_nm": 8434.210924569752
+      "potential_energy_kj_mol": 11207.31047417455,
+      "max_force_kj_mol_nm": 558532.8530060722
     },
     {
       "lambda_R": 0.5,
-      "potential_energy_kj_mol": -31430.736228816702,
-      "max_force_kj_mol_nm": 8434.354012301215
+      "potential_energy_kj_mol": 11986.373273644866,
+      "max_force_kj_mol_nm": 558532.7080606304
     },
     {
       "lambda_R": 0.0,
-      "potential_energy_kj_mol": -30649.128686932363,
-      "max_force_kj_mol_nm": 14138.170832189673
+      "potential_energy_kj_mol": 12765.436073115183,
+      "max_force_kj_mol_nm": 558532.0047777329
     }
   ],
-  "mapping_linearity_residual_kj_mol": -3.637978807091713e-12,
-  "status": "finite construction check; independent Hamiltonian parity and calibration still required",
-  "trial": {
-    "total_steps": 90,
-    "samples": 6,
-    "status": "engineering only; insufficient for free-energy inference"
-  }
+  "mapping_linearity_residual_kj_mol": 0.0,
+  "status": "finite construction check; independent Hamiltonian parity and calibration still required"
 }

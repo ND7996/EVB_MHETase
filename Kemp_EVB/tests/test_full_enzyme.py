@@ -21,6 +21,26 @@ class FullInputTests(unittest.TestCase):
             for o in range(d['solute_atoms']+1,d['atoms']+1,3):
                 self.assertTrue({(o,o+1),(o,o+2),(o+1,o+2)} <= excluded)
 
+    def test_imported_lj_matches_native_pair_coefficients(self):
+        # Native tables contain sqrt(Aii), sqrt(Bii), not Aii and Bii.
+        # Test energy at a finite separation, independently of sigma/epsilon conversion.
+        import openmm
+        from openmm import unit
+        d=parse_topology(read(case_paths(CASES[0])[2]));f=sections(read(case_paths(CASES[0])[0]))
+        system,*_=state_system(d,f,0)
+        nb=next(force for force in system.getForces() if isinstance(force,openmm.NonbondedForce))
+        oxygen=d['solute_atoms'];code=d['atom_type_codes'][oxygen]-1
+        a=d['native_LJ_tables']['sqrt (Aii) normal:'][code]
+        b=d['native_LJ_tables']['sqrt (Bii) normal:'][code]
+        _,sigma,epsilon=nb.getParticleParameters(oxygen)
+        sigma=sigma.value_in_unit(unit.nanometer);epsilon=epsilon.value_in_unit(unit.kilojoule_per_mole)
+        for distance_angstrom in (2.8,3.2,4.0):
+            native=(a*a/distance_angstrom**12-b*b/distance_angstrom**6)*4.184
+            ratio=sigma/(distance_angstrom*.1)
+            converted=4*epsilon*(ratio**12-ratio**6)
+            self.assertAlmostEqual(native,converted,places=9)
+        self.assertGreater(epsilon,.1)
+
     def test_state_charge_and_reactive_morse_convention(self):
         d=parse_topology(read(case_paths(CASES[0])[2]));f=sections(read(case_paths(CASES[0])[0]))
         states=[state_system(d,f,i) for i in (0,1)]

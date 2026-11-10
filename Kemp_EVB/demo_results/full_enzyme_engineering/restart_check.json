@@ -1,0 +1,25 @@
+{
+  "stage": "complete",
+  "integration_steps": 480,
+  "samples_per_window": [
+    [
+      0,
+      5
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      2,
+      5
+    ]
+  ],
+  "sample_count": 15,
+  "unique_sample_count": 15,
+  "interrupted_production_committed_step": 220,
+  "resumed_production_start_step": 220,
+  "timed_relaxation_pause": true,
+  "production_sigint_resume": true,
+  "scientific_convergence_established": false
+}

@@ -2,7 +2,7 @@
 
 | Workshop | Focus |
 | --- | --- |
-| [Kemp elimination](kemp_evb/README.md) | One EVB theory in Q6/OpenMM, published Kemp inputs, executed OpenMM teaching results and full-port requirements. |
+| [Kemp elimination](kemp_evb/README.md) | EVB theory in Q6/OpenMM, reduced teaching exercises and a full-enzyme relaxation-to-production adaptation with recorded results and validation limits. |
 | [Water](evb_lab/README.md) | EVB/OpenMM/Q fundamentals and the Voth restricted-cluster workflow. |
 | [MHETase](mhetase_wt/README.md) | Enzyme input audit, short classical endpoints and optional provisional mapping trial. |
 

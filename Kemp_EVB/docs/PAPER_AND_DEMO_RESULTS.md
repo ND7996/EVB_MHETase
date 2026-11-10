@@ -25,6 +25,8 @@ The reduced-core graph is a potential curve along an imposed path, with most for
 
 See [recorded demo files](../demo_results/README.md), [Q6–OpenMM comparison](../../workshop/kemp_evb/COMPARISON.md), and [full-port plan](OPENMM_PORT_PLAN.md).
 
-## Full-enzyme experimental adaptation
+## Full-enzyme mapping workflow
 
-The native-input importer now constructs all 6,330 atoms for Des27.7-IN in EVBOpenMM, with a changed nonperiodic droplet model. A three-window, 90-step engineering trial writes state energies and a full-system trajectory. Finite construction checks, mapping linearity and one-coordinate force consistency pass. Initial minimization failed with NaN coordinates and remains unresolved; direct short integration is not a replacement for validated relaxation. There is no calibrated coupling/offset or converged activation free energy. See [current validation](FULL_ENZYME_ADAPTATION.md).
+The corrected native-input importer constructs all 6,330 atoms for Des27.7-IN in EVBOpenMM, with a changed nonperiodic droplet model. The short integration test now includes constrained minimization, heating, equilibration and all three production windows, with DCD and diagonal-energy records. The standard short preset exposes 21 windows and the longer template 51 windows. These are executable production stages, not a calibrated activation profile.
+
+The initial prototype's ordinary LJ epsilon conversion was wrong; weak repulsion caused instability. That conversion is fixed and independently checked against the native square-root coefficient formula. Earlier full-enzyme prototype outputs are superseded by the corrected workflow results. There is still no justified calibrated coupling/offset or converged activation free energy. See [current validation](FULL_ENZYME_ADAPTATION.md).

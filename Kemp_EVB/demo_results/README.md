@@ -12,8 +12,10 @@ These are actual executed exercises on **Des27.7-IN inputs**, not reproduced ful
 
 Open the HTML locally after pulling. Its sliders perform algebraic recalculation from evaluated diabats; slider changes do not run new molecular dynamics or fit paper parameters. No numerical enzyme barrier is reported from these teaching exercises.
 
-## Full-enzyme experimental trial
+## Corrected full-enzyme workflow results
 
-[Energy trace](full_enzyme_engineering/diagonal_energies.png), [CSV](full_enzyme_engineering/energies.csv), [validation](full_enzyme_engineering/validation.json), [raw records](full_enzyme_engineering/replica_101_raw.json), [DCD](full_enzyme_engineering/trajectory.dcd), [topology](full_enzyme_engineering/topology.pdb), [provenance and known failure](full_enzyme_engineering/manifest.json).
+[Execution details](full_enzyme_engineering/README.md), [energy trace](full_enzyme_engineering/diagonal_energies.png), [CSV](full_enzyme_engineering/energies.csv), [validation](full_enzyme_engineering/validation.json), [relaxation](full_enzyme_engineering/relaxation.json), [raw records](full_enzyme_engineering/replica_101_raw.json), [first DCD](full_enzyme_engineering/trajectory.dcd), [resumed DCD](full_enzyme_engineering/trajectory_resume.dcd), [topology](full_enzyme_engineering/topology.pdb), [provenance](full_enzyme_engineering/manifest.json).
 
-This is actual 6,330-atom EVBOpenMM mapping integration with a changed droplet boundary: three windows, 90 total steps (9 fs), one replica. It is an engineering demonstration with no calibrated coupling or activation free energy. Initial minimization produced NaN coordinates and remains unresolved; the recorded run integrates directly from supplied coordinates. Load the PDB before the DCD. The movie is too short to demonstrate a reaction or equilibration.
+The corrected 6,330-atom EVBOpenMM adaptation completes minimization, heating, equilibration and three mapping production windows: 480 MD steps at 0.25 fs, one replica, 15 samples. A timed relaxation pause and a production interruption were resumed without duplicate committed samples. Load the PDB, then the first and resumed DCDs in order.
+
+These outputs replace the earlier full-enzyme prototype results, which had an incorrect ordinary LJ epsilon conversion. The corrected short run tests execution; its bounded relaxation and brief sampling do not establish a calibrated barrier, equilibrium or convergence. The default short workflow exposes 21 windows; only the three-window smoke preset is represented in these recorded files.

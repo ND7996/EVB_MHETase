@@ -1,12 +1,36 @@
 {
-  "scope": "Experimental full-system adaptation, uncalibrated; 9 fs total engineering trial; no physical barrier",
-  "known_failure": "Initial minimization produced NaN coordinates; relaxation is not validated. This recorded trial directly integrates the supplied coordinates.",
+  "scope": "Corrected full-enzyme end-to-end mapping workflow test, uncalibrated; supersedes prior full-enzyme prototype results.",
+  "case": "Des27_7_IN",
+  "particles": 6330,
+  "integration_steps": 480,
+  "timestep_fs": 0.25,
+  "windows": 3,
+  "samples_per_window": 5,
+  "calibrated": false,
+  "restart_checks": [
+    "Timed pause in relaxation, followed by checkpoint resume.",
+    "SIGINT during production after committed step 220; resumed to step 480 without duplicate committed samples."
+  ],
   "files": {
-    "diagonal_energies.png": "7c40dc4f3b7b55debafae5947db6a93654b7015df43d5b40fcef4191d01b4f2e",
+    "diagonal_energies.png": "e54689268011af9d20bf6705ea391650318282e12f7e78b7a490218fdf7ef3b3",
+    "segment_000000000000_b5db488881.json": "8d3847c7abe38dc724774ada486b53c52d183a025ccc9dff431f168743760fdb",
+    "provenance.json": "ec1999ac927d36292379e3954e522eb621bb5b72b398fce969507318e29d9e87",
+    "model.json": "8c9def0df5b856e0898de7b6d27f85121a87839f7b9e1eb7ec1e02367594fd79",
+    "segment_000000000220_d4ed8afb40.json": "fcd8c9688cb9a4f399af2e41cca1d6c03b651a77e6e7c5a815384fff0098f9f2",
+    "README.md": "148d5f3108e03ecdbfdec89d44f875b7f16839918228dd32ecd293757ab49eac",
     "topology.pdb": "57122014459cf4d64af5a386377595f4ccb78306295e4e5e954ea0c67015a40b",
-    "trajectory.dcd": "786d15fb614dbf75001b19f47e6b2980cf57ec077c99e722bcd1fe8601be876d",
-    "validation.json": "7ec1d377a9280bbe0c11f9740591ac1d863e37852ff83c53393c2ebcdc4e2bff",
-    "energies.csv": "03c1b61b02d60719c08551325f0b52fdbba12fa51755b5089a83c564e651b05c",
-    "replica_101_raw.json": "4afce950cad0a498a47624bb34bc7986ea6fa540c87185e883fff12c692c8714"
+    "restart_check.json": "4174c7f7b9e8635603539db2adab2303a1372d82699f034814b94d922006511a",
+    "trajectory.dcd": "bd14a6ac15acbe07b283f769ea81a496db406aa4d5ed74082a8948a84e62c0b7",
+    "relaxation.json": "542a30d238ada934bf9a4e91e2dfc2a1363a9371df857e9c9c63bb948728432b",
+    "validation.json": "4855a556b182a165f9e68b1d9c4883500af8af6373b7d44d521c986b5f09153a",
+    "trajectory_resume.dcd": "e1245a23ef8d3807adee2ee1f70bc3577399d6e53e27cea59706580108d802a9",
+    "segment_000000000000_d3ec00152c.json": "3378cdf85eb681f0e37a7f8f7554d38b048148db836b9c34ecb53436b4a9bb76",
+    "relaxation.csv": "9fb5cb0f3b4f12494da6c806b714690991a1cc4535bdc8112e7625e81a97efea",
+    "diagnostics.json": "446735011b21d9f0ae256b33f11af28e4e6ad1631fc68ba278ff3e7cd89b9fa5",
+    "energies.csv": "e18dc27c5d6257ca18675122a1823c5a3b30297f4a97b6c4a7d085c5821669d0",
+    "trace.csv": "44882ff5b6d92fae06e3aff85906a4fa9bb8b871a3b316d62f53037e4babf470",
+    "replica_101_raw.json": "259683eab3352fcdc3c5758e173294b58d2ed4aa657cf5d659178593838eac33",
+    "progress.json": "23604ab7cc6fb55c9799948999be9b5349f4f7303472596755a5a00e47b651b9",
+    "trace_resume.csv": "79281767b802afa08695abc8db4343542b5cd2d5768bcaeeac9e8fc81a92c9c9"
   }
 }

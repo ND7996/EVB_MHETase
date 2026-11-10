@@ -71,13 +71,16 @@ Recorded [topology](../../Kemp_EVB/demo_results/amber_smoke/topology.pdb), [DCD]
 
 Discussion: what additional implementation and validation is needed before showing a full Kemp EVB activation free energy from EVBOpenMM?
 
-## Full-enzyme experimental extension
+## Full-enzyme relaxation through production
 
-The selected extension imports all enzyme/solvent atoms and native state changes into EVBOpenMM with a changed finite-droplet electrostatics/boundary model. It has a separate validation track; no exact Q6 or published-barrier reproduction is claimed. From `Kemp_EVB`, after installing the documented environment and EVBOpenMM:
+The full-enzyme EVBOpenMM adaptation now includes minimization, heating, equilibration and checkpointed mapping production. Its native square-root LJ coefficient conversion is corrected and regression-tested. Earlier full-enzyme prototype results are superseded. This uses a changed finite-droplet boundary, with no exact Q6 or calibrated-barrier reproduction claim.
+
+After the installation pre-work, run from `Kemp_EVB`:
 
 ```bash
-python scripts/full_enzyme.py --mode validate
-python scripts/full_enzyme.py --mode trial
+python scripts/full_enzyme.py --mode run --config configs/full_enzyme_smoke.json --output-dir runs/workshop_full_enzyme
 ```
 
-Use the saved teaching exercises for the scheduled 30-minute practical; the full-system construction/trial duration depends on hardware. The full trial writes a DCD, topology and diagonal energies, but its 90 total steps cannot yield a free-energy barrier. Read [the validation status](../../Kemp_EVB/docs/FULL_ENZYME_ADAPTATION.md) before extending it.
+Append `--resume` to continue the same run. Inspect the saved DCD/PDB, energy traces and progress under `runs/workshop_full_enzyme`. This smoke preset has one replica and three windows; it tests all stages. Run it alongside the interactive exercise after installation; keep the recorded results available if the lab hardware is slower. The separate 21-window short preset takes longer. The reduced five-atom exercise remains the interactive EVB fundamentals exercise.
+
+Longer lengths and platform settings are documented in the [Kemp README](../../Kemp_EVB/README.md); [scientific validation and limitations](../../Kemp_EVB/docs/FULL_ENZYME_ADAPTATION.md) remain separate from execution.

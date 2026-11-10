@@ -4,22 +4,70 @@ The goal is to teach EVB using **Listov et al., “Complete computational design
 
 **The workshop and reduced OpenMM EVB demonstration run now. Full reproduction of the paper's enzyme free-energy profiles is not implemented or validated.** The live teaching model uses a reduced reactive core, with explicitly illustrative coupling/offset. It must not be presented as the paper's full enzyme calculation.
 
-## Full-enzyme EVBOpenMM adaptation (new, experimental)
+## Full enzyme: relaxation through production
 
-This is the selected route: import the deposited Q-OPLS coefficients and both reactive states into EVBOpenMM, using its supported nonperiodic electrostatics. It is a **different boundary/electrostatics model**, with separate validation; it is not an exact Q6 reproduction. The reduced teaching exercise below remains available.
+This route imports the deposited Q-OPLS coefficients and both reactive states into EVBOpenMM, with a **changed, nonperiodic droplet boundary**. It is not an exact Q6 reproduction. Raw mapping production is available; a calibrated physical activation barrier is not yet established.
 
-After installing the environment and your EVBOpenMM checkout as shown below:
+Install once, or activate your existing `kemp-openmm` environment:
 
 ```bash
-python scripts/full_enzyme.py --mode validate
-python scripts/full_enzyme.py --mode trial
+cd /home/hp/nayanika/github/EVB_MHETase
+git pull --no-rebase
+cd Kemp_EVB
+conda env create -f environment.yml
+conda activate kemp-openmm
+python -m pip install -e /home/hp/nayanika/github/EVBOpenMM
 ```
 
-Run these from `Kemp_EVB`. The default case is `Des27_7_IN`, with **6,330 atoms, 771 waters, 22 reactive atoms and three forming/breaking Morse pairs**. Select another supplied case with `--case Des27_7_OUT` and a separate `--output-dir`.
+Run the complete short workflow with **one command**:
 
-The trial writes `runs/full_enzyme_validation/validation.json`, `replica_101_raw.json`, `trajectory.dcd`, `topology.pdb` and `energies.csv`. It uses one replica, three windows, 10 equilibration and 20 production steps per window at 0.1 fs. These are construction/dynamics checks, **not sufficient FEP sampling or a physical activation barrier**. No fitted coupling or offset is invented. Production-length settings and profile fitting are deliberately not offered for this experimental importer until Hamiltonian validation is complete.
+```bash
+python scripts/full_enzyme.py --mode run --config configs/full_enzyme_short.json
+```
 
-The imported host and state-change terms use geometric LJ mixing. The changed model uses a finite droplet, nonperiodic Coulomb interactions within 9.9 nm, a flat-bottom harmonic wall on water oxygens, and frozen native outer protein atoms. It does not implement Q6 LRF or claim SCAAS equivalence. The native negative-minimum versus EVBOpenMM zero-minimum Morse convention requires a **+44.5 kcal/mol correction to P relative to R** when comparing the raw diagonal gaps; this is bookkeeping, not calibration. Raw records retain the library convention. See [validation and remaining work](docs/FULL_ENZYME_ADAPTATION.md).
+This performs bounded, constrained descent followed by L-BFGS minimization, heating, equilibration and mapping production. The default case has **6,330 atoms, 771 waters, 22 reactive atoms and three forming/breaking Morse pairs**. The short preset uses one replica and 21 windows. It tests the complete workflow; its short sampling does not establish convergence.
+
+Results are in `runs/full_enzyme_short/`: `topology.pdb`, `trajectory_*.dcd`, `trace_*.csv`, `energies.csv`, `replica_101_raw.json`, `relaxation.json`, `progress.json`, `latest_state.xml` and the transactional restart database `run.sqlite`. Load the PDB before the DCD. The trace records potential/kinetic energy, temperature and speed. Each invocation uses a separate trajectory/trace segment.
+
+Pause at an approximate time budget and continue with identical settings:
+
+```bash
+python scripts/full_enzyme.py --mode run --config configs/full_enzyme_short.json --resume --max-runtime-seconds 10800
+```
+
+For a fresh timed run, omit `--resume`. The budget is checked between integration chunks and minimizer iterations; it is not a hard scheduler wall-time guarantee. Ctrl-C also preserves the last committed checkpoint. Resume requires the same configuration, inputs, force code, OpenMM and platform/hardware. Do not delete `run.sqlite`: samples and restart cursors are committed together there. A crash can leave a trajectory segment ahead of the committed checkpoint; use the energy records/step numbers to identify overlapping frames rather than blindly concatenating segments.
+
+Inspect sampling diagnostics after a complete or paused run:
+
+```bash
+python scripts/full_enzyme.py --mode diagnose --config configs/full_enzyme_short.json
+```
+
+### Longer production and settings
+
+Change the following keys in `configs/full_enzyme_short.json` **before starting a new run**:
+
+| Setting | Purpose |
+| --- | --- |
+| `relaxation_steps`, `relaxation_lbfgs_iterations` | Bounded descent and subsequent minimization limits; inspect actual stopping conditions in `relaxation.json`. |
+| `heating_steps_per_temperature`, `equilibration_steps` | Initial heating and equilibration lengths. |
+| `lambda_schedule` | Mapping windows, decreasing strictly from 1 to 0. |
+| `window_equilibration_steps` | Discarded equilibration at each window. |
+| `production_steps_per_window` | Collected production length per window. |
+| `sample_interval`, `trajectory_interval` | State-energy sampling and DCD frequency. |
+| `checkpoint_interval` | Restart frequency; use a multiple of `sample_interval`. |
+| `platform`, `cpu_threads` | `CPU` by default; use `CUDA` only with a working OpenMM CUDA installation. |
+| `seed` | Independent replica seed; use a separate output directory for every replica. |
+
+The longer template uses 51 windows × 800,000 steps at 0.25 fs = **10.2 ns production**, plus equilibration. It can take substantially longer than a night, especially on CPU. Start it in a **new directory**:
+
+```bash
+python scripts/full_enzyme.py --mode run --config configs/full_enzyme_production.json --output-dir runs/full_enzyme_production
+```
+
+The stage modes `prepare`, `relax`, `equilibrate` and `production` are also available. Use `--resume` when continuing an existing run; production requires a saved equilibrated state. Production here means collecting mapping/FEP records, not a fitted adiabatic trajectory or proof of convergence. Coupling/reference calibration and uncertainty analysis remain necessary before reporting a physical barrier. [Validation details](docs/FULL_ENZYME_ADAPTATION.md).
+
+The previous importer had an incorrect normal LJ epsilon conversion from square-root coefficients. That is corrected and directly regression-tested against the native pair potential. Earlier full-enzyme engineering results are superseded. The reduced teaching exercises below are separate.
 
 ## Start the workshop in OpenMM
 
@@ -116,5 +164,3 @@ python -m unittest discover -s tests -v
 The component replay checks the source Q6 Morse expression and forces in an actual OpenMM Context. Native Q6 Morse wells have minimum **−De**. Switching these three wells to zero-minimum form changes the P−R energy zero by −44.5 kcal/mol; if changing only this convention, an additional **+44.5 kcal/mol product-state offset** is required to preserve the same energy gap. This is bookkeeping, not a physical target or a fitted enzyme correction.
 
 Generated working files stay in ignored `runs/`. Small, labelled recorded teaching results are included under `demo_results/` as requested.
-
-The initial minimization attempt produced NaN coordinates during minimization. It remains an unresolved validation issue. The engineering trial therefore tests direct short integration from the supplied geometry; it does not bypass a validated relaxation stage for production.

@@ -107,12 +107,12 @@ Speaker notes: 3 min. All other force-field terms, protein, solvent and entropy 
 
 Speaker notes: 2 min. Sliders are algebraic recalculation of evaluated diabats, not fresh molecular dynamics or fitting.
 
-## 13. What a full Kemp result still needs
+## 13. Full enzyme: relaxation through production
 
-- Experimental full-system importer now runs a 6330-atom engineering trial.
-- Selected adaptation: supported nonperiodic electrostatics and a changed droplet boundary.
-- Still needed: independent force-term validation, stable relaxation, reference calibration and long sampling.
-- Three tiny mapping windows and a DCD demonstrate execution, not a converged enzyme barrier.
+- Corrected native LJ conversion; all 6330 enzyme/solvent atoms imported.
+- Minimization, heating, equilibration and restartable mapping production now run.
+- One-command short run: full_enzyme.py --mode run --config configs/full_enzyme_short.json
+- Still required: broader Hamiltonian validation, reference calibration and converged sampling.
 
 Speaker notes: 1 min. Talk total30min. Current inspected EVBOpenMM explicitly documents no LRF.
 
@@ -129,10 +129,10 @@ Speaker notes: Practical first15min. Use HANDS_ON.md exact commands.
 
 - 15-20: recompute a second coupling/offset combination and compare.
 - 20-25: inspect native -De Morse wells and the energy-origin conversion.
-- 25-30: optional Amber/OpenMM DCD inspection and full-port discussion.
+- 25-30: inspect corrected full-enzyme mapping DCD and production energy trace.
 - If a live run is slow, use the recorded, clearly labelled results.
 
-Speaker notes: Practical next15min. The classical Amber DCD is not a reactive Kemp EVB movie.
+Speaker notes: Practical next15min. A short mapping trajectory is not an observed Kemp reaction; calibration and convergence remain separate.
 
 ## 16. Appendix: Amber does work with OpenMM
 
@@ -151,3 +151,12 @@ Speaker notes: Optional. The source structure has close contacts; recorded minim
 - Thus P-R shifts by -44.5; compensating P by +44.5 preserves that convention-only gap.
 
 Speaker notes: Do not treat44.5 as a physical correction to fit the enzyme. Whole-model conversion must include every term and existing fitted offset.
+
+## 18. Appendix: full-enzyme production execution
+
+- 6330 atoms; corrected native LJ coefficient conversion.
+- Minimization, heating, equilibration and three mapping production windows.
+- 480 MD steps at0.25fs;15 samples; checkpoint resume tested.
+- Execution evidence only: no calibrated enzyme barrier or convergence claim.
+
+Speaker notes: Optional. Load topology.pdb, then trajectory.dcd and trajectory_resume.dcd from the corrected recorded results. The short trajectory is not an observed chemical reaction.
