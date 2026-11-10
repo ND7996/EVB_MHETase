@@ -24,3 +24,7 @@ These values come from the paper's full Q6/OPLS/TIP3P/SCAAS/LRF simulations. The
 The reduced-core graph is a potential curve along an imposed path, with most force-field/environment terms absent and illustrative coupling/offset. Its numerical height **must not be compared with the paper's activation free energies**. The saved classical DCD is not a Kemp reaction movie.
 
 See [recorded demo files](../demo_results/README.md), [Q6–OpenMM comparison](../../workshop/kemp_evb/COMPARISON.md), and [full-port plan](OPENMM_PORT_PLAN.md).
+
+## Full-enzyme experimental adaptation
+
+The native-input importer now constructs all 6,330 atoms for Des27.7-IN in EVBOpenMM, with a changed nonperiodic droplet model. A three-window, 90-step engineering trial writes state energies and a full-system trajectory. Finite construction checks, mapping linearity and one-coordinate force consistency pass. Initial minimization failed with NaN coordinates and remains unresolved; direct short integration is not a replacement for validated relaxation. There is no calibrated coupling/offset or converged activation free energy. See [current validation](FULL_ENZYME_ADAPTATION.md).

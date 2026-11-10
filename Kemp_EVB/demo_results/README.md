@@ -11,3 +11,9 @@ These are actual executed exercises on **Des27.7-IN inputs**, not reproduced ful
 [Checksums and runtime provenance](manifest.json). The starting Amber structure has close contacts and very high initial forces; the smoke run's summary records their reduction during minimization. Finite values do not establish scientific readiness.
 
 Open the HTML locally after pulling. Its sliders perform algebraic recalculation from evaluated diabats; slider changes do not run new molecular dynamics or fit paper parameters. No numerical enzyme barrier is reported from these teaching exercises.
+
+## Full-enzyme experimental trial
+
+[Energy trace](full_enzyme_engineering/diagonal_energies.png), [CSV](full_enzyme_engineering/energies.csv), [validation](full_enzyme_engineering/validation.json), [raw records](full_enzyme_engineering/replica_101_raw.json), [DCD](full_enzyme_engineering/trajectory.dcd), [topology](full_enzyme_engineering/topology.pdb), [provenance and known failure](full_enzyme_engineering/manifest.json).
+
+This is actual 6,330-atom EVBOpenMM mapping integration with a changed droplet boundary: three windows, 90 total steps (9 fs), one replica. It is an engineering demonstration with no calibrated coupling or activation free energy. Initial minimization produced NaN coordinates and remains unresolved; the recorded run integrates directly from supplied coordinates. Load the PDB before the DCD. The movie is too short to demonstrate a reaction or equilibration.

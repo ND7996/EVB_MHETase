@@ -1,0 +1,12 @@
+{
+  "scope": "Experimental full-system adaptation, uncalibrated; 9 fs total engineering trial; no physical barrier",
+  "known_failure": "Initial minimization produced NaN coordinates; relaxation is not validated. This recorded trial directly integrates the supplied coordinates.",
+  "files": {
+    "diagonal_energies.png": "7c40dc4f3b7b55debafae5947db6a93654b7015df43d5b40fcef4191d01b4f2e",
+    "topology.pdb": "57122014459cf4d64af5a386377595f4ccb78306295e4e5e954ea0c67015a40b",
+    "trajectory.dcd": "786d15fb614dbf75001b19f47e6b2980cf57ec077c99e722bcd1fe8601be876d",
+    "validation.json": "7ec1d377a9280bbe0c11f9740591ac1d863e37852ff83c53393c2ebcdc4e2bff",
+    "energies.csv": "03c1b61b02d60719c08551325f0b52fdbba12fa51755b5089a83c564e651b05c",
+    "replica_101_raw.json": "4afce950cad0a498a47624bb34bc7986ea6fa540c87185e883fff12c692c8714"
+  }
+}

@@ -26,3 +26,14 @@
 6. Explain what remains to reproduce the paper: complete import, missing input/analysis settings, boundary support and numerical/sampling validation.
 
 The publication's full-system barriers and the workshop's reduced potential curves are different observables from different models. Displaying them together is not evidence of validation, and tuning an illustrative slider until one number matches the paper does not calibrate the enzyme.
+
+## Full-enzyme experimental extension
+
+The selected extension imports all enzyme/solvent atoms and native state changes into EVBOpenMM with a changed finite-droplet electrostatics/boundary model. It has a separate validation track; no exact Q6 or published-barrier reproduction is claimed. From `Kemp_EVB`, after installing the documented environment and EVBOpenMM:
+
+```bash
+python scripts/full_enzyme.py --mode validate
+python scripts/full_enzyme.py --mode trial
+```
+
+Use the saved teaching exercises for the scheduled 30-minute practical; the full-system construction/trial duration depends on hardware. The full trial writes a DCD, topology and diagonal energies, but its 90 total steps cannot yield a free-energy barrier. Read [the validation status](../../Kemp_EVB/docs/FULL_ENZYME_ADAPTATION.md) before extending it.

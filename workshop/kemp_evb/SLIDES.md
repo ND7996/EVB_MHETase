@@ -109,10 +109,10 @@ Speaker notes: 2 min. Sliders are algebraic recalculation of evaluated diabats, 
 
 ## 13. What a full Kemp result still needs
 
-- Complete Q6 topology/FEP import and reference energy bookkeeping.
-- Q6 LRF/SCAAS equivalence or a declared and validated alternative.
-- Recovered fitted Qfep settings, complete run inputs and long sampling.
-- Component checks are necessary steps; they do not validate the whole enzyme Hamiltonian.
+- Experimental full-system importer now runs a 6330-atom engineering trial.
+- Selected adaptation: supported nonperiodic electrostatics and a changed droplet boundary.
+- Still needed: independent force-term validation, stable relaxation, reference calibration and long sampling.
+- Three tiny mapping windows and a DCD demonstrate execution, not a converged enzyme barrier.
 
 Speaker notes: 1 min. Talk total30min. Current inspected EVBOpenMM explicitly documents no LRF.
 

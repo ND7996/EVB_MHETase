@@ -4,6 +4,23 @@ The goal is to teach EVB using **Listov et al., “Complete computational design
 
 **The workshop and reduced OpenMM EVB demonstration run now. Full reproduction of the paper's enzyme free-energy profiles is not implemented or validated.** The live teaching model uses a reduced reactive core, with explicitly illustrative coupling/offset. It must not be presented as the paper's full enzyme calculation.
 
+## Full-enzyme EVBOpenMM adaptation (new, experimental)
+
+This is the selected route: import the deposited Q-OPLS coefficients and both reactive states into EVBOpenMM, using its supported nonperiodic electrostatics. It is a **different boundary/electrostatics model**, with separate validation; it is not an exact Q6 reproduction. The reduced teaching exercise below remains available.
+
+After installing the environment and your EVBOpenMM checkout as shown below:
+
+```bash
+python scripts/full_enzyme.py --mode validate
+python scripts/full_enzyme.py --mode trial
+```
+
+Run these from `Kemp_EVB`. The default case is `Des27_7_IN`, with **6,330 atoms, 771 waters, 22 reactive atoms and three forming/breaking Morse pairs**. Select another supplied case with `--case Des27_7_OUT` and a separate `--output-dir`.
+
+The trial writes `runs/full_enzyme_validation/validation.json`, `replica_101_raw.json`, `trajectory.dcd`, `topology.pdb` and `energies.csv`. It uses one replica, three windows, 10 equilibration and 20 production steps per window at 0.1 fs. These are construction/dynamics checks, **not sufficient FEP sampling or a physical activation barrier**. No fitted coupling or offset is invented. Production-length settings and profile fitting are deliberately not offered for this experimental importer until Hamiltonian validation is complete.
+
+The imported host and state-change terms use geometric LJ mixing. The changed model uses a finite droplet, nonperiodic Coulomb interactions within 9.9 nm, a flat-bottom harmonic wall on water oxygens, and frozen native outer protein atoms. It does not implement Q6 LRF or claim SCAAS equivalence. The native negative-minimum versus EVBOpenMM zero-minimum Morse convention requires a **+44.5 kcal/mol correction to P relative to R** when comparing the raw diagonal gaps; this is bookkeeping, not calibration. Raw records retain the library convention. See [validation and remaining work](docs/FULL_ENZYME_ADAPTATION.md).
+
 ## Start the workshop in OpenMM
 
 ```bash
@@ -99,3 +116,5 @@ python -m unittest discover -s tests -v
 The component replay checks the source Q6 Morse expression and forces in an actual OpenMM Context. Native Q6 Morse wells have minimum **−De**. Switching these three wells to zero-minimum form changes the P−R energy zero by −44.5 kcal/mol; if changing only this convention, an additional **+44.5 kcal/mol product-state offset** is required to preserve the same energy gap. This is bookkeeping, not a physical target or a fitted enzyme correction.
 
 Generated working files stay in ignored `runs/`. Small, labelled recorded teaching results are included under `demo_results/` as requested.
+
+The initial minimization attempt produced NaN coordinates during minimization. It remains an unresolved validation issue. The engineering trial therefore tests direct short integration from the supplied geometry; it does not bypass a validated relaxation stage for production.

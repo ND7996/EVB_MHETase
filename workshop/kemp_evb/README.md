@@ -27,3 +27,14 @@ Talk: reaction and states (5 min), matrix/mixing/coupling (6), mapping versus ad
 Practical: identify bonds/charges from real FEP inputs (5), run input audit (5), execute the OpenMM EVB core and interact with coupling/offset (10), inspect the native Morse energy convention (5), inspect the optional Amber/OpenMM trajectory and discuss full-port requirements (5).
 
 Run package installation and optional Amber build before the session; a slow participant can inspect the included recorded files. Do not present the five-atom potential curve as a sampled reaction profile or the classical protein DCD as a reactive EVB trajectory.
+
+## Full-enzyme experimental extension
+
+The selected extension imports all enzyme/solvent atoms and native state changes into EVBOpenMM with a changed finite-droplet electrostatics/boundary model. It has a separate validation track; no exact Q6 or published-barrier reproduction is claimed. From `Kemp_EVB`, after installing the documented environment and EVBOpenMM:
+
+```bash
+python scripts/full_enzyme.py --mode validate
+python scripts/full_enzyme.py --mode trial
+```
+
+Use the saved teaching exercises for the scheduled 30-minute practical; the full-system construction/trial duration depends on hardware. The full trial writes a DCD, topology and diagonal energies, but its 90 total steps cannot yield a free-energy barrier. Read [the validation status](../../Kemp_EVB/docs/FULL_ENZYME_ADAPTATION.md) before extending it.

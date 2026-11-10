@@ -1,6 +1,6 @@
 # Full Q6 → EVBOpenMM port: deliverables and validation
 
-The target is the **same Kemp Hamiltonian and analysis**, not an Amber MD run renamed EVB. The current reduced teaching model is separate from this unfinished port.
+The selected implementation route is now a **full-enzyme EVBOpenMM adaptation with changed, supported electrostatics**, independently validated and without an exact Q6 reproduction claim. See [current implementation and checks](FULL_ENZYME_ADAPTATION.md). The strict-reproduction checklist below is retained as a comparison target; Q6 LRF implementation is not a prerequisite for the selected adaptation. The reduced teaching model remains separate.
 
 ## 1. Freeze the native reference
 

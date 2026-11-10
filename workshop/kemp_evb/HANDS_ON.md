@@ -70,3 +70,14 @@ Load `runs/Des27_7_IN/amber_smoke/topology.pdb`, then `trajectory.dcd` in VMD. I
 Recorded [topology](../../Kemp_EVB/demo_results/amber_smoke/topology.pdb), [DCD](../../Kemp_EVB/demo_results/amber_smoke/trajectory.dcd), and [trace](../../Kemp_EVB/demo_results/amber_smoke/trace.csv) are provided if there is not time to run live. Avoid overwriting an existing run: use a fresh `--output-dir` for the smoke stage.
 
 Discussion: what additional implementation and validation is needed before showing a full Kemp EVB activation free energy from EVBOpenMM?
+
+## Full-enzyme experimental extension
+
+The selected extension imports all enzyme/solvent atoms and native state changes into EVBOpenMM with a changed finite-droplet electrostatics/boundary model. It has a separate validation track; no exact Q6 or published-barrier reproduction is claimed. From `Kemp_EVB`, after installing the documented environment and EVBOpenMM:
+
+```bash
+python scripts/full_enzyme.py --mode validate
+python scripts/full_enzyme.py --mode trial
+```
+
+Use the saved teaching exercises for the scheduled 30-minute practical; the full-system construction/trial duration depends on hardware. The full trial writes a DCD, topology and diagonal energies, but its 90 total steps cannot yield a free-energy barrier. Read [the validation status](../../Kemp_EVB/docs/FULL_ENZYME_ADAPTATION.md) before extending it.
