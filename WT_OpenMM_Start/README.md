@@ -104,6 +104,7 @@ A lab starting structure will not necessarily be a drop-in PDB replacement. New 
 
 ## Files and teaching
 
+- [Updated proposal](project_docs/MHETase_project_proposal_updated.docx) and [WT setup revision](project_docs/WT_SETUP_REVISION.md).
 - [Amber input inventory](amber_lane/README.md) and [upload provenance](amber_lane/provenance/input_merge.json).
 - [New MHETase hands-on workshop](../workshop/mhetase_wt/README.md); the [water workshop](../workshop/evb_lab/README.md) remains available.
 - [Historical extended EVB preparation](docs/EVB_PREPARATION_LEGACY.md), retained for context; use the current input paths above.
