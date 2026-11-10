@@ -33,3 +33,7 @@ The updated proposal includes the [water-validation revision and new diagnostic 
 The previous compiler-free, illustrative seven-atom water test is preserved separately in [old_water](old_water/README.md).
 
 A separate [MHETase WT workshop](workshop/mhetase_wt/README.md) adds the enzyme input audit and short classical endpoint practical alongside the existing water workshop. New endpoint run results stay in ignored `WT_OpenMM_Start/runs/`.
+
+## Kemp elimination paper and workshop
+
+The separate [Kemp_EVB project](Kemp_EVB/README.md) and [Kemp workshop](workshop/kemp_evb/README.md) teach EVB in Q6 and OpenMM using Listov et al. (Nature, 2025). Four published Q6 starting cases are included, with source audits and actually executed reduced OpenMM teaching results and an optional Amber/OpenMM trajectory. Full-paper enzyme EVB reproduction remains unimplemented/unvalidated: Q6 LRF, complete import/parity checks and verified Qfep calibration inputs are still needed. See the [workshop index](workshop/README.md) for all tracks.

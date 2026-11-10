@@ -1,0 +1,65 @@
+{
+  "scope": "Actually executed OpenMM workshop exercises. No full-paper enzyme PMF/EVB reproduction.",
+  "case": "Des27_7_IN",
+  "openmm_version": "8.6.1",
+  "ambertools_version": "26.0",
+  "gaff2": "2.2.30 (not the exact Amber24 paper environment)",
+  "evb_teaching_coupling_kcal_mol": 10.0,
+  "evb_teaching_extra_offset_kcal_mol": 0.0,
+  "teaching_controls_not_fitted": true,
+  "files": [
+    {
+      "path": "demo_results/README.md",
+      "sha256": "73548a68edb672ceb35fa3bdd34f464746310b12d772bce84167297f96933ef8"
+    },
+    {
+      "path": "demo_results/amber_smoke/final.pdb",
+      "sha256": "f6dc97a7cd454dfbda7802709e0817075ba6a3d1f739ab126dbb022312e1185f"
+    },
+    {
+      "path": "demo_results/amber_smoke/run_summary.json",
+      "sha256": "ec8e6c7b00535091216b2cc93e0d35bc9ad9f58eb4ebe724237da070a0ac70f0"
+    },
+    {
+      "path": "demo_results/amber_smoke/topology.pdb",
+      "sha256": "fcc02917e13ce37712733efa43b431e360c541a459d9cbee2fcc1e38af23b3e4"
+    },
+    {
+      "path": "demo_results/amber_smoke/trace.csv",
+      "sha256": "e595d5ae9ebbda495ceba40a047fd6a8d2ec74da415885acb1dc45fa4be1622d"
+    },
+    {
+      "path": "demo_results/amber_smoke/trajectory.dcd",
+      "sha256": "45b12231cb77dffd5e2910038d7412fa76ec26a0784e3f11b44d8ab7f7d59955"
+    },
+    {
+      "path": "demo_results/evb_teaching/teaching_evb.csv",
+      "sha256": "efad6af511f4254bd23a5dc532f8787c19db27bfc350535848274d7f3899a84c"
+    },
+    {
+      "path": "demo_results/evb_teaching/teaching_evb.html",
+      "sha256": "5aa4cbd09f7594cf6ab38165d39ac0f85e926bd1a556f6ea51a8876d11505898"
+    },
+    {
+      "path": "demo_results/evb_teaching/teaching_evb.png",
+      "sha256": "61e540953ab01d5fa85c2f8d07244f6c9022db0c7d8b61ce07abbd7617bbdba4"
+    },
+    {
+      "path": "demo_results/evb_teaching/teaching_summary.json",
+      "sha256": "28d2360b5ab022a92016694b02bef5b0b79bbd415fdfb9f8923bd934bb947a0e"
+    },
+    {
+      "path": "demo_results/morse_components/component_summary.json",
+      "sha256": "5450c3487b356b775e1c806d7397c98dd763c68d7f57a9c0a7ac3c732f320937"
+    },
+    {
+      "path": "demo_results/morse_components/morse_components.csv",
+      "sha256": "4e2567f9501557c6e2afc1de00524cefbf4fc6761b99551892b271eb2a5634a6"
+    },
+    {
+      "path": "demo_results/morse_components/morse_components.svg",
+      "sha256": "30d64c1d8b282966d0f48f508e9797bfd6a6202ae716488c1c4f645610b37193"
+    }
+  ],
+  "evbopenmm_energetics_sha256": "d2a0fb00c61beee2370ec47fc3a0267227ad014482bf8ee1e7d02a5d57fd79b7"
+}

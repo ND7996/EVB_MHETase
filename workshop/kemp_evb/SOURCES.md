@@ -1,0 +1,11 @@
+# Sources, attribution and result labels
+
+1. Listov, D. et al. **Complete computational design of high-efficiency Kemp elimination enzymes.** Nature (2025). [DOI:10.1038/s41586-025-09136-2](https://doi.org/10.1038/s41586-025-09136-2). The user supplied the article and 7-page supplementary PDF; hashes are in `Kemp_EVB/docs/paper_reference.json`.
+2. [Zenodo data DOI:10.5281/zenodo.14563437](https://doi.org/10.5281/zenodo.14563437). User-supplied `EVB_Simulations.zip` and `README.txt`; extracted nonempty inputs and exact source hashes are in `Kemp_EVB/inputs/source_manifest.json`. Zenodo was blocked from the execution environment; the uploaded archive was inspected directly.
+3. [Fleishman-Lab/denovoKemp](https://github.com/Fleishman-Lab/denovoKemp), inspected commit `c2a74217e57f8e8f1ae620efa551b7e18bf7c6f0`: Rosetta design pipeline. Its source code is not re-vendored or relabelled as an EVB force field.
+4. [Q6](https://github.com/qusers/Q6), exact topology-header commit `f04f99ed0722be0611f22dd963263bcc5bc78290`; `src/bondene.f90`, subroutine `qbond`, establishes the negative-minimum Morse form used in the component check. The check compares the source algebra, not a complete executed Q6 enzyme calculation.
+5. User-supplied `EVBOpenMM.zip`. Core hashes match reference commit `dedf301eb9b0021a4be200327cea53f5b7f034c6`. The supplied `docs/scaas_validation_plan.md` explicitly states no LRF and excludes exact Q6 equivalence. The reduced coupled-surface demonstration calls the library's `analysis.energetics.evb_ground_state_energy_kj_mol` for numerical cross-checks.
+6. [OpenMM user guide](https://docs.openmm.org/latest/userguide/): AmberPrmtopFile, AmberInpcrdFile, CustomCVForce, integrators and reporters.
+7. Supplementary Table 3 provides paper reference barriers and their replica standard deviations; Table 6 is conventional-MD GAFF2 substrate data, not the OPLS EVB parameter set. Table 7 gives EVB droplet protonation assumptions.
+
+The diagrams/slides are newly authored teaching material; publisher figures and article PDFs are not republished or modified. The paper carries a CC BY-NC-ND notice. Numerical facts and parameter values are attributed above. The recorded plots/CSV/DCD files in this workshop are newly executed, explicitly labelled demonstrations, not the publication's enzyme results.

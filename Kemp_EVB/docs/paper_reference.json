@@ -1,0 +1,69 @@
+{
+  "title": "Complete computational design of high-efficiency Kemp elimination enzymes",
+  "authors": "Listov et al.",
+  "year": 2025,
+  "doi": "10.1038/s41586-025-09136-2",
+  "primary_source": "User-supplied article PDF, Methods: MD and EVB simulations; supplementary PDF Tables 3, 6, 7",
+  "conventional_md": {
+    "protein_forcefield": "Amber ff19SB",
+    "ligand_forcefield": "GAFF2/RESP",
+    "water": "OPC",
+    "engine": "Amber24"
+  },
+  "evb": {
+    "engine": "Q6",
+    "forcefield": "OPLS-AA",
+    "water": "TIP3P",
+    "boundary": "SCAAS sphere",
+    "long_range": "local reaction field",
+    "temperature_K": 300,
+    "replicas_per_case": 30,
+    "equilibration_ns_per_replica": 30,
+    "mapping_windows": 51,
+    "production_ps_per_window": 200,
+    "production_ns_per_replica": 10.2
+  },
+  "activation_free_energies_kcal_mol": [
+    {
+      "variant": "Des27",
+      "orientation": "in",
+      "computed_mean": 16.6,
+      "computed_sd": 2.1,
+      "experimental": 19.8,
+      "experimental_reported_uncertainty": 0.6
+    },
+    {
+      "variant": "Des27",
+      "orientation": "out",
+      "computed_mean": 17.1,
+      "computed_sd": 2.4,
+      "experimental": 19.8,
+      "experimental_reported_uncertainty": 0.6
+    },
+    {
+      "variant": "Des27.7",
+      "orientation": "in",
+      "computed_mean": 13.2,
+      "computed_sd": 0.6,
+      "experimental": 16.7,
+      "experimental_reported_uncertainty": 0.3
+    },
+    {
+      "variant": "Des27.7",
+      "orientation": "out",
+      "computed_mean": 15.5,
+      "computed_sd": 1.5,
+      "experimental": 16.7,
+      "experimental_reported_uncertainty": 0.3
+    }
+  ],
+  "caveats": [
+    "Computed uncertainties are standard deviations over 30 EVB replicas, not standard errors.",
+    "Experimental apparent activation free energies derived from kcat; not microscopic coupling constants or independent calibration targets for each design.",
+    "Do not mix the Amber conventional-MD lane with the OPLS Q6 EVB lane.",
+    "Topology/FEP atom identities are authoritative; some FEP comments are stale (Asp100 versus actual Asp162).",
+    "Q6 Morse minimum is -De; a zero-minimum Morse convention shifts relative state energies and requires an explicit offset conversion."
+  ],
+  "paper_pdf_sha256": "2e67aca9f7af537f62b64a7a15a1eae3ec437e50635791a4640c0d06e85d1020",
+  "supplement_pdf_sha256": "12faec06aac26f8701ff010cdcc34d74e708ff895496723338280c822f096c1a"
+}

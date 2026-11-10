@@ -1,0 +1,8 @@
+# Preserve uploaded inputs byte-for-byte, including source whitespace.
+inputs/** -text whitespace=-blank-at-eol,-blank-at-eof
+docs/UPLOADED_DATA_README.txt -text whitespace=-blank-at-eol,-blank-at-eof
+# Recorded CSV output uses the standard Python csv CRLF line ending.
+demo_results/**/*.csv -text whitespace=cr-at-eol
+
+# PDB is a fixed-width format; retain its standard padding.
+demo_results/**/*.pdb -text whitespace=-blank-at-eol,-blank-at-eof

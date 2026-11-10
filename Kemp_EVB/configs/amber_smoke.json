@@ -1,0 +1,15 @@
+{
+  "schema": "kemp_amber_openmm_compatibility_v1",
+  "case": "Des27_7_IN",
+  "scope": "Restrained vacuum classical Amber/OpenMM compatibility smoke, not the paper's OPLS/Q6 EVB or solvated production MD.",
+  "steps": 100,
+  "minimize_iterations": 100,
+  "timestep_fs": 0.5,
+  "temperature_K": 100.0,
+  "friction_per_ps": 5.0,
+  "restraint_k_kj_mol_nm2": 2000.0,
+  "report_interval": 10,
+  "seed": 1001,
+  "platform": "CPU",
+  "cpu_threads": 2
+}

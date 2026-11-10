@@ -1,0 +1,405 @@
+{
+  "schema": "kemp_published_input_manifest_v1",
+  "paper_doi": "10.1038/s41586-025-09136-2",
+  "data_doi": "10.5281/zenodo.14563437",
+  "design_repository": "https://github.com/Fleishman-Lab/denovoKemp",
+  "design_repository_commit": "c2a74217e57f8e8f1ae620efa551b7e18bf7c6f0",
+  "q6_paper_topology_revision": "f04f99ed0722be0611f22dd963263bcc5bc78290",
+  "upload_zip_sha256": "29928b957ae68317cdc7c0d7a21f5e3fb676b3ad1d3070229f15dcf0a5e48665",
+  "scope": "Nonempty published starting inputs only. Finder metadata, empty placeholder files and simulation results omitted. No publisher figure reproduced.",
+  "empty_archive_members_omitted": [
+    "2_Q6_simulation/1_Q6_equilibration/1.dyn_min_wat_noshake.inp",
+    "2_Q6_simulation/1_Q6_equilibration/11.dyn_eq300k_3.inp",
+    "2_Q6_simulation/1_Q6_equilibration/13.dyn_eq300k_5.inp",
+    "2_Q6_simulation/1_Q6_equilibration/14.dyn_eq300k_6.inp",
+    "2_Q6_simulation/1_Q6_equilibration/9.dyn_eq300k_1.inp",
+    "2_Q6_simulation/2_Q6_EVB/fep_000.inp",
+    "2_Q6_simulation/2_Q6_EVB/fep_002.inp",
+    "2_Q6_simulation/2_Q6_EVB/fep_008.inp",
+    "2_Q6_simulation/2_Q6_EVB/fep_012.inp",
+    "2_Q6_simulation/2_Q6_EVB/fep_016.inp",
+    "2_Q6_simulation/2_Q6_EVB/fep_024.inp",
+    "2_Q6_simulation/2_Q6_EVB/fep_028.inp",
+    "2_Q6_simulation/2_Q6_EVB/fep_030.inp",
+    "2_Q6_simulation/2_Q6_EVB/fep_032.inp",
+    "2_Q6_simulation/2_Q6_EVB/fep_034.inp",
+    "2_Q6_simulation/2_Q6_EVB/fep_040.inp",
+    "2_Q6_simulation/2_Q6_EVB/fep_050.inp",
+    "2_Q6_simulation/2_Q6_EVB/fep_054.inp",
+    "2_Q6_simulation/2_Q6_EVB/fep_056.inp",
+    "2_Q6_simulation/2_Q6_EVB/fep_058.inp",
+    "2_Q6_simulation/2_Q6_EVB/fep_064.inp",
+    "2_Q6_simulation/2_Q6_EVB/fep_074.inp",
+    "2_Q6_simulation/2_Q6_EVB/fep_084.inp",
+    "2_Q6_simulation/2_Q6_EVB/fep_094.inp",
+    "2_Q6_simulation/2_Q6_EVB/fep_100.inp"
+  ],
+  "files": [
+    {
+      "source_member": "EVB_Simulations/1_Amber_minimization/0_starting_structures/Des27_7_IN.pdb",
+      "path": "inputs/amber/structures/Des27_7_IN.pdb.gz",
+      "source_sha256": "d2f82d4c07388949bb8c4069d686870df85507999840f03a585716ddadbe5ded",
+      "stored_sha256": "9597b741603aa4713c8dc21d12d55d143a57ee1b5b29f9d60e79644757d53819"
+    },
+    {
+      "source_member": "EVB_Simulations/1_Amber_minimization/0_starting_structures/Des27_7_OUT.pdb",
+      "path": "inputs/amber/structures/Des27_7_OUT.pdb.gz",
+      "source_sha256": "e5c1e26fbf46d7e4cb7f6274571db0abeb0bd99f8f1b93d65692df17b5ef329e",
+      "stored_sha256": "fae11d1d00ef6b441298b56079c4310dff17e3ffcda268f6277c0f886a73b76e"
+    },
+    {
+      "source_member": "EVB_Simulations/1_Amber_minimization/0_starting_structures/Des27_WT_IN.pdb",
+      "path": "inputs/amber/structures/Des27_WT_IN.pdb.gz",
+      "source_sha256": "ec4e2d83f9573eda3f152b29ac4b6442080baec7423f4ddcc9ccd6ba5d81d1f6",
+      "stored_sha256": "a916820cd5e55a5c1e83f862321d5e7c5e93ad88c6b19363bd74b1351a238863"
+    },
+    {
+      "source_member": "EVB_Simulations/1_Amber_minimization/0_starting_structures/Des27_WT_OUT.pdb",
+      "path": "inputs/amber/structures/Des27_WT_OUT.pdb.gz",
+      "source_sha256": "2745e80c7384bba5da54e092f9c22fe6539adad04d35baa31bc1191af539d80f",
+      "stored_sha256": "afca99e0bb5119bdd0ae938bb1db168ffeb1f0621f22e5c6fee1468c0deaf5db"
+    },
+    {
+      "source_member": "EVB_Simulations/1_Amber_minimization/1_minimization/SUB.frcmod",
+      "path": "inputs/amber/SUB.frcmod",
+      "source_sha256": "bdd98253ce8fc8126138138a272f76ebe1acf733ad6f8653c505cc494eada90d",
+      "stored_sha256": "bdd98253ce8fc8126138138a272f76ebe1acf733ad6f8653c505cc494eada90d"
+    },
+    {
+      "source_member": "EVB_Simulations/1_Amber_minimization/1_minimization/SUB.lib",
+      "path": "inputs/amber/SUB.lib",
+      "source_sha256": "001411f2bfc3f908ae7c92365963fafd72ef7ba8f1558ca4482a7a3a3ed4bdd4",
+      "stored_sha256": "001411f2bfc3f908ae7c92365963fafd72ef7ba8f1558ca4482a7a3a3ed4bdd4"
+    },
+    {
+      "source_member": "EVB_Simulations/1_Amber_minimization/1_minimization/min1.in",
+      "path": "inputs/amber/min1.in",
+      "source_sha256": "266fe4b2e8082f8f8a8e3fcafc934d5d456445ae7b67fd6c43838ef5f2d74915",
+      "stored_sha256": "266fe4b2e8082f8f8a8e3fcafc934d5d456445ae7b67fd6c43838ef5f2d74915"
+    },
+    {
+      "source_member": "EVB_Simulations/1_Amber_minimization/1_minimization/min2.in",
+      "path": "inputs/amber/min2.in",
+      "source_sha256": "f38ccc971aca616fdece7f4d8014b1b3294ffe43f0e5f52a7be2f20d694f9913",
+      "stored_sha256": "f38ccc971aca616fdece7f4d8014b1b3294ffe43f0e5f52a7be2f20d694f9913"
+    },
+    {
+      "source_member": "EVB_Simulations/1_Amber_minimization/1_minimization/min3.in",
+      "path": "inputs/amber/min3.in",
+      "source_sha256": "3b5ced969a0ed3e3626eb6e106c0378d54d256718f8e7c2ba83cf323cc724611",
+      "stored_sha256": "3b5ced969a0ed3e3626eb6e106c0378d54d256718f8e7c2ba83cf323cc724611"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/0_starting_structures/Des27_7_IN/Des27_7_IN.fep",
+      "path": "inputs/q6/Des27_7_IN/Des27_7_IN.fep",
+      "source_sha256": "01e51c25c3434747b29c418ce3579fd63d538b42bfac9056ca3000f02212e8ae",
+      "stored_sha256": "01e51c25c3434747b29c418ce3579fd63d538b42bfac9056ca3000f02212e8ae"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/0_starting_structures/Des27_7_IN/Des27_7_IN.pdb",
+      "path": "inputs/q6/Des27_7_IN/Des27_7_IN.pdb.gz",
+      "source_sha256": "922fbd498f28cda983c88dec8d8fecfcd5f9a90763b6b6444617e45d859effd3",
+      "stored_sha256": "db4ae6a082e7010e2299b103a149ba3ea2701bba69f0c1e948db20c02886f91c"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/0_starting_structures/Des27_7_IN/Des27_7_IN.top",
+      "path": "inputs/q6/Des27_7_IN/Des27_7_IN.top.gz",
+      "source_sha256": "0ba6ce65ae147491ba3d047630c0bfc6af27ac26a62a8256217cb886b5f650dc",
+      "stored_sha256": "4099e3dfe16e06b81f269abe4767d0e9b2b910b64cc728e8cdfbacac96648f9f"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/0_starting_structures/Des27_7_OUT/Des27_7_OUT.fep",
+      "path": "inputs/q6/Des27_7_OUT/Des27_7_OUT.fep",
+      "source_sha256": "01e51c25c3434747b29c418ce3579fd63d538b42bfac9056ca3000f02212e8ae",
+      "stored_sha256": "01e51c25c3434747b29c418ce3579fd63d538b42bfac9056ca3000f02212e8ae"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/0_starting_structures/Des27_7_OUT/Des27_7_OUT.pdb",
+      "path": "inputs/q6/Des27_7_OUT/Des27_7_OUT.pdb.gz",
+      "source_sha256": "296ba80181aa62144ead13c3e6157551793657e7c20ec8482039a42606b0283f",
+      "stored_sha256": "32bf0c096882de09770feee7a19fadac60537688410a2ae23677cb160003be81"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/0_starting_structures/Des27_7_OUT/Des27_7_OUT.top",
+      "path": "inputs/q6/Des27_7_OUT/Des27_7_OUT.top.gz",
+      "source_sha256": "9763239a5c52e495dcd03d85747032e881aa1cfe51473d3945f57b2b1795147a",
+      "stored_sha256": "86d196eeb7028cd286e1161d4233c823b1d0ceb282ca6922aefb56a7092c7ec2"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/0_starting_structures/Des27_WT_IN/Des27_WT_IN.fep",
+      "path": "inputs/q6/Des27_WT_IN/Des27_WT_IN.fep",
+      "source_sha256": "3e0edacab3a41135c98ba880fab55e028a0c2f939246cc8d2dca8cb93a639527",
+      "stored_sha256": "3e0edacab3a41135c98ba880fab55e028a0c2f939246cc8d2dca8cb93a639527"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/0_starting_structures/Des27_WT_IN/Des27_WT_IN.pdb",
+      "path": "inputs/q6/Des27_WT_IN/Des27_WT_IN.pdb.gz",
+      "source_sha256": "d8bd0faf5a5245917d6fcc2c05115eea396705fc850979e4a96b72a4cfcf4b8f",
+      "stored_sha256": "5f170b823813de0ea968b9ad4cbe4e43ad366c49658b92ca122037463986e2cf"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/0_starting_structures/Des27_WT_IN/Des27_WT_IN.top",
+      "path": "inputs/q6/Des27_WT_IN/Des27_WT_IN.top.gz",
+      "source_sha256": "54607fba035f3fcf97306f61960591e8af8f2290838a3dd6eda72606ad28eefc",
+      "stored_sha256": "9f969798333c9609935f030658e0b38ae1f1787a8c08b62efc399d9cb9ebd692"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/0_starting_structures/Des27_WT_OUT/Des27_WT_OUT.fep",
+      "path": "inputs/q6/Des27_WT_OUT/Des27_WT_OUT.fep",
+      "source_sha256": "3e0edacab3a41135c98ba880fab55e028a0c2f939246cc8d2dca8cb93a639527",
+      "stored_sha256": "3e0edacab3a41135c98ba880fab55e028a0c2f939246cc8d2dca8cb93a639527"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/0_starting_structures/Des27_WT_OUT/Des27_WT_OUT.pdb",
+      "path": "inputs/q6/Des27_WT_OUT/Des27_WT_OUT.pdb.gz",
+      "source_sha256": "3f2460afdf21f79523b8dc5f0140e57780a5ba31fcc1f634570f0773fa5db5b0",
+      "stored_sha256": "a077cb40a5b749da284cebb0f3acf149a5015ce0bbd27dc085c9df967bf0a723"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/0_starting_structures/Des27_WT_OUT/Des27_WT_OUT.top",
+      "path": "inputs/q6/Des27_WT_OUT/Des27_WT_OUT.top.gz",
+      "source_sha256": "167c141ab9850adb16aa256d429a8a6758f7eccdeeb58967997ddc0453edd507",
+      "stored_sha256": "746dc0b7c78ffabd779bd8124bc9ccb55778d3807c0dac47d6542864b44bfce8"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/1_Q6_equilibration/10.dyn_eq300k_2.inp",
+      "path": "inputs/q6_templates/equilibration/10.dyn_eq300k_2.inp",
+      "source_sha256": "9e51d0e1f63505d0e45d7f62afb8b50f98a09a98d98adc82c2e6035f5acc38aa",
+      "stored_sha256": "9e51d0e1f63505d0e45d7f62afb8b50f98a09a98d98adc82c2e6035f5acc38aa"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/1_Q6_equilibration/12.dyn_eq300k_4.inp",
+      "path": "inputs/q6_templates/equilibration/12.dyn_eq300k_4.inp",
+      "source_sha256": "0c36a34d4a2b00818d47ff2d651f19b5d9780fbc49aa22af7ed9e83c50233763",
+      "stored_sha256": "0c36a34d4a2b00818d47ff2d651f19b5d9780fbc49aa22af7ed9e83c50233763"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/1_Q6_equilibration/2.dyn_min_wat.inp",
+      "path": "inputs/q6_templates/equilibration/2.dyn_min_wat.inp",
+      "source_sha256": "189730ea448a2332867396129bc6f740f0df20010dcaf691201461da2845ea23",
+      "stored_sha256": "189730ea448a2332867396129bc6f740f0df20010dcaf691201461da2845ea23"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/1_Q6_equilibration/3.dyn_min_wat_eq.inp",
+      "path": "inputs/q6_templates/equilibration/3.dyn_min_wat_eq.inp",
+      "source_sha256": "11ba83d241d3c883c75569eceb92c6aba1756248cd40f2ba59bbaa94b0abff36",
+      "stored_sha256": "11ba83d241d3c883c75569eceb92c6aba1756248cd40f2ba59bbaa94b0abff36"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/1_Q6_equilibration/4.dyn_cool.inp",
+      "path": "inputs/q6_templates/equilibration/4.dyn_cool.inp",
+      "source_sha256": "74d5a481d5cc634679985dbf8778101563af7956d522d743a2eb5a28639a1592",
+      "stored_sha256": "74d5a481d5cc634679985dbf8778101563af7956d522d743a2eb5a28639a1592"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/1_Q6_equilibration/5.dyn_min.inp",
+      "path": "inputs/q6_templates/equilibration/5.dyn_min.inp",
+      "source_sha256": "1acbc23716d781c683b11c72baa6b0612e2b547c6f04c181063756c19afd4136",
+      "stored_sha256": "1acbc23716d781c683b11c72baa6b0612e2b547c6f04c181063756c19afd4136"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/1_Q6_equilibration/6.dyn_warm_30k.inp",
+      "path": "inputs/q6_templates/equilibration/6.dyn_warm_30k.inp",
+      "source_sha256": "238ad62015c5c5f6fb3f2dd3c7aeac4b81c2765fdc6bca48a69914bf491e32df",
+      "stored_sha256": "238ad62015c5c5f6fb3f2dd3c7aeac4b81c2765fdc6bca48a69914bf491e32df"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/1_Q6_equilibration/7.dyn_warm_150k.inp",
+      "path": "inputs/q6_templates/equilibration/7.dyn_warm_150k.inp",
+      "source_sha256": "f062c8c1a3ed2d608bcec46ee97ea45aeae73702cc40e5233dac0c26983c2c58",
+      "stored_sha256": "f062c8c1a3ed2d608bcec46ee97ea45aeae73702cc40e5233dac0c26983c2c58"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/1_Q6_equilibration/8.dyn_warm_300k.inp",
+      "path": "inputs/q6_templates/equilibration/8.dyn_warm_300k.inp",
+      "source_sha256": "0e906edceb525ab1d29fce66e60973674d37afd4e563a44837bd7b10e4863afb",
+      "stored_sha256": "0e906edceb525ab1d29fce66e60973674d37afd4e563a44837bd7b10e4863afb"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_004.inp",
+      "path": "inputs/q6_templates/production/fep_004.inp",
+      "source_sha256": "690bc727819278f4d1f9c0e18bfffa38d4e2a850a16f3c116821e85cc4e9212d",
+      "stored_sha256": "690bc727819278f4d1f9c0e18bfffa38d4e2a850a16f3c116821e85cc4e9212d"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_006.inp",
+      "path": "inputs/q6_templates/production/fep_006.inp",
+      "source_sha256": "3e87ec4e5d8ec5861678dd9deb5920b929eda51d25769439c49a4fdfad57d2aa",
+      "stored_sha256": "3e87ec4e5d8ec5861678dd9deb5920b929eda51d25769439c49a4fdfad57d2aa"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_010.inp",
+      "path": "inputs/q6_templates/production/fep_010.inp",
+      "source_sha256": "5e33dfe482015b9352384706b78e4ec0027bf02591bff6b17d4d6b1fd9e2c746",
+      "stored_sha256": "5e33dfe482015b9352384706b78e4ec0027bf02591bff6b17d4d6b1fd9e2c746"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_014.inp",
+      "path": "inputs/q6_templates/production/fep_014.inp",
+      "source_sha256": "2f452d604cc1a5af6a8b6f47b5b88851f02c9ba8aa9c56343a76b736d16ca9a4",
+      "stored_sha256": "2f452d604cc1a5af6a8b6f47b5b88851f02c9ba8aa9c56343a76b736d16ca9a4"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_018.inp",
+      "path": "inputs/q6_templates/production/fep_018.inp",
+      "source_sha256": "27876bd81598ca6274fab3503b2959e8dbd407f57e9699d0a0b62cde75f96aa9",
+      "stored_sha256": "27876bd81598ca6274fab3503b2959e8dbd407f57e9699d0a0b62cde75f96aa9"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_020.inp",
+      "path": "inputs/q6_templates/production/fep_020.inp",
+      "source_sha256": "227784e1d338264f73434f18daffb725f3a98707a7b74bfa34490f0ec28ab3c9",
+      "stored_sha256": "227784e1d338264f73434f18daffb725f3a98707a7b74bfa34490f0ec28ab3c9"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_022.inp",
+      "path": "inputs/q6_templates/production/fep_022.inp",
+      "source_sha256": "9870c140383f9e85071d5b11032ddee7f37da4c6c9eaa4c97fcba8d2653ceaf0",
+      "stored_sha256": "9870c140383f9e85071d5b11032ddee7f37da4c6c9eaa4c97fcba8d2653ceaf0"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_026.inp",
+      "path": "inputs/q6_templates/production/fep_026.inp",
+      "source_sha256": "80c0f4c462d70571ab556d83be12651a7745c91dc7f10f2ae959d3545f367306",
+      "stored_sha256": "80c0f4c462d70571ab556d83be12651a7745c91dc7f10f2ae959d3545f367306"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_036.inp",
+      "path": "inputs/q6_templates/production/fep_036.inp",
+      "source_sha256": "a3210b3fd3b564d9974f8d5970e8f5b8ec8b0c19c47ff82defa208ce351015b2",
+      "stored_sha256": "a3210b3fd3b564d9974f8d5970e8f5b8ec8b0c19c47ff82defa208ce351015b2"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_038.inp",
+      "path": "inputs/q6_templates/production/fep_038.inp",
+      "source_sha256": "4d66641c7195e9345b3f09955064a2129fc500569eef3d27d422057fcb0d750d",
+      "stored_sha256": "4d66641c7195e9345b3f09955064a2129fc500569eef3d27d422057fcb0d750d"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_042.inp",
+      "path": "inputs/q6_templates/production/fep_042.inp",
+      "source_sha256": "790582bf3cf4478b5255cead2237f4d13a326dd2730565434df824f3700c04ac",
+      "stored_sha256": "790582bf3cf4478b5255cead2237f4d13a326dd2730565434df824f3700c04ac"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_044.inp",
+      "path": "inputs/q6_templates/production/fep_044.inp",
+      "source_sha256": "e16bd7ed186ff73831e63309c485376d0b7e47851abca23f4fa1c25a4b2c6836",
+      "stored_sha256": "e16bd7ed186ff73831e63309c485376d0b7e47851abca23f4fa1c25a4b2c6836"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_046.inp",
+      "path": "inputs/q6_templates/production/fep_046.inp",
+      "source_sha256": "0cf0919ba8b36837ef948801a57416547e3da675f687394339c4e364d0f6a60f",
+      "stored_sha256": "0cf0919ba8b36837ef948801a57416547e3da675f687394339c4e364d0f6a60f"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_048.inp",
+      "path": "inputs/q6_templates/production/fep_048.inp",
+      "source_sha256": "391082ba3325a399f154e19787c52b0b3bf97321da44e5d0f34d1e5107eb870a",
+      "stored_sha256": "391082ba3325a399f154e19787c52b0b3bf97321da44e5d0f34d1e5107eb870a"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_052.inp",
+      "path": "inputs/q6_templates/production/fep_052.inp",
+      "source_sha256": "e76889272901dc4447b0f7d29a6d7fbf21b93e79d9daee4d1513ae4782d6e32a",
+      "stored_sha256": "e76889272901dc4447b0f7d29a6d7fbf21b93e79d9daee4d1513ae4782d6e32a"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_060.inp",
+      "path": "inputs/q6_templates/production/fep_060.inp",
+      "source_sha256": "df69dd1ebbb22a1233e7d5d82e22fbc2afbf2a988294664a861f8e9b38e4ad4b",
+      "stored_sha256": "df69dd1ebbb22a1233e7d5d82e22fbc2afbf2a988294664a861f8e9b38e4ad4b"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_062.inp",
+      "path": "inputs/q6_templates/production/fep_062.inp",
+      "source_sha256": "50d514936c07ea4616493734d7098ff51e7fed039315a164964587e7e40c4363",
+      "stored_sha256": "50d514936c07ea4616493734d7098ff51e7fed039315a164964587e7e40c4363"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_066.inp",
+      "path": "inputs/q6_templates/production/fep_066.inp",
+      "source_sha256": "1eb35a3e3043a732e8a8e3c7c3d2ea8b968b49cdd133655e9c4d303a003eaaaa",
+      "stored_sha256": "1eb35a3e3043a732e8a8e3c7c3d2ea8b968b49cdd133655e9c4d303a003eaaaa"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_068.inp",
+      "path": "inputs/q6_templates/production/fep_068.inp",
+      "source_sha256": "361e15cbbc1f12238f381e964ffc6d1d06037c4933070de593e0540e4c3554c4",
+      "stored_sha256": "361e15cbbc1f12238f381e964ffc6d1d06037c4933070de593e0540e4c3554c4"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_070.inp",
+      "path": "inputs/q6_templates/production/fep_070.inp",
+      "source_sha256": "7aa58c3c418cc21870e773107db4deb454d2b74f82b1951a21dbbd1b9045e5dc",
+      "stored_sha256": "7aa58c3c418cc21870e773107db4deb454d2b74f82b1951a21dbbd1b9045e5dc"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_072.inp",
+      "path": "inputs/q6_templates/production/fep_072.inp",
+      "source_sha256": "000788b7e81a15aae3e71931b1d4d5516bfa24de9f66852ffd4fff9f34b98155",
+      "stored_sha256": "000788b7e81a15aae3e71931b1d4d5516bfa24de9f66852ffd4fff9f34b98155"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_076.inp",
+      "path": "inputs/q6_templates/production/fep_076.inp",
+      "source_sha256": "bd3786fde875398c2b9d5ffd5a22e55ef3d6c42035469a13ff11b1fca22cc59c",
+      "stored_sha256": "bd3786fde875398c2b9d5ffd5a22e55ef3d6c42035469a13ff11b1fca22cc59c"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_078.inp",
+      "path": "inputs/q6_templates/production/fep_078.inp",
+      "source_sha256": "ae295df1bd0dba42c5ade7aa84a0556fac93758e71ed195f98473b65f32773be",
+      "stored_sha256": "ae295df1bd0dba42c5ade7aa84a0556fac93758e71ed195f98473b65f32773be"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_080.inp",
+      "path": "inputs/q6_templates/production/fep_080.inp",
+      "source_sha256": "811e28377b729f27d5e2c3dc69769ea334da760fb28e617385e90a9f8cb0037f",
+      "stored_sha256": "811e28377b729f27d5e2c3dc69769ea334da760fb28e617385e90a9f8cb0037f"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_082.inp",
+      "path": "inputs/q6_templates/production/fep_082.inp",
+      "source_sha256": "01e5e68a570725f43cce81f78cb29c05691a3609f86ea6c22c81a174fc4013b8",
+      "stored_sha256": "01e5e68a570725f43cce81f78cb29c05691a3609f86ea6c22c81a174fc4013b8"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_086.inp",
+      "path": "inputs/q6_templates/production/fep_086.inp",
+      "source_sha256": "f80b0530de83abc187d2a09d965dfc6cd0900ded4fd23098e125e1a30c092eb3",
+      "stored_sha256": "f80b0530de83abc187d2a09d965dfc6cd0900ded4fd23098e125e1a30c092eb3"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_088.inp",
+      "path": "inputs/q6_templates/production/fep_088.inp",
+      "source_sha256": "837d3430879c559f28129181bd1aae6a60b344cbe96bdee2127974ef3afffe92",
+      "stored_sha256": "837d3430879c559f28129181bd1aae6a60b344cbe96bdee2127974ef3afffe92"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_090.inp",
+      "path": "inputs/q6_templates/production/fep_090.inp",
+      "source_sha256": "fbe2e5c42c3d85eb390fb73545e3db5a0a686cb4820b0310f036dd5fefea790d",
+      "stored_sha256": "fbe2e5c42c3d85eb390fb73545e3db5a0a686cb4820b0310f036dd5fefea790d"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_092.inp",
+      "path": "inputs/q6_templates/production/fep_092.inp",
+      "source_sha256": "9243a19e6f808269c20514c0bad3101388ca20178ff5c438b00444c579892721",
+      "stored_sha256": "9243a19e6f808269c20514c0bad3101388ca20178ff5c438b00444c579892721"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_096.inp",
+      "path": "inputs/q6_templates/production/fep_096.inp",
+      "source_sha256": "d98f821fa68ee6fdeb06de9911f827a817bb28e5b4621121d195f23f28a5f027",
+      "stored_sha256": "d98f821fa68ee6fdeb06de9911f827a817bb28e5b4621121d195f23f28a5f027"
+    },
+    {
+      "source_member": "EVB_Simulations/2_Q6_simulation/2_Q6_EVB/fep_098.inp",
+      "path": "inputs/q6_templates/production/fep_098.inp",
+      "source_sha256": "891d15d552e360821eac6790d906dd9f6e5e2059d47ec7cbe3905b8ee2c4d999",
+      "stored_sha256": "891d15d552e360821eac6790d906dd9f6e5e2059d47ec7cbe3905b8ee2c4d999"
+    }
+  ]
+}

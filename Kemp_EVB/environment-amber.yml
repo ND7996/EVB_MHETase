@@ -1,0 +1,10 @@
+name: kemp-amber-openmm
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - openmm=8.6.1
+  - numpy
+  - ambertools=26.0
+  - pip
