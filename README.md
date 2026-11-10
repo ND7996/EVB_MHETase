@@ -12,7 +12,7 @@ The current three-week WT deacylation proposal is [WT_OpenMM_Start/project_docs/
 
 The active Amber v2 lane contains both wild-type MHETase endpoint structures and complete classical OpenMM Systems: **84,679 mapped particles**, explicit solvent, **10 Na+**, and neutral charge in both states. A [short restrained classical endpoint run](WT_OpenMM_Start/README.md) now uses Conda, OpenMM and NumPy, with no Voth compiler or parameter-generation installation. Starting coordinates are partially minimized; the runner continues PME minimization before a default **1 ps** NVT test.
 
-Reactive **EVB/FEP is not ready**: C/O/H soft-pair values, a QM-region cutoff, fitted α/H12 and reaction-path validation remain incomplete. The existing EVB adapter also needs ion-aware mapping/count validation for the v2 endpoints. Classical smoke dynamics does not produce a reaction barrier. Historical 84,699-particle unneutralized candidates remain separate from the active v2 inputs.
+A separate **explicitly provisional three-window mapping-FEP execution test** is now available in the WT guide. Physical **EVB/FEP parameterization remains unfinished**: fitted C/O/H soft-pair values, a validated QM-region cutoff, fitted α/H12 and reaction-path validation remain incomplete. The exploratory adapter repairs ion mapping and native constrained bonds/angles; the older gated adapter is unchanged. Classical smoke dynamics does not produce a reaction barrier. Historical 84,699-particle unneutralized candidates remain separate from the active v2 inputs.
 
 The literature values 18.22 kcal/mol for the steered-work barrier and +2.6 ± 0.07 kcal/mol for the separate QM/MM reaction free energy are comparison targets, not Morse or coupling parameters.
 

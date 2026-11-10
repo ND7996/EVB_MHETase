@@ -61,3 +61,14 @@ Identify the entries still unset in `amber_lane/p3_evb_parameter_record_AMBER_ca
 ## Water bridge
 
 Keep using the [water practical](../evb_lab/HANDS_ON.md) for the Voth two-water reference fit and conditional PMF, and [old_water](../../old_water/README.md) for the compiler-free illustrative model. Their couplings/reactive terms must not be copied into MHETase.
+
+## Optional follow-on: provisional reactive mapping-FEP
+
+This is a separate software execution exercise, not the physical enzyme EVB result. From `WT_OpenMM_Start` with the environment active:
+
+```bash
+python -m pip install -e /home/hp/nayanika/github/EVBOpenMM
+python scripts/run_wt_evb_trial.py --mode fep --allow-provisional --run
+```
+
+Three windows, 90 total steps at 0.25 fs, 12 samples. The supplied soft-pair/cutoff defaults and Morse candidates are unfitted. The repaired adapter restores nonshared constrained bonds and the native water angle; it does not validate His528 relay chemistry. Inspect `runs/evb_trial/trial_summary.json` and `raw_mapping.json`; no barrier is produced. See [the WT guide](../../WT_OpenMM_Start/README.md) for details. Allow for setup, force-field reconstruction and minimization time even for tiny dynamics budgets.

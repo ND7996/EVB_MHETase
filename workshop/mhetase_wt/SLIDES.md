@@ -128,3 +128,13 @@ Speaker notes: Practical 0–15 min. Keep package installation out of the live s
 - Use a fresh output directory for repeated tests. Do not interpret a finite short run as a reaction or convergence result.
 
 Speaker notes: Practical 15–30 min. Slow CPU runs may finish after the session; no runtime guarantee.
+
+## 15. Optional: provisional reactive mapping test
+
+- The later upload supplies default soft-pair values and proposed cutoffs, not fitted enzyme terms.
+- run_wt_evb_trial.py --mode fep --allow-provisional --run
+- 3 windows; 90 steps at 0.25 fs; 12 samples. Actual mapping dynamics, insufficient for a PMF/barrier.
+- The adapter repairs ion labels, native unshared bonds/angles and mapped-coordinate comparisons.
+- Use HANDS_ON.md for installation. This optional follow-on is separate from the 30-minute classical practical.
+
+Speaker notes: Appendix. No physical barrier, convergence, calibrated alpha/H12 or His528 path validation is claimed.

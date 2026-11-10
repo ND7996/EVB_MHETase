@@ -13,7 +13,7 @@ You need a working OpenMM platform and enough memory to hold the protein/solvent
 
 ## EVB/FEP: not supplied or not validated
 
-- C/O/H soft-pair C/a parameters and a compatible QM-region nonbonded cutoff.
+- Fitted/reviewed C/O/H soft-pair C/a parameters and a compatible QM-region nonbonded cutoff. The later archive supplies only default trial values and proposed 1.0 nm cutoffs.
 - Validated reactive Morse/path data for this enzyme environment; current Morse depths are gas-phase first-pass candidates.
 - Evidence that the selected states capture His528 proton relay and C1–O2 valence changes; the current four-pair endpoint adapter has no transient His–H pair.
 - Ion-aware mapping/count support and numerical validation of the Amber EVB scaffold. The old builder assumes 84,699 particles and water-only map extensions; these inputs have 84,679 particles.
@@ -31,3 +31,5 @@ The supplied case is MHETase deacylation. A different PTase/PETase requires its 
 ## Archive access
 
 The integrated input source is `MHETase_amber_lane_R_P_systems_v2.zip`. The larger `MHETase_WT_OpenMM_Start_merged_amber_lane.zip` exceeds the tool's 32 MiB transfer limit and was not inspected. No claim about its additional contents is made. The extracted input manifest is in `WT_OpenMM_Start/amber_lane/provenance/input_merge.json`.
+
+The repaired exploratory adapter and `run_wt_evb_trial.py` now provide an explicit provisional execution path, including native restoration of unshared constraints. This supersedes the software count/ion blocker for that trial only; the older gated builder is unchanged. The 3-window smoke configuration is not adequate physical sampling.

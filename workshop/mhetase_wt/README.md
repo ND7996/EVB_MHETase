@@ -1,6 +1,6 @@
 # MHETase WT workshop — 30-minute introduction + 30-minute practical
 
-This is the enzyme follow-on to the existing [water workshop](../evb_lab/README.md). Keep the water models: they teach EVB mixing and sampling; this practical teaches auditing an enzyme input set and running a restrained **classical** endpoint test. It does not execute an MHETase EVB/FEP calculation.
+This is the enzyme follow-on to the existing [water workshop](../evb_lab/README.md). Keep the water models: they teach EVB mixing and sampling; this practical teaches auditing an enzyme input set and running a restrained **classical** endpoint test. The main practical is classical; an optional follow-on executes a provisional reactive mapping-FEP smoke test without producing a calibrated enzyme barrier.
 
 - [Presentation (PowerPoint)](MHETase_WT_workshop.pptx), [PDF](MHETase_WT_workshop.pdf), [slide source and speaker notes](SLIDES.md).
 - [Hands-on commands](HANDS_ON.md).
@@ -22,3 +22,5 @@ The 84,679-particle system is much larger than the water example. Benchmark the 
 **Practical (30 min):** activate/check environment (5), audit both endpoints (5), run the 20-step timing test and optionally the 1 ps test (10), inspect generated structures/logs (5), discuss remaining EVB work and structure changes (5). If local minimization exceeds the live slot, inspect its progress and complete it after the session. This folder ships no generated simulation results.
 
 Only the supplied MHETase deacylation endpoint pair is covered. A PETase system needs its own structures, reaction definition and parameters.
+
+An [optional provisional mapping-FEP follow-on](HANDS_ON.md#optional-follow-on-provisional-reactive-mapping-fep) now exercises the repaired reactive scaffold. It is separate from the classical practical and supplies no calibrated enzyme barrier.

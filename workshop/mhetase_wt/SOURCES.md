@@ -8,3 +8,5 @@
 - Q/OpenMM and EVB background: retained in the existing [water-workshop sources](../evb_lab/SOURCES.md). No Q simulation or Q/OpenMM numerical equivalence test is claimed in the enzyme practical.
 
 The presentation is a protocol lesson. It includes no generated enzyme trajectory, reaction free-energy profile or fitted enzyme barrier. Rebuild slides using `python workshop/mhetase_wt/scripts/build_materials.py`; building teaching files requires python-pptx, reportlab and the DejaVu Sans fonts, which are not needed by workshop participants to run MD.
+
+The later `amber_lane.zip` and uploaded Amber builder/validation scripts are recorded in [evb_trial_input_merge.json](../../WT_OpenMM_Start/amber_lane/provenance/evb_trial_input_merge.json). Trial soft-pair values are library defaults, not new literature-fitted MHETase parameters. Mechanical repairs and their tests are in `WT_OpenMM_Start/scripts/amber_lane/` and `tests/test_wt_evb_trial.py`.

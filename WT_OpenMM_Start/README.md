@@ -86,9 +86,36 @@ Edit **`amber_lane/configs/wt_short.json`**:
 
 Keep **0.5 fs** initially. Do not interpret a longer restrained run as unrestrained production equilibration. Use the measured `md_seconds_per_step` in your own summary to estimate runtime; hardware and minimizer costs vary.
 
+## Exploratory EVB mapping-FEP execution test
+
+The later `amber_lane.zip` and uploaded builder scripts supply **unfitted trial values** and revised ipso-improper endpoint Systems. A separate repaired workflow is now available for testing the EVB mapping code; it does not turn those values into a validated enzyme model.
+
+Install EVBOpenMM into this environment once, then run from `WT_OpenMM_Start`:
+
+```bash
+python -m pip install -e /home/hp/nayanika/github/EVBOpenMM
+python scripts/run_wt_evb_trial.py --mode fep --allow-provisional --run
+```
+
+This is actual dynamics under the lambda-weighted **reactive mapping force field**, not the classical endpoint runner. It uses 3 windows (1, 0.5, 0), 10 preparation plus 20 production steps each, 0.25 fs, one seed and 12 saved samples: **0.0225 ps total**. These lengths exercise code only; they cannot resolve a free-energy profile or an enzyme barrier. α and H12 are not required to collect raw mapping samples and are not fitted or applied here.
+
+The explicit provisional choice uses C/O/H soft-pair C=90 and a=2.5 in the library's per-atom conventions, MM/QM cutoffs of 1.0 nm, and the supplied gas-phase Morse candidates. The soft-pair form also includes the state-dependent Coulomb contribution implemented by EVBOpenMM. The original scientific parameter record remains incomplete; no reviewer approval is fabricated. The test uses the existing partially minimized structures, not the newer relaxed structures mentioned in the upload's status document, which were not included.
+
+The integration fixes the ion-label assumption, restores nonshared constrained bonds and the reactive-water angle using native Amber terms, and synchronizes PME charge scales with lambda. The corrected endpoint-comparison helper reorders coordinates with the explicit map. The tested EVBOpenMM revision is `dedf301eb9b0021a4be200327cea53f5b7f034c6`; later revisions need rechecking because the adapter uses private library attributes. `EVBOPENMM_SRC`, if set, may point to the checkout root or its `src` folder; otherwise the installed package is used.
+
+Outputs stay under ignored **`runs/evb_trial/`**: the scaffold/metadata, finite PME checks, `raw_mapping.json`, trajectory, topology, final coordinates and checkpoints. Records are saved after each completed window; an interrupted file is marked incomplete. No barrier/PMF is generated. Edit **`amber_lane/configs/evb_trial.json`** for window spacing and trial length. More windows and longer runs do not calibrate the missing terms or establish the His528 mechanism.
+
+For an energy/force-only check, use a separate output directory:
+
+```bash
+python scripts/run_wt_evb_trial.py --mode check --allow-provisional --output-dir runs/evb_check
+```
+
+The earlier gated `p3_mapping_fep_run.py` is not the entry point for these new trial inputs. For physical EVB results, complete the requirements below first.
+
 ## What is still missing for EVB/FEP
 
-The classical endpoint parameters are supplied. The **reactive EVB Hamiltonian is incomplete**:
+The classical endpoint parameters are supplied. The **scientifically calibrated reactive EVB Hamiltonian remains incomplete**; exploratory default values are available above:
 
 1. Reviewed **C/O/H soft-pair C/a parameters** and a compatible **QM-region nonbonded cutoff**. The MM PME cutoff is 1.0 nm and is already set.
 2. Reaction-path reference data to validate/refit the four **gas-phase candidate Morse terms**, the His528 proton relay, and the C1–O2 valence response. The current four-pair two-state adapter has no explicit transient His–H pair.

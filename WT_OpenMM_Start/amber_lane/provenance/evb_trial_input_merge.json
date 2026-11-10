@@ -1,0 +1,100 @@
+{
+  "source_archive": "amber_lane.zip",
+  "source_archive_sha256": "32cc1d089852224c7bfc3457ffcd3a0c03b2c7e67ff92ad1a69f5c4b307653e8",
+  "scope": "Only required revised systems, candidate parameter input, force-field XML, repaired code and documentation. No uploaded or generated run results.",
+  "scientific_status": "provisional_unfitted_not_for_barrier_claims",
+  "files": [
+    {
+      "path": "amber_lane/exploratory_inputs/P_system.xml.gz",
+      "sha256": "af9e83ecf0098e3d68ce70b9688c44060279fb9fa8f02ef608121f7ab4287693"
+    },
+    {
+      "path": "amber_lane/exploratory_inputs/R_system.xml.gz",
+      "sha256": "d4291f374eb89db1ac3a1d1bea3b4353b205df542cefad5c152b81e78e02cc73"
+    },
+    {
+      "path": "amber_lane/exploratory_inputs/p3_evb_parameter_record_AMBER_candidate.json",
+      "sha256": "af15400a3a1d93c2b70627b0b795eef794aba304f708654242ef94d698290d33"
+    },
+    {
+      "path": "amber_lane/params/MHETase_SMT_TPA_gaff2_v2_ipso_improper.xml",
+      "sha256": "9b76d16a67e52b26bfaa6b34f279816c02c427db48e0c6dac571440ed7fd7351"
+    }
+  ],
+  "repairs": [
+    "Ion identity recognized independently of chain label.",
+    "State-specific unshared constraints restored using native Amber bond/angle parameters, including unchanged O-H1 and reactive-water H-H geometry.",
+    "Cross-state coordinates reordered through explicit atom identities.",
+    "Mapping lambda and PME sqrt(lambda) charge scales set through the pinned library API."
+  ],
+  "uploaded_scripts": [
+    {
+      "file": "step1d_stability_smoke.py",
+      "sha256": "8c2b56fcd856168c7ab0cb6d3b51418c4141049c53864913486aacfa24a7e9d2"
+    },
+    {
+      "file": "build_amber_evb_scaffold.py",
+      "sha256": "2f5e3d7f5d6d1e0bef4452eb75087b4a99f09d074ae332677d38ea1a004e2f18"
+    },
+    {
+      "file": "resp_fragments.py",
+      "sha256": "aed2c89e204325aff1128dfa9b0cf996159fec487acfa1b50d0f432d7571bdf5"
+    },
+    {
+      "file": "make_reactive_record.py",
+      "sha256": "bd2a1d92e3f5006d7ad432996becb08e9adeb1c5f2ff744206502796c07bde73"
+    },
+    {
+      "file": "step1_diagnose_and_minimize.py",
+      "sha256": "b34f5d4710b3d10a76aab3638174daf8c119fcc6e1eb1badccfc5d3f9b095f01"
+    },
+    {
+      "file": "build_ligand_ffxml.py",
+      "sha256": "768cdc51291ae125b1a02f77a31b4e809945c58c49a4c2a469bfc80df4afad80"
+    },
+    {
+      "file": "step1c_relax_P_from_R.py",
+      "sha256": "a4cb7d8e5de34c1e6adc005848a37bbd210625cbca29917af8e83296fa13728b"
+    },
+    {
+      "file": "validate_ffxml_v2.py",
+      "sha256": "0d9fe2a3541d1299c6be724dfb6970eece1f06d05434397645e8b37376ec1c3b"
+    },
+    {
+      "file": "step2_add_ions_remap.py",
+      "sha256": "fb9e2be0af974012cea40facf6526f6de732e828e30046d3cc41f8b95500aa8f"
+    },
+    {
+      "file": "build_matched_systems.py",
+      "sha256": "eb1e0ce95d1ade24b5d2a5a688f53c631b3ee30eac7ab39bef61172c4ca8c80b"
+    },
+    {
+      "file": "reactive_bde.py",
+      "sha256": "a08a6d40599333490dd331fe51ce54e2b6962b42b5b8e5c7fabe4e136da36770"
+    },
+    {
+      "file": "step5_validate_endpoints.py",
+      "sha256": "046e713d72475fc3104014a77d46efdf06f8cc8e51a737247553d8825d6b6a1d"
+    },
+    {
+      "file": "build_systems_v2.py",
+      "sha256": "011247b3469ba973ffe1ddff4d3feef5237d84edd0bbd3bdd82aabcc4db01cb4"
+    },
+    {
+      "file": "force_check.py",
+      "sha256": "4ae7b1efc8f40f6db6ceb69e33879741747d79b854773e1a50f56928e28cf2ae"
+    },
+    {
+      "file": "export_ffxml_and_validate.py",
+      "sha256": "633c5aea8af6cd91940b5216158c4e245aa6c62ae17efe43e09cf26140b8795e"
+    },
+    {
+      "file": "review_ipso_improper_impact.py",
+      "sha256": "3d04a62b2545e561359e467656363dafeae2960bab42fb8b2dae6b9e90adb8c5"
+    },
+    {
+      "file": "audit_matched_systems.py",
+      "sha256": "18b4d4f7dc5d999cf2f105ef770eff1a0554b8e4aa7c4bfe9a1f5f09eeedfbc5"
+    }
+  ]
+}

@@ -1,0 +1,647 @@
+{
+ "schema": "mhetase_p3_evb_parameter_record_v1",
+ "status": "morse_prefit_candidate_INCOMPLETE_not_runnable",
+ "force_field_route": "AMBER-LANE: Amber ff14SB protein + TIP3P water + GAFF2/Psi4-RESP (HF/6-31G*) for acyl-Ser SMT (R) and TPA (P); same family in both states; NOT the OPLS-AA/FFLD route this adapter currently gates on",
+ "provenance": {
+  "parameterization_route": "Amber ff14SB + GAFF2 (mixed via gaff2.dat type analogy), OpenMM ffxml built from tleap-validated terms; amber_lane/params/MHETase_SMT_TPA_gaff2.xml",
+  "qm_method_and_basis_or_qmmm_model": "Gas-phase model reactions only (NOT QM/MM, NOT enzyme-embedded): Psi4 wB97X-D/def2-TZVP//wB97X-D/def2-SVP, DF, UKS radicals",
+  "geometry_and_environment": "Isolated fragments (methyl benzoate, benzoic acid, benzoyl, CH3O, OH, H, water, methanol); no protein, no solvent, no oxyanion hole",
+  "software_and_version": "Psi4 1.11, AmberTools (tleap/parmchk2), OpenMM 8.6.1, ParmEd 4.3.1, RDKit",
+  "fit_protocol": "r0 and curvature from force field (alpha=sqrt(k/De)); De from QM electronic dissociation energy. alpha_offset/H12 NOT yet fitted; soft-pair NOT derived.",
+  "reference_data_files": [
+   "amber_lane/reactive/bde_results.json",
+   "amber_lane/reactive/bde_summary.json",
+   "amber_lane/reactive/bde_psi4.out"
+  ]
+ },
+ "reactive_morse_parameters": [
+  {
+   "label": "break C1-O1",
+   "pair_R_references": [
+    [
+     "R",
+     "1",
+     183,
+     "C1"
+    ],
+    [
+     "R",
+     "1",
+     183,
+     "O1"
+    ]
+   ],
+   "parameters": {
+    "r0_nm": 0.13621,
+    "de_kj_mol": 450.363,
+    "alpha_per_nm": 18.0659
+   },
+   "fit_reference_id": "AMBERLANE_PSI4_GASPHASE_MORSE_DE_20261109",
+   "derivation": {
+    "r0": "GAFF2 c-os (gaff2.dat)",
+    "alpha": "sqrt(k_MM/De) with k_MM in kcal/mol/A^2 (E=k(r-r0)^2)",
+    "De": 107.63944877695005,
+    "De_unit": "kcal/mol (electronic, no ZPE)",
+    "De_model_reaction": "C1-O1 (methyl benzoate -> benzoyl + CH3O)",
+    "QM_r0_A_for_crosscheck": 1.3375,
+    "r0_MM_minus_QM_A": 0.0246
+   }
+  },
+  {
+   "label": "break water O-H2",
+   "pair_R_references": [
+    [
+     "R",
+     "1",
+     562,
+     "O"
+    ],
+    [
+     "R",
+     "1",
+     562,
+     "H2"
+    ]
+   ],
+   "parameters": {
+    "r0_nm": 0.09572,
+    "de_kj_mol": 507.904,
+    "alpha_per_nm": 21.3436
+   },
+   "fit_reference_id": "AMBERLANE_PSI4_GASPHASE_MORSE_DE_20261109",
+   "derivation": {
+    "r0": "TIP3P/GAFF2 ow-hw (gaff2.dat)",
+    "alpha": "sqrt(k_MM/De) with k_MM in kcal/mol/A^2 (E=k(r-r0)^2)",
+    "De": 121.39207337334338,
+    "De_unit": "kcal/mol (electronic, no ZPE)",
+    "De_model_reaction": "water O-H (water -> OH + H)",
+    "QM_r0_A_for_crosscheck": 0.9616,
+    "r0_MM_minus_QM_A": -0.0044
+   }
+  },
+  {
+   "label": "form C1-water O",
+   "pair_R_references": [
+    [
+     "R",
+     "1",
+     183,
+     "C1"
+    ],
+    [
+     "R",
+     "1",
+     562,
+     "O"
+    ]
+   ],
+   "parameters": {
+    "r0_nm": 0.13556,
+    "de_kj_mol": 499.11,
+    "alpha_per_nm": 17.3543
+   },
+   "fit_reference_id": "AMBERLANE_PSI4_GASPHASE_MORSE_DE_20261109",
+   "derivation": {
+    "r0": "GAFF2 c-oh (gaff2.dat)",
+    "alpha": "sqrt(k_MM/De) with k_MM in kcal/mol/A^2 (E=k(r-r0)^2)",
+    "De": 119.29019658621499,
+    "De_unit": "kcal/mol (electronic, no ZPE)",
+    "De_model_reaction": "C1-O_water (benzoic acid -> benzoyl + OH)",
+    "QM_r0_A_for_crosscheck": 1.341,
+    "r0_MM_minus_QM_A": 0.0146
+   }
+  },
+  {
+   "label": "form Ser O1-H2",
+   "pair_R_references": [
+    [
+     "R",
+     "1",
+     183,
+     "O1"
+    ],
+    [
+     "R",
+     "1",
+     562,
+     "H2"
+    ]
+   ],
+   "parameters": {
+    "r0_nm": 0.096,
+    "de_kj_mol": 449.598,
+    "alpha_per_nm": 22.6854
+   },
+   "fit_reference_id": "AMBERLANE_PSI4_GASPHASE_MORSE_DE_20261109",
+   "derivation": {
+    "r0": "ff14SB HO-OH (parm10.dat)",
+    "alpha": "sqrt(k_MM/De) with k_MM in kcal/mol/A^2 (E=k(r-r0)^2)",
+    "De": 107.45645457448688,
+    "De_unit": "kcal/mol (electronic, no ZPE)",
+    "De_model_reaction": "Ser O1-H2 (methanol -> CH3O + H)",
+    "QM_r0_A_for_crosscheck": 0.9603,
+    "r0_MM_minus_QM_A": -0.0003
+   }
+  }
+ ],
+ "soft_pair_parameters": {
+  "units": {
+   "C": "kcal mol-1 atom-1",
+   "a": "angstrom-1 atom-1"
+  },
+  "by_element": {
+   "C": {
+    "C": null,
+    "a": null
+   },
+   "O": {
+    "C": null,
+    "a": null
+   },
+   "H": {
+    "C": null,
+    "a": null
+   }
+  }
+ },
+ "nonbonded_cutoffs_nm": {
+  "mm": null,
+  "qm": null
+ },
+ "hamiltonian_calibration": {
+  "state_offset_kcal_mol": null,
+  "coupling_kcal_mol": null,
+  "coupling_form": "constant",
+  "fit_reference_ids": []
+ },
+ "validation": {
+  "status": "not_reviewed",
+  "reviewed_by": null,
+  "reference_data_ids": [],
+  "barrier_kcal_mol": null,
+  "reaction_free_energy_kcal_mol": null,
+  "uncertainty_method": null,
+  "mechanism_fidelity_check": {
+   "status": "not_tested",
+   "two_state_path_fidelity": "not_tested",
+   "his528_proton_relay": "not_tested",
+   "tetrahedral_C1_O2_valence": "not_tested",
+   "reference_data_ids": [],
+   "evidence_files": [],
+   "his528_protonation_state_response": "not_tested",
+   "gate_definition_his528_protonation_state_response": "Evidence must establish transient NE2-H bond formation/HIP486 response and return to the endpoint HID state; distances alone are insufficient."
+  },
+  "parameter_sensitivity_check": {
+   "status": "not_tested",
+   "tested_parameters": [],
+   "reference_data_ids": [],
+   "evidence_files": []
+  },
+  "review_notes": "Morse triplets are gas-phase first-pass values. Soft-pair C/a, qm cutoff, state offset and H12 are unset. Mechanism-fidelity (His528 relay, C1-O2 valence) NOT tested. No reviewer has signed this record. | 2026-11-09: improper warning resolved (see force_field_review_2026_11_09). Items 1,2,5,6 and soft-pair/offset/H12 still open; see STATUS_AND_REMAINING_WORK.md. Still unsigned. | 2026-11-09 (2): systems_v2 (10 Na+, v2 ffxml) built; R/P relaxed; Amber EVB scaffold test-built with PROVISIONAL unfitted soft-pair/cutoffs. alpha, H12, Morse path validation, sampling NOT done. Still unsigned.",
+  "mechanism_path_validation": {
+   "status": "reference_geometry_only_path_validation_pending",
+   "reference_geometry_audit": "p3_R_I_P_reactive_geometry_audit.json",
+   "reference_geometry_sha256": "6f36399d55516deb82f0cfb8f7635e198d5d2fb075f369d359d2382d6b1ed376",
+   "atom_map": "D:\\MHETase\\mhetase_openmm_inputs\\p3_reactant_relay_product_atom_map.json.gz",
+   "atom_map_sha256": "0484645074b77966be92099bfbfe0a0ec918242845ec22d940e12fd02209f986",
+   "structure_sources": {
+    "R": {
+     "path": "D:\\MHETase\\mhetase_P3_reactant_endpoint.pdb",
+     "sha256": "11bb88649b84612d3e1695ef5dd71d9e8376b87cd80a9b0d9bceb618f105ea83"
+    },
+    "I": {
+     "path": "D:\\MHETase\\P3_MHETase\\intermedia_structure.pdb",
+     "sha256": "40fb9a8d29f305755527b09c3c7ea3708dd9a391921086ee5684f5e100e77b8b"
+    },
+    "P": {
+     "path": "D:\\MHETase\\mhetase_P3_product_endpoint_candidate.pdb",
+     "sha256": "36f5b9e94a43a428e2be1b8fe48307f6e2cf867ce259b625f0130f6461ee915f"
+    }
+   },
+   "geometry_is_energy_or_path_validation": false,
+   "atom_mapped_proton_route": {
+    "R_water_H2": [
+     "R",
+     "1",
+     562,
+     "H2"
+    ],
+    "I_His_HE2": [
+     "I",
+     "",
+     486,
+     "HE2"
+    ],
+    "P_Ser_HG": [
+     "P",
+     "1",
+     183,
+     "HG"
+    ]
+   },
+   "reference_observables_angstrom": {
+    "water_O_to_mobile_H": {
+     "atom_references": {
+      "R": [
+       [
+        "R",
+        "1",
+        562,
+        "O"
+       ],
+       [
+        "R",
+        "1",
+        562,
+        "H2"
+       ]
+      ],
+      "I": [
+       [
+        "I",
+        "",
+        183,
+        "OH"
+       ],
+       [
+        "I",
+        "",
+        486,
+        "HE2"
+       ]
+      ],
+      "P": [
+       [
+        "P",
+        "Z",
+        1,
+        "OH"
+       ],
+       [
+        "P",
+        "1",
+        183,
+        "HG"
+       ]
+      ]
+     },
+     "values": {
+      "R": 0.9504,
+      "I": 1.9423,
+      "P": 2.2284
+     }
+    },
+    "His_NE2_to_mobile_H": {
+     "atom_references": {
+      "R": [
+       [
+        "R",
+        "1",
+        486,
+        "NE2"
+       ],
+       [
+        "R",
+        "1",
+        562,
+        "H2"
+       ]
+      ],
+      "I": [
+       [
+        "I",
+        "",
+        486,
+        "NE2"
+       ],
+       [
+        "I",
+        "",
+        486,
+        "HE2"
+       ]
+      ],
+      "P": [
+       [
+        "P",
+        "1",
+        486,
+        "NE2"
+       ],
+       [
+        "P",
+        "1",
+        183,
+        "HG"
+       ]
+      ]
+     },
+     "values": {
+      "R": 2.0475,
+      "I": 1.0104,
+      "P": 2.4149
+     }
+    },
+    "Ser_O_to_mobile_H": {
+     "atom_references": {
+      "R": [
+       [
+        "R",
+        "1",
+        183,
+        "O1"
+       ],
+       [
+        "R",
+        "1",
+        562,
+        "H2"
+       ]
+      ],
+      "I": [
+       [
+        "I",
+        "",
+        183,
+        "O1"
+       ],
+       [
+        "I",
+        "",
+        486,
+        "HE2"
+       ]
+      ],
+      "P": [
+       [
+        "P",
+        "1",
+        183,
+        "OG"
+       ],
+       [
+        "P",
+        "1",
+        183,
+        "HG"
+       ]
+      ]
+     },
+     "values": {
+      "R": 3.4017,
+      "I": 2.038,
+      "P": 0.9761
+     }
+    },
+    "C1_to_attacking_oxygen": {
+     "atom_references": {
+      "R": [
+       [
+        "R",
+        "1",
+        183,
+        "C1"
+       ],
+       [
+        "R",
+        "1",
+        562,
+        "O"
+       ]
+      ],
+      "I": [
+       [
+        "I",
+        "",
+        183,
+        "C1"
+       ],
+       [
+        "I",
+        "",
+        183,
+        "OH"
+       ]
+      ],
+      "P": [
+       [
+        "P",
+        "Z",
+        1,
+        "C1"
+       ],
+       [
+        "P",
+        "Z",
+        1,
+        "OH"
+       ]
+      ]
+     },
+     "values": {
+      "R": 3.3066,
+      "I": 1.874,
+      "P": 1.3458
+     }
+    },
+    "C1_to_leaving_oxygen": {
+     "atom_references": {
+      "R": [
+       [
+        "R",
+        "1",
+        183,
+        "C1"
+       ],
+       [
+        "R",
+        "1",
+        183,
+        "O1"
+       ]
+      ],
+      "I": [
+       [
+        "I",
+        "",
+        183,
+        "C1"
+       ],
+       [
+        "I",
+        "",
+        183,
+        "O1"
+       ]
+      ],
+      "P": [
+       [
+        "P",
+        "Z",
+        1,
+        "C1"
+       ],
+       [
+        "P",
+        "1",
+        183,
+        "OG"
+       ]
+      ]
+     },
+     "values": {
+      "R": 1.3647,
+      "I": 1.7492,
+      "P": 2.5861
+     }
+    },
+    "C1_to_persistent_O2": {
+     "atom_references": {
+      "R": [
+       [
+        "R",
+        "1",
+        183,
+        "C1"
+       ],
+       [
+        "R",
+        "1",
+        183,
+        "O2"
+       ]
+      ],
+      "I": [
+       [
+        "I",
+        "",
+        183,
+        "C1"
+       ],
+       [
+        "I",
+        "",
+        183,
+        "O2"
+       ]
+      ],
+      "P": [
+       [
+        "P",
+        "Z",
+        1,
+        "C1"
+       ],
+       [
+        "P",
+        "Z",
+        1,
+        "O2"
+       ]
+      ]
+     },
+     "values": {
+      "R": 1.2249,
+      "I": 1.2251,
+      "P": 1.2166
+     }
+    }
+   },
+   "required_two_state_path_checks": [
+    "Whether the mobile proton leaves water, occupies His NE2 transiently, and reaches Ser O in the mapped order.",
+    "Whether water O-C1 formation and C1-Ser O cleavage track the reference path together.",
+    "Whether the C1-O2 valence/charge response reaches the reference tetrahedral/oxyanion region.",
+    "Whether the path contains a metastable intermediate basin; decide state-count from energetic/path evidence, not the PDB label."
+   ],
+   "acceptance_criteria": null,
+   "path_energy_or_trajectory_files": [],
+   "two_state_model_decision": "not_assessed_pending_method_matched_path_evidence",
+   "reviewed_by": null,
+   "review_notes": null
+  }
+ },
+ "reactive_parameter_reference_ids": [
+  "AMBERLANE_PSI4_GASPHASE_MORSE_DE_20261109"
+ ],
+ "calibration_target_observables": {
+  "fit_parameters": [
+   "state_offset_alpha_kcal_mol",
+   "constant_coupling_H12_kcal_mol"
+  ],
+  "activation_barrier": {
+   "value_kcal_mol": 18.22,
+   "source_id": "PLATERO_ROCHART_JCIM_2023_SMD",
+   "source": "Platero-Rochart et al., JCIM 2023, DOI 10.1021/acs.jcim.3c00772",
+   "estimator": "QM/MM sMD pulling-work maximum averaged with Jarzynski identity",
+   "uncertainty_kcal_mol": null
+  },
+  "reaction_free_energy": {
+   "value_kcal_mol": 2.6,
+   "source_id": "KNOTT_PNAS_2020_DFTB3_2D_US",
+   "source": "Knott et al., PNAS 2020, DOI 10.1073/pnas.2006753117",
+   "estimator": "SCC-DFTB3/3OB QM/MM two-dimensional umbrella-sampling MFEP",
+   "uncertainty_kcal_mol": 0.07
+  },
+  "target_pair_method_note": "This is the user-requested two-observable target pair: 18.22 kcal/mol from the Pedro-group sMD/Jarzynski study and +2.6 kcal/mol reaction free energy from the Knott QM/MM umbrella study. These values come from different estimators/protocols; report the mixed provenance explicitly. The Knott same-study barrier, 19.8 +/- 0.10 kcal/mol, is a separate comparison, not silently substituted.",
+  "fit_from_saved_raw_mapping_fep_records": true,
+  "scope_note": "Only alpha and H12 are calibrated to these two observables; reactive Morse/soft-pair values and endpoint Systems must already be fixed and reviewed."
+ },
+ "reaction_model_scope": {
+  "state_count": 2,
+  "endpoint_states": [
+   "R",
+   "P"
+  ],
+  "endpoint_derived_reactive_morse_pair_count": 4,
+  "explicit_transient_His528_NE2_H_reactive_pair": false,
+  "explicit_HIP528_diabatic_state": false,
+  "mobile_proton_endpoint_mapping": "R HOH562:H2 -> P SER183:HG; path snapshot maps through HIP486:HE2",
+  "C1_O2_endpoint_pair_status": "bond is present in both endpoints; no C1-O2 reactive Morse pair; product-specific valence and path response require validation",
+  "mechanistic_claim_status": "not_validated",
+  "interpretation": "The current adapter is a two-endpoint, four-net-pair EVB approximation. It does not encode transient His528 protonation as a bond/state. Do not claim the paper mechanism until path/reference evidence demonstrates adequate His528 protonation response and C1-O2 valence behavior; revise the state/coordinate representation if not."
+ },
+ "nonbonded_cutoffs_nm_PROPOSED_not_set": {
+  "mm": 1.0,
+  "qm": 1.0,
+  "basis": "EVBOpenMM periodic/PME tools set mm=qm=cutoff (tools/probe_periodic_pme.py uses 1.0); equals the System PME real-space cutoff; box 9.613 nm > 2x cutoff. PROPOSED, not validated."
+ },
+ "force_field_review_2026_11_09": {
+  "missing_improper_ca_ca_ca_c": {
+   "status": "reviewed_fixed",
+   "effect": "negligible (<1 kJ/mol at 10 deg out-of-plane; same in R and P)",
+   "patched_ffxml": "params/MHETase_SMT_TPA_gaff2_v2_ipso_improper.xml",
+   "evidence": [
+    "review/improper_review.md",
+    "review/ipso_improper_impact.json",
+    "review/ffxml_v2_validation.json"
+   ]
+  },
+  "systems_built_from": "v1 ffxml (without the term); rebuild with v2 together with the ion change"
+ },
+ "soft_pair_parameters_PROVISIONAL_not_fitted": {
+  "form": "V=A*exp(-B*r); A=C_i*C_j, B=a_i*a_j per element (EVBOpenMM add_reactive_softpair_vdw_forces, Q6 convention)",
+  "by_element": {
+   "C": {
+    "C": 90.0,
+    "a": 2.5
+   },
+   "O": {
+    "C": 90.0,
+    "a": 2.5
+   },
+   "H": {
+    "C": 90.0,
+    "a": 2.5
+   }
+  },
+  "units": "C kcal/mol, a 1/Angstrom",
+  "status": "EVBOpenMM library defaults only; used solely to build the precalibration scaffold; MUST be fitted/reviewed before any result is used",
+  "fit_reference_needed": "gas-phase/cluster QM scan of each soft pair with Morse terms fixed"
+ },
+ "evbopenmm_amber_findings": {
+  "revision": "dedf301eb9b0021a4be200327cea53f5b7f034c6 (pinned in project guide)",
+  "lj_mixing": "EVBOpenMM lj_combining=lorentz-berthelot = Amber; project adapter hard-codes geometric+OPLS flattening (not for Amber)",
+  "periodic_mode": "project adapter never enables periodic/PME (EVBOpenMM default nonperiodic); Amber adapter sets it",
+  "box_bug": "EVBOpenMM leaves a 2.0 nm default box in the scaffold; Amber adapter restores the real 9.613 nm box and asserts 2*cutoff<box"
+ }
+}

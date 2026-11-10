@@ -33,3 +33,9 @@ Uploaded notes under `provenance/upload_v2_*` are preserved source documents, in
 C/O/H soft-pair C/a values, a compatible QM-region cutoff, fitted state offset/coupling and enzyme-path validation remain missing. The MM cutoff is supplied. Morse terms are gas-phase first-pass estimates, not validated protein-embedded reaction curves. The proposed His528 proton relay and transient C1–O2 valence response are not established by the four mapped endpoint bond changes. Aromatic improper/charge assumptions still need scientific review.
 
 Run the classical pilot to inspect preparation, not to generate a reaction barrier. Do not use the old EVB builder commands directly on the new ion-containing inputs.
+
+## Separate exploratory EVB inputs
+
+`exploratory_inputs/` contains the later archive's neutralized R/P Systems with two additional ipso-improper torsions per state and its candidate EVB record. `params/MHETase_SMT_TPA_gaff2_v2_ipso_improper.xml` supplies the matching force-field correction. These do not silently replace the classical inputs in `inputs/`.
+
+The record includes provisional default soft-pair values and proposed equal 1.0 nm cutoffs in separately named fields; the reviewed fields remain unset. `../scripts/run_wt_evb_trial.py` selects them only with `--allow-provisional`, builds the repaired Amber scaffold, and can run a tiny three-window mapping test. It does not generate a fitted EVB profile. See the main README for commands, limitations and the source merge manifest in `provenance/evb_trial_input_merge.json`.
