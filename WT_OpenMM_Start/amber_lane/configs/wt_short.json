@@ -1,0 +1,21 @@
+{
+  "schema": "mhetase_wt_classical_smoke_v1",
+  "purpose": "Short restrained classical WT endpoint test; not EVB, reaction sampling or equilibrated production.",
+  "temperature_kelvin": 300.0,
+  "timestep_fs": 0.5,
+  "friction_per_ps": 5.0,
+  "steps": 2000,
+  "report_interval": 100,
+  "checkpoint_interval": 100,
+  "minimize_max_iterations": 200,
+  "minimize_tolerance_kj_mol_nm": 10.0,
+  "restraint_k_kj_mol_nm2": 1000.0,
+  "seed": 1001,
+  "platform": "CPU",
+  "cpu_threads": 2,
+  "atom_map": "../inputs/R_to_P_atom_map.json.gz",
+  "states": {
+    "R": {"system": "../inputs/R_system.xml.gz", "pdb": "../inputs/R_start.pdb.gz"},
+    "P": {"system": "../inputs/P_system.xml.gz", "pdb": "../inputs/P_start.pdb.gz"}
+  }
+}

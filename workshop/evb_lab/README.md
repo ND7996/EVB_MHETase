@@ -39,3 +39,7 @@ python workshop/evb_lab/scripts/build_materials.py
 ```
 
 The first command also refreshes the proposal DOCX/figure; PDF export of the proposal uses LibreOffice separately. Participant execution needs none of these authoring packages.
+
+## Enzyme follow-on practical
+
+The separate [MHETase WT workshop](../mhetase_wt/README.md) uses the neutralized Amber v2 inputs for a short classical endpoint test. This water workshop remains available; its Voth calibration and PMF steps do not supply enzyme reactive parameters.

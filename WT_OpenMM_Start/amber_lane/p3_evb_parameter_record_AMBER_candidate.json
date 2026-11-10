@@ -165,8 +165,9 @@
   }
  },
  "nonbonded_cutoffs_nm": {
-  "mm": null,
-  "qm": null
+  "mm": 1.0,
+  "qm": null,
+  "note": "mm=1.0 nm is the PME real-space cutoff actually used in the built Systems (verified). qm cutoff left null: its meaning in EVBOpenMM could not be checked (source unreachable)."
  },
  "hamiltonian_calibration": {
   "state_offset_kcal_mol": null,
@@ -558,7 +559,13 @@
    "two_state_model_decision": "not_assessed_pending_method_matched_path_evidence",
    "reviewed_by": null,
    "review_notes": null
-  }
+  },
+  "open_items": [
+   "soft-pair C/a (C,O,H) not derived: EVBOpenMM soft-pair definition unavailable and no mechanism-resolving reference scan exists",
+   "state offset alpha and H12 require two raw mapping-FEP replicas (not run)",
+   "Morse De are gas-phase",
+   "His528 relay not representable by the four-pair adapter"
+  ]
  },
  "reactive_parameter_reference_ids": [
   "AMBERLANE_PSI4_GASPHASE_MORSE_DE_20261109"

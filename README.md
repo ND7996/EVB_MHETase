@@ -10,9 +10,9 @@ The current three-week WT deacylation proposal is [WT_OpenMM_Start/project_docs/
 
 ## Current readiness
 
-Matched R and P OpenMM Systems are now supplied in the separate Amber lane (ff14SB protein, TIP3P water, GAFF2/Psi4-RESP modified residues). Static checks confirmed that the Systems deserialize, each contains 84,699 particles, the explicit atom map is bijective, mapped masses agree, and both endpoint net charges are −10 e. The files remain candidate inputs: the starting structures have very large force diagnostics, there are no explicit neutralizing ions, and two aromatic improper warnings need review.
+The active Amber v2 lane contains both wild-type MHETase endpoint structures and complete classical OpenMM Systems: **84,679 mapped particles**, explicit solvent, **10 Na+**, and neutral charge in both states. A [short restrained classical endpoint run](WT_OpenMM_Start/README.md) now uses Conda, OpenMM and NumPy, with no Voth compiler or parameter-generation installation. Starting coordinates are partially minimized; the runner continues PME minimization before a default **1 ps** NVT test.
 
-The four reactive Morse triplets are gas-phase first-pass candidates. The EVB record still lacks soft-pair values and cutoffs; α and H12 have not been fitted. The MHETase adapter has an Amber14/Lorentz–Berthelot route, but no EVB scaffold or reaction simulation has been built. Do not start production MD, mapping-FEP, or EVB sampling until the geometry, ion setup, force-field warnings, and reactive parameter record are resolved.
+Reactive **EVB/FEP is not ready**: C/O/H soft-pair values, a QM-region cutoff, fitted α/H12 and reaction-path validation remain incomplete. The existing EVB adapter also needs ion-aware mapping/count validation for the v2 endpoints. Classical smoke dynamics does not produce a reaction barrier. Historical 84,699-particle unneutralized candidates remain separate from the active v2 inputs.
 
 The literature values 18.22 kcal/mol for the steered-work barrier and +2.6 ± 0.07 kcal/mol for the separate QM/MM reaction free energy are comparison targets, not Morse or coupling parameters.
 
@@ -31,3 +31,5 @@ A [30-minute EVB/OpenMM/Q presentation and 30-minute practical](workshop/evb_lab
 The updated proposal includes the [water-validation revision and new diagnostic figure](WT_OpenMM_Start/project_docs/WATER_VALIDATION_REVISION.md), distinguishing native-reference calibration from experimental and full bulk-water validation.
 
 The previous compiler-free, illustrative seven-atom water test is preserved separately in [old_water](old_water/README.md).
+
+A separate [MHETase WT workshop](workshop/mhetase_wt/README.md) adds the enzyme input audit and short classical endpoint practical alongside the existing water workshop. New endpoint run results stay in ignored `WT_OpenMM_Start/runs/`.
