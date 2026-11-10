@@ -21,6 +21,24 @@ def _write_json(path, payload):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
+def _trajectory_files(directory, seed, cfg, schedule, refinement=False):
+    """Describe a continuous DCD, including equilibration/bridge frames."""
+    prefix=directory/f"replica_{seed}"
+    info={"schema":"old_water_trajectory_v1", "trajectory":prefix.with_suffix('.dcd').name,
+          "topology":prefix.with_suffix('.pdb').name, "status":"sampling",
+          "atom_order":"reactant topology order", "timestep_fs":cfg["timestep_fs"],
+          "frame_interval_steps":cfg["sample_interval"], "includes_equilibration":True,
+          "includes_bridge_segments":refinement, "lambda_schedule":list(schedule),
+          "refine_lambdas":cfg.get("refine_lambdas",[]) if refinement else [],
+          "bridge_steps_per_skipped_window":cfg.get("bridge_steps",1000) if refinement else 0,
+          "equilibration_steps_per_window":cfg["equilibration_steps"],
+          "production_steps_per_window":cfg["production_steps"],
+          "note":"DCD contains coordinates, not energies. Frames occur every sample_interval MD steps; equilibration frames are not production energy samples."}
+    manifest=prefix.with_suffix('.trajectory.json')
+    _write_json(manifest,info)
+    return prefix,manifest,info
+
+
 def _read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -210,6 +228,11 @@ def refine_fep(cfg):
             integrator, openmm.Platform.getPlatformByName(cfg.get("platform", "Reference")))
         simulation.context.setPositions(evb.evb_initial_positions)
         simulation.context.setVelocitiesToTemperature(cfg["temperature_kelvin"]*unit.kelvin, sampling_seed)
+        prefix,manifest,trajectory = _trajectory_files(stage,seed,cfg,[w.lambda_values[0] for w in records[:max(selected_by_seed[seed])+1]],True)
+        with prefix.with_suffix('.pdb').open('w') as handle:
+            app.PDBFile.writeFile(simulation.topology,simulation.context.getState(getPositions=True).getPositions(),handle)
+        dcd_reporter=app.DCDReporter(str(prefix.with_suffix('.dcd')),cfg['sample_interval'])
+        simulation.reporters.append(dcd_reporter)
         simulation.step = _bounded_step(simulation.step, deadline)
         selected = selected_by_seed[seed]
         completed = []
@@ -236,6 +259,12 @@ def refine_fep(cfg):
         except SamplingBudgetExpired:
             budget_exhausted = True
             print("Time budget reached; saving completed windows and retaining the remaining original data.", flush=True)
+        finally:
+            simulation.reporters.remove(dcd_reporter)
+            dcd_reporter._out.close()
+            trajectory.update(status="budget_stopped" if budget_exhausted else "completed", completed_md_steps=int(simulation.currentStep),
+                              expected_frames=int(simulation.currentStep)//cfg['sample_interval'],completed_lambdas=completed)
+            _write_json(manifest,trajectory)
         destination = stage/path.name
         _write_records(destination, merged, seed, payload["run_settings"])
         updated = {**payload, **_read_json(destination)}
@@ -300,11 +329,17 @@ def fep(config_path, args):
     _write_json(out / "fep_run_summary.json", {"status": "running", "replica_seeds": seeds})
     for seed in seeds:
         print(f"Sampling replica {seed}: {nwin} windows...", flush=True)
+        prefix,manifest,trajectory = _trajectory_files(out,seed,cfg,schedule)
         records = evb.collect_mapping_fep_samples(lambda_schedule=schedule,
             equilibration_steps=cfg["equilibration_steps"], production_steps=cfg["production_steps"],
             sample_interval=cfg["sample_interval"], temperature=cfg["temperature_kelvin"],
             timestep=cfg["timestep_fs"], friction=cfg["friction_per_ps"], random_seed=seed, coupling_distance_atom_pair=(0,2),
-            platform=openmm.Platform.getPlatformByName(cfg.get("platform", "Reference")))
+            platform=openmm.Platform.getPlatformByName(cfg.get("platform", "Reference")),
+            coordinate_report_interval_ps=cfg["sample_interval"]*cfg["timestep_fs"]/1000,
+            coordinate_report_file=prefix.with_suffix('.dcd'),
+            coordinate_topology_file=prefix.with_suffix('.pdb'))
+        trajectory.update(status="completed", expected_frames=nwin*(cfg["equilibration_steps"]+cfg["production_steps"])//cfg["sample_interval"])
+        _write_json(manifest,trajectory)
         _write_records(out / f"replica_{seed}_raw.json", records, seed, cfg)
     _write_json(out / "fep_run_summary.json", {
         "replica_seeds": seeds, "lambda_windows": nwin, "raw_records": "replica_<seed>_raw.json",

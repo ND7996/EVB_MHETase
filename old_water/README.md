@@ -33,6 +33,27 @@ xdg-open outputs/proton_exchange_trial/preview/unfitted_profile.svg
 
 The trial uses 11 windows, 500 equilibration steps, 4,000 production steps, 0.5 fs and one replica (101). Edit `configs/trial_fep.json` for longer simulations; `configs/convergence_fep.json` provides the previous 21-window configuration.
 
+## DCD trajectories
+
+FEP automatically saves these files for each seed (101 by default):
+
+- `outputs/proton_exchange_trial/fep/replica_101.dcd` — trajectory, every `sample_interval` MD steps.
+- `outputs/proton_exchange_trial/fep/replica_101.pdb` — matching atom order and initial topology for a molecular viewer.
+- `outputs/proton_exchange_trial/fep/replica_101.trajectory.json` — timestep, frame interval, lambda schedule and expected frame count.
+- `outputs/proton_exchange_trial/fep/replica_101_raw.json` — production energy samples, as before; no Q-style `.en` file is generated.
+
+Load the PDB first, then the DCD in VMD or another DCD-capable viewer. The topology has reactant connectivity for visualization; its bond list does not change with the mapping window. DCD frames include **equilibration and production**, whereas raw energy records contain production samples only. Refinement saves separate DCD/PDB/metadata files in its `fep/refinement_<id>/` directory and includes bridge segments; it does not overwrite the base trajectory.
+
+Previous energy-only runs cannot be converted into DCDs. To save trajectories in a fresh directory without replacing existing results, run from `old_water`:
+
+```bash
+python scripts/water_protocol.py --mode prepare --output-dir outputs/proton_exchange_dcd
+python scripts/water_protocol.py --mode relax --output-dir outputs/proton_exchange_dcd --config configs/trial_relax.json --run
+python scripts/water_protocol.py --mode fep --output-dir outputs/proton_exchange_dcd --config configs/trial_fep.json --run
+```
+
+The new DCD will be `outputs/proton_exchange_dcd/fep/replica_101.dcd`, with its matching `replica_101.pdb`. Generated trajectories stay in ignored `outputs/` and are not pushed to GitHub.
+
 ## Compare illustrative couplings
 
 ```bash
