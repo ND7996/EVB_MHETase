@@ -55,6 +55,10 @@ This reads `runs/full_enzyme_short/replica_101_raw.json` without running new dyn
 
 The defaults are 40 bins and 20 points per bin. `--bins` and `--min-points` change reporting resolution/coverage requirements, not sampling quality. Use `--config` and `--output-dir` when analyzing another run. Completed raw records from earlier workflow versions can be analyzed; restarting dynamics still requires the original matching force code/config.
 
+### Physical calibration status
+
+The simulation engine is **OpenMM through EVBOpenMM**. The uploaded files do not yet establish a physical reference calibration. The paper points to the JACS2025 protocol [DOI10.1021/jacs.4c09428](https://doi.org/10.1021/jacs.4c09428); its supporting information or the original QFEP/reference package is the next required source. See [the calibration audit and exact missing information](docs/REFERENCE_CALIBRATION_STATUS.md). More enzyme production alone will not determine the missing coupling/relative state offset. The target-fitting exercise below is not the recommended path to a physical prediction.
+
 ### Fit an explicitly chosen barrier target (illustration only)
 
 ```bash

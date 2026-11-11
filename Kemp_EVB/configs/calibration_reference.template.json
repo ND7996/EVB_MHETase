@@ -1,0 +1,28 @@
+{
+  "schema": "kemp_reference_calibration_request_v1",
+  "status": "missing_reference_information",
+  "engine": "OpenMM/EVBOpenMM",
+  "model_boundary": "finite nonperiodic droplet, direct electrostatics, water wall and native outer protein fixed; not Q6 LRF",
+  "reference_reaction": {
+    "substrate": null,
+    "base_and_protonation": null,
+    "solvent": null,
+    "temperature_kelvin": null,
+    "activation_free_energy_kcal_mol": null,
+    "reaction_free_energy_kcal_mol": null,
+    "source": null
+  },
+  "author_analysis": {
+    "qfep_input": null,
+    "qfep_output": null,
+    "coupling_form": null,
+    "coupling_parameters": null,
+    "state_offset_kcal_mol": null,
+    "energy_origin_convention": null
+  },
+  "notes": [
+    "These nulls are intentional missing scientific inputs, not values to replace by the13.2 enzyme result.",
+    "The previous fixed-coupling target fit is illustrative only.",
+    "New reference validation/calibration is needed for the changed OpenMM Hamiltonian."
+  ]
+}

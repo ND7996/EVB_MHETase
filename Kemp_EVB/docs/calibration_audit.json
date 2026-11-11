@@ -1,0 +1,215 @@
+{
+  "schema": "kemp_reference_calibration_audit_v1",
+  "engine": "OpenMM through EVBOpenMM; no Q6 production is run by this project.",
+  "cases": [
+    {
+      "case": "Des27_7_IN",
+      "off_diagonal_rows": 5,
+      "off_diagonal_numeric_payload": [
+        [
+          1.0,
+          2.0,
+          21.0,
+          13.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          2.0,
+          1.0,
+          13.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          2.0,
+          4.0,
+          5.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          2.0,
+          1.0,
+          5.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          2.0,
+          1.0,
+          4.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "state_offset_section_present": false,
+      "interpretation": "Mapping input zero entries do not identify the calibrated QFEP coupling."
+    },
+    {
+      "case": "Des27_7_OUT",
+      "off_diagonal_rows": 5,
+      "off_diagonal_numeric_payload": [
+        [
+          1.0,
+          2.0,
+          21.0,
+          13.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          2.0,
+          1.0,
+          13.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          2.0,
+          4.0,
+          5.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          2.0,
+          1.0,
+          5.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          2.0,
+          1.0,
+          4.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "state_offset_section_present": false,
+      "interpretation": "Mapping input zero entries do not identify the calibrated QFEP coupling."
+    },
+    {
+      "case": "Des27_WT_IN",
+      "off_diagonal_rows": 5,
+      "off_diagonal_numeric_payload": [
+        [
+          1.0,
+          2.0,
+          21.0,
+          13.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          2.0,
+          1.0,
+          13.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          2.0,
+          4.0,
+          5.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          2.0,
+          1.0,
+          5.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          2.0,
+          1.0,
+          4.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "state_offset_section_present": false,
+      "interpretation": "Mapping input zero entries do not identify the calibrated QFEP coupling."
+    },
+    {
+      "case": "Des27_WT_OUT",
+      "off_diagonal_rows": 5,
+      "off_diagonal_numeric_payload": [
+        [
+          1.0,
+          2.0,
+          21.0,
+          13.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          2.0,
+          1.0,
+          13.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          2.0,
+          4.0,
+          5.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          2.0,
+          1.0,
+          5.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          2.0,
+          1.0,
+          4.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "state_offset_section_present": false,
+      "interpretation": "Mapping input zero entries do not identify the calibrated QFEP coupling."
+    }
+  ],
+  "candidate_analysis_or_calibration_files": [],
+  "reference_calibration_recovered": false,
+  "paper_methods_reference": {
+    "number": 50,
+    "doi": "10.1021/jacs.4c09428",
+    "title": "Enzyme enhancement through computational stability design targeting NMR-determined catalytic hotspots",
+    "authors": "Gutierrez-Rus et al.",
+    "year": 2025
+  },
+  "confirmed": "The Nature2025 Methods say the EVB simulations follow the protocol described in reference50. The supplied supplementary Table3 reports enzyme barriers, not a reference calibration.",
+  "missing": [
+    "Original QFEP analysis input/output including state shift, off-diagonal functional form, all coupling parameters and reconstruction settings.",
+    "Reference reaction definition: substrate/base identities and protonation, solvent, temperature, reference activation and reaction free energies with sources.",
+    "Reference-system structures/topology/FEP and calibration data if available."
+  ],
+  "changed_model_note": "Native Q6 SCAAS/LRF parameters are a comparison reference, not automatically transferable to the changed finite-droplet/direct-Coulomb OpenMM model.",
+  "current_fit_status": "The13.2 kcal/mol target-matched illustration is not reference calibration or independent validation."
+}
