@@ -1,6 +1,6 @@
 {
   "schema": "kemp_reference_calibration_request_v1",
-  "status": "protocol_si_reviewed_main_methods_and_reference_data_missing",
+  "status": "protocol_main_and_si_reviewed_archive_reference_calibration_unrecovered",
   "engine": "OpenMM/EVBOpenMM",
   "model_boundary": "finite nonperiodic droplet, direct electrostatics, water wall and native outer protein fixed; not Q6 LRF",
   "reference_reaction": {
@@ -29,5 +29,19 @@
     "filename": "ja4c09428_si_001.pdf",
     "sha256": "76003b3df22abf9954a5ec9d94822b966fa23c3e4aa42a212212885a0eb9b645",
     "assessment": "No numerical reference calibration located; main Experimental Section explicitly referenced."
+  },
+  "reviewed_protocol_main_article": {
+    "filename": "jacs.4c09428.pdf",
+    "sha256": "7d11c27ea4c53679ddbcc46193ecbd53c5e55858b2e9fab19bf550be0695240c",
+    "next_archive_doi": "10.5281/zenodo.12666978",
+    "calibration_method_reference": {
+      "number": 18,
+      "authors": "Risso et al.",
+      "title": "Enhancing a De Novo Enzyme Activity by Computationally-Focused Ultra-Low-Throughput Screening",
+      "journal": "Chemical Science",
+      "year": 2020,
+      "volume": 11,
+      "pages": "6134-6148"
+    }
   }
 }

@@ -14,9 +14,13 @@ Supplementary Table3's13.2±0.6 kcal/mol is the computed Des27.7-IN enzyme barri
 
 The uploaded `ja4c09428_si_001.pdf` is the correct JACS protocol SI. [The page-specific review](REFERENCE50_SI_REVIEW.md) records what it supplies. Its Table S10 explicitly directs EVB methods to the main Experimental Section. Coupling/offset values, reference-reaction targets and QFEP settings were not located in this SI. The next required document is the **main article at DOI10.1021/jacs.4c09428**, particularly Experimental Section and data availability. The previous SI request is satisfied; it is not being requested again.
 
+## Main article subsequently received and reviewed
+
+The uploaded main JACS article is indeed about **Kemp eliminases**, but GNCA variants rather than Des27/Des27.7. [The main-article review](REFERENCE50_MAIN_REVIEW.md) identifies the actual next sources: EVB/analysis data at **Zenodo12666978** (different from the supplied Nature archive14563437), and the parameter/calibration protocol in its reference18, Risso et al., Chemical Science2020,11,6134–6148. Main article and SI requests are both satisfied. No numerical alpha/H12 or independent reference targets have yet been established; no new simulation parameters are inferred from the article alone.
+
 ## Required next inputs
 
-1. Main article Experimental Section for the cited JACS protocol, or the actual authors' QFEP input/output and reference-calibration package. The supporting information has now been reviewed. Full inputs are preferred to two isolated numbers because coupling can have a functional form and energy-origin convention.
+1. The EVB/analysis package cited at Zenodo12666978, or actual QFEP/reference-calibration files. Both main JACS article and SI have now been reviewed; reference18 is their stated parameter-method source. Full inputs are preferred to two isolated numbers because coupling can have a functional form and energy-origin convention.
 2. Reference-reaction definition and sources: base identity/protonation, substrate, solvent and temperature, activation and reaction free energies (or equivalent independent reference constraints). These have not been established from the supplied files and must not be guessed.
 3. If available, reference-system structures, topology/FEP files and raw reference energies. Reproduce the reference under the chosen OpenMM boundary/electrostatics, fit only to those independent reference observables, then transfer parameters unchanged to the enzyme and assess sampling/replica sensitivity.
 

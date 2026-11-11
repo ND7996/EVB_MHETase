@@ -1,4 +1,44 @@
 {
+  "reviewed_protocol_main_article": {
+    "document": "jacs.4c09428.pdf",
+    "doi": "10.1021/jacs.4c09428",
+    "sha256": "7d11c27ea4c53679ddbcc46193ecbd53c5e55858b2e9fab19bf550be0695240c",
+    "received_and_reviewed": true,
+    "is_kemp_eliminase_paper": true,
+    "systems": [
+      "GNCA4-WT",
+      "GNCA4-12",
+      "V4",
+      "V4-4"
+    ],
+    "substrate": "5-nitrobenzisoxazole",
+    "relationship_to_target": "Protocol reference50 cited by the Nature2025 Des27/Des27.7 paper. Different enzyme scaffolds; not replacement Des27 inputs.",
+    "methods_location": "Empirical Valence Bond Simulations, journal pages14992-14993",
+    "confirmed_methods": [
+      "Q6; OPLS-AA; TIP3P; SCAAS and LRF.",
+      "Thirty replicas;30ns equilibration;200ps per mapping window;51 windows.",
+      "Authors state they updated reactive Morse and van der Waals parameters to reduce product-state instabilities."
+    ],
+    "data_archive": {
+      "doi": "10.5281/zenodo.12666978",
+      "url": "https://zenodo.org/records/12666978",
+      "reported_contents": "Sample input files, updated parameter files and starting structures; not yet downloaded/inspected here.",
+      "distinct_from_supplied_nature_archive_doi": "10.5281/zenodo.14563437",
+      "retrieval_status": "Proxy403 returned on metadata request."
+    },
+    "parameter_source_reference": {
+      "number": 18,
+      "authors": "Risso et al.",
+      "title": "Enhancing a De Novo Enzyme Activity by Computationally-Focused Ultra-Low-Throughput Screening",
+      "journal": "Chemical Science",
+      "year": 2020,
+      "volume": 11,
+      "pages": "6134-6148"
+    },
+    "numerical_reference_coupling_or_offset_recovered": false,
+    "physical_calibration_completed": false,
+    "next_action": "Inspect the cited Zenodo12666978 EVB/analysis files and reference18 calibration protocol before choosing coupling or relative state offset."
+  },
   "reviewed_protocol_supporting_information": {
     "document": "ja4c09428_si_001.pdf",
     "doi": "10.1021/jacs.4c09428",
@@ -244,7 +284,7 @@
     "year": 2025
   },
   "confirmed": "The Nature2025 Methods say the EVB simulations follow the protocol described in reference50. The supplied supplementary Table3 reports enzyme barriers, not a reference calibration.",
-  "next_required_document": "Main article Experimental Section for DOI10.1021/jacs.4c09428; SI has been received and reviewed.",
+  "next_required_source": "Main article and SI reviewed. Inspect EVB/analysis data at Zenodo12666978 and the reference18 calibration method (Risso et al.,Chemical Science2020,11,6134-6148).",
   "missing": [
     "Original QFEP analysis input/output including state shift, off-diagonal functional form, all coupling parameters and reconstruction settings.",
     "Reference reaction definition: substrate/base identities and protonation, solvent, temperature, reference activation and reaction free energies with sources.",
