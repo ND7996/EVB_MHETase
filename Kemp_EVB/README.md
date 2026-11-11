@@ -119,6 +119,16 @@ The stage modes `prepare`, `relax`, `equilibrate` and `production` are also avai
 
 The previous importer had an incorrect normal LJ epsilon conversion from square-root coefficients. That is corrected and directly regression-tested against the native pair potential. Earlier full-enzyme engineering results are superseded. The reduced teaching exercises below are separate.
 
+## Ready-to-teach workshop pack
+
+The [Kemp workshop folder](../workshop/kemp_evb/README.md) now includes a timed 30-minute talk, 30-minute participant worksheet/PDF, instructor guide, installation instructions, offline viewers and the small raw-energy sample needed for recomputation on a fresh checkout. From this project folder:
+
+```bash
+python ../workshop/kemp_evb/start_workshop.py
+```
+
+The saved-viewer route needs no numerical installation. The optional practical runner performs a real OpenMM core evaluation and reanalyses the included energies without long MD. All source-comparison and workshop target-match labels remain explicit.
+
 ## Start the workshop in OpenMM
 
 ```bash

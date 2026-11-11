@@ -1,190 +1,190 @@
 # Kemp EVB workshop: slides and speaker notes
 
-## 1. EVB in Q6 and OpenMM: Kemp elimination
+## 1. EVB with Kemp elimination: one method, two engines
 
-- One method, two simulation engines.
-- Understand states, coupling, sampling and validation.
-- Case: Listov et al., Nature 2025; published enzyme EVB used Q6.
-- Our live OpenMM teaching results are included; full-paper reproduction is a separate unfinished port.
+- 30-minute talk, then30-minute practical.
+- Understand states, coupling, offsets and mapping/FEP.
+- Compare the paper's Q6 calculation with an OpenMM adaptation.
+- Today: saved results and target-matching exercises, not a validated reproduction.
 
-Speaker notes: 2 min. Set a clear expectation: executed reduced teaching model, not the published enzyme PMF.
+Speaker notes: 2 min. Explain what is executable now and distinguish source comparison from workshop target matching.
 
-## 2. Define the reaction before running code
+## 2. Define the Kemp reaction and mapped states
 
-- Asp162 abstracts the substrate proton.
-- The N–O ring bond breaks; nitrile/phenoxide character develops.
-- R/P describe different bonding and charge distributions of the same mapped atoms.
+- Asp162 abstracts the proton from5-nitrobenzisoxazole.
+- CH-HT and OR-NR break; Asp OD1-HT forms.
+- Other bonded terms, charges and nonbonded parameters also change.
+- R/P share the same atoms; the22-atom reactive region has charge −1 in both.
 
-Speaker notes: 3 min. Use the actual Q6 atom identities CH, HT, OR, NR and Asp OD1. The full reactive region has 22 atoms and charge -1 in both states. Diagram is newly authored.
+Speaker notes: 3 min. Read numerical identities from the FEP. Some source comments have stale residue numbers. The product is ring-opened nitrile/phenoxide plus protonated Asp.
 
-## 3. What is a diabatic state?
+## 3. What is EVB? What is a diabatic state?
 
-- A classical force-field description of one bonding/charge pattern.
-- R and P retain the same atom identities and total charge.
-- Each includes its own bonded terms, charges, LJ/exclusion rules and reactive potentials.
-- Diabatic labels are model states, not a claim that every state is a stable physical species.
+- EVB describes a reaction by mixing classical bonding/charge patterns.
+- A diabat is one force-field state, not a second set of atoms.
+- Each state defines bonded terms, charges, LJ and exclusion rules.
+- Reference calibration and ensemble sampling are needed for free energies.
 
-Speaker notes: 2 min. Distinguish state labels from structures and from a transition state.
+Speaker notes: 2 min. EVB is a model, not a synonym for either Q6 or OpenMM. Explain why a topology can change while particle identities remain mapped.
 
-## 4. The EVB Hamiltonian
+## 4. The two-state EVB Hamiltonian
 
 - H = [[V_R, H12], [H12, V_P + alpha]].
-- Diagonalization gives upper and lower coupled potentials.
-- The lower eigenvalue and its forces define an adiabatic EVB surface.
-- Eigenvector weights describe mixing of the model states.
+- Its lower eigenvalue is the coupled ground-state potential.
+- Eigenvector weights describe state mixing.
+- The same matrix algebra applies in Q6 and OpenMM.
 
-Speaker notes: 3 min. Write E-minus = (VR+VP+alpha-sqrt((VR-VP-alpha)^2+4H12^2))/2. The same algebra applies in Q and OpenMM.
+Speaker notes: 3 min. Write E-minus=(VR+VP+alpha-sqrt((VR-VP-alpha)^2+4H12^2))/2. Distinguish an energy evaluation from a free-energy calculation.
 
-## 5. Offset and coupling have different roles
+## 5. Coupling, offset and barrier are different quantities
 
 - Alpha sets the relative diabatic energy origin.
-- H12 mixes states and produces an avoided crossing.
-- Neither coefficient equals the activation barrier.
-- Recover a justified reference calibration; do not tune each enzyme to its experimental answer.
+- H12 mixes the states and opens an avoided crossing.
+- Neither coefficient is the activation barrier.
+- Fit independent reference evidence for a physical model; target matching today is a labelled exercise.
 
-Speaker notes: 2 min. The workshop slider values are explicitly illustrative, not recovered paper parameters.
+Speaker notes: 2 min. A single barrier does not identify two parameters. Do not present a per-enzyme target match as independent validation.
 
-## 6. Mapping/FEP is a sampling strategy
+## 6. What are Q6, OpenMM and EVBOpenMM?
 
-- Sample mapping potentials, commonly lambda*VR + (1-lambda)*VP.
-- Store per-state energies and an energy-gap coordinate at each sampled geometry.
-- Reweight to the selected EVB target with a method-consistent analysis.
-- Lambda is a sampling control; it is not the adiabatic state-mixing coefficient or physical reaction time.
+- Q6: standalone MD/EVB toolkit, including Qdyn dynamics and QFEP analysis.
+- OpenMM: programmable MD engine with Python APIs and CPU/GPU kernels.
+- EVBOpenMM: the added EVB force/model/workflow layer used here.
+- File formats, analysis, boundaries and precision can differ even when EVB theory is shared.
 
-Speaker notes: 3 min. Distinguish mapping dynamics, adiabatic dynamics, geometric scans and free-energy reconstruction.
+Speaker notes: 3 min. Neither engine inherently selects one force field. This paper chose OPLS for EVB and Amber for separate conventional MD. Q6 is explained, not installed for the practical.
 
-## 7. A potential curve is not a free-energy profile
+## 7. Mapping/FEP and profile reconstruction
 
-- A geometric scan evaluates selected configurations; a PMF includes ensemble sampling.
-- Free-energy estimates need overlap, coverage, independent repeats and uncertainty.
-- A smooth line or a peak at zero does not prove convergence.
-- Reaction trajectories and DCDs must be labelled by the sampled Hamiltonian.
+- Sample lambda*V_R + (1-lambda)*V_P at several mapping windows.
+- Save both state energies at every sampled configuration.
+- Mix energies per frame, then reweight and bin consistently.
+- Lambda is not physical reaction time or the adiabatic state-mixing weight.
 
-Speaker notes: 3 min. Do not convert the reduced teaching scan into an activation free-energy claim.
+Speaker notes: 3 min. Nonlinear operations do not commute: the default source route mixes per-frame energies before exponential bin averaging. A geometric potential scan is not an enzyme PMF. Coverage, correlation and replicas matter.
 
-## 8. What changes between Q6 and OpenMM?
-
-- The EVB idea and matrix algebra are the same.
-- File formats, parameter conventions, constraints, electrostatics and solvent boundaries may differ.
-- Q .top/.fep files are not direct OpenMM inputs.
-- A faithful port preserves the complete Hamiltonian and verifies matched-coordinate energies/forces and analysis.
-
-Speaker notes: 2 min. An engine change does not justify changing the force field without documenting a new model.
-
-## 9. What the paper actually simulated
+## 8. What the Nature paper simulated
 
 - Conventional MD: Amber ff19SB/GAFF2 with OPC.
-- Enzyme EVB: Q6/OPLS-AA, TIP3P, spherical SCAAS and local reaction field.
-- 30 replicas per case; 30 ns equilibration each.
-- 51 mapping windows x 200 ps = 10.2 ns per replica; two designs, in/out poses.
-- Paper example: Des27.7-in calculated13.2 +/-0.6 kcal/mol (replica SD); not a result of our demo.
+- EVB: Q6, OPLS-AA, TIP3P, SCAAS sphere and local reaction field.
+- 30 replicas/case;30 ns equilibration;51 windows x200 ps production.
+- Des27.7-IN computed mean13.2 +/-0.6 kcal/mol; uncertainty is replica SD.
 
-Speaker notes: 2 min. These are paper methods, not the short workshop settings. Amber support in OpenMM does not make Amber the paper EVB force field.
+Speaker notes: 2 min. These are published settings/results, not the short workshop run. The paper is Listov et al., Nature2025. Experimental apparent barriers derived from kcat are distinct observables.
 
-## 10. Audit the real deposited files
+## 9. What this OpenMM example implements
 
-- Four Q6 starting sets and Amber starting complexes are supplied.
-- The Q reactive region has 22 atoms; numerical atom mapping matters.
-- Some FEP comments are stale; the upload also contains 25 empty templates.
-- Archived Qfep settings recovered: H12=100.4 and native alpha=-110 kcal/mol; boundary transfer remains unvalidated.
+- All6330 atoms and the supplied reactive changes are imported for Des27.7-IN.
+- Workflow: minimization, heating, equilibration and restartable mapping production.
+- Boundary changes: direct nonperiodic electrostatics, droplet wall and fixed outer protein.
+- No Q6 LRF equivalence or converged physical barrier is claimed.
 
-Speaker notes: 2 min. Show Q index13 -> global serial4014 -> HT; index21 ->2526 -> Asp162 OD1. Source comments incorrectly mention residue100.
+Speaker notes: 2 min. Existing dynamics/energy checks establish execution, not whole-Hamiltonian equivalence. The practical uses saved short energies rather than starting long MD.
 
-## 11. Our live OpenMM EVB teaching result
+## 10. Recovered parameters and energy conventions
 
-- Three published Morse terms and state-specific C-N harmonic terms.
-- Five-atom imposed geometry path; illustrative H12/extra offset.
-- OpenMM eigenvalues checked against EVBOpenMM at 81 points; not an enzyme PMF.
+- Archived qfep.inp: constant H12=100.4 and native alpha = -110 kcal/mol.
+- Reactive FEP sections match the Des27 inputs after Q-index mapping.
+- Q6 Morse minimum=-De; EVBOpenMM minimum=0.
+- +44.5 on P preserves the relative convention: total P offset=-65.5 kcal/mol.
 
-Speaker notes: 3 min. All other force-field terms, protein, solvent and entropy are omitted. No barrier is extracted. Avoid suggesting the visible potential height reproduces the paper.
+Speaker notes: 2 min. The archive is GNCA Kemp-variants data cited by the protocol, not replacement Des27 structures. The44.5 correction is bookkeeping, not a fitted barrier. Original independent reference targets remain unverified.
 
-## 12. What the audience can explore
+## 11. Read the source-parameter comparison
 
-- Move the coupling and offset sliders in the offline viewer.
-- Recompute a chosen combination in an actual OpenMM Context.
-- Inspect lower energies, changing state weights and unit conventions.
-- Saved CSV/HTML and a separately labelled Amber protein trajectory are available.
+- Saved21-window short OpenMM run;50 records/window.
+- At18 coarse bins the source-based comparison is about 9.57 kcal/mol.
+- No fit to13.2 was used for this curve.
+- Changed boundary, short correlated data and coarse binning limit interpretation.
 
-Speaker notes: 2 min. Sliders are algebraic recalculation of evaluated diabats, not fresh molecular dynamics or fitting.
+Speaker notes: 2 min. The paper reference is not reproduced. Explain the full product-side reaction free energy, not only the forward peak. Finer bins remain fragmented.
 
-## 13. Full enzyme: relaxation through production
+## 12. Many parameter pairs can match one target
 
-- Corrected native LJ conversion; all 6330 enzyme/solvent atoms imported.
-- Minimization, heating, equilibration and restartable mapping production now run.
-- One-command short run: full_enzyme.py --mode run --config configs/full_enzyme_short.json
-- Still required: broader Hamiltonian validation, reference calibration and converged sampling.
+- Reuse the saved energies: no additional MD for the workshop.
+- 25 grid combinations plus5 examples matching the chosen13.2 barrier.
+- One example: H12 about 88.72, native alpha = -110 kcal/mol.
+- Matching pairs have different reaction free energies; this is not unique physical calibration.
 
-Speaker notes: 1 min. Talk total30min. Current inspected EVBOpenMM explicitly documents no LRF.
+Speaker notes: 2 min. Keep the archived grey baseline visible. These are explicitly labelled workshop target matches, not predictions.
+
+## 13. Grey baseline, profile maximum and coordinate zero
+
+- Grey dashed: archived baseline on the same energies; blue: selected candidate.
+- The diamond marks a binned maximum, not a validated molecular TS.
+- Raw or corrected gap zero need not be a free-energy maximum.
+- TS-centred view applies the same display shift to both curves; energies/barriers do not change.
+
+Speaker notes: 2 min. Example grid H12=80, alpha = -90 has raw peak-74.36 and baseline-127.22. Common centring gives selected0, baseline-52.86. Then begin the participant worksheet. Talk total 30 min.
 
 ## 14. Practical: first 15 minutes
 
-- 0-5: identify bond/charge changes from the real FEP file.
-- 5-10: run the input audit and inspect atom identities and missing inputs.
-- 10-15: run kemp_protocol.py --mode evb-demo and open the offline viewer.
-- All installation and optional AmberTools setup are pre-work.
+- 0-5: inspect the reaction and Q atom mapping.
+- 5-10: run the core or open its saved viewer; vary coupling/offset.
+- 10-15: read the archived input and recompute the source profile.
+- Use run_practical.py or the offline index; the sample energies are included.
 
-Speaker notes: Practical first15min. Use HANDS_ON.md exact commands.
+Speaker notes: Practical instruction slide, not extra talk time. Commands and browser-only alternatives are in HANDS_ON.md and PARTICIPANT_HANDOUT.pdf. Installation is pre-work.
 
 ## 15. Practical: next 15 minutes
 
-- 15-20: recompute a second coupling/offset combination and compare.
-- 20-25: inspect native -De Morse wells and the energy-origin conversion.
-- 25-30: inspect the coupling/offset grid; find two pairs matching one barrier.
-- If a live run is slow, use the recorded, clearly labelled results.
+- 15-25: compare parameter pairs matching one barrier; record reaction free energies.
+- 25-30: select H12=80, alpha = -90 and toggle the common display shift.
+- Identify grey baseline, blue maximum marker and coordinate zero.
+- Discuss one shared EVB concept and one Q6/OpenMM implementation difference.
 
-Speaker notes: Practical next15min. A short mapping trajectory is not an observed Kemp reaction; calibration and convergence remain separate.
+Speaker notes: Practical instruction slide. No long simulation is required. Use saved viewers immediately if computation fails. Instructor answers are in INSTRUCTOR_GUIDE.md.
 
-## 16. Appendix: Amber does work with OpenMM
+## 16. Backup: five-atom potential exercise
 
-- AmberTools builds prmtop/inpcrd; prepared default-case files are included.
-- OpenMM reads these directly; AmberTools is not needed for the prepared-file live run.
-- Our optional4015-atom test: bounded minimization, then100 steps at0.5fs,100K, vacuum heavy-atom restraints.
-- It writes an actual DCD/PDB/energy trace; it is not paper OPLS/Q6 EVB.
+- Three native Morse terms plus selected C-N harmonic terms.
+- 81 imposed geometries; illustrative H12/extra offset.
+- OpenMM lower eigenvalues checked against EVBOpenMM.
+- Enzyme, solvent and most force-field terms are omitted; this is not a PMF.
 
-Speaker notes: Optional. The source structure has close contacts; recorded minimization reduces the high initial forces. Finite short dynamics is not equilibration. Workshop uses AmberTools26, not exact paper Amber24.
+Speaker notes: Optional. The core teaches matrix algebra and parameter roles; its controls must not be relabelled as full-enzyme parameters.
 
-## 17. Appendix: native Morse energy origins
+## 17. Backup: native Morse energy origins
 
-- Q6 uses D*(exp(-2*a*dr)-2*exp(-a*dr)), with minimum -De.
-- A zero-minimum Morse implementation adds De for each active bond.
-- For only the three published Morse terms: R gains182.75, P gains138.25 kcal/mol.
-- Thus P-R shifts by -44.5; compensating P by +44.5 preserves that convention-only gap.
+- Q6: D*(exp(-2*a*dr)-2*exp(-a*dr)), with minimum-De.
+- Zero-minimum Morse adds De for every active bond.
+- For these terms R gains182.75, P gains138.25 kcal/mol.
+- P-R shifts by-44.5, so add+44.5 to P for convention equivalence.
 
-Speaker notes: Do not treat44.5 as a physical correction to fit the enzyme. Whole-model conversion must include every term and existing fitted offset.
+Speaker notes: Optional. This is only an energy-origin conversion. It does not calibrate the physical model.
 
-## 18. Appendix: full-enzyme production execution
+## 18. Backup: full-enzyme execution evidence
 
-- 6330 atoms; corrected native LJ coefficient conversion.
-- Minimization, heating, equilibration and three mapping production windows.
-- 480 MD steps at0.25fs;15 samples; checkpoint resume tested.
-- Execution evidence only: no calibrated enzyme barrier or convergence claim.
+- 6330 atoms; corrected native LJ import.
+- Minimization, heating, equilibration and three production windows executed.
+- 480 MD steps at 0.25 fs; checkpoint pause/resume tested.
+- This saved DCD is a0.12 ps engineering test, not an observed reaction.
 
-Speaker notes: Optional. Load topology.pdb, then trajectory.dcd and trajectory_resume.dcd from the corrected recorded results. The short trajectory is not an observed chemical reaction.
+Speaker notes: Optional. Load the topology and both saved DCD segments in the documented order. This dataset differs from the21-window1050-energy-record sample used for profile/scan exercises.
 
-## 19. Appendix: archived analysis input recovered
+## 19. Backup: source-profile analysis order
 
-- The new GNCA archive contains qfep.inp: H12=100.4, native alpha=-110 kcal/mol.
-- Morse convention correction +44.5 gives total P offset -65.5 kcal/mol.
-- Default profile mixes state energies per frame before exponential bin averaging.
-- Short OpenMM comparison: about9.57 kcal/mol at18 coarse bins; not fitted to13.2, not convergence evidence.
+- Native QFEP input supplies100.4 coupling and-110 state offset.
+- Constant coupling permits reanalysis from the saved state energies.
+- Evaluate the lower eigenvalue per frame before exponential bin averaging.
+- The sample cannot support native skip4000/minimum 1000 settings; actual settings are disclosed.
 
-Speaker notes: Optional. Source reactive parameters match after Q-index mapping. No GNCA structures replace Des27. Explain the source settings versus the short sampling settings and the remaining boundary/reference validation.
+Speaker notes: Optional. No native binary energy/QFEP parity run is claimed. Keep archived parameter recovery separate from physical transfer validation.
 
-## 20. Appendix: many combinations, one workshop target
+## 20. Backup: how to run longer simulations
 
-- No longer simulation: reuse the completed short-run state energies.
-- 25 grid combinations plus5 matches to the chosen13.2 kcal/mol barrier.
-- One example keeps alpha=-110 and uses H12 about88.72 kcal/mol.
-- Compare reaction free energies: one matched barrier does not identify two parameters.
-- These are workshop target matches, not independent predictions or convergence evidence.
+- Change equilibration_steps and window_equilibration_steps in the chosen JSON.
+- production_steps_per_window and lambda_schedule set the production length.
+- Use a new output directory for changed settings and a separate replica seed.
+- The long template collects10.2 ns; CPU runtime can greatly exceed one night.
 
-Speaker notes: Optional hands-on extension. Run full_enzyme.py --mode scan --open. The dropdown/table keeps the archived baseline visible. Ask participants to find two equal forward barriers with different reaction free energies. Raw records and archived parameters are not modified.
+Speaker notes: Optional. This is after the workshop. Sampling alone cannot establish a missing physical reference calibration. See the full project README; do not start this during the practical.
 
-## 21. Appendix: grey baseline and where to put zero
+## 21. Backup: Amber does work with OpenMM
 
-- Grey dashed: archived H12=100.4, alpha=-110; blue: selected candidate on the same saved energies.
-- Markers show binned free-energy maxima, not independently validated molecular transition states.
-- Raw or offset-corrected gap zero need not be a free-energy maximum.
-- Optional TS-centred view shifts both curves equally and changes no energies or barriers.
+- OpenMM reads Amber prmtop/inpcrd files.
+- AmberTools is needed to rebuild the optional Amber lane, not this practical.
+- That classical compatibility example is separate from OPLS EVB.
+- No Q6, Rosetta or Voth/LAMMPS build is required for today.
 
-Speaker notes: Optional. The illustration uses grid H12=80, alpha=-90. Its raw maximum is-74.36 kcal/mol; a common shift puts it at0 and the baseline at-52.86. Keep the original coordinates and coarse-bin resolution explicit. Use the live viewer checkbox.
+Speaker notes: Optional. Do not mix the paper's conventional Amber MD lane with its Q6/OPLS reaction lane.

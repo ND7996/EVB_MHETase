@@ -7,3 +7,11 @@
 | [MHETase](mhetase_wt/README.md) | Enzyme input audit, short classical endpoints and optional provisional mapping trial. |
 
 The [old-water model](../old_water/README.md) and its archived coupling case studies remain separate. Each workshop labels which calculations are illustrative, executable, calibrated or still incomplete.
+
+Start the ready-to-teach Kemp pack from the repository root:
+
+```bash
+python workshop/kemp_evb/start_workshop.py
+```
+
+It includes a 30-minute talk, 30-minute worksheet, instructor answers, installation pre-work and offline viewers with the small energy sample needed for recomputation. No new long simulation is required for the workshop.

@@ -1,0 +1,7 @@
+# Integrity manifest is byte-based: preserve this portable pack across Git platforms.
+* -text
+# Original source inputs retain fixed spacing and trailing whitespace.
+data/*.fep whitespace=-blank-at-eol,-blank-at-eof
+data/*.inp whitespace=-blank-at-eol,-blank-at-eof
+# Standard Python CSV files use CRLF.
+data/*.csv whitespace=cr-at-eol

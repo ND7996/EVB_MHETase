@@ -1,0 +1,52 @@
+{
+  "scope": "Ready-to-teach browser and optional computation pack; not a physically validated Q6 reproduction.",
+  "talk_minutes": 30,
+  "practical_minutes": 30,
+  "talk_slides": [
+    1,
+    13
+  ],
+  "practical_slides": [
+    14,
+    15
+  ],
+  "browser_only_needs": "Local HTML-capable browser. Python launcher optional. No OpenMM/plotting packages required.",
+  "compute_needs": "Full repository, Python3.12, NumPy, OpenMM8.6.1 and tested EVBOpenMM API; see SETUP.md.",
+  "files": {
+    ".gitattributes": "31177d0179beab299a78f3fb229385a3b5ef2a646dd4a430a7fa17fed1ae841a",
+    ".gitignore": "96eea629706f233ede159e92bb8ce943205c7cdf2f44e37f40ee91df94b4136f",
+    "CHECKS.md": "6255329329c64eba5b0482fb9480a2238c1b3e1e5de89d84764ede15dfc17460",
+    "COMPARISON.md": "28480700c3e279763f8a807bc4d5617bc295432aee1b5bd7575198eb8d6ba020",
+    "HANDS_ON.md": "21ce486d118b909cc8413d9f9ac33ff6d9586e2bc5e18d9d738a2c55a3f41859",
+    "INSTRUCTOR_GUIDE.md": "abd02090a9b36a34ee978b08fd35294ca0cd0e5330e6ee20ad64dbc57fa9bd4a",
+    "Kemp_EVB_workshop.pdf": "19684e7312c6962323a9681938a746b23979c90cf65f70a166b1e53e4b2f2f1b",
+    "Kemp_EVB_workshop.pptx": "f0334e92925572eec522d25e313904072c207fce4c89a327cd6732f065daf2bd",
+    "PARTICIPANT_HANDOUT.pdf": "e99be05a8f6e8f593240b8290cda95a6d1484a70b7dc6f7cff7d5feb55199946",
+    "README.md": "01b779bc2a20f8d5e7f15381a69afa9537a254ef8924e07b3dd42a9150926ab1",
+    "SETUP.md": "9d3a24ebf18e0bffe456a9e35a9336de5f3677bcb03767623e15ae114fea474b",
+    "SLIDES.md": "2c27d300f098914a3de5d4af2b374ff023a7b46369f52c96c1d0f77269a722ef",
+    "SOURCES.md": "01216edeae3c5181436a863a668fb1358ab7de9cdd1062d5cde54f8033aca5b3",
+    "assets/full_enzyme_result.png": "e54689268011af9d20bf6705ea391650318282e12f7e78b7a490218fdf7ef3b3",
+    "assets/kemp_states.png": "7237e665a7c74078b1b6c45102e17605b630d60fab9c44b3319c1f8ec60b978b",
+    "assets/reduced_evb_result.png": "61e540953ab01d5fa85c2f8d07244f6c9022db0c7d8b61ce07abbd7617bbdba4",
+    "assets/source_parameter_profile.png": "1df30e539d20d0eb6367fabc0f4656d1510f3938c8b9886ae4c518318d29d535",
+    "assets/workshop_axis_explanation.png": "7d4ad46dfea100b50611cd50182db80db77b2ed09e0f5f719ffd0ea44ec77fb2",
+    "assets/workshop_parameter_combinations.png": "b34cbe454d02deb2a2bcd62f68fc6d80abd9fcd08d993ca70fe8c1f8f404b280",
+    "data/PROVENANCE.json": "b16437fa0a669936e3ddcea18f86eeb47fa92150166ed0494ad0922d4560de6a",
+    "data/README.md": "d37af67a86140ea52f61d5efbc7af10d18f467b2afa7c565368026fac6afa990",
+    "data/des27_reaction.fep": "01e51c25c3434747b29c418ce3579fd63d538b42bfac9056ca3000f02212e8ae",
+    "data/qfep_reference.inp": "14cdc987bc9aacedee0a959529f0210c34f4e1518ae4dade755d1d7b0299d601",
+    "data/short_run/replica_101_raw.json": "99946c99cd0d8769044d70a611146f4a5438001e728cbd0e4e05a833401978a1",
+    "data/source_profile.csv": "995b22ffbb79ecf16bbe1b32fbb8fc49375d019ff18eb7fda7531f79a6e4e051",
+    "data/workshop_combinations.csv": "a0050ee78d13cf680204e48288e8b6a26c1455455a71d52eef205677d2327772",
+    "index.html": "1db189ce9c9c63aa9f39f9cb4490c48f91acbfe15b136546b51b0c4c8e8a1cc7",
+    "run_practical.py": "fdb0df4ab1f59dddf2077e6e322d51a342d60215010592b4504e111e6e75f0ec",
+    "scripts/build_materials.py": "57942fe1b837e003ad5dc6a18b9c7abb6f211fc6168fc6b472cfec6e4aa18892",
+    "scripts/package_workshop.py": "6391a29153d9b51c0bfa9286ae75c3848970b9240cdc7dbb9bb056789ccc3624",
+    "slides_content.json": "19f7c3d8f372945fd8e5f2f7b3c2b80081b2636179ac180bc60885c9d1814f65",
+    "start_workshop.py": "9791453bd8411255530c664477506ab13251537e62f0c3c8f2f4ffc886e8f6c0",
+    "viewers/evb_core.html": "5aa4cbd09f7594cf6ab38165d39ac0f85e926bd1a556f6ea51a8876d11505898",
+    "viewers/parameter_scan.html": "4f743a7be61843b516745d84401d7b398417403627a549dd4785e08b730dd755",
+    "viewers/source_profile.html": "1351db3ca997e9d86706bd4f66ed58fc70fb2185e6d3da3630e5c7bfdff0c1f4"
+  }
+}
