@@ -4,10 +4,10 @@ The workshop is ready as a teaching/demo pack. Independent physical calibration/
 
 ## Before the audience arrives
 
-1. Pull the complete repository and run `python start_workshop.py --check` from this folder.
+1. Pull the complete repository and run `python start_workshop.py --check` from the workshop/kemp_evb folder.
 2. Open index.html. Check all three viewers and the slides/handout PDFs. Saved browser exercises need no numerical environment or network.
 3. For live numerical evaluation, complete SETUP.md and run `python run_practical.py --check`. CPU is sufficient. Run the three practical steps once with `--no-open` if testing on the presentation laptop.
-4. Use slides1–13 for the30-minute talk; slides14–15 introduce the practical. Slides16 onward are optional backup. Speaker notes are in the PPTX and SLIDES.md.
+4. Use slides1–13 for the30-minute talk; slides14–15 introduce the practical. Slides16 onward are optional backup. Speaker notes are in SLIDES.md.
 5. Keep the browser-only route ready. Do not build environments or run full-enzyme production during the timed session. The small raw-energy sample is bundled; no participant needs an existing local simulation.
 
 ## Talk pacing (exactly30 minutes)
@@ -56,7 +56,7 @@ For longer runs change `equilibration_steps`, `window_equilibration_steps`, `pro
 The delivered slides/viewers need no rebuild. To regenerate after editing this folder, install matplotlib, python-pptx and reportlab in a materials environment, then from the repository root:
 
 ```bash
-python workshop/kemp_evb/scripts/build_materials.py
+python Kemp_EVB/workshop_tools/build_materials.py
 python workshop/kemp_evb/start_workshop.py --check
 ```
 

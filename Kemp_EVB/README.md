@@ -160,7 +160,7 @@ The [recorded demo-results index](demo_results/README.md) includes the executed 
 
 ## Q6 versus OpenMM
 
-The [comparison guide](../workshop/kemp_evb/COMPARISON.md) separates shared EVB theory from differences in force fields, units, solvent/electrostatics, file formats, sampling and validation. Q6 does not inherently mean OPLS and OpenMM does not inherently mean Amber; those are model choices. The engine-independent theory is the focus of the workshop.
+The [comparison guide](../workshop/kemp_evb/index.html#comparison) separates shared EVB theory from differences in force fields, units, solvent/electrostatics, file formats, sampling and validation. Q6 does not inherently mean OPLS and OpenMM does not inherently mean Amber; those are model choices. The engine-independent theory is the focus of the workshop.
 
 [Published results versus the executed demonstrations](docs/PAPER_AND_DEMO_RESULTS.md) explains which numerical comparisons are meaningful.
 

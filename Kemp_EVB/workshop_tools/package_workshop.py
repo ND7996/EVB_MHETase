@@ -5,8 +5,9 @@ import json
 from pathlib import Path
 import shutil
 
-ROOT=Path(__file__).resolve().parents[1]
-REPO=ROOT.parents[1]
+TOOLS=Path(__file__).resolve().parent
+REPO=TOOLS.parents[1]
+ROOT=REPO/'workshop/kemp_evb'
 DATA=REPO/'Kemp_EVB/demo_results'
 
 
@@ -19,8 +20,6 @@ def package():
     inputs=ROOT/'data';inputs.mkdir(exist_ok=True)
     shutil.copy2(REPO/'Kemp_EVB/inputs/q6/Des27_7_IN/Des27_7_IN.fep',inputs/'des27_reaction.fep')
     shutil.copy2(REPO/'Kemp_EVB/inputs/protocol_reference/qfep.inp',inputs/'qfep_reference.inp')
-    shutil.copy2(DATA/'source_parameter_comparison/profile.csv',inputs/'source_profile.csv')
-    shutil.copy2(DATA/'workshop_parameter_scan/combinations.csv',inputs/'workshop_combinations.csv')
     path=inputs/'short_run/replica_101_raw.json';raw=json.loads(path.read_text())
     digest=hashlib.sha256(path.read_bytes()).hexdigest()
     assert digest==json.loads((DATA/'source_parameter_comparison/summary.json').read_text())['raw_sha256'],'Bundled energies differ from the recorded source comparison.'
@@ -31,9 +30,9 @@ def package():
         'calibrated':False,'convergence_established':False,'workshop_recomputation':'Saved-energy post-processing; no enzyme MD rerun required.',
         'source_profile_barrier_kcal_mol':9.572629012215984,'target_matched_examples_are_predictions':False}
     (inputs/'PROVENANCE.json').write_text(json.dumps(provenance,indent=2)+'\n')
-    index=(ROOT/'scripts/index_template.html').read_text()
+    index=(TOOLS/'index_template.html').read_text()
     (ROOT/'index.html').write_text(index)
-    slides=json.loads((ROOT/'slides_content.json').read_text())
+    slides=json.loads((TOOLS/'slides_content.json').read_text())
     sections=[]
     for i,slide in enumerate(slides,1):
         picture=('<img src="assets/'+html.escape(slide['image'])+'" alt="Teaching illustration">') if slide.get('image') else ''

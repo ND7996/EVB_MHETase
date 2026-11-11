@@ -43,7 +43,7 @@ class WorkshopPackTests(unittest.TestCase):
                 self.assertTrue(target.is_file(),f'{source}: {link}')
 
     def test_talk_and_practical_sections_match_the_worksheet(self):
-        slides=json.loads((PACK/'slides_content.json').read_text())
+        slides=json.loads((PACK.parents[1]/'Kemp_EVB/workshop_tools/slides_content.json').read_text())
         talk=[s for s in slides if s['section']=='talk'];practical=[s for s in slides if s['section']=='practical']
         self.assertEqual(len(talk),13);self.assertEqual(sum(s['minutes'] for s in talk),30)
         self.assertEqual(len(practical),2)

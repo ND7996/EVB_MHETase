@@ -13,7 +13,7 @@ from reportlab.lib.utils import simpleSplit
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 
-ROOT=Path(__file__).resolve().parents[1];REPO=ROOT.parents[1];ASSETS=ROOT/'assets';ASSETS.mkdir(exist_ok=True)
+TOOLS=Path(__file__).resolve().parent;REPO=TOOLS.parents[1];ROOT=REPO/'workshop/kemp_evb';ASSETS=ROOT/'assets';ASSETS.mkdir(exist_ok=True)
 DATA=REPO/'Kemp_EVB/demo_results'
 shutil.copy2(DATA/'full_enzyme_engineering/diagonal_energies.png',ASSETS/'full_enzyme_result.png')
 shutil.copy2(DATA/'source_parameter_comparison/profile.png',ASSETS/'source_parameter_profile.png')
@@ -233,10 +233,10 @@ slides.extend([
   'Original article intro/mechanism/results pages and SI Table3 are available in the HTML with full attribution. Native Q6 was not rerun here. Experiment Des27.7=16.7+/-0.3 is an apparent barrier, not the same observable.',
   'q_openmm_comparison.png')
 ])
-(ROOT/'slides_content.json').write_text(json.dumps([{'title':t,'bullets':b,'notes':n,'image':im,'section':'talk' if i<13 else ('practical' if i<15 else 'backup'),'minutes':talk_minutes[i] if i<13 else None} for i,(t,b,n,im) in enumerate(slides)],indent=2)+'\n')
+(TOOLS/'slides_content.json').write_text(json.dumps([{'title':t,'bullets':b,'notes':n,'image':im,'section':'talk' if i<13 else ('practical' if i<15 else 'backup'),'minutes':talk_minutes[i] if i<13 else None} for i,(t,b,n,im) in enumerate(slides)],indent=2)+'\n')
 md='# Kemp EVB workshop: slides and speaker notes\n\n'
 for i,(title,bullets,notes,image) in enumerate(slides,1):md+=f'## {i}. {title}\n\n'+''.join(f'- {b}\n' for b in bullets)+f'\nSpeaker notes: {notes}\n\n'
-(ROOT/'SLIDES.md').write_text(md.rstrip()+'\n')
+(ROOT/'guides/SLIDES.md').write_text(md.rstrip()+'\n')
 prs=Presentation();prs.slide_width=Inches(13.333);prs.slide_height=Inches(7.5)
 for i,(title,bullets,notes,image) in enumerate(slides,1):
  slide=prs.slides.add_slide(prs.slide_layouts[6]);slide.background.fill.solid();slide.background.fill.fore_color.rgb=RGBColor(245,248,252)
@@ -251,9 +251,7 @@ for i,(title,bullets,notes,image) in enumerate(slides,1):
   slide.shapes.add_picture(str(ASSETS/image),Inches(6.4+(6.1-dw)/2),Inches(1.65+(5.0-dh)/2),width=Inches(dw),height=Inches(dh))
  tf=slide.shapes.add_textbox(Inches(.7),Inches(7),Inches(12),Inches(.3)).text_frame;tf.text=f'Kemp | EVB concepts and labelled OpenMM teaching results | {i}/{len(slides)}';tf.paragraphs[0].font.size=Pt(10)
  slide.notes_slide.notes_text_frame.text=notes
-(ROOT/'outputs').mkdir(exist_ok=True)
-(ROOT/'outputs').mkdir(exist_ok=True)
-prs.save(ROOT/'outputs'/'Kemp_EVB_workshop.pptx')
+
 from matplotlib import font_manager
 pdfmetrics.registerFont(TTFont('KempSans',font_manager.findfont(font_manager.FontProperties(family='DejaVu Sans'))))
 pdfmetrics.registerFont(TTFont('KempBold',font_manager.findfont(font_manager.FontProperties(family='DejaVu Sans',weight='bold'))))
@@ -282,7 +280,7 @@ styles.add(ParagraphStyle('KempBody',fontName='KempSans',fontSize=10,leading=14,
 styles.add(ParagraphStyle('KempHeading',fontName='KempBold',fontSize=15,leading=19,spaceBefore=13,spaceAfter=8))
 styles.add(ParagraphStyle('KempCode',fontName='KempMono',fontSize=8,leading=11,spaceAfter=8))
 story=[];code=[];in_code=False
-for line in (ROOT/'HANDS_ON.md').read_text().splitlines():
+for line in (ROOT/'guides/HANDS_ON.md').read_text().splitlines():
  if line.startswith('```'):
   if in_code:story.append(Preformatted('\n'.join(code),styles['KempCode']));code=[]
   in_code=not in_code;continue
