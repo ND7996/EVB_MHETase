@@ -17,3 +17,11 @@ python scripts/full_enzyme.py --mode scan --open
 ```
 
 This uses18 bins by default and writes scan.html, scan.json, combinations.csv and selected_example/profile.html under runs/full_enzyme_short/workshop_scan_target13.2_bins18_min20. Repeating this same output specification replaces only the reproducible workshop reports, not the raw simulation. Use `--couplings`, `--offsets`, `--target-barrier`, `--bins` and `--min-points` to vary the exercise; `--no-refine` keeps only the chosen grid. Select an appropriate target explicitly when studying a different enzyme/case.
+
+## Legend and maximum/zero diagnostics
+
+The plot legend is now inside the SVG. Grey dashed is the archived baseline on the same saved energies; blue is the selected candidate; red dashed is the chosen target. A blue diamond marks the selected binned maximum and an open grey circle the archived maximum. An explicit vertical zero line/tick and horizontal reactant-zero line are shown. `profile_peak` in scan.json/selected-example summary and the extra CSV columns retain raw and offset-corrected peak gaps, bin width and a peak-bin/zero overlap check.
+
+The optional centring checkbox subtracts the selected raw-peak coordinate from both curves. It labels the axis as a display shift and preserves all original data. Only the selected maximum is guaranteed to display at0; the baseline is not independently shifted. This is not a physical requirement or a molecular transition-state validation.
+
+[Raw-view screenshot](viewer_raw_axis.png), [centred-view screenshot](viewer_centered_axis.png), [axis explanation](reading_axes.png). Screenshots intentionally use the grid candidate H12=80, alpha−90 from the user's question, not the default target-matched example. Its raw maximum is−74.3595 kcal/mol and bin width52.8586; the baseline raw maximum is−127.2181. A common+74.3595 display shift puts the selected estimate at0 and baseline estimate at−52.8586. The same free energies and barriers are retained. The coarse bin centre does not establish an exact molecular TS position.

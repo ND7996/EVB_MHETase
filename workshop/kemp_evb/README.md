@@ -66,3 +66,9 @@ python scripts/full_enzyme.py --mode scan --open
 The offline viewer offers25 coupling/offset pairs and five refined matches to13.2 kcal/mol for the uploaded short run. Select curves in the dropdown or table; compare them with the archived baseline. The selected example holds alpha−110 and uses H12≈88.72. Reaction ΔG is also visible and differs between matching pairs. This is an explicit workshop target-matching exercise, not independent prediction or convergence evidence. No longer simulation is needed for the exercise.
 
 Suggested5-minute activity: find two different pairs with the same forward barrier, compare their reaction free energies, then explain why one barrier does not uniquely determine two parameters. Use [the saved viewer](../../Kemp_EVB/demo_results/workshop_parameter_scan/scan.html) if a participant has not completed sampling. Download/open it locally; no external scripts or plotting dependencies are required.
+
+### Explain the grey curve and the TS coordinate
+
+The in-plot legend identifies grey dashed as the archived baseline (H12=100.4, alpha−110) on the same saved energies, blue as the selected candidate and red as the chosen target. Diamond/open-circle markers show the binned profile maxima; they are not validated molecular transition states. Read the original/corrected gaps and bin-width check above the plot.
+
+Raw x=0 and offset-corrected x=0 are diagonal-energy equalities, not requirements for a free-energy maximum. For a presentation origin at the selected estimate, check **Centre selected profile maximum at x = 0 (display only)**. The same horizontal shift is applied to both curves and the original coordinates remain stored. Ask participants why the archived maximum need not also land at0. No energy, coupling, barrier or sampling result changes when the checkbox is toggled. [Illustration](../../Kemp_EVB/demo_results/workshop_parameter_scan/reading_axes.png).

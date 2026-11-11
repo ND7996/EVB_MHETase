@@ -179,3 +179,12 @@ Speaker notes: Optional. Source reactive parameters match after Q-index mapping.
 - These are workshop target matches, not independent predictions or convergence evidence.
 
 Speaker notes: Optional hands-on extension. Run full_enzyme.py --mode scan --open. The dropdown/table keeps the archived baseline visible. Ask participants to find two equal forward barriers with different reaction free energies. Raw records and archived parameters are not modified.
+
+## 21. Appendix: grey baseline and where to put zero
+
+- Grey dashed: archived H12=100.4, alpha=-110; blue: selected candidate on the same saved energies.
+- Markers show binned free-energy maxima, not independently validated molecular transition states.
+- Raw or offset-corrected gap zero need not be a free-energy maximum.
+- Optional TS-centred view shifts both curves equally and changes no energies or barriers.
+
+Speaker notes: Optional. The illustration uses grid H12=80, alpha=-90. Its raw maximum is-74.36 kcal/mol; a common shift puts it at0 and the baseline at-52.86. Keep the original coordinates and coarse-bin resolution explicit. Use the live viewer checkbox.

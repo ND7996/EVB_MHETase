@@ -222,11 +222,11 @@
     },
     {
       "path": "demo_results/workshop_parameter_scan/README.md",
-      "sha256": "54764d120e454e4d5fc00014e360f5f0be691a0e936aa724d86f4bac2bea9126"
+      "sha256": "e8935e0f3f5d6107383ca6d4cc6ca8cfec4caeb3c98687f131812395f6f648f4"
     },
     {
       "path": "demo_results/workshop_parameter_scan/combinations.csv",
-      "sha256": "9a5756a7d74f729710d05b681c2ce8761a352ffa195f3aaddff5408a850273eb"
+      "sha256": "a0050ee78d13cf680204e48288e8b6a26c1455455a71d52eef205677d2327772"
     },
     {
       "path": "demo_results/workshop_parameter_scan/combinations.pdf",
@@ -238,15 +238,23 @@
     },
     {
       "path": "demo_results/workshop_parameter_scan/manifest.json",
-      "sha256": "5bfbf350067c99823ab5497949dd8a66581b30b38fcb18c73db3f973827c6386"
+      "sha256": "c47756190b4de9f4fc3ff24e9ff66cdad4c4d41aa459dc79f265e67184e21ff9"
+    },
+    {
+      "path": "demo_results/workshop_parameter_scan/reading_axes.pdf",
+      "sha256": "fb02c3e819c99587173cde2c12d7d322f164a23c8bddc447caa6117e85681b79"
+    },
+    {
+      "path": "demo_results/workshop_parameter_scan/reading_axes.png",
+      "sha256": "7d4ad46dfea100b50611cd50182db80db77b2ed09e0f5f719ffd0ea44ec77fb2"
     },
     {
       "path": "demo_results/workshop_parameter_scan/scan.html",
-      "sha256": "293d1a5a6e115c1c64bf3904ecbebc33d042c5b6c25a24d6912af4af48314040"
+      "sha256": "4f743a7be61843b516745d84401d7b398417403627a549dd4785e08b730dd755"
     },
     {
       "path": "demo_results/workshop_parameter_scan/scan.json",
-      "sha256": "0e2261ee0009e2892ec6452274f5fb87467027a04e578d5d15ffdeacb7a61ddd"
+      "sha256": "76ff2f00343d231a1d2577d6d669d6b0cf3c91038b0462ee24c4e8dc7f145cd7"
     },
     {
       "path": "demo_results/workshop_parameter_scan/selected_example/profile.csv",
@@ -254,7 +262,7 @@
     },
     {
       "path": "demo_results/workshop_parameter_scan/selected_example/profile.html",
-      "sha256": "2b6135f92de1bc9328a6476dfa83233936e34baf77a754625305b0162109e744"
+      "sha256": "a6fc3298be08cc577925aef19df0211438672ba7020d5bcb30a6cd4956f2399b"
     },
     {
       "path": "demo_results/workshop_parameter_scan/selected_example/profile.svg",
@@ -262,7 +270,15 @@
     },
     {
       "path": "demo_results/workshop_parameter_scan/selected_example/summary.json",
-      "sha256": "6306aaf182bae5cf9b8c20197e39b753dca359cf9ed6cbc0020ff8a903b27719"
+      "sha256": "df9f53b0fc5bfa2f42c071ccde83c5b85ad5307bce09182c647a54a24e6ca4c2"
+    },
+    {
+      "path": "demo_results/workshop_parameter_scan/viewer_centered_axis.png",
+      "sha256": "db97ac19beec9a6b7ad442d001d1fbb86cb20ccea8447a7de8ccc04074c80b8d"
+    },
+    {
+      "path": "demo_results/workshop_parameter_scan/viewer_raw_axis.png",
+      "sha256": "671b0c13fe64e202be577fd176af783fa20162b68fecdb52fc246b1546bf4a5b"
     }
   ],
   "evbopenmm_energetics_sha256": "d2a0fb00c61beee2370ec47fc3a0267227ad014482bf8ee1e7d02a5d57fd79b7",

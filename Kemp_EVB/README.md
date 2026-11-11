@@ -71,6 +71,14 @@ All outputs are labelled **WORKSHOP ONLY / NOT A PREDICTION**. No new dynamics, 
 
 Outputs: `runs/full_enzyme_short/workshop_scan_target13.2_bins18_min20/scan.html`, `combinations.csv`, `scan.json` and `selected_example/profile.html`. Grid values can be changed with `--couplings` and `--offsets`; `--target-barrier` chooses another teaching target and `--no-refine` keeps only the grid.13.2 is the Des27.7-IN computed mean used here as an imposed workshop target, not a universal barrier. Use an appropriate explicit target for another case. Curves use a common raw-gap axis so different offsets can be compared without forcing a TS coordinate to zero.
 
+### Grey baseline, estimated TS and x = 0
+
+The scan viewer now includes an in-plot legend: **grey dashed** is the same saved OpenMM data analysed with archived H12=100.4 and alpha−110; **blue** is the selected candidate; **red dashed** is the chosen barrier target. The selected binned maximum is marked with a blue diamond, and the archived maximum with an open grey circle. Raw/corrected peak gaps, bin width and whether the peak bin contains zero are reported.
+
+The x-axis explicitly marks0. A free-energy maximum need not coincide with raw gap0 or offset-corrected gap0. Those zeros indicate equality of the corresponding diagonal energies, not a definition or validation of a molecular transition state.18 coarse bins provide only a binned TS estimate.
+
+For a TS-at-zero presentation, check **Centre selected profile maximum at x = 0 (display only)**. This subtracts the selected peak's original raw gap from **both curves**, with a labelled display-shift axis. It preserves original gaps, energies and barrier heights; it does not independently centre the grey curve or claim that a physical TS must have zero energy gap. Uncheck it to return to the raw coordinate. Re-run the same scan command after pulling to regenerate an existing viewer. [Illustrated axis explanation](demo_results/workshop_parameter_scan/reading_axes.png).
+
 ### Physical calibration status
 
 The simulation engine is **OpenMM through EVBOpenMM**. This archive resolves the missing author analysis-input values, and its Q-index-normalized reactive FEP parameters match the Des27 inputs. It does **not** supply the independent reference-calibration dataset or validate transfer from Q6 SCAAS/LRF to the changed finite droplet. More sampling and reference/boundary validation remain necessary before reporting a physical barrier. No further file is needed for the source-based comparison command above. [Evidence and status](docs/REFERENCE_CALIBRATION_STATUS.md).

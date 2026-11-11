@@ -4,15 +4,20 @@
   "grid_combinations": 25,
   "target_matches": 5,
   "files": {
-    "combinations.csv": "9a5756a7d74f729710d05b681c2ce8761a352ffa195f3aaddff5408a850273eb",
+    "viewer_raw_axis.png": "671b0c13fe64e202be577fd176af783fa20162b68fecdb52fc246b1546bf4a5b",
+    "combinations.csv": "a0050ee78d13cf680204e48288e8b6a26c1455455a71d52eef205677d2327772",
     "combinations.png": "b34cbe454d02deb2a2bcd62f68fc6d80abd9fcd08d993ca70fe8c1f8f404b280",
     "combinations.pdf": "ae05ccd6f61a2166dbc13601bc246949f613e0b328fe170816a4ad9ad534f73d",
-    "scan.html": "293d1a5a6e115c1c64bf3904ecbebc33d042c5b6c25a24d6912af4af48314040",
-    "README.md": "54764d120e454e4d5fc00014e360f5f0be691a0e936aa724d86f4bac2bea9126",
-    "scan.json": "0e2261ee0009e2892ec6452274f5fb87467027a04e578d5d15ffdeacb7a61ddd",
+    "scan.html": "4f743a7be61843b516745d84401d7b398417403627a549dd4785e08b730dd755",
+    "README.md": "e8935e0f3f5d6107383ca6d4cc6ca8cfec4caeb3c98687f131812395f6f648f4",
+    "reading_axes.png": "7d4ad46dfea100b50611cd50182db80db77b2ed09e0f5f719ffd0ea44ec77fb2",
+    "scan.json": "76ff2f00343d231a1d2577d6d669d6b0cf3c91038b0462ee24c4e8dc7f145cd7",
+    "viewer_centered_axis.png": "db97ac19beec9a6b7ad442d001d1fbb86cb20ccea8447a7de8ccc04074c80b8d",
+    "reading_axes.pdf": "fb02c3e819c99587173cde2c12d7d322f164a23c8bddc447caa6117e85681b79",
     "selected_example/profile.svg": "ed319a237496cf3fe8a83b3042dd1c4902492f384abd3e0cab3f22af13b79b0e",
-    "selected_example/summary.json": "6306aaf182bae5cf9b8c20197e39b753dca359cf9ed6cbc0020ff8a903b27719",
+    "selected_example/summary.json": "df9f53b0fc5bfa2f42c071ccde83c5b85ad5307bce09182c647a54a24e6ca4c2",
     "selected_example/profile.csv": "8695591b9716dc7794f6691f5fb71a44c416e206f18c571a21fa2bcfd4129b0e",
-    "selected_example/profile.html": "2b6135f92de1bc9328a6476dfa83233936e34baf77a754625305b0162109e744"
-  }
+    "selected_example/profile.html": "a6fc3298be08cc577925aef19df0211438672ba7020d5bcb30a6cd4956f2399b"
+  },
+  "view_diagnostics": "In-plot archived/selected/target legend, binned-max markers, explicitzero tick, optional common display shift; numerical profiles/barriers unchanged."
 }

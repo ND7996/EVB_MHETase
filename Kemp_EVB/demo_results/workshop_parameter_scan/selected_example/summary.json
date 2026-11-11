@@ -166,6 +166,18 @@
   "workshop_only": true,
   "candidate_is_archived": false,
   "parameter_origin": "workshop candidate, not archived parameters",
+  "profile_peak": {
+    "bin_index": 5,
+    "raw_gap_kcal_mol": -127.21814593922548,
+    "offset_adjusted_gap_kcal_mol": -61.71814593922548,
+    "free_energy_relative_reactant_kcal_mol": 13.19999614636659,
+    "bin_width_kcal_mol": 52.8586223080888,
+    "raw_bin_lower_kcal_mol": -153.64745709326988,
+    "raw_bin_upper_kcal_mol": -100.78883478518108,
+    "raw_peak_bin_contains_zero": false,
+    "offset_adjusted_peak_bin_contains_zero": false,
+    "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+  },
   "workshop_target_kcal_mol": 13.2,
   "target_matching_error_kcal_mol": 3.853633408823498e-06,
   "selection_policy": "Among target matches, prefer the scanned offset closest to the archived offset, then coupling closest to the archived coupling; otherwise choose closest grid barrier.",

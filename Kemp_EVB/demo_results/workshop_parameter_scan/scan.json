@@ -89,6 +89,18 @@
     "internal_missing_bins": [],
     "candidate_is_archived": true,
     "reference": "reactant",
+    "profile_peak": {
+      "bin_index": 5,
+      "raw_gap_kcal_mol": -127.21814593922548,
+      "offset_adjusted_gap_kcal_mol": -61.71814593922548,
+      "free_energy_relative_reactant_kcal_mol": 9.572629012215984,
+      "bin_width_kcal_mol": 52.8586223080888,
+      "raw_bin_lower_kcal_mol": -153.64745709326988,
+      "raw_bin_upper_kcal_mol": -100.78883478518108,
+      "raw_peak_bin_contains_zero": false,
+      "offset_adjusted_peak_bin_contains_zero": false,
+      "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+    },
     "x": [
       -391.5112574796698,
       -338.652635171581,
@@ -143,6 +155,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -41.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 20.47375861476563,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -196,6 +220,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -41.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 11.459096527595843,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -249,6 +285,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -41.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 4.551395976323793,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -302,6 +350,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 4,
+        "raw_gap_kcal_mol": -180.07676824731436,
+        "offset_adjusted_gap_kcal_mol": -94.57676824731436,
+        "free_energy_relative_reactant_kcal_mol": 0.6560777351491396,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -206.50607940135876,
+        "raw_bin_upper_kcal_mol": -153.64745709326996,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -355,6 +415,7 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": null,
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -408,6 +469,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -51.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 22.76878724960213,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -461,6 +534,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -51.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 14.174426960668516,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -514,6 +599,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -51.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 7.237100358046007,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -567,6 +664,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -51.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 2.0193793293428257,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -620,6 +729,7 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": null,
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -673,6 +783,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 6,
+        "raw_gap_kcal_mol": -74.35952363113662,
+        "offset_adjusted_gap_kcal_mol": -8.859523631136625,
+        "free_energy_relative_reactant_kcal_mol": 27.51343891171865,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -100.78883478518102,
+        "raw_bin_upper_kcal_mol": -47.930212477092226,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": true,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -726,6 +848,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 6,
+        "raw_gap_kcal_mol": -74.35952363113662,
+        "offset_adjusted_gap_kcal_mol": -8.859523631136625,
+        "free_energy_relative_reactant_kcal_mol": 16.844885287659974,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -100.78883478518102,
+        "raw_bin_upper_kcal_mol": -47.930212477092226,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": true,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -779,6 +913,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": true,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -61.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 9.572629012215984,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -832,6 +978,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -61.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 4.368063548673483,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -885,6 +1043,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 14,
+        "raw_gap_kcal_mol": 348.50945483357424,
+        "offset_adjusted_gap_kcal_mol": 414.00945483357424,
+        "free_energy_relative_reactant_kcal_mol": -31.93032771175009,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": 322.08014367952984,
+        "raw_bin_upper_kcal_mol": 374.93876598761864,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -938,6 +1108,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 6,
+        "raw_gap_kcal_mol": -74.35952363113662,
+        "offset_adjusted_gap_kcal_mol": -18.859523631136625,
+        "free_energy_relative_reactant_kcal_mol": 31.84567284630574,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -100.78883478518102,
+        "raw_bin_upper_kcal_mol": -47.930212477092226,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": true,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -991,6 +1173,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 6,
+        "raw_gap_kcal_mol": -74.35952363113662,
+        "offset_adjusted_gap_kcal_mol": -18.859523631136625,
+        "free_energy_relative_reactant_kcal_mol": 21.097107463981647,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -100.78883478518102,
+        "raw_bin_upper_kcal_mol": -47.930212477092226,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": true,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -1044,6 +1238,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 6,
+        "raw_gap_kcal_mol": -74.35952363113662,
+        "offset_adjusted_gap_kcal_mol": -18.859523631136625,
+        "free_energy_relative_reactant_kcal_mol": 12.312059010377382,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -100.78883478518102,
+        "raw_bin_upper_kcal_mol": -47.930212477092226,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": true,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -1097,6 +1303,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -71.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 6.4754922141280105,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -1150,6 +1368,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -71.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 2.0902320041816367,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -1203,6 +1433,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 6,
+        "raw_gap_kcal_mol": -74.35952363113662,
+        "offset_adjusted_gap_kcal_mol": -28.859523631136625,
+        "free_energy_relative_reactant_kcal_mol": 35.07960111377736,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -100.78883478518102,
+        "raw_bin_upper_kcal_mol": -47.930212477092226,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -1256,6 +1498,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 6,
+        "raw_gap_kcal_mol": -74.35952363113662,
+        "offset_adjusted_gap_kcal_mol": -28.859523631136625,
+        "free_energy_relative_reactant_kcal_mol": 24.690232416675784,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -100.78883478518102,
+        "raw_bin_upper_kcal_mol": -47.930212477092226,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -1309,6 +1563,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 6,
+        "raw_gap_kcal_mol": -74.35952363113662,
+        "offset_adjusted_gap_kcal_mol": -28.859523631136625,
+        "free_energy_relative_reactant_kcal_mol": 15.743609131075452,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -100.78883478518102,
+        "raw_bin_upper_kcal_mol": -47.930212477092226,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -1362,6 +1628,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 6,
+        "raw_gap_kcal_mol": -74.35952363113662,
+        "offset_adjusted_gap_kcal_mol": -28.859523631136625,
+        "free_energy_relative_reactant_kcal_mol": 9.243219665588732,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -100.78883478518102,
+        "raw_bin_upper_kcal_mol": -47.930212477092226,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -1415,6 +1693,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -81.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 3.9888596955385225,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -1470,6 +1760,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -41.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 13.199999862613303,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -1523,6 +1825,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -51.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 13.20000345382602,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -1576,6 +1890,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -61.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 13.19999614636659,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -1629,6 +1955,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 6,
+        "raw_gap_kcal_mol": -74.35952363113662,
+        "offset_adjusted_gap_kcal_mol": -18.859523631136625,
+        "free_energy_relative_reactant_kcal_mol": 13.200001982771596,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -100.78883478518102,
+        "raw_bin_upper_kcal_mol": -47.930212477092226,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": true,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -1682,6 +2020,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 6,
+        "raw_gap_kcal_mol": -74.35952363113662,
+        "offset_adjusted_gap_kcal_mol": -28.859523631136625,
+        "free_energy_relative_reactant_kcal_mol": 13.199997758247203,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -100.78883478518102,
+        "raw_bin_upper_kcal_mol": -47.930212477092226,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -1737,6 +2087,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -41.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 20.47375861476563,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -1790,6 +2152,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -41.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 11.459096527595843,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -1843,6 +2217,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -41.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 4.551395976323793,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -1896,6 +2282,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 4,
+        "raw_gap_kcal_mol": -180.07676824731436,
+        "offset_adjusted_gap_kcal_mol": -94.57676824731436,
+        "free_energy_relative_reactant_kcal_mol": 0.6560777351491396,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -206.50607940135876,
+        "raw_bin_upper_kcal_mol": -153.64745709326996,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -1949,6 +2347,7 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": null,
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -2002,6 +2401,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -51.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 22.76878724960213,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -2055,6 +2466,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -51.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 14.174426960668516,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -2108,6 +2531,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -51.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 7.237100358046007,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -2161,6 +2596,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -51.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 2.0193793293428257,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -2214,6 +2661,7 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": null,
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -2267,6 +2715,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 6,
+        "raw_gap_kcal_mol": -74.35952363113662,
+        "offset_adjusted_gap_kcal_mol": -8.859523631136625,
+        "free_energy_relative_reactant_kcal_mol": 27.51343891171865,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -100.78883478518102,
+        "raw_bin_upper_kcal_mol": -47.930212477092226,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": true,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -2320,6 +2780,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 6,
+        "raw_gap_kcal_mol": -74.35952363113662,
+        "offset_adjusted_gap_kcal_mol": -8.859523631136625,
+        "free_energy_relative_reactant_kcal_mol": 16.844885287659974,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -100.78883478518102,
+        "raw_bin_upper_kcal_mol": -47.930212477092226,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": true,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -2373,6 +2845,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": true,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -61.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 9.572629012215984,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -2426,6 +2910,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -61.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 4.368063548673483,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -2479,6 +2975,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 14,
+        "raw_gap_kcal_mol": 348.50945483357424,
+        "offset_adjusted_gap_kcal_mol": 414.00945483357424,
+        "free_energy_relative_reactant_kcal_mol": -31.93032771175009,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": 322.08014367952984,
+        "raw_bin_upper_kcal_mol": 374.93876598761864,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -2532,6 +3040,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 6,
+        "raw_gap_kcal_mol": -74.35952363113662,
+        "offset_adjusted_gap_kcal_mol": -18.859523631136625,
+        "free_energy_relative_reactant_kcal_mol": 31.84567284630574,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -100.78883478518102,
+        "raw_bin_upper_kcal_mol": -47.930212477092226,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": true,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -2585,6 +3105,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 6,
+        "raw_gap_kcal_mol": -74.35952363113662,
+        "offset_adjusted_gap_kcal_mol": -18.859523631136625,
+        "free_energy_relative_reactant_kcal_mol": 21.097107463981647,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -100.78883478518102,
+        "raw_bin_upper_kcal_mol": -47.930212477092226,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": true,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -2638,6 +3170,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 6,
+        "raw_gap_kcal_mol": -74.35952363113662,
+        "offset_adjusted_gap_kcal_mol": -18.859523631136625,
+        "free_energy_relative_reactant_kcal_mol": 12.312059010377382,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -100.78883478518102,
+        "raw_bin_upper_kcal_mol": -47.930212477092226,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": true,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -2691,6 +3235,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -71.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 6.4754922141280105,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -2744,6 +3300,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -71.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 2.0902320041816367,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -2797,6 +3365,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 6,
+        "raw_gap_kcal_mol": -74.35952363113662,
+        "offset_adjusted_gap_kcal_mol": -28.859523631136625,
+        "free_energy_relative_reactant_kcal_mol": 35.07960111377736,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -100.78883478518102,
+        "raw_bin_upper_kcal_mol": -47.930212477092226,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -2850,6 +3430,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 6,
+        "raw_gap_kcal_mol": -74.35952363113662,
+        "offset_adjusted_gap_kcal_mol": -28.859523631136625,
+        "free_energy_relative_reactant_kcal_mol": 24.690232416675784,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -100.78883478518102,
+        "raw_bin_upper_kcal_mol": -47.930212477092226,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -2903,6 +3495,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 6,
+        "raw_gap_kcal_mol": -74.35952363113662,
+        "offset_adjusted_gap_kcal_mol": -28.859523631136625,
+        "free_energy_relative_reactant_kcal_mol": 15.743609131075452,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -100.78883478518102,
+        "raw_bin_upper_kcal_mol": -47.930212477092226,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -2956,6 +3560,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 6,
+        "raw_gap_kcal_mol": -74.35952363113662,
+        "offset_adjusted_gap_kcal_mol": -28.859523631136625,
+        "free_energy_relative_reactant_kcal_mol": 9.243219665588732,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -100.78883478518102,
+        "raw_bin_upper_kcal_mol": -47.930212477092226,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -3009,6 +3625,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -81.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 3.9888596955385225,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -3062,6 +3690,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -41.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 13.199999862613303,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -3115,6 +3755,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -51.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 13.20000345382602,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -3168,6 +3820,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 5,
+        "raw_gap_kcal_mol": -127.21814593922548,
+        "offset_adjusted_gap_kcal_mol": -61.71814593922548,
+        "free_energy_relative_reactant_kcal_mol": 13.19999614636659,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -153.64745709326988,
+        "raw_bin_upper_kcal_mol": -100.78883478518108,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -3221,6 +3885,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 6,
+        "raw_gap_kcal_mol": -74.35952363113662,
+        "offset_adjusted_gap_kcal_mol": -18.859523631136625,
+        "free_energy_relative_reactant_kcal_mol": 13.200001982771596,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -100.78883478518102,
+        "raw_bin_upper_kcal_mol": -47.930212477092226,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": true,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -3274,6 +3950,18 @@
       "internal_missing_bins": [],
       "candidate_is_archived": false,
       "reference": "reactant",
+      "profile_peak": {
+        "bin_index": 6,
+        "raw_gap_kcal_mol": -74.35952363113662,
+        "offset_adjusted_gap_kcal_mol": -28.859523631136625,
+        "free_energy_relative_reactant_kcal_mol": 13.199997758247203,
+        "bin_width_kcal_mol": 52.8586223080888,
+        "raw_bin_lower_kcal_mol": -100.78883478518102,
+        "raw_bin_upper_kcal_mol": -47.930212477092226,
+        "raw_peak_bin_contains_zero": false,
+        "offset_adjusted_peak_bin_contains_zero": false,
+        "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+      },
       "x": [
         -391.5112574796698,
         -338.652635171581,
@@ -3328,6 +4016,18 @@
     "internal_missing_bins": [],
     "candidate_is_archived": false,
     "reference": "reactant",
+    "profile_peak": {
+      "bin_index": 5,
+      "raw_gap_kcal_mol": -127.21814593922548,
+      "offset_adjusted_gap_kcal_mol": -61.71814593922548,
+      "free_energy_relative_reactant_kcal_mol": 13.19999614636659,
+      "bin_width_kcal_mol": 52.8586223080888,
+      "raw_bin_lower_kcal_mol": -153.64745709326988,
+      "raw_bin_upper_kcal_mol": -100.78883478518108,
+      "raw_peak_bin_contains_zero": false,
+      "offset_adjusted_peak_bin_contains_zero": false,
+      "interpretation": "Binned free-energy maximum (TS estimate); a molecular transition state has not been validated."
+    },
     "x": [
       -391.5112574796698,
       -338.652635171581,

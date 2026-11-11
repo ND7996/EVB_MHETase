@@ -27,6 +27,12 @@ class WorkshopScanTests(unittest.TestCase):
         for match in result['target_matches']:self.assertAlmostEqual(match['barrier_kcal_mol'],13.2,places=4)
         self.assertNotAlmostEqual(result['target_matches'][0]['reaction_dg_kcal_mol'],result['target_matches'][1]['reaction_dg_kcal_mol'])
         self.assertEqual(result['best']['native_alpha_kcal_mol'],-110.)
+        for row in result['target_matches']+[result['baseline']]:
+            peak=row['profile_peak'];i=peak['bin_index']
+            self.assertAlmostEqual(peak['raw_gap_kcal_mol'],row['x'][i])
+            self.assertAlmostEqual(peak['offset_adjusted_gap_kcal_mol'],row['x'][i]-row['total_product_offset_kcal_mol'])
+            self.assertAlmostEqual(peak['free_energy_relative_reactant_kcal_mol'],row['barrier_kcal_mol'])
+            self.assertEqual(peak['raw_peak_bin_contains_zero'],peak['raw_bin_lower_kcal_mol']<=0<=peak['raw_bin_upper_kcal_mol'])
         self.assertFalse(result['calibrated']);self.assertTrue(summary['workshop_only'])
         self.assertFalse(summary['physical_barrier_available'])
         self.assertEqual(summary['native_qfep']['coupling_kcal_mol'],100.4)
@@ -36,6 +42,10 @@ class WorkshopScanTests(unittest.TestCase):
             page=(Path(directory)/'scan.html').read_text()
             self.assertIn('NOT A PREDICTION',page)
             self.assertNotIn('src="https:',page)
+            self.assertIn('legend-archived',page)
+            self.assertIn('Centre selected profile maximum',page)
+            self.assertIn('display shift only',page)
+            self.assertIn('zero-line',page)
             self.assertTrue((Path(directory)/'combinations.csv').exists())
             self.assertIn('WORKSHOP TARGET MATCH',(Path(directory)/'selected_example/profile.svg').read_text())
 
