@@ -1,0 +1,38 @@
+{
+  "calibrated": false,
+  "convergence_established": false,
+  "physical_barrier_available": false,
+  "coupling_kcal_mol": 10.0,
+  "extra_product_offset_kcal_mol": 0.0,
+  "morse_convention_correction_kcal_mol": 44.5,
+  "total_product_offset_kcal_mol": 44.5,
+  "resolved_bins": 18,
+  "internal_missing_bins": [],
+  "conditional_barrier_estimate_kcal_mol": 109.17711618141088,
+  "conditional_reaction_free_energy_kcal_mol": 51.2340496082979,
+  "profile_shape": "double_well",
+  "coverage": {
+    "sampled_gap_kcal_mol": [
+      -417.94056863371424,
+      533.5146329118851
+    ],
+    "resolved_gap_kcal_mol": [
+      -391.51125747966984,
+      507.08532175784075
+    ],
+    "n_bins": 18,
+    "n_bins_resolved": 18,
+    "n_bins_dropped_low": 0,
+    "n_bins_dropped_high": 0,
+    "truncated_basins": [],
+    "gap_bounds_rule": "full sampled range",
+    "n_samples_excluded_by_bounds": 0
+  },
+  "sampling_complete": true,
+  "warnings": [
+    "Reactant minimum could not be located robustly; using first profile point.",
+    "Product minimum could not be located robustly; using last profile point.",
+    "Uncalibrated trial parameters; not the paper barrier or a validated physical prediction.",
+    "A single short trajectory does not establish convergence or independent-sample uncertainty."
+  ]
+}

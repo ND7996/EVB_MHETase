@@ -1,0 +1,71 @@
+{
+  "calibrated": false,
+  "convergence_established": false,
+  "physical_barrier_available": false,
+  "coupling_kcal_mol": 10.0,
+  "extra_product_offset_kcal_mol": 0.0,
+  "morse_convention_correction_kcal_mol": 44.5,
+  "total_product_offset_kcal_mol": 44.5,
+  "resolved_bins": 8,
+  "internal_missing_bins": [
+    2,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    24,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37
+  ],
+  "conditional_barrier_estimate_kcal_mol": null,
+  "conditional_reaction_free_energy_kcal_mol": null,
+  "profile_shape": "flat_or_monotonic",
+  "coverage": {
+    "sampled_gap_kcal_mol": [
+      -417.94056863371424,
+      533.5146329118851
+    ],
+    "resolved_gap_kcal_mol": [
+      -406.0473786143943,
+      497.83506285392525
+    ],
+    "n_bins": 40,
+    "n_bins_resolved": 8,
+    "n_bins_dropped_low": 0,
+    "n_bins_dropped_high": 1,
+    "truncated_basins": [],
+    "gap_bounds_rule": "full sampled range",
+    "n_samples_excluded_by_bounds": 0
+  },
+  "sampling_complete": true,
+  "warnings": [
+    "Product basin appears on the reactant side of the gap coordinate.",
+    "No transition-state maximum between the reactant and product basins (flat/monotonic ground-state profile); dG-dagger is undefined.",
+    "Uncalibrated trial parameters; not the paper barrier or a validated physical prediction.",
+    "A single short trajectory does not establish convergence or independent-sample uncertainty.",
+    "Internal unresolved bins: do not interpret a barrier across the disconnected profile."
+  ]
+}

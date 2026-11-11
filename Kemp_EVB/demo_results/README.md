@@ -19,3 +19,7 @@ Open the HTML locally after pulling. Its sliders perform algebraic recalculation
 The corrected 6,330-atom EVBOpenMM adaptation completes minimization, heating, equilibration and three mapping production windows: 480 MD steps at 0.25 fs, one replica, 15 samples. A timed relaxation pause and a production interruption were resumed without duplicate committed samples. Load the PDB, then the first and resumed DCDs in order.
 
 These outputs replace the earlier full-enzyme prototype results, which had an incorrect ordinary LJ epsilon conversion. The corrected short run tests execution; its bounded relaxation and brief sampling do not establish a calibrated barrier, equilibrium or convergence. The default short workflow exposes 21 windows; only the three-window smoke preset is represented in these recorded files.
+
+## Explicit target-fitting illustration
+
+[Target-fitted13.2 kcal/mol curve and before/after comparison](target_fitted_13p2/README.md). It uses the uploaded completed short run with18 coarse bins and fixed illustrative coupling10; the fitted offset and implied reaction free energy are reported. This is a chosen-target match, **not independent validation, paper-profile reproduction or a calibrated physical prediction**.

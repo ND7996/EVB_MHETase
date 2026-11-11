@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "demo_results/README.md",
-      "sha256": "99b12286a8cbd12a4683981e156407321c9cd63764c5abe4058f0b03f136cb90"
+      "sha256": "c03f0ece26f3ad63edfd4c0f7e5f7394fd4f796627dcae21db4ad01530bebbba"
     },
     {
       "path": "demo_results/amber_smoke/final.pdb",
@@ -143,6 +143,50 @@
     {
       "path": "demo_results/morse_components/morse_components.svg",
       "sha256": "30d64c1d8b282966d0f48f508e9797bfd6a6202ae716488c1c4f645610b37193"
+    },
+    {
+      "path": "demo_results/target_fitted_13p2/README.md",
+      "sha256": "2d495ecd430431e1719768d0bdd359ac607c97d68c1918307f7af444983ebae7"
+    },
+    {
+      "path": "demo_results/target_fitted_13p2/profile.csv",
+      "sha256": "a54ded6f299bcdd2d7c48e5dcc675888f879993ea061da7b4973d96ccf1ca419"
+    },
+    {
+      "path": "demo_results/target_fitted_13p2/profile.html",
+      "sha256": "376cad09a91b33bec5914ffa44f69d5f1b95b47a7bd4bc764f0323cb5d06d6ed"
+    },
+    {
+      "path": "demo_results/target_fitted_13p2/profile.pdf",
+      "sha256": "665f251b5f2e6adca2bcf5a9f4141a911fe80712b01521717f93c984a504736e"
+    },
+    {
+      "path": "demo_results/target_fitted_13p2/profile.png",
+      "sha256": "2d4a40bf327828f1913c73f1634c766dcdd4e4c7896f5faea9aabe30f64ebc93"
+    },
+    {
+      "path": "demo_results/target_fitted_13p2/profile.svg",
+      "sha256": "1e14699bc345bdeeb5e7cfd3819394dd44229808646a443d25ac60ca2fa66d45"
+    },
+    {
+      "path": "demo_results/target_fitted_13p2/summary.json",
+      "sha256": "094516576219e0c5c711b0f803440a41004b5ad9b320ec7b1404b942b1016108"
+    },
+    {
+      "path": "demo_results/target_fitted_13p2/unfitted_18bins_profile.csv",
+      "sha256": "037a499ad900c5a9ae5c2a44ef2d08fcf2eca213952939d8778e5867605c1adc"
+    },
+    {
+      "path": "demo_results/target_fitted_13p2/unfitted_18bins_summary.json",
+      "sha256": "54e050faaa79e052328119e089b891aefefdacea3d72880342e1b2759824e1cf"
+    },
+    {
+      "path": "demo_results/target_fitted_13p2/unfitted_40bins_profile.csv",
+      "sha256": "ec48f830405be81290c92a552d9994fac38ff75d720905a25067cc67d817f80d"
+    },
+    {
+      "path": "demo_results/target_fitted_13p2/unfitted_40bins_summary.json",
+      "sha256": "f0ade55fb70184317ed011ecec31c3a9eef5d4f11876ad9b2f684f1fe3c5ac23"
     }
   ],
   "evbopenmm_energetics_sha256": "d2a0fb00c61beee2370ec47fc3a0267227ad014482bf8ee1e7d02a5d57fd79b7",

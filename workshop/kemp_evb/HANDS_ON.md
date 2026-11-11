@@ -92,3 +92,11 @@ python scripts/full_enzyme.py --mode profile --coupling 10 --offset 0 --open
 ```
 
 Run from `Kemp_EVB` after the 21-window short workflow completes. This reuses the saved raw energies and writes HTML/SVG/CSV without new dynamics or Matplotlib. The supplied coupling/extra offset are illustrative, not calibrated paper parameters. Missing bins remain gaps; read the generated summary before interpreting any conditional barrier estimate.
+
+### Target-fitting exercise (not model validation)
+
+```bash
+python scripts/full_enzyme.py --mode target-fit --target-barrier 13.2 --coupling 10 --bins 18 --open
+```
+
+This intentionally fits one extra offset at a fixed illustrative coupling. Show the resulting reaction free energy and the unfitted comparison, not just the matched barrier. The uploaded example needs an extra offset−224.516 kcal/mol and implies reaction ΔG−172.923 kcal/mol. Both lack independent reference calibration. Explain why matching one number cannot validate the entire curve and why coarsening40 unresolved bins to18 connected bins does not create new sampling.

@@ -55,6 +55,16 @@ This reads `runs/full_enzyme_short/replica_101_raw.json` without running new dyn
 
 The defaults are 40 bins and 20 points per bin. `--bins` and `--min-points` change reporting resolution/coverage requirements, not sampling quality. Use `--config` and `--output-dir` when analyzing another run. Completed raw records from earlier workflow versions can be analyzed; restarting dynamics still requires the original matching force code/config.
 
+### Fit an explicitly chosen barrier target (illustration only)
+
+```bash
+python scripts/full_enzyme.py --mode target-fit --target-barrier 13.2 --coupling 10 --bins 18 --open
+```
+
+This holds the chosen coupling fixed and fits only the extra product offset to the selected forward-barrier target. It does not rescale the plotted energy axis, insert a peak or interpolate missing bins. The fit refuses disconnected resolved curves at the selected resolution. A connected coarse curve is not proof of adequate finer-scale sampling.
+
+For the uploaded short run,40 bins were fragmented;18 coarse bins were connected. At illustrative H12=10, the fitted extra offset is **−224.516 kcal/mol**, giving the imposed **13.200 kcal/mol** barrier and an unvalidated reaction free energy of **−172.923 kcal/mol**. The [saved comparison](demo_results/target_fitted_13p2/README.md) shows both before and after. This numerical match is **not independent prediction or physical/reference calibration**; one barrier cannot determine both coupling and offset, and it does not validate the reaction free energy. The13.2 target is the published Des27.7-IN computed mean, not recovered author parameter values.
+
 ### Longer production and settings
 
 Change the following keys in `configs/full_enzyme_short.json` **before starting a new run**:
