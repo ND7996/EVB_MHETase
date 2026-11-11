@@ -27,3 +27,7 @@ These outputs replace the earlier full-enzyme prototype results, which had an in
 ## Preferred archived-parameter comparison
 
 [Source-based comparison plot and analysis](source_parameter_comparison/README.md) now uses recovered author QFEP input (H12=100.4, native alpha−110) with the explicit Morse convention correction. Energies are mixed per frame before exponential bin averaging. The uploaded short run gives about9.57 kcal/mol at18 coarse bins, without fitting13.2. This is an unvalidated source-parameter comparison, not a reproduced published barrier. The earlier target-fitted curve is retained as a labelled illustration, not the preferred analysis.
+
+## Workshop parameter scan (no new dynamics)
+
+[Interactive25-combination viewer, five target-matched examples and full comparison](workshop_parameter_scan/README.md). This intentionally matches the chosen13.2 target for teaching. The archived baseline remains distinct; every candidate's reaction free energy is shown. It does not establish independent physical calibration or convergence.

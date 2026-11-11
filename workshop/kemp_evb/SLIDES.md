@@ -129,7 +129,7 @@ Speaker notes: Practical first15min. Use HANDS_ON.md exact commands.
 
 - 15-20: recompute a second coupling/offset combination and compare.
 - 20-25: inspect native -De Morse wells and the energy-origin conversion.
-- 25-30: inspect corrected full-enzyme mapping DCD and production energy trace.
+- 25-30: inspect the coupling/offset grid; find two pairs matching one barrier.
 - If a live run is slow, use the recorded, clearly labelled results.
 
 Speaker notes: Practical next15min. A short mapping trajectory is not an observed Kemp reaction; calibration and convergence remain separate.
@@ -169,3 +169,13 @@ Speaker notes: Optional. Load topology.pdb, then trajectory.dcd and trajectory_r
 - Short OpenMM comparison: about9.57 kcal/mol at18 coarse bins; not fitted to13.2, not convergence evidence.
 
 Speaker notes: Optional. Source reactive parameters match after Q-index mapping. No GNCA structures replace Des27. Explain the source settings versus the short sampling settings and the remaining boundary/reference validation.
+
+## 20. Appendix: many combinations, one workshop target
+
+- No longer simulation: reuse the completed short-run state energies.
+- 25 grid combinations plus5 matches to the chosen13.2 kcal/mol barrier.
+- One example keeps alpha=-110 and uses H12 about88.72 kcal/mol.
+- Compare reaction free energies: one matched barrier does not identify two parameters.
+- These are workshop target matches, not independent predictions or convergence evidence.
+
+Speaker notes: Optional hands-on extension. Run full_enzyme.py --mode scan --open. The dropdown/table keeps the archived baseline visible. Ask participants to find two equal forward barriers with different reaction free energies. Raw records and archived parameters are not modified.

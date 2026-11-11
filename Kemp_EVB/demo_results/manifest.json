@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "demo_results/README.md",
-      "sha256": "b4c19828ec107e15848550d4be100aaf95493148bf7fb200ced6fe621428da8f"
+      "sha256": "12402b0a23962101d92fad539ee1108ba9bc503a40a9a9f32cd5915df7e8827b"
     },
     {
       "path": "demo_results/amber_smoke/final.pdb",
@@ -219,9 +219,54 @@
     {
       "path": "demo_results/target_fitted_13p2/unfitted_40bins_summary.json",
       "sha256": "f0ade55fb70184317ed011ecec31c3a9eef5d4f11876ad9b2f684f1fe3c5ac23"
+    },
+    {
+      "path": "demo_results/workshop_parameter_scan/README.md",
+      "sha256": "54764d120e454e4d5fc00014e360f5f0be691a0e936aa724d86f4bac2bea9126"
+    },
+    {
+      "path": "demo_results/workshop_parameter_scan/combinations.csv",
+      "sha256": "9a5756a7d74f729710d05b681c2ce8761a352ffa195f3aaddff5408a850273eb"
+    },
+    {
+      "path": "demo_results/workshop_parameter_scan/combinations.pdf",
+      "sha256": "ae05ccd6f61a2166dbc13601bc246949f613e0b328fe170816a4ad9ad534f73d"
+    },
+    {
+      "path": "demo_results/workshop_parameter_scan/combinations.png",
+      "sha256": "b34cbe454d02deb2a2bcd62f68fc6d80abd9fcd08d993ca70fe8c1f8f404b280"
+    },
+    {
+      "path": "demo_results/workshop_parameter_scan/manifest.json",
+      "sha256": "5bfbf350067c99823ab5497949dd8a66581b30b38fcb18c73db3f973827c6386"
+    },
+    {
+      "path": "demo_results/workshop_parameter_scan/scan.html",
+      "sha256": "293d1a5a6e115c1c64bf3904ecbebc33d042c5b6c25a24d6912af4af48314040"
+    },
+    {
+      "path": "demo_results/workshop_parameter_scan/scan.json",
+      "sha256": "0e2261ee0009e2892ec6452274f5fb87467027a04e578d5d15ffdeacb7a61ddd"
+    },
+    {
+      "path": "demo_results/workshop_parameter_scan/selected_example/profile.csv",
+      "sha256": "8695591b9716dc7794f6691f5fb71a44c416e206f18c571a21fa2bcfd4129b0e"
+    },
+    {
+      "path": "demo_results/workshop_parameter_scan/selected_example/profile.html",
+      "sha256": "2b6135f92de1bc9328a6476dfa83233936e34baf77a754625305b0162109e744"
+    },
+    {
+      "path": "demo_results/workshop_parameter_scan/selected_example/profile.svg",
+      "sha256": "ed319a237496cf3fe8a83b3042dd1c4902492f384abd3e0cab3f22af13b79b0e"
+    },
+    {
+      "path": "demo_results/workshop_parameter_scan/selected_example/summary.json",
+      "sha256": "6306aaf182bae5cf9b8c20197e39b753dca359cf9ed6cbc0020ff8a903b27719"
     }
   ],
   "evbopenmm_energetics_sha256": "d2a0fb00c61beee2370ec47fc3a0267227ad014482bf8ee1e7d02a5d57fd79b7",
   "full_enzyme_adaptation": "Corrected normal LJ import; minimization through mapping production; short end-to-end and restart checks; uncalibrated changed droplet model.",
-  "source_parameter_comparison": "Author QFEP input recovered: constant H12=100.4 and native alpha\u2212110; +44.5 Morse correction; per-frame analysis; changed-model transfer unvalidated."
+  "source_parameter_comparison": "Author QFEP input recovered: constant H12=100.4 and native alpha\u2212110; +44.5 Morse correction; per-frame analysis; changed-model transfer unvalidated.",
+  "workshop_scan": "25 grid combinations plus5 target-matched examples on saved energies; chosen13.2 target, not independent calibration."
 }

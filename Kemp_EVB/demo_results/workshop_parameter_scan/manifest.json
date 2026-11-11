@@ -1,0 +1,18 @@
+{
+  "scope": "Workshop-only parameter scan and target matching; no independent prediction or new dynamics",
+  "raw_sha256": "99946c99cd0d8769044d70a611146f4a5438001e728cbd0e4e05a833401978a1",
+  "grid_combinations": 25,
+  "target_matches": 5,
+  "files": {
+    "combinations.csv": "9a5756a7d74f729710d05b681c2ce8761a352ffa195f3aaddff5408a850273eb",
+    "combinations.png": "b34cbe454d02deb2a2bcd62f68fc6d80abd9fcd08d993ca70fe8c1f8f404b280",
+    "combinations.pdf": "ae05ccd6f61a2166dbc13601bc246949f613e0b328fe170816a4ad9ad534f73d",
+    "scan.html": "293d1a5a6e115c1c64bf3904ecbebc33d042c5b6c25a24d6912af4af48314040",
+    "README.md": "54764d120e454e4d5fc00014e360f5f0be691a0e936aa724d86f4bac2bea9126",
+    "scan.json": "0e2261ee0009e2892ec6452274f5fb87467027a04e578d5d15ffdeacb7a61ddd",
+    "selected_example/profile.svg": "ed319a237496cf3fe8a83b3042dd1c4902492f384abd3e0cab3f22af13b79b0e",
+    "selected_example/summary.json": "6306aaf182bae5cf9b8c20197e39b753dca359cf9ed6cbc0020ff8a903b27719",
+    "selected_example/profile.csv": "8695591b9716dc7794f6691f5fb71a44c416e206f18c571a21fa2bcfd4129b0e",
+    "selected_example/profile.html": "2b6135f92de1bc9328a6476dfa83233936e34baf77a754625305b0162109e744"
+  }
+}

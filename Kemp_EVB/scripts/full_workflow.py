@@ -211,6 +211,9 @@ def run(args):
     if args.case is not None:cfg['case']=args.case
     out=args.output_dir or ROOT/'runs/full_enzyme_short';out=Path(out);out.mkdir(parents=True,exist_ok=True)
     if args.mode=='diagnose':return diagnose(out,cfg['seed'])
+    if args.mode=='scan':
+        from workshop_scan import run as run_scan
+        return run_scan(args,out,cfg['seed'])
     if args.mode=='target-fit':
         from kemp_profile import run_target
         return run_target(args,out,cfg['seed'])

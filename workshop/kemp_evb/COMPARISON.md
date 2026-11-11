@@ -44,3 +44,7 @@ Longer lengths and platform settings are documented in the [Kemp README](../../K
 ### Archived QFEP input: current source evidence
 
 The newly uploaded Kemp_variants.zip supplies the original analysis input. Its reactive FEP matches the Des27 input after Q-index mapping. [Recovered values, energy conventions and analysis formula order](../../Kemp_EVB/docs/ARCHIVED_QFEP_PARAMETERS.md). Prefer the default source-parameter profile route to the earlier illustrative H12=10 or target-fit exercises. Explain that a source-based comparison is still not exact Q6 reproduction or convergence evidence.
+
+### Parameter-sensitivity exercise
+
+The workshop scan reuses saved per-state energies for multiple off-diagonal couplings and offsets. It is offline post-processing; selecting a new curve does not launch OpenMM dynamics. Multiple pairs can match a chosen forward barrier while predicting different reaction thermochemistry. Label those curves target-matched, and keep the archived-input baseline separate from them.

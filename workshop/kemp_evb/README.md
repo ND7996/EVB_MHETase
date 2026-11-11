@@ -54,3 +54,15 @@ From `Kemp_EVB`, this reuses the completed21-window short records without new dy
 ### Archived QFEP input: current source evidence
 
 The newly uploaded Kemp_variants.zip supplies the original analysis input. Its reactive FEP matches the Des27 input after Q-index mapping. [Recovered values, energy conventions and analysis formula order](../../Kemp_EVB/docs/ARCHIVED_QFEP_PARAMETERS.md). Prefer the default source-parameter profile route to the earlier illustrative H12=10 or target-fit exercises. Explain that a source-based comparison is still not exact Q6 reproduction or convergence evidence.
+
+## Workshop parameter combinations: no additional simulation required
+
+From `Kemp_EVB`, using the completed short-run energies:
+
+```bash
+python scripts/full_enzyme.py --mode scan --open
+```
+
+The offline viewer offers25 coupling/offset pairs and five refined matches to13.2 kcal/mol for the uploaded short run. Select curves in the dropdown or table; compare them with the archived baseline. The selected example holds alpha−110 and uses H12≈88.72. Reaction ΔG is also visible and differs between matching pairs. This is an explicit workshop target-matching exercise, not independent prediction or convergence evidence. No longer simulation is needed for the exercise.
+
+Suggested5-minute activity: find two different pairs with the same forward barrier, compare their reaction free energies, then explain why one barrier does not uniquely determine two parameters. Use [the saved viewer](../../Kemp_EVB/demo_results/workshop_parameter_scan/scan.html) if a participant has not completed sampling. Download/open it locally; no external scripts or plotting dependencies are required.

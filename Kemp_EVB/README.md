@@ -57,6 +57,20 @@ The default reporting resolution remains40 bins if `--bins` is omitted. It leave
 
 Explicit `--coupling/--offset` still selects the older illustrative eigenvalue-of-binned-diabatic-curves construction. That is a different calculation, not the preferred archived-parameter comparison. All prior target-fit graphs remain illustrations. [Recovered input, parameter matching and convention details](docs/ARCHIVED_QFEP_PARAMETERS.md).
 
+### Workshop: many combinations, without more simulation
+
+```bash
+python scripts/full_enzyme.py --mode scan --open
+```
+
+This reads the existing short-run energies and opens an offline interactive viewer. It computes25 combinations (H12=60,80,100.4,120,140; Q-convention offsets−130,−120,−110,−100,−90 kcal/mol), then finds target-matching couplings where possible at each fixed offset. Defaults are18 coarse bins, minimum20/window/bin and chosen target13.2. Switch candidates using the dropdown or clickable table; the archived baseline stays visible by default. Forward barrier **and reaction free energy** are reported for every candidate.
+
+For the uploaded run, five different combinations match13.2. The selected example keeps archived alpha−110 and uses H12≈**88.721774**, giving a workshop barrier≈**13.2000** and conditional reaction ΔG≈**−47.8122 kcal/mol**. Selection prefers the offset closest to the archived offset; it is not a unique physical fit. [Saved viewer, table and comparison](demo_results/workshop_parameter_scan/README.md).
+
+All outputs are labelled **WORKSHOP ONLY / NOT A PREDICTION**. No new dynamics, interpolated bins, artificial peak or vertical energy scaling is used. Raw records and archived parameters remain unchanged. Matching one barrier does not establish coupling/offset uniquely, reaction thermochemistry, convergence or transfer validity. A longer simulation is not required for this teaching exercise; it remains relevant to independent physical validation.
+
+Outputs: `runs/full_enzyme_short/workshop_scan_target13.2_bins18_min20/scan.html`, `combinations.csv`, `scan.json` and `selected_example/profile.html`. Grid values can be changed with `--couplings` and `--offsets`; `--target-barrier` chooses another teaching target and `--no-refine` keeps only the grid.13.2 is the Des27.7-IN computed mean used here as an imposed workshop target, not a universal barrier. Use an appropriate explicit target for another case. Curves use a common raw-gap axis so different offsets can be compared without forcing a TS coordinate to zero.
+
 ### Physical calibration status
 
 The simulation engine is **OpenMM through EVBOpenMM**. This archive resolves the missing author analysis-input values, and its Q-index-normalized reactive FEP parameters match the Des27 inputs. It does **not** supply the independent reference-calibration dataset or validate transfer from Q6 SCAAS/LRF to the changed finite droplet. More sampling and reference/boundary validation remain necessary before reporting a physical barrier. No further file is needed for the source-based comparison command above. [Evidence and status](docs/REFERENCE_CALIBRATION_STATUS.md).
