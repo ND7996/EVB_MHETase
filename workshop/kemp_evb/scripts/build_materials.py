@@ -196,6 +196,20 @@ slides=[('EVB with Kemp elimination: one method, two engines',
    'No Q6, Rosetta or Voth/LAMMPS build is required for today.'],
   "Optional. Do not mix the paper's conventional Amber MD lane with its Q6/OPLS reaction lane.",
   None)]
+slides.extend([
+ ('Paper, supporting information and deposited inputs',
+  ['Listov et al., Complete computational design of high-efficiency Kemp elimination enzymes, Nature (2025).',
+   'Article: doi:10.1038/s41586-025-09136-2; associated Supplementary Information, Table 3.',
+   'Simulation inputs: Zenodo doi:10.5281/zenodo.14563437 (EVB_Simulations.zip).',
+   'Design code: Fleishman-Lab/denovoKemp; design code and EVB inputs have different roles.'],
+  'The paper reports computationally designed Kemp eliminases. EVB helps interpret catalytic energetics; the workshop focuses on Des27.7-IN. Cite the SI for protocol details and distinguish computed barriers from kcat-derived apparent experimental barriers.',None),
+ ('Related protocol evidence: do not conflate the datasets',
+  ['Gutierrez-Rus et al., JACS (2025), doi:10.1021/jacs.4c09428, with its Supporting Information.',
+   'GNCA Kemp inputs: Zenodo doi:10.5281/zenodo.12666978; Kemp_variants.zip.',
+   'Recovered qfep.inp supplies H12=100.4 and alpha=-110 kcal/mol.',
+   'GNCA is a different scaffold: these are protocol evidence, not replacement Des27 coordinates or proof of parameter transfer.'],
+  'The related archive resolves analysis parameters, not the validity of the changed OpenMM environment. Use SOURCES.md for attribution and the original authors’ supporting information.',None)
+])
 (ROOT/'slides_content.json').write_text(json.dumps([{'title':t,'bullets':b,'notes':n,'image':im,'section':'talk' if i<13 else ('practical' if i<15 else 'backup'),'minutes':talk_minutes[i] if i<13 else None} for i,(t,b,n,im) in enumerate(slides)],indent=2)+'\n')
 md='# Kemp EVB workshop: slides and speaker notes\n\n'
 for i,(title,bullets,notes,image) in enumerate(slides,1):md+=f'## {i}. {title}\n\n'+''.join(f'- {b}\n' for b in bullets)+f'\nSpeaker notes: {notes}\n\n'
@@ -215,7 +229,7 @@ for i,(title,bullets,notes,image) in enumerate(slides,1):
  tf=slide.shapes.add_textbox(Inches(.7),Inches(7),Inches(12),Inches(.3)).text_frame;tf.text=f'Kemp | EVB concepts and labelled OpenMM teaching results | {i}/{len(slides)}';tf.paragraphs[0].font.size=Pt(10)
  slide.notes_slide.notes_text_frame.text=notes
 (ROOT/'outputs').mkdir(exist_ok=True)
-prs.save(ROOT/'outputs'/'Kemp_EVB_workshop.pptx')
+prs.save(ROOT/'Kemp_EVB_workshop.pptx')
 from matplotlib import font_manager
 pdfmetrics.registerFont(TTFont('KempSans',font_manager.findfont(font_manager.FontProperties(family='DejaVu Sans'))))
 pdfmetrics.registerFont(TTFont('KempBold',font_manager.findfont(font_manager.FontProperties(family='DejaVu Sans',weight='bold'))))

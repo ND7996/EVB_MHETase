@@ -1,4 +1,5 @@
 """Assemble portable offline viewers/data and an integrity manifest; no simulations."""
+import html
 import hashlib
 import json
 from pathlib import Path
@@ -33,7 +34,7 @@ def package():
     index='''<!doctype html><meta charset="utf-8"><title>Kemp EVB workshop</title>
 <style>body{font:18px sans-serif;max-width:1050px;margin:35px auto;padding:0 20px;color:#234;line-height:1.5}h1,h2{color:#173c59}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.card{border:1px solid #ccd;border-radius:8px;padding:18px}a{color:#1769aa}.note{background:#fff2d8;padding:16px}img{max-width:100%}code{background:#eef4fa;padding:2px 6px}</style>
 <h1>EVB with Kemp elimination</h1><p><b>30-minute talk +30-minute practical.</b> Learn the reaction model, compare Q6 and OpenMM, then explore coupling/offset combinations on saved energies.</p>
-<p><a href="Kemp_EVB_workshop.pdf">Talk PDF</a> · <a href="PARTICIPANT_HANDOUT.pdf">Participant handout PDF</a></p>
+<p><a href="presentation.html" target="_blank" rel="noopener">Open presentation in a new window</a> · <a href="Kemp_EVB_workshop.pdf" target="_blank" rel="noopener">Talk PDF</a> · <a href="PARTICIPANT_HANDOUT.pdf">Participant handout PDF</a></p>
 <img src="assets/kemp_states.png" alt="Kemp reactant and product state bookkeeping: proton abstraction by Asp162, N-O ring opening and conserved reactive-region charge">
 <div class="cards">
 <div class="card"><h2>1. EVB fundamentals</h2><p>Explore two diabatic states, coupling, offset and mixing using a five-atom potential model. It is a geometric teaching scan, not an enzyme free-energy barrier.</p><a href="viewers/evb_core.html">Open the interactive core</a></div>
@@ -41,11 +42,18 @@ def package():
 <div class="card"><h2>3. Parameter combinations</h2><p>Compare25 pairs and five examples matching a chosen13.2 target. The grey curve is the archived baseline on the same energies; blue is the selected example.</p><a href="viewers/parameter_scan.html">Open the workshop scan</a></div>
 <div class="card"><h2>4. Maximum and zero</h2><p>The diamond marks a binned maximum, not a validated molecular TS. The scan's centring checkbox changes only the displayed origin, equally for both curves.</p><a href="assets/workshop_axis_explanation.png">View the coordinate explanation</a></div>
 </div>
+<p><a href="PAPER_AND_METHOD.md">Paper, supporting information, Zenodo data and EVB method</a> · <a href="COMPARISON.md">Q6 versus OpenMM comparison</a></p>
 <h2>30-minute practical</h2><ol><li>0–5: inspect the reaction and mapped states in <a href="data/des27_reaction.fep">the FEP input</a>.</li><li>5–10: explore the core sliders.</li><li>10–15: inspect the archived <a href="data/qfep_reference.inp">QFEP input</a> and source-based profile.</li><li>15–25: find two parameter pairs matching one barrier; compare their reaction free energies.</li><li>25–30: toggle the common display shift and explain why a maximum need not be at gap zero.</li></ol>
 <p class="note"><b>Result labels matter.</b> The paper used Q6; this adaptation uses OpenMM through EVBOpenMM with a changed boundary/electrostatics model. The sample is short and unvalidated. Target-matched curves are workshop examples, not independent predictions. No long simulation or internet connection is required for these saved viewers.</p>
 <h2>Recompute, if installed</h2><p>Activate kemp-openmm and follow SETUP.md before the session. From this folder run <code>python run_practical.py --step core</code>, then <code>--step profile</code> and <code>--step scan</code>. The bundled small energy file makes analysis work on a fresh checkout. Computation requires the full repository; this folder alone suffices for the saved-viewer route.</p>
 <p>Instructor: INSTRUCTOR_GUIDE.md. Participants: HANDS_ON.md / the PDF above. Sources: SOURCES.md. Dataset provenance: <a href="data/PROVENANCE.json">PROVENANCE.json</a>.</p>'''
     (ROOT/'index.html').write_text(index)
+    slides=json.loads((ROOT/'slides_content.json').read_text())
+    sections=[]
+    for i,slide in enumerate(slides,1):
+        picture=('<img src="assets/'+html.escape(slide['image'])+'" alt="Teaching illustration">') if slide.get('image') else ''
+        sections.append('<section><h1>'+html.escape(slide['title'])+'</h1><ul>'+''.join('<li>'+html.escape(b)+'</li>' for b in slide['bullets'])+'</ul>'+picture+'<footer>'+str(i)+' / '+str(len(slides))+' · '+html.escape(slide['section'])+'</footer></section>')
+    (ROOT/'presentation.html').write_text('<!doctype html><meta charset="utf-8"><title>Kemp EVB presentation</title><style>body{margin:0;background:#f5f8fc;color:#14354e;font:24px sans-serif}section{display:none;padding:4vh 6vw;height:84vh;overflow:auto}section.active{display:block}h1{font-size:36px}li{margin:20px 0;line-height:1.35}img{max-height:38vh;max-width:90%}footer{font-size:14px;margin-top:20px}nav{position:fixed;bottom:0;background:#fff;width:100%;padding:12px}button{font-size:18px;margin-right:14px}</style>'+''.join(sections)+'<nav><button onclick="go(-1)">Previous</button><button onclick="go(1)">Next</button><span>Arrow keys navigate · F11 for full screen</span></nav><script>let n=0;const slides=[...document.querySelectorAll("section")];function go(d){n=Math.max(0,Math.min(slides.length-1,n+d));slides.forEach((s,i)=>s.classList.toggle("active",i===n));}document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1);});go(0);</script>')
     files={str(path.relative_to(ROOT)):hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(ROOT.rglob('*'))
         if path.is_file() and path.name!='workshop_manifest.json' and path.suffix not in ('.pyc','.pyo')
         and not any(part in ('outputs','__pycache__') for part in path.relative_to(ROOT).parts)}

@@ -49,3 +49,5 @@ python start_workshop.py --check
 ```
 
 This verifies the delivered files against `workshop_manifest.json` without numerical dependencies. To rebuild slides, handout, offline viewers and manifest, see the instructor guide. No ZIP archive is required.
+
+Read [Paper and EVB method](PAPER_AND_METHOD.md) for the article, supporting information, Zenodo inputs and Q/OpenMM comparison. Open [the browser presentation](presentation.html) in a new tab; the editable PowerPoint remains in this folder.

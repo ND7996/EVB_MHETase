@@ -188,3 +188,21 @@ Speaker notes: Optional. This is after the workshop. Sampling alone cannot estab
 - No Q6, Rosetta or Voth/LAMMPS build is required for today.
 
 Speaker notes: Optional. Do not mix the paper's conventional Amber MD lane with its Q6/OPLS reaction lane.
+
+## 22. Paper, supporting information and deposited inputs
+
+- Listov et al., Complete computational design of high-efficiency Kemp elimination enzymes, Nature (2025).
+- Article: doi:10.1038/s41586-025-09136-2; associated Supplementary Information, Table 3.
+- Simulation inputs: Zenodo doi:10.5281/zenodo.14563437 (EVB_Simulations.zip).
+- Design code: Fleishman-Lab/denovoKemp; design code and EVB inputs have different roles.
+
+Speaker notes: The paper reports computationally designed Kemp eliminases. EVB helps interpret catalytic energetics; the workshop focuses on Des27.7-IN. Cite the SI for protocol details and distinguish computed barriers from kcat-derived apparent experimental barriers.
+
+## 23. Related protocol evidence: do not conflate the datasets
+
+- Gutierrez-Rus et al., JACS (2025), doi:10.1021/jacs.4c09428, with its Supporting Information.
+- GNCA Kemp inputs: Zenodo doi:10.5281/zenodo.12666978; Kemp_variants.zip.
+- Recovered qfep.inp supplies H12=100.4 and alpha=-110 kcal/mol.
+- GNCA is a different scaffold: these are protocol evidence, not replacement Des27 coordinates or proof of parameter transfer.
+
+Speaker notes: The related archive resolves analysis parameters, not the validity of the changed OpenMM environment. Use SOURCES.md for attribution and the original authors’ supporting information.
