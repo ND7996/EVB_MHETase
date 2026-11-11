@@ -23,3 +23,7 @@ These outputs replace the earlier full-enzyme prototype results, which had an in
 ## Explicit target-fitting illustration
 
 [Target-fitted13.2 kcal/mol curve and before/after comparison](target_fitted_13p2/README.md). It uses the uploaded completed short run with18 coarse bins and fixed illustrative coupling10; the fitted offset and implied reaction free energy are reported. This is a chosen-target match, **not independent validation, paper-profile reproduction or a calibrated physical prediction**.
+
+## Preferred archived-parameter comparison
+
+[Source-based comparison plot and analysis](source_parameter_comparison/README.md) now uses recovered author QFEP input (H12=100.4, native alpha−110) with the explicit Morse convention correction. Energies are mixed per frame before exponential bin averaging. The uploaded short run gives about9.57 kcal/mol at18 coarse bins, without fitting13.2. This is an unvalidated source-parameter comparison, not a reproduced published barrier. The earlier target-fitted curve is retained as a labelled illustration, not the preferred analysis.

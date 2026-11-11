@@ -85,13 +85,14 @@ Append `--resume` to continue the same run. Inspect the saved DCD/PDB, energy tr
 
 Longer lengths and platform settings are documented in the [Kemp README](../../Kemp_EVB/README.md); [scientific validation and limitations](../../Kemp_EVB/docs/FULL_ENZYME_ADAPTATION.md) remain separate from execution.
 
-### Optional: reconstruct the completed short-run profile
+### Reconstruct with recovered author analysis settings
 
 ```bash
-python scripts/full_enzyme.py --mode profile --coupling 10 --offset 0 --open
+python scripts/full_enzyme.py --mode profile --bins 18 --open
 ```
 
-Run from `Kemp_EVB` after the 21-window short workflow completes. This reuses the saved raw energies and writes HTML/SVG/CSV without new dynamics or Matplotlib. The supplied coupling/extra offset are illustrative, not calibrated paper parameters. Missing bins remain gaps; read the generated summary before interpreting any conditional barrier estimate.
+From `Kemp_EVB`, this reuses the completed21-window short records without new dynamics. The newly supplied archive contains H12=100.4 kcal/mol and native alpha−110; with the Morse convention correction the total P offset is−65.5. The default route mixes energies per frame before bin averaging. The short-run estimate about9.57 kcal/mol at18 coarse bins is not a fit to13.2 or established reproduction. Finer coverage and physical transfer/reference calibration remain unvalidated. Saved source comparison results are available for the practical.
+
 
 ### Target-fitting exercise (not model validation)
 
@@ -100,3 +101,7 @@ python scripts/full_enzyme.py --mode target-fit --target-barrier 13.2 --coupling
 ```
 
 This intentionally fits one extra offset at a fixed illustrative coupling. Show the resulting reaction free energy and the unfitted comparison, not just the matched barrier. The uploaded example needs an extra offset−224.516 kcal/mol and implies reaction ΔG−172.923 kcal/mol. Both lack independent reference calibration. Explain why matching one number cannot validate the entire curve and why coarsening40 unresolved bins to18 connected bins does not create new sampling.
+
+### Archived QFEP input: current source evidence
+
+The newly uploaded Kemp_variants.zip supplies the original analysis input. Its reactive FEP matches the Des27 input after Q-index mapping. [Recovered values, energy conventions and analysis formula order](../../Kemp_EVB/docs/ARCHIVED_QFEP_PARAMETERS.md). Prefer the default source-parameter profile route to the earlier illustrative H12=10 or target-fit exercises. Explain that a source-based comparison is still not exact Q6 reproduction or convergence evidence.

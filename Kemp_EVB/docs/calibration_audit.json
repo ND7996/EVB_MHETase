@@ -1,4 +1,97 @@
 {
+  "author_analysis_parameters_recovered": true,
+  "archived_qfep_parameters": {
+    "source_dataset_doi": "10.5281/zenodo.12666978",
+    "qfep_sha256": "14cdc987bc9aacedee0a959529f0210c34f4e1518ae4dade755d1d7b0299d601",
+    "state_order": [
+      "R",
+      "P"
+    ],
+    "native_alpha_kcal_mol": -110.0,
+    "coupling_kcal_mol": 100.4,
+    "coupling_form": "constant",
+    "native_kT_kcal_mol": 0.596,
+    "native_skip_samples_per_window": 4000,
+    "native_bins": 51,
+    "native_min_points_per_window_bin": 1000,
+    "native_windows": 51,
+    "energy_filenames": [
+      "fep_100.en",
+      "fep_098.en",
+      "fep_096.en",
+      "fep_094.en",
+      "fep_092.en",
+      "fep_090.en",
+      "fep_088.en",
+      "fep_086.en",
+      "fep_084.en",
+      "fep_082.en",
+      "fep_080.en",
+      "fep_078.en",
+      "fep_076.en",
+      "fep_074.en",
+      "fep_072.en",
+      "fep_070.en",
+      "fep_068.en",
+      "fep_066.en",
+      "fep_064.en",
+      "fep_062.en",
+      "fep_060.en",
+      "fep_058.en",
+      "fep_056.en",
+      "fep_054.en",
+      "fep_052.en",
+      "fep_050.en",
+      "fep_048.en",
+      "fep_046.en",
+      "fep_044.en",
+      "fep_042.en",
+      "fep_040.en",
+      "fep_038.en",
+      "fep_036.en",
+      "fep_034.en",
+      "fep_032.en",
+      "fep_030.en",
+      "fep_028.en",
+      "fep_026.en",
+      "fep_024.en",
+      "fep_022.en",
+      "fep_020.en",
+      "fep_018.en",
+      "fep_016.en",
+      "fep_014.en",
+      "fep_012.en",
+      "fep_010.en",
+      "fep_008.en",
+      "fep_006.en",
+      "fep_004.en",
+      "fep_002.en",
+      "fep_000.en"
+    ],
+    "transfer_validated_for_current_model": false
+  },
+  "reactive_parameter_comparisons": [
+    {
+      "case": "Des27_7_IN",
+      "parameter_sections_and_q_index_normalized_changes_match": true,
+      "different_sections": []
+    },
+    {
+      "case": "Des27_7_OUT",
+      "parameter_sections_and_q_index_normalized_changes_match": true,
+      "different_sections": []
+    },
+    {
+      "case": "Des27_WT_IN",
+      "parameter_sections_and_q_index_normalized_changes_match": true,
+      "different_sections": []
+    },
+    {
+      "case": "Des27_WT_OUT",
+      "parameter_sections_and_q_index_normalized_changes_match": true,
+      "different_sections": []
+    }
+  ],
   "reviewed_protocol_main_article": {
     "document": "jacs.4c09428.pdf",
     "doi": "10.1021/jacs.4c09428",
@@ -274,7 +367,9 @@
       "interpretation": "Mapping input zero entries do not identify the calibrated QFEP coupling."
     }
   ],
-  "candidate_analysis_or_calibration_files": [],
+  "candidate_analysis_or_calibration_files": [
+    "inputs/protocol_reference/qfep.inp"
+  ],
   "reference_calibration_recovered": false,
   "paper_methods_reference": {
     "number": 50,
@@ -284,9 +379,9 @@
     "year": 2025
   },
   "confirmed": "The Nature2025 Methods say the EVB simulations follow the protocol described in reference50. The supplied supplementary Table3 reports enzyme barriers, not a reference calibration.",
-  "next_required_source": "Main article and SI reviewed. Inspect EVB/analysis data at Zenodo12666978 and the reference18 calibration method (Risso et al.,Chemical Science2020,11,6134-6148).",
+  "next_action": "Archived QFEP input recovered from supplied Kemp_variants.zip. Compare using its parameters without fitting the enzyme barrier; assess reference/boundary transfer and improve sampling.",
   "missing": [
-    "Original QFEP analysis input/output including state shift, off-diagonal functional form, all coupling parameters and reconstruction settings.",
+    "Original binary energy outputs and native QFEP results for numerical parity; the QFEP analysis input and its shift/coupling are now recovered.",
     "Reference reaction definition: substrate/base identities and protonation, solvent, temperature, reference activation and reaction free energies with sources.",
     "Reference-system structures/topology/FEP and calibration data if available."
   ],

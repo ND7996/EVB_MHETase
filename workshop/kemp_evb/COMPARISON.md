@@ -40,3 +40,7 @@ python scripts/full_enzyme.py --mode run --config configs/full_enzyme_short.json
 Append `--resume` to continue the same run. Inspect the saved DCD/PDB, energy traces and progress under `runs/full_enzyme_short`. The short preset has one replica and 21 windows; it is a workflow test. CPU runtime can exceed the 30-minute practical, so use recorded full-system results for the live workshop. The reduced five-atom exercise remains the interactive EVB fundamentals exercise.
 
 Longer lengths and platform settings are documented in the [Kemp README](../../Kemp_EVB/README.md); [scientific validation and limitations](../../Kemp_EVB/docs/FULL_ENZYME_ADAPTATION.md) remain separate from execution.
+
+### Archived QFEP input: current source evidence
+
+The newly uploaded Kemp_variants.zip supplies the original analysis input. Its reactive FEP matches the Des27 input after Q-index mapping. [Recovered values, energy conventions and analysis formula order](../../Kemp_EVB/docs/ARCHIVED_QFEP_PARAMETERS.md). Prefer the default source-parameter profile route to the earlier illustrative H12=10 or target-fit exercises. Explain that a source-based comparison is still not exact Q6 reproduction or convergence evidence.

@@ -53,7 +53,7 @@ def write_outputs(analysis,summary,out):
     if reference=='reactant':zero=float(analysis['thermochemistry']['reactant']['free_energy_kcal_mol'])
     y=[None if v is None or not math.isfinite(v) else v-zero for v in y]
     with (out/'profile.csv').open('w',newline='') as handle:
-        writer=csv.writer(handle);writer.writerow(['raw_energy_gap_kcal_mol',f'trial_free_energy_relative_to_{reference}_kcal_mol','bin_count'])
+        writer=csv.writer(handle);writer.writerow([summary.get('gap_csv_column','raw_energy_gap_kcal_mol'),f'trial_free_energy_relative_to_{reference}_kcal_mol','bin_count'])
         writer.writerows(zip(x,y,analysis['profile']['bin_counts']))
     (out/'summary.json').write_text(json.dumps(summary,indent=2,allow_nan=False)+'\n')
     xmin,xmax=min(x),max(x);yvalues=[v for v in y if v is not None]+[0.]
@@ -61,6 +61,7 @@ def write_outputs(analysis,summary,out):
     def px(v):return 90+760*(v-xmin)/max(xmax-xmin,1e-12)
     def py(v):return 420-320*(v-ymin)/(ymax-ymin)
     title='Kemp EVB — FITTED TO CHOSEN TARGET; NOT A PREDICTION' if 'target_barrier_kcal_mol' in summary else 'Kemp EVB — UNCALIBRATED TRIAL PROFILE'
+    title=summary.get('plot_title',title)
     elements=['<svg xmlns="http://www.w3.org/2000/svg" width="920" height="540" viewBox="0 0 920 540">',
         '<rect width="920" height="540" fill="white"/><g font-family="sans-serif" fill="#223">',
         f'<text x="460" y="30" text-anchor="middle" font-size="19">{title}</text>',
@@ -79,17 +80,21 @@ def write_outputs(analysis,summary,out):
     if 'target_barrier_kcal_mol' in summary:
         value=summary['conditional_barrier_estimate_kcal_mol']
         elements.append(f'<path d="M90 {py(value):.2f}H850" stroke="#b33" stroke-dasharray="5 5"/><text x="500" y="{py(value)-8:.2f}" fill="#a22">Fitted forward barrier = {value:.4f} kcal/mol</text>')
-    elements.extend(['<text x="460" y="480" text-anchor="middle">Raw energy-gap coordinate (kcal/mol)</text>',
+    elements.extend([f'<text x="460" y="480" text-anchor="middle">{html.escape(summary.get("gap_axis_label","Raw energy-gap coordinate (kcal/mol)"))}</text>',
         f'<text transform="translate(22 250) rotate(-90)" text-anchor="middle">Trial free energy relative to {reference} (kcal/mol)</text>',
         f'<text x="460" y="510" text-anchor="middle">H12={summary["coupling_kcal_mol"]:g}; extra offset={summary["extra_product_offset_kcal_mol"]:g} kcal/mol. Gaps are not interpolated.</text>',
         '</g></svg>'])
     svg=''.join(elements);(out/'profile.svg').write_text(svg)
-    page='<html><meta charset="utf-8"><title>Uncalibrated Kemp profile</title><body>'+svg+'<h2>Trial parameters, not a physical barrier</h2><pre>'+html.escape(json.dumps(summary,indent=2))+'</pre></body></html>'
+    heading='Archived QFEP parameters; transfer and convergence unvalidated' if summary.get('author_parameters_recovered') else 'Trial parameters, not a physical barrier'
+    page='<html><meta charset="utf-8"><title>Uncalibrated Kemp profile</title><body>'+svg+'<h2>'+heading+'</h2><pre>'+html.escape(json.dumps(summary,indent=2))+'</pre></body></html>'
     (out/'profile.html').write_text(page)
 
 
 def run(args,out,seed):
-    if args.coupling is None:raise ValueError('Specify --coupling in kcal/mol; no calibrated Kemp coupling is assumed. For illustration only, use --coupling 10 --offset 0.')
+    if args.coupling is None:
+        if args.offset!=0:raise ValueError('The default source comparison uses its archived offset. Omit --offset, or specify --coupling for an illustrative parameter trial.')
+        from source_profile import run as run_source
+        return run_source(args,out,seed)
     raw=json.loads((Path(out)/f'replica_{seed}_raw.json').read_text())
     analysis,summary=reconstruct(raw,args.coupling,args.offset,args.bins,args.min_points)
     target=Path(out)/f'profile_H{args.coupling:g}_offset{args.offset:g}_bins{args.bins}_min{args.min_points}'

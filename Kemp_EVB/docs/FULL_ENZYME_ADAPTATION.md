@@ -33,3 +33,7 @@ SQLite commits sampled energies and the matching binary checkpoint/cursor in one
 ## Scientific limits
 
 Execution through production does not establish convergence. Still needed for a scientific activation profile: broader independent component/force checks across reaction geometries, review of state-dependent exclusion/1–4 conversion and improper ordering, longer endpoint/path stability tests, justified solution-reference coupling/offset calibration, overlap/coverage assessment, independent replicas and uncertainty estimates. A histogram overlap or forward/reverse FEP check is necessary evidence, not a convergence certificate. This workflow does not fit or report a physical barrier from uncalibrated records.
+
+## Archived analysis input now recovered
+
+The default `--mode profile` route now uses source H12=100.4 and native alpha−110 kcal/mol, with the+44.5 Morse correction. It mixes energies per frame before exponential bin averaging. The [archived-input report](ARCHIVED_QFEP_PARAMETERS.md) records provenance, semantic reactive-FEP equality and the unvalidated transfer to this boundary. The short-run estimate is not fitted to the enzyme barrier.

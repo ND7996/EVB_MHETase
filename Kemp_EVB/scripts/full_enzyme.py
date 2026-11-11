@@ -187,6 +187,7 @@ def main():
     p.add_argument('--coupling',type=float);p.add_argument('--offset',type=float,default=0.)
     p.add_argument('--bins',type=int,default=40);p.add_argument('--min-points',type=int,default=20)
     p.add_argument('--target-barrier',type=float)
+    p.add_argument('--skip-samples',type=int,default=0)
     p.add_argument('--open',action='store_true')
     a=p.parse_args()
     if a.max_runtime_seconds is not None and (not math.isfinite(a.max_runtime_seconds) or a.max_runtime_seconds<=0):p.error('--max-runtime-seconds must be positive and finite')

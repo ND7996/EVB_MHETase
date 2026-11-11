@@ -30,3 +30,7 @@ See [recorded demo files](../demo_results/README.md), [Q6–OpenMM comparison](.
 The corrected native-input importer constructs all 6,330 atoms for Des27.7-IN in EVBOpenMM, with a changed nonperiodic droplet model. The short integration test now includes constrained minimization, heating, equilibration and all three production windows, with DCD and diagonal-energy records. The standard short preset exposes 21 windows and the longer template 51 windows. These are executable production stages, not a calibrated activation profile.
 
 The initial prototype's ordinary LJ epsilon conversion was wrong; weak repulsion caused instability. That conversion is fixed and independently checked against the native square-root coefficient formula. Earlier full-enzyme prototype outputs are superseded by the corrected workflow results. There is still no justified calibrated coupling/offset or converged activation free energy. See [current validation](FULL_ENZYME_ADAPTATION.md).
+
+## Source-parameter comparison
+
+The uploaded GNCA archive contains the missing QFEP analysis input: H12=100.4 and native alpha−110 kcal/mol. The current per-frame source comparison applies the+44.5 Morse correction and gives about9.57 kcal/mol for the uploaded21-window short run at18 coarse bins. This uses no enzyme-target fit. Finer coverage, sampling convergence, physical reference calibration and transfer across the changed boundary remain unvalidated. [Plot, raw-derived CSV and limitations](../demo_results/source_parameter_comparison/README.md).

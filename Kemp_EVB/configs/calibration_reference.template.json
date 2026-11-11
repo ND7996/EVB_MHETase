@@ -1,6 +1,6 @@
 {
   "schema": "kemp_reference_calibration_request_v1",
-  "status": "protocol_main_and_si_reviewed_archive_reference_calibration_unrecovered",
+  "status": "archived_author_analysis_parameters_recovered_transfer_and_reference_validation_pending",
   "engine": "OpenMM/EVBOpenMM",
   "model_boundary": "finite nonperiodic droplet, direct electrostatics, water wall and native outer protein fixed; not Q6 LRF",
   "reference_reaction": {
@@ -13,12 +13,17 @@
     "source": null
   },
   "author_analysis": {
-    "qfep_input": null,
+    "qfep_input": "inputs/protocol_reference/qfep.inp",
     "qfep_output": null,
-    "coupling_form": null,
-    "coupling_parameters": null,
-    "state_offset_kcal_mol": null,
-    "energy_origin_convention": null
+    "coupling_form": "constant",
+    "coupling_parameters": {
+      "H12_kcal_mol": 100.4,
+      "mu": 0.0,
+      "eta": 0.0,
+      "r0": 0.0
+    },
+    "state_offset_kcal_mol": -110.0,
+    "energy_origin_convention": "Q6 negative-minimum Morse; in the current zero-minimum EVBOpenMM model add+44.5 to the P offset, giving total\u221265.5 kcal/mol."
   },
   "notes": [
     "These nulls are intentional missing scientific inputs, not values to replace by the13.2 enzyme result.",

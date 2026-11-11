@@ -86,7 +86,7 @@ Speaker notes: 2 min. These are paper methods, not the short workshop settings. 
 - Four Q6 starting sets and Amber starting complexes are supplied.
 - The Q reactive region has 22 atoms; numerical atom mapping matters.
 - Some FEP comments are stale; the upload also contains 25 empty templates.
-- The fitted Qfep offset/coupling and complete OpenMM boundary parity remain unverified.
+- Archived Qfep settings recovered: H12=100.4 and native alpha=-110 kcal/mol; boundary transfer remains unvalidated.
 
 Speaker notes: 2 min. Show Q index13 -> global serial4014 -> HT; index21 ->2526 -> Asp162 OD1. Source comments incorrectly mention residue100.
 
@@ -160,3 +160,12 @@ Speaker notes: Do not treat44.5 as a physical correction to fit the enzyme. Whol
 - Execution evidence only: no calibrated enzyme barrier or convergence claim.
 
 Speaker notes: Optional. Load topology.pdb, then trajectory.dcd and trajectory_resume.dcd from the corrected recorded results. The short trajectory is not an observed chemical reaction.
+
+## 19. Appendix: archived analysis input recovered
+
+- The new GNCA archive contains qfep.inp: H12=100.4, native alpha=-110 kcal/mol.
+- Morse convention correction +44.5 gives total P offset -65.5 kcal/mol.
+- Default profile mixes state energies per frame before exponential bin averaging.
+- Short OpenMM comparison: about9.57 kcal/mol at18 coarse bins; not fitted to13.2, not convergence evidence.
+
+Speaker notes: Optional. Source reactive parameters match after Q-index mapping. No GNCA structures replace Des27. Explain the source settings versus the short sampling settings and the remaining boundary/reference validation.

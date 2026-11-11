@@ -1,33 +1,32 @@
-# Reference calibration: evidence and missing information
+# Calibration and source-parameter status
 
-The workflow executes in OpenMM through EVBOpenMM. It does not execute Q6, Amber MD or the Voth water backend. The source Q6/OPLS coefficients are imported into a changed, nonperiodic droplet Hamiltonian. Full-enzyme mapping production runs, but its physical calibration is not established.
+**The author analysis input has now been recovered.** The uploaded `Kemp_variants.zip` contains QFEP input with constant H12=100.4 kcal/mol and native alpha=−110 kcal/mol. The native-to-zero-minimum Morse correction gives total P offset−65.5 in the current EVBOpenMM representation. [Actual input, formula order, conventions and checks](ARCHIVED_QFEP_PARAMETERS.md).
 
-## What was checked
+## What is established
 
-The supplied Nature2025 article, its seven-page supplement, four native enzyme topology/FEP/PDB sets, and the uploaded EVB simulation input archive were searched. The corresponding Rosetta design repository supplies design code, not the missing reference analysis. No QFEP analysis input/output or solution-reference calibration dataset was identified in the supplied inputs. The FEP off-diagonal rows contain zero placeholders used for mapping; they must not be interpreted as the physical coupling or as an error that requires inventing it.
+- The Nature2025 Des27/Des27.7 paper cites Gutierrez-Rus et al., JACS2025, DOI10.1021/jacs.4c09428 for its EVB protocol.
+- The uploaded JACS main article and SI concern GNCA Kemp eliminases. The main article points to Zenodo12666978 for updated parameters and to Risso et al., Chemical Science2020,11,6134–6148 for its protocol/parameters.
+- That second archive is now supplied and inspected. Its MD5 matches the published listing. The original qfep.inp, README and representative FEP are preserved with hashes under inputs/protocol_reference.
+- After numerical atom identities are mapped back to Q indices, all reactive parameter sections and changes match all four supplied Des27 FEP files. This supports using the archived analysis settings as a comparison.
 
-The Nature Methods explicitly say the EVB protocol follows reference50: **Gutierrez-Rus et al., Enzyme enhancement through computational stability design targeting NMR-determined catalytic hotspots**, JACS2025, [DOI10.1021/jacs.4c09428](https://doi.org/10.1021/jacs.4c09428). This identifies the next protocol source; it does not establish that its SI necessarily contains every missing value. ACS/Figshare, EuropePMC and Zenodo requests from this environment returned proxy403 access errors during the audit.
+The archive README refers to qfep.inp as production input, but its actual format is a QFEP analysis input. Original binary .en files and native QFEP results are absent. The input's energy-file names are references to data, not included trajectories.
 
-Supplementary Table3's13.2±0.6 kcal/mol is the computed Des27.7-IN enzyme barrier mean and replica SD. It is not a solution-reference calibration measurement. Fitting that number gives no independent enzyme prediction.
+## Current analysis
 
-## Protocol SI subsequently received and reviewed
+The simulation remains **OpenMM through EVBOpenMM**, using the selected changed nonperiodic droplet boundary. No GNCA structures replace Des27 and no simulation force parameter was changed by recovering this input. Completed enzyme raw energies can be reanalyzed without a dynamics rerun:
 
-The uploaded `ja4c09428_si_001.pdf` is the correct JACS protocol SI. [The page-specific review](REFERENCE50_SI_REVIEW.md) records what it supplies. Its Table S10 explicitly directs EVB methods to the main Experimental Section. Coupling/offset values, reference-reaction targets and QFEP settings were not located in this SI. The next required document is the **main article at DOI10.1021/jacs.4c09428**, particularly Experimental Section and data availability. The previous SI request is satisfied; it is not being requested again.
+```bash
+python scripts/full_enzyme.py --mode profile --bins 18 --open
+```
 
-## Main article subsequently received and reviewed
+The default reads the archived H12/alpha and mixes the two-state Hamiltonian for each sampled frame before exponential bin averaging. It does not fit an enzyme activation target. In the uploaded short run,18 coarse bins and minimum20 per window/bin yield a connected comparison and a conditional forward barrier about9.57 kcal/mol. The archived51-window/skip4000/minimum1000 settings cannot be imposed blindly on50-record windows. Actual and native settings are explicit in the summary. The40-bin curve remains fragmented; coarse connectivity is not evidence of convergence.
 
-The uploaded main JACS article is indeed about **Kemp eliminases**, but GNCA variants rather than Des27/Des27.7. [The main-article review](REFERENCE50_MAIN_REVIEW.md) identifies the actual next sources: EVB/analysis data at **Zenodo12666978** (different from the supplied Nature archive14563437), and the parameter/calibration protocol in its reference18, Risso et al., Chemical Science2020,11,6134–6148. Main article and SI requests are both satisfied. No numerical alpha/H12 or independent reference targets have yet been established; no new simulation parameters are inferred from the article alone.
+## What remains unvalidated
 
-## Required next inputs
+Original alpha/H12 values are known, but the independent reference reaction, its supported activation/reaction free-energy targets, reference-system configurations/raw energies and original QFEP output have not been recovered. The selected OpenMM model changes Q6 SCAAS/LRF and peripheral/boundary treatment. Reference/boundary transfer, native numerical parity and sufficient sampling/replicas still need testing before reporting a physical or reproduced barrier. The source-based9.57 estimate is neither forced to nor established as agreement with the published13.2±0.6.
 
-1. The EVB/analysis package cited at Zenodo12666978, or actual QFEP/reference-calibration files. Both main JACS article and SI have now been reviewed; reference18 is their stated parameter-method source. Full inputs are preferred to two isolated numbers because coupling can have a functional form and energy-origin convention.
-2. Reference-reaction definition and sources: base identity/protonation, substrate, solvent and temperature, activation and reaction free energies (or equivalent independent reference constraints). These have not been established from the supplied files and must not be guessed.
-3. If available, reference-system structures, topology/FEP files and raw reference energies. Reproduce the reference under the chosen OpenMM boundary/electrostatics, fit only to those independent reference observables, then transfer parameters unchanged to the enzyme and assess sampling/replica sensitivity.
+No further uploaded file is needed for the current source-parameter comparison. The structured audit and reference record distinguish author-input recovery from physical calibration. The older13.2 target-fit remains only an explicitly labelled illustration of why matching one number does not validate an entire profile; its fitted−224.516 offset is not adopted for the preferred analysis.
 
-The structured [audit](calibration_audit.json) records the supplied FEP evidence; [the reference template](../configs/calibration_reference.template.json) leaves missing scientific fields null. It is a request record, not a runnable or validated calibration.
+## Source-review trail
 
-## Current model and outputs
-
-Keep the completed short run as an engineering/sampling dataset. Do not start the long production template merely to repair an unsupported relative state offset. The target-matched13.2 illustration remains labelled: fixed H12=10, fitted extra offset−224.516 and implied reaction free energy−172.923 kcal/mol. These are not adopted as physically calibrated parameters. More enzyme sampling alone cannot supply the missing reference calibration.
-
-Original Q6 parameters would be valuable comparison evidence. Their direct transfer still requires validation because the selected OpenMM model changes SCAAS/LRF and the solvent boundary. A physically meaningful profile is not obtained by smoothing or vertically adjusting the target illustration.
+[Protocol SI review](REFERENCE50_SI_REVIEW.md), [main-article review](REFERENCE50_MAIN_REVIEW.md), [structured current audit](calibration_audit.json), [reference record](../configs/calibration_reference.template.json). Historical statements that the archive had not yet been inspected describe earlier evidence availability; the recovered-input report above is the current status.

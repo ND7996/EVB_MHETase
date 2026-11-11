@@ -43,21 +43,23 @@ Inspect sampling diagnostics after a complete or paused run:
 python scripts/full_enzyme.py --mode diagnose --config configs/full_enzyme_short.json
 ```
 
-### View a trial EVB profile from the completed run
+### View the source-parameter EVB comparison
 
 ```bash
-python scripts/full_enzyme.py --mode profile --coupling 10 --offset 0 --open
+python scripts/full_enzyme.py --mode profile --bins 18 --open
 ```
 
-This reads `runs/full_enzyme_short/replica_101_raw.json` without running new dynamics. It writes `profile.html`, `profile.svg`, `profile.csv` and `summary.json` under `runs/full_enzyme_short/profile_H10_offset0_bins40_min20/`. Open the HTML manually if the browser does not launch. No Matplotlib installation is needed.
+No dynamics rerun or coupling guess is needed. The new archive supplies `qfep.inp`: **constant H12=100.4 kcal/mol**, **native alpha=−110.0 kcal/mol**. With the current Morse energy convention correction+44.5, the total P offset is−65.5 kcal/mol. The default profile route reads these archived values and mixes energies per sampled frame before conditional-bin exponential averaging. It does not fit the enzyme barrier to13.2.
 
-**10 kcal/mol coupling and zero extra offset are illustrative choices, not fitted or published Kemp parameters.** Change `--coupling` and `--offset` to explore sensitivity; the offset is additional to the +44.5 kcal/mol native Morse convention correction. Output is explicitly uncalibrated. A conditional barrier estimate is not a validated physical barrier; absent basins/peaks can yield no estimate. Missing bins remain gaps, and truncated/disconnected profiles carry warnings. The raw energy-gap axis is not shifted to force a transition state to zero.
+Output is under `runs/full_enzyme_short/profile_source_qfep_bins18_min20_skip0/`: HTML, SVG, CSV and a detailed summary. The offset-adjusted gap axis does not force the transition state to zero. The uploaded21-window short run gives about **9.57 kcal/mol** at18 coarse bins, **not a validated reproduction of the paper's13.2**. [See the plotted result and limitations](demo_results/source_parameter_comparison/README.md).
 
-The defaults are 40 bins and 20 points per bin. `--bins` and `--min-points` change reporting resolution/coverage requirements, not sampling quality. Use `--config` and `--output-dir` when analyzing another run. Completed raw records from earlier workflow versions can be analyzed; restarting dynamics still requires the original matching force code/config.
+The default reporting resolution remains40 bins if `--bins` is omitted. It leaves unresolved bins visible and suppresses a whole-profile barrier across a disconnected curve.18 coarse bins resolve the uploaded short dataset without interpolation, but do not add sampling. The `--min-points` threshold is per window/bin. Original author settings (51 windows,51 bins,minimum1000,skip4000 records/window) are retained as provenance rather than blindly imposed on50-record windows. Actual extra skip defaults to0; use `--skip-samples` only if enough production records remain.
+
+Explicit `--coupling/--offset` still selects the older illustrative eigenvalue-of-binned-diabatic-curves construction. That is a different calculation, not the preferred archived-parameter comparison. All prior target-fit graphs remain illustrations. [Recovered input, parameter matching and convention details](docs/ARCHIVED_QFEP_PARAMETERS.md).
 
 ### Physical calibration status
 
-The simulation engine is **OpenMM through EVBOpenMM**. The uploaded files do not yet establish a physical reference calibration. The paper points to the JACS2025 protocol [DOI10.1021/jacs.4c09428](https://doi.org/10.1021/jacs.4c09428); both its main article and supporting information have now been reviewed. The main article points to **Zenodo12666978** for EVB inputs/updated parameters and reference18 (Risso et al.,Chemical Science2020) for the protocol. That dataset differs from the supplied Nature-paper archive; its analysis/reference calibration files remain to be inspected. See [the calibration audit and exact missing information](docs/REFERENCE_CALIBRATION_STATUS.md). More enzyme production alone will not determine the missing coupling/relative state offset. The target-fitting exercise below is not the recommended path to a physical prediction.
+The simulation engine is **OpenMM through EVBOpenMM**. This archive resolves the missing author analysis-input values, and its Q-index-normalized reactive FEP parameters match the Des27 inputs. It does **not** supply the independent reference-calibration dataset or validate transfer from Q6 SCAAS/LRF to the changed finite droplet. More sampling and reference/boundary validation remain necessary before reporting a physical barrier. No further file is needed for the source-based comparison command above. [Evidence and status](docs/REFERENCE_CALIBRATION_STATUS.md).
 
 ### Fit an explicitly chosen barrier target (illustration only)
 
