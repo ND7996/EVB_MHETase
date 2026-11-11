@@ -57,7 +57,7 @@ The defaults are 40 bins and 20 points per bin. `--bins` and `--min-points` chan
 
 ### Physical calibration status
 
-The simulation engine is **OpenMM through EVBOpenMM**. The uploaded files do not yet establish a physical reference calibration. The paper points to the JACS2025 protocol [DOI10.1021/jacs.4c09428](https://doi.org/10.1021/jacs.4c09428); its supporting information or the original QFEP/reference package is the next required source. See [the calibration audit and exact missing information](docs/REFERENCE_CALIBRATION_STATUS.md). More enzyme production alone will not determine the missing coupling/relative state offset. The target-fitting exercise below is not the recommended path to a physical prediction.
+The simulation engine is **OpenMM through EVBOpenMM**. The uploaded files do not yet establish a physical reference calibration. The paper points to the JACS2025 protocol [DOI10.1021/jacs.4c09428](https://doi.org/10.1021/jacs.4c09428); its supporting information has now been reviewed and points to the **main article Experimental Section**, which is the next required source (or the original QFEP/reference package). See [the calibration audit and exact missing information](docs/REFERENCE_CALIBRATION_STATUS.md). More enzyme production alone will not determine the missing coupling/relative state offset. The target-fitting exercise below is not the recommended path to a physical prediction.
 
 ### Fit an explicitly chosen barrier target (illustration only)
 

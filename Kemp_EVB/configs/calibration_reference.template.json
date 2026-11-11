@@ -1,6 +1,6 @@
 {
   "schema": "kemp_reference_calibration_request_v1",
-  "status": "missing_reference_information",
+  "status": "protocol_si_reviewed_main_methods_and_reference_data_missing",
   "engine": "OpenMM/EVBOpenMM",
   "model_boundary": "finite nonperiodic droplet, direct electrostatics, water wall and native outer protein fixed; not Q6 LRF",
   "reference_reaction": {
@@ -24,5 +24,10 @@
     "These nulls are intentional missing scientific inputs, not values to replace by the13.2 enzyme result.",
     "The previous fixed-coupling target fit is illustrative only.",
     "New reference validation/calibration is needed for the changed OpenMM Hamiltonian."
-  ]
+  ],
+  "reviewed_protocol_SI": {
+    "filename": "ja4c09428_si_001.pdf",
+    "sha256": "76003b3df22abf9954a5ec9d94822b966fa23c3e4aa42a212212885a0eb9b645",
+    "assessment": "No numerical reference calibration located; main Experimental Section explicitly referenced."
+  }
 }

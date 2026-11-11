@@ -1,4 +1,43 @@
 {
+  "reviewed_protocol_supporting_information": {
+    "document": "ja4c09428_si_001.pdf",
+    "doi": "10.1021/jacs.4c09428",
+    "title": "Supporting Information for Enzyme enhancement through computational stability design targeting NMR-determined catalytic hotspots",
+    "sha256": "76003b3df22abf9954a5ec9d94822b966fa23c3e4aa42a212212885a0eb9b645",
+    "pdf_pages": 82,
+    "received_and_reviewed": true,
+    "findings": [
+      {
+        "location": "Table S10, labelled page S16",
+        "finding": "GNCA4-WT, GNCA4-12, V4 and V4-4 enzyme activation free energies; footnote refers to the main Experimental Section. These are enzyme results, not solution-reference calibration targets."
+      },
+      {
+        "location": "Table S12, labelled page S18",
+        "finding": "5-nitrobenzisoxazole GAFF2 partial charges/types for conventional MD. They are not the reactive OPLS EVB coupling or state offset."
+      },
+      {
+        "location": "Table S13, labelled pages S19-S20",
+        "finding": "GNCA variant outer-residue neutralization/histidine protonation choices. Different proteins from Des27/Des27.7; not automatically transferable."
+      },
+      {
+        "location": "Section S4, labelled pages S45-S46",
+        "finding": "Additional CHI/PTE classical MD setup; does not supply Kemp EVB reference calibration."
+      }
+    ],
+    "not_located": [
+      "Numerical calibrated EVB coupling and functional form.",
+      "Numerical calibrated relative-state offset and its energy-origin convention.",
+      "Solution-reference reaction/base definition with activation and reaction free-energy targets.",
+      "QFEP input/output or reference calibration trajectories."
+    ],
+    "next_source": {
+      "document": "Main research article, particularly Experimental Section: Kemp MD/EVB methods and associated data availability",
+      "doi": "10.1021/jacs.4c09428",
+      "why": "The uploaded SI explicitly directs EVB protocol details to the main Experimental Section."
+    },
+    "parameter_changes_justified_by_this_SI": false,
+    "physical_calibration_status": "still_unestablished"
+  },
   "schema": "kemp_reference_calibration_audit_v1",
   "engine": "OpenMM through EVBOpenMM; no Q6 production is run by this project.",
   "cases": [
@@ -205,6 +244,7 @@
     "year": 2025
   },
   "confirmed": "The Nature2025 Methods say the EVB simulations follow the protocol described in reference50. The supplied supplementary Table3 reports enzyme barriers, not a reference calibration.",
+  "next_required_document": "Main article Experimental Section for DOI10.1021/jacs.4c09428; SI has been received and reviewed.",
   "missing": [
     "Original QFEP analysis input/output including state shift, off-diagonal functional form, all coupling parameters and reconstruction settings.",
     "Reference reaction definition: substrate/base identities and protonation, solvent, temperature, reference activation and reaction free energies with sources.",
