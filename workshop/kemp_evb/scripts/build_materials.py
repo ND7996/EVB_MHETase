@@ -214,7 +214,8 @@ for i,(title,bullets,notes,image) in enumerate(slides,1):
   slide.shapes.add_picture(str(ASSETS/image),Inches(6.4+(6.1-dw)/2),Inches(1.65+(5.0-dh)/2),width=Inches(dw),height=Inches(dh))
  tf=slide.shapes.add_textbox(Inches(.7),Inches(7),Inches(12),Inches(.3)).text_frame;tf.text=f'Kemp | EVB concepts and labelled OpenMM teaching results | {i}/{len(slides)}';tf.paragraphs[0].font.size=Pt(10)
  slide.notes_slide.notes_text_frame.text=notes
-prs.save(ROOT/'Kemp_EVB_workshop.pptx')
+(ROOT/'outputs').mkdir(exist_ok=True)
+prs.save(ROOT/'outputs'/'Kemp_EVB_workshop.pptx')
 from matplotlib import font_manager
 pdfmetrics.registerFont(TTFont('KempSans',font_manager.findfont(font_manager.FontProperties(family='DejaVu Sans'))))
 pdfmetrics.registerFont(TTFont('KempBold',font_manager.findfont(font_manager.FontProperties(family='DejaVu Sans',weight='bold'))))

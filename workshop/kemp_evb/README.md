@@ -12,7 +12,7 @@ Run from this folder, or open [index.html](index.html) directly. The included br
 
 | File | Use |
 | --- | --- |
-| [PowerPoint](Kemp_EVB_workshop.pptx) / [PDF](Kemp_EVB_workshop.pdf) | Slides1–13:30-minute talk. Slides14–15: practical instructions. Later slides: optional backup. |
+| [Slides PDF](Kemp_EVB_workshop.pdf) | Slides1–13:30-minute talk. Slides14–15: practical instructions. Later slides: optional backup. |
 | [Participant worksheet](HANDS_ON.md) / [printable PDF](PARTICIPANT_HANDOUT.pdf) | One timed30-minute route, questions and commands. |
 | [Setup](SETUP.md) | Pre-work for live OpenMM recomputation; CPU is sufficient. |
 | [Instructor guide](INSTRUCTOR_GUIDE.md) | Minute plan, expected results, answer key, fallback and DCD instructions. |
