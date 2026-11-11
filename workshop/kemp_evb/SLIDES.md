@@ -224,3 +224,12 @@ Speaker notes: Use the full 22-atom table on the HTML page. Q1=CH serial4002; Q4
 - Total reactive charge stays -1. This two-state model introduces no separately sampled carbanion intermediate.
 
 Speaker notes: These chemical events are coupled; the bullets are explanatory bookkeeping, not proof of a timed sequence. EVB mixes endpoint force fields rather than explicitly propagating electrons. Inspect geometric distances separately from the energy-gap coordinate.
+
+## 26. Published Q6 versus our short OpenMM example
+
+- SI Table3: Des27.7-IN Q6 barrier=13.2 +/-0.6 kcal/mol (replica SD).
+- Short archived-parameter OpenMM estimate=9.57; no independent-replica uncertainty.
+- Difference=-3.63 kcal/mol; different boundary and limited sampling prevent an agreement claim.
+- A target-matched 13.2 workshop curve is not independent reproduction.
+
+Speaker notes: Original article intro/mechanism/results pages and SI Table3 are available in the HTML with full attribution. Native Q6 was not rerun here. Experiment Des27.7=16.7+/-0.3 is an apparent barrier, not the same observable.
