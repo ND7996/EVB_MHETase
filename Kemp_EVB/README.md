@@ -43,6 +43,18 @@ Inspect sampling diagnostics after a complete or paused run:
 python scripts/full_enzyme.py --mode diagnose --config configs/full_enzyme_short.json
 ```
 
+### View a trial EVB profile from the completed run
+
+```bash
+python scripts/full_enzyme.py --mode profile --coupling 10 --offset 0 --open
+```
+
+This reads `runs/full_enzyme_short/replica_101_raw.json` without running new dynamics. It writes `profile.html`, `profile.svg`, `profile.csv` and `summary.json` under `runs/full_enzyme_short/profile_H10_offset0_bins40_min20/`. Open the HTML manually if the browser does not launch. No Matplotlib installation is needed.
+
+**10 kcal/mol coupling and zero extra offset are illustrative choices, not fitted or published Kemp parameters.** Change `--coupling` and `--offset` to explore sensitivity; the offset is additional to the +44.5 kcal/mol native Morse convention correction. Output is explicitly uncalibrated. A conditional barrier estimate is not a validated physical barrier; absent basins/peaks can yield no estimate. Missing bins remain gaps, and truncated/disconnected profiles carry warnings. The raw energy-gap axis is not shifted to force a transition state to zero.
+
+The defaults are 40 bins and 20 points per bin. `--bins` and `--min-points` change reporting resolution/coverage requirements, not sampling quality. Use `--config` and `--output-dir` when analyzing another run. Completed raw records from earlier workflow versions can be analyzed; restarting dynamics still requires the original matching force code/config.
+
 ### Longer production and settings
 
 Change the following keys in `configs/full_enzyme_short.json` **before starting a new run**:

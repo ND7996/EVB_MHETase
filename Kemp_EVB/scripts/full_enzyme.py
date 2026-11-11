@@ -181,9 +181,12 @@ def build(case,out):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--case',choices=CASES);p.add_argument('--output-dir',type=Path)
-    p.add_argument('--mode',choices=('validate','trial','prepare','relax','equilibrate','production','run','diagnose'),default='validate')
+    p.add_argument('--mode',choices=('validate','trial','prepare','relax','equilibrate','production','run','diagnose','profile'),default='validate')
     p.add_argument('--config',type=Path);p.add_argument('--resume',action='store_true')
     p.add_argument('--max-runtime-seconds',type=float)
+    p.add_argument('--coupling',type=float);p.add_argument('--offset',type=float,default=0.)
+    p.add_argument('--bins',type=int,default=40);p.add_argument('--min-points',type=int,default=20)
+    p.add_argument('--open',action='store_true')
     a=p.parse_args()
     if a.max_runtime_seconds is not None and (not math.isfinite(a.max_runtime_seconds) or a.max_runtime_seconds<=0):p.error('--max-runtime-seconds must be positive and finite')
     if a.mode not in ('validate','trial'):

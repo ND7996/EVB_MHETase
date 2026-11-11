@@ -41,3 +41,11 @@ python scripts/full_enzyme.py --mode run --config configs/full_enzyme_short.json
 Append `--resume` to continue the same run. Inspect the saved DCD/PDB, energy traces and progress under `runs/full_enzyme_short`. The short preset has one replica and 21 windows; it is a workflow test. CPU runtime can exceed the 30-minute practical, so use recorded full-system results for the live workshop. The reduced five-atom exercise remains the interactive EVB fundamentals exercise.
 
 Longer lengths and platform settings are documented in the [Kemp README](../../Kemp_EVB/README.md); [scientific validation and limitations](../../Kemp_EVB/docs/FULL_ENZYME_ADAPTATION.md) remain separate from execution.
+
+### Optional: reconstruct the completed short-run profile
+
+```bash
+python scripts/full_enzyme.py --mode profile --coupling 10 --offset 0 --open
+```
+
+Run from `Kemp_EVB` after the 21-window short workflow completes. This reuses the saved raw energies and writes HTML/SVG/CSV without new dynamics or Matplotlib. The supplied coupling/extra offset are illustrative, not calibrated paper parameters. Missing bins remain gaps; read the generated summary before interpreting any conditional barrier estimate.

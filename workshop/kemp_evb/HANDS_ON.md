@@ -84,3 +84,11 @@ python scripts/full_enzyme.py --mode run --config configs/full_enzyme_smoke.json
 Append `--resume` to continue the same run. Inspect the saved DCD/PDB, energy traces and progress under `runs/workshop_full_enzyme`. This smoke preset has one replica and three windows; it tests all stages. Run it alongside the interactive exercise after installation; keep the recorded results available if the lab hardware is slower. The separate 21-window short preset takes longer. The reduced five-atom exercise remains the interactive EVB fundamentals exercise.
 
 Longer lengths and platform settings are documented in the [Kemp README](../../Kemp_EVB/README.md); [scientific validation and limitations](../../Kemp_EVB/docs/FULL_ENZYME_ADAPTATION.md) remain separate from execution.
+
+### Optional: reconstruct the completed short-run profile
+
+```bash
+python scripts/full_enzyme.py --mode profile --coupling 10 --offset 0 --open
+```
+
+Run from `Kemp_EVB` after the 21-window short workflow completes. This reuses the saved raw energies and writes HTML/SVG/CSV without new dynamics or Matplotlib. The supplied coupling/extra offset are illustrative, not calibrated paper parameters. Missing bins remain gaps; read the generated summary before interpreting any conditional barrier estimate.
