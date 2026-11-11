@@ -6,7 +6,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  let errors=[];
  const page=await browser.newPage({viewport:{width:1400,height:1050}});page.on('pageerror',e=>errors.push(e.message));
  let index=fs.readFileSync(path.join(root,'index.html'),'utf8');const img=fs.readFileSync(path.join(root,'assets/kemp_states.png')).toString('base64');index=index.replace('src="assets/kemp_states.png"',`src="data:image/png;base64,${img}"`);
- await page.setContent(index);assert.equal(await page.locator('.card').count(),4);await page.screenshot({path:path.join(os.tmpdir(),'kemp_workshop_landing.png')});
+ await page.setContent(index);assert.equal(await page.locator('#practical .card').count(),4);await page.screenshot({path:path.join(os.tmpdir(),'kemp_workshop_landing.png')});
  const core=await browser.newPage();core.on('pageerror',e=>errors.push(e.message));await core.setContent(fs.readFileSync(path.join(root,'viewers/evb_core.html'),'utf8'));
  assert.equal(await core.locator('#hv').textContent(),'10');
  await core.locator('#h').evaluate(el=>{el.value='20';el.dispatchEvent(new Event('input'))});assert.equal(await core.locator('#hv').textContent(),'20');
