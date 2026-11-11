@@ -210,6 +210,20 @@ slides.extend([
    'GNCA is a different scaffold: these are protocol evidence, not replacement Des27 coordinates or proof of parameter transfer.'],
   'The related archive resolves analysis parameters, not the validity of the changed OpenMM environment. Use SOURCES.md for attribution and the original authors’ supporting information.',None)
 ])
+slides.extend([
+ ('Atom names: read the actual mapping',
+  ['Actual PDB identities: SUB257 and catalytic ASP162; stale FEP comments use different residue numbers.',
+   'CH=proton-bearing substrate carbon; HT=transferred H; NR=ring nitrogen; OR=ring oxygen.',
+   'Asp OD1 accepts HT; OD2 is the other oxygen; CG is its carboxyl carbon.',
+   'Q indices are local reactive indices; PDB serials are global atom identifiers. Atom names are not force-field types.'],
+  'Use the full 22-atom table on the HTML page. Q1=CH serial4002; Q4=OR4005; Q5=NR4006; Q13=HT4014; Q21=OD12526. The PDB shows Asp162 and substrate257, not the stale comments.',None),
+ ('Detailed Kemp mechanism and state bookkeeping',
+  ['R: CH-HT and OR-NR bonded; substrate neutral, Asp carboxylate -1.',
+   'Coupled proton abstraction and ring opening: OD1 accepts HT, CH-NR gains nitrile character, OR gains phenoxide character.',
+   'P: OD1-HT bonded; CH-HT and OR-NR absent; nitrile/phenoxide product -1 and neutral AspH.',
+   'Total reactive charge stays -1. This two-state model introduces no separately sampled carbanion intermediate.'],
+  'These chemical events are coupled; the bullets are explanatory bookkeeping, not proof of a timed sequence. EVB mixes endpoint force fields rather than explicitly propagating electrons. Inspect geometric distances separately from the energy-gap coordinate.',None)
+])
 (ROOT/'slides_content.json').write_text(json.dumps([{'title':t,'bullets':b,'notes':n,'image':im,'section':'talk' if i<13 else ('practical' if i<15 else 'backup'),'minutes':talk_minutes[i] if i<13 else None} for i,(t,b,n,im) in enumerate(slides)],indent=2)+'\n')
 md='# Kemp EVB workshop: slides and speaker notes\n\n'
 for i,(title,bullets,notes,image) in enumerate(slides,1):md+=f'## {i}. {title}\n\n'+''.join(f'- {b}\n' for b in bullets)+f'\nSpeaker notes: {notes}\n\n'
