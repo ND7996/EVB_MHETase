@@ -1,7 +1,8 @@
 # Previous water coupling case studies
 
-Recovered unchanged from the pre-Voth workshop at commit `ad01e08`. These reuse the 21-window symmetric toy-model FEP records with zero state offset. They are illustrative coupling-sensitivity analyses, not native Voth fits or physical barrier calibration.
+The saved profiles are preserved from the pre-Voth coupling scan at commit `ad01e08`. The scan metadata describes a 21-window symmetric toy-model FEP record with zero state offset. These are illustrative coupling-sensitivity analyses, not native Voth fits or physical barrier calibration. The recorded hashes do not match the raw record and model files currently present in `old_water`; see the compilation for the hash comparison and interpretation.
 
+- [Case-by-case compilation and provenance audit](COUPLING_SCAN_COMPILATION.md).
 - [Open all case profiles in the HTML viewer](coupling_scan/index.html).
 - [Summary CSV](coupling_scan/summary.csv) and [scan settings](coupling_scan/scan.json).
 - [Coupling comparison image](assets/coupling_sensitivity.png).
