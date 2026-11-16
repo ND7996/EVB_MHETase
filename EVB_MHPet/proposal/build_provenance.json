@@ -1,0 +1,8 @@
+{
+  "base_proposal": "WT_OpenMM_Start/project_docs/MHETase_project_proposal_updated_with_Kemp_EVB_Workshop.docx",
+  "base_sha256": "30d287b7de62a663d42510e17414491f8d84e495b466cc730a213233fd60b815",
+  "output_sha256": "ce92c8a74b72f1d479a3a9f92bd7967bf1a68f71262114c486ccf7caf5c0e3f6",
+  "new_chapter_source": "proposal/PROPOSAL.md",
+  "existing_package_parts_preserved": true,
+  "note": "New chapter prepended; older project/water/Kemp material retained as history. Original proposal not modified."
+}

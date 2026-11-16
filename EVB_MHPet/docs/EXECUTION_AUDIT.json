@@ -1,0 +1,179 @@
+{
+  "scope": "Classical R/P rebuilding and bounded checks only; no I System, TS validation, QM/MM path calculation or reactive FEP run.",
+  "solvation": {
+    "schema": "mhetase_lab_amber_shared_solvent_v1",
+    "source": "New lab Gaussian/Amber units + OpenMM Amber14SB/TIP3P",
+    "states": {
+      "R": {
+        "particles": 84829,
+        "charge_e": 1.0000000237096827e-06,
+        "local_terms": {
+          "zeroed_preliminary_internal_terms": {
+            "HarmonicBondForce": 1,
+            "PeriodicTorsionForce": 11
+          },
+          "copied_exact_lab_terms": {
+            "HarmonicBondForce": 25,
+            "PeriodicTorsionForce": 54,
+            "HarmonicAngleForce": 39
+          }
+        },
+        "nonbonded_method": "PME",
+        "cutoff_nm": 1.0,
+        "constraints": 0,
+        "water": "flexible TIP3P; start with conservative timestep",
+        "ions": [
+          "NA",
+          "NA",
+          "NA",
+          "NA",
+          "NA",
+          "NA",
+          "NA",
+          "NA",
+          "NA",
+          "NA"
+        ]
+      },
+      "P": {
+        "particles": 84829,
+        "charge_e": -1.9999999761129063e-06,
+        "local_terms": {
+          "zeroed_preliminary_internal_terms": {},
+          "copied_exact_lab_terms": {
+            "HarmonicBondForce": 17,
+            "PeriodicTorsionForce": 43,
+            "HarmonicAngleForce": 25
+          }
+        },
+        "nonbonded_method": "PME",
+        "cutoff_nm": 1.0,
+        "constraints": 0,
+        "water": "flexible TIP3P; start with conservative timestep",
+        "ions": [
+          "NA",
+          "NA",
+          "NA",
+          "NA",
+          "NA",
+          "NA",
+          "NA",
+          "NA",
+          "NA",
+          "NA"
+        ]
+      }
+    },
+    "dry_particles": 8091,
+    "mapped_pairs": 84829,
+    "shared_solvent_coordinates": true,
+    "mass_rounding_alignment_to_R": [
+      {
+        "R_index": 8088,
+        "P_index": 8089,
+        "original_R_mass_da": 15.99943,
+        "original_P_mass_da": 16.0
+      },
+      {
+        "R_index": 8089,
+        "P_index": 8090,
+        "original_R_mass_da": 1.007947,
+        "original_P_mass_da": 1.008
+      },
+      {
+        "R_index": 8090,
+        "P_index": 2593,
+        "original_R_mass_da": 1.007947,
+        "original_P_mass_da": 1.008
+      }
+    ],
+    "seed": 7001,
+    "physical_EVB_ready": false,
+    "limitations": [
+      "Classical endpoint candidates; no calibrated reactive EVB coupling or validated His-relay path.",
+      "Backbone interface uses explicit Amber14SB aliases; internal lab bonded/nonbonded terms retained.",
+      "No minimization/dynamics has been performed by this preparation script."
+    ]
+  },
+  "isolated_templates": {
+    "STP": {
+      "particles": 25,
+      "potential_energy_kj_mol": 312.2998164878088,
+      "max_force_kj_mol_nm": 2107.546867042205,
+      "finite": true,
+      "scope": "Internal isolated-library parameter coverage/energy check; external peptide terms absent; no MD or physical validation."
+    },
+    "STM": {
+      "particles": 27,
+      "potential_energy_kj_mol": 388.68022117474607,
+      "max_force_kj_mol_nm": 2192.721620650305,
+      "finite": true,
+      "scope": "Internal isolated-library parameter coverage/energy check; external peptide terms absent; no MD or physical validation."
+    },
+    "TPA": {
+      "particles": 17,
+      "potential_energy_kj_mol": 138.37353356432686,
+      "max_force_kj_mol_nm": 2100.8042487073044,
+      "finite": true,
+      "scope": "Internal isolated-library parameter coverage/energy check; external peptide terms absent; no MD or physical validation."
+    }
+  },
+  "checks": {
+    "R": {
+      "state": "R",
+      "particles": 84829,
+      "source": "New Gaussian/lab Amber endpoint, not the archived Psi4/OPLS Systems.",
+      "platform": "CPU",
+      "threads": 1,
+      "initial_energy_kj_mol": -674766.6261430887,
+      "initial_max_force_kj_mol_nm": 152878.26093442662,
+      "bounded_minimized_energy_kj_mol": -1226850.4473345648,
+      "bounded_minimized_max_force_kj_mol_nm": 10363.45281981475,
+      "minimization_iteration_limit": 20,
+      "minimization_convergence_established": false,
+      "minimization_seconds": 52.461554213001364,
+      "steps": 20,
+      "timestep_fs": 0.25,
+      "elapsed_time_ps": 0.005,
+      "final_energy_kj_mol": -1163704.4944692214,
+      "final_max_force_kj_mol_nm": 5485.615310098349,
+      "md_seconds": 43.976884345000144,
+      "total_seconds": 104.62471760799963,
+      "finite": true,
+      "seed": 1101,
+      "equilibrated": false,
+      "reactive_EVB": false,
+      "restraint_k_kj_mol_nm2": 1000.0,
+      "meaning": "Bounded initial software/timing check; not production or parameter calibration.",
+      "dcd_bytes": 4072388
+    },
+    "P": {
+      "state": "P",
+      "particles": 84829,
+      "source": "New Gaussian/lab Amber endpoint, not the archived Psi4/OPLS Systems.",
+      "platform": "CPU",
+      "threads": 1,
+      "initial_energy_kj_mol": -674746.7319825153,
+      "initial_max_force_kj_mol_nm": 152878.32428884745,
+      "bounded_minimized_energy_kj_mol": -1226881.996007291,
+      "bounded_minimized_max_force_kj_mol_nm": 9487.746440400377,
+      "minimization_iteration_limit": 20,
+      "minimization_convergence_established": false,
+      "minimization_seconds": 64.72617983300006,
+      "steps": 20,
+      "timestep_fs": 0.25,
+      "elapsed_time_ps": 0.005,
+      "final_energy_kj_mol": -1163126.59254298,
+      "final_max_force_kj_mol_nm": 4906.187032497407,
+      "md_seconds": 60.95400431000235,
+      "total_seconds": 134.2740181900008,
+      "finite": true,
+      "seed": 1201,
+      "equilibrated": false,
+      "reactive_EVB": false,
+      "restraint_k_kj_mol_nm2": 1000.0,
+      "meaning": "Bounded initial software/timing check; not production or parameter calibration.",
+      "dcd_bytes": 4072388
+    }
+  }
+}

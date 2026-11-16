@@ -1,0 +1,33 @@
+{
+  "schema": "mhpet_two_step_plan_v1",
+  "status": "not_ready_for_reactive_fep",
+  "state_R": "classical/inputs/coordinates/mhetase_P3_reactant_endpoint.pdb",
+  "state_I_validated_system": null,
+  "state_P": "classical/inputs/coordinates/mhetase_P3_product_endpoint_candidate.pdb",
+  "path_candidate_only": "classical/inputs/coordinates/relay_path_candidate.pdb",
+  "TS3_reference_coordinates": null,
+  "TS4_reference_coordinates": null,
+  "intermediate_proton_microstate": "unresolved_method_matched_His_Asp_assignment",
+  "leg1": {
+    "RS": "AEI",
+    "PS": "TI2",
+    "TS": "paper_TS3",
+    "H12_kcal_mol": null,
+    "alpha_kcal_mol": null,
+    "reported_reference_barrier_kcal_mol": 19.35,
+    "reference_reaction_dg_kcal_mol": null,
+    "ready": false
+  },
+  "leg2": {
+    "RS": "TI2",
+    "PS": "TPA_plus_Ser",
+    "TS": "paper_TS4",
+    "H12_kcal_mol": null,
+    "alpha_kcal_mol": null,
+    "exact_reference_barrier_kcal_mol": null,
+    "approximate_literature_barrier_kcal_mol": 2.0,
+    "reference_reaction_dg_kcal_mol": null,
+    "ready": false
+  },
+  "note": "Not an executable FEP configuration. Unknowns stay null. Changing readiness/status flags cannot enable the missing validated model/adapter."
+}

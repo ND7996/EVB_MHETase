@@ -1,0 +1,31 @@
+{
+  "retrieved_date": "2026-11-16",
+  "files": {
+    "cs1c02444_si_001.pdf": {
+      "bytes": 3988559,
+      "sha256": "f98e1d661169d6ce06db75c19d806986ee82e898a7a5b7b1b75c2d95b6c0bace",
+      "md5": "b2a1bb306bc95516a18ff7e91180b555"
+    },
+    "cs1c02444_si_002.zip": {
+      "bytes": 5716,
+      "sha256": "259ede2d1df6391a148579d03bcdcab3d2a885059662a772f87664c881110dc6",
+      "md5": "dcc04d33bfca2ea3d7bb5f97af490022"
+    },
+    "lab_paper.pdf": {
+      "bytes": 2419942,
+      "sha256": "5626dca5ea4ac9daa7c2485dead6d090be3269fb0da6b1255c791391f4e32c3d",
+      "md5": "e717cf058e49f4636703f57c1969ce52"
+    }
+  },
+  "pinto_supplement_records": [
+    15124558,
+    15124561
+  ],
+  "pinto_supplement_archive_members": [
+    "MHET.top",
+    "EAI_INT.gro",
+    "EAI_INT.top",
+    "MHET.gro"
+  ],
+  "no_pinto_cartesian_TS_files": true
+}
