@@ -85,15 +85,43 @@ def prepare(out,seed=101,initial_check=False):
     return manifest
 
 
-def run(out,manifest,qdyn):
-    executable=Path(qdyn).resolve()
+def resume_manifest(out,seed,initial_check):
+    out=Path(out);manifest=json.loads((out/'preparation.json').read_text())
+    if manifest['seed']!=seed or manifest['initial_execution_check_only']!=initial_check:
+        raise ValueError('Resume seed/mode differs from the prepared calculation.')
+    for name,expected in manifest['input_sha256'].items():
+        path=out/name
+        if not path.is_file() or digest(path.read_bytes())!=expected:
+            raise ValueError(f'Resume input changed or missing: {name}. Use a new run directory.')
+    return manifest
+
+
+def run(out,manifest,qdyn,resume=False):
+    out=Path(out);executable=Path(qdyn).resolve();chain_valid=resume
     for stage in manifest['steps']:
-        name=stage['input'];log=Path(out)/(name+'.log')
+        name=stage['input'];log=out/(name+'.log')
+        text=(out/name).read_text()
+        outputs=re.search(r'(?ms)^\[files\]\s*(.*?)(?=^\[|\Z)',text).group(1)
+        finals=re.findall(r'(?m)^final\s+(\S+)',outputs)
+        if len(finals)!=1:raise ValueError(f'Expected one final restart in {name}')
+        final=out/finals[0]
+        if chain_valid and log.is_file() and final.is_file() and final.stat().st_size and 'terminated normally' in log.read_text(errors='replace'):
+            print(f'Resume: completed {name}',flush=True);continue
+        chain_valid=False
+        if log.exists():
+            if not resume:raise FileExistsError(f'Existing run output: {log}; use --resume.')
+            attempt=1
+            while (out/(name+f'.previous_{attempt}.log')).exists():attempt+=1
+            log.rename(out/(name+f'.previous_{attempt}.log'))
+            for generated in re.findall(r'(?m)^(?:final|energy|trajectory)\s+(\S+)',outputs):
+                path=out/generated
+                if path.exists():path.rename(out/(generated+f'.previous_{attempt}'))
+        print(f'Qdyn: {name}',flush=True)
         with log.open('w') as handle:
             completed=subprocess.run([str(executable),name],cwd=out,stdout=handle,stderr=subprocess.STDOUT)
         text=log.read_text(errors='replace')
-        if completed.returncode or 'terminated normally' not in text:
-            raise RuntimeError(f'Qdyn did not terminate normally at {name}; inspect {log}. No barrier is established.')
+        if completed.returncode or 'terminated normally' not in text or not final.is_file() or not final.stat().st_size:
+            raise RuntimeError(f'Qdyn did not complete {name}; inspect {log}. No barrier is established.')
     if not manifest['initial_execution_check_only']:
         print('Native mapping completed. Analyse every replica with QFEP; this run alone is not the published replica mean.')
     else:print('Native Q6 first-stage execution check completed. No production/FEP barrier calculated.')
@@ -104,8 +132,10 @@ if __name__=='__main__':
     parser.add_argument('--output-dir',type=Path,required=True);parser.add_argument('--seed',type=int,default=101)
     parser.add_argument('--initial-check',action='store_true');parser.add_argument('--run',action='store_true')
     parser.add_argument('--qdyn',type=Path)
+    parser.add_argument('--resume',action='store_true',help='Resume verified inputs, skipping only completed restart stages.')
     args=parser.parse_args()
     if args.run and args.qdyn is None:parser.error('--run requires --qdyn /path/to/Qdyn6')
-    manifest=prepare(args.output_dir.resolve(),args.seed,args.initial_check)
+    out=args.output_dir.resolve()
+    manifest=resume_manifest(out,args.seed,args.initial_check) if args.resume and out.exists() else prepare(out,args.seed,args.initial_check)
     print(f'Prepared {len(manifest["steps"])} stages in {args.output_dir}; see preparation.json for recovery provenance.')
-    if args.run:run(args.output_dir.resolve(),manifest,args.qdyn)
+    if args.run:run(out,manifest,args.qdyn,args.resume)

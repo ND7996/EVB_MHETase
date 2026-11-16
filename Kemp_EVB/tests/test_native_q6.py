@@ -4,8 +4,9 @@ import re
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from native_q6 import prepare
+from native_q6 import prepare,resume_manifest,run
 
 
 class NativeQ6Tests(unittest.TestCase):
@@ -37,3 +38,20 @@ class NativeQ6Tests(unittest.TestCase):
             self.assertRegex(text,r'(?m)^steps\s+50\s*$')
             self.assertNotIn('3987',text)
             self.assertFalse(list(out.glob('fep_*.inp')))
+
+    def test_resume_refuses_changed_input_or_seed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            out=Path(directory)/'new';prepare(out,initial_check=True)
+            with self.assertRaises(ValueError):resume_manifest(out,202,True)
+            manifest=resume_manifest(out,101,True)
+            (out/manifest['steps'][0]['input']).write_text('altered')
+            with self.assertRaises(ValueError):resume_manifest(out,101,True)
+
+    def test_completed_stage_is_skipped_only_with_a_restart(self):
+        with tempfile.TemporaryDirectory() as directory:
+            out=Path(directory)/'new';manifest=prepare(out,initial_check=True)
+            log=out/(manifest['steps'][0]['input']+'.log');log.write_text('terminated normally')
+            (out/'dyn_min_wat_noshake.re').write_bytes(b'completed restart')
+            with patch('native_q6.subprocess.run') as execute:
+                run(out,manifest,'/not-needed-for-completed-stage',resume=True)
+                execute.assert_not_called()

@@ -62,3 +62,17 @@ Machine-readable evidence is in `workshop/kemp_evb/data/reproduction_audit.json`
 ## Historical reference calibration located
 
 The backward citation search now locates Hong2018 SI Tables10–21 (H12=225, alpha=−324; aqueous-reference activation21.2 kcal/mol), reused by Risso2020. The2025 archive uses a later force-field update and100.4/−110. This improves parameter provenance, but is not permission to insert the older pair into the new model. See [KEMP_LITERATURE_REVIEW.md](KEMP_LITERATURE_REVIEW.md) for the cited evidence and remaining updated-model reference-validation requirements.
+
+## Resumable 30-replica cluster jobs
+
+`--resume` checks all prepared input hashes and seed/mode, skips only stages with a normal-termination log and nonempty final restart, and preserves prior logs/output files when repeating an incomplete stage. Downstream stages are rerun after an earlier stage is repeated, so incompatible restart chains are not silently mixed.
+
+A SLURM array job is provided in `Kemp_EVB/jobs/native_q6_replicas.slurm`. Submit from the repository root after building the pinned Q6 version and configuring your cluster account/partition/time limits:
+
+```bash
+export Q6_BIN=/absolute/path/Q6/src/Qdyn6
+export QFEP_BIN=/absolute/path/Q6/src/Qfep6
+sbatch Kemp_EVB/jobs/native_q6_replicas.slurm
+```
+
+This launches 30 reconstructed native replicas with independent seeds101–130. It does not recover the authors' exact seeds or guarantee agreement with their mean. The script has not been submitted to a cluster in this session; no SLURM executor is connected here. Each run's `preparation.json` records recovered templates. Inspect all QFEP outputs/overlap and independent-replica statistics before interpreting a reproduced barrier.
