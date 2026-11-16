@@ -1,74 +1,39 @@
-# MHETase short WT hands-on
+# MHETase lab practical
 
-Complete installation before the workshop. From the repository root:
-
-```bash
-cd /home/hp/nayanika/github/EVB_MHETase
-git pull --no-rebase
-cd WT_OpenMM_Start
-conda env create -f environment.yml
-conda activate mhetase-wt-short
-```
-
-If the environment already exists, only activate it. Check the installation:
+Install before the session, from `WT_OpenMM_Start`:
 
 ```bash
-python -c "import openmm, numpy; print(openmm.__version__); print([openmm.Platform.getPlatform(i).getName() for i in range(openmm.Platform.getNumPlatforms())])"
+conda env create -f environment_lab.yml
+conda activate mhetase-lab-openmm
+python scripts/lab_openmm.py --mode audit
+python scripts/lab_openmm.py --mode prepare
 ```
 
-## 1. Audit (5 minutes)
+Preparation creates `runs/lab_gaussian_start/` once. Preserve it; for a fresh repeat choose a new `--output-dir` consistently for prepare/check/run.
+
+## Audit and inspect (0–10 minutes)
+
+Read the audit: STP 25 versus STM 27, TPA 17 versus the excluded 18-atom XYZ, MK/ESP provenance, full R/P mapping and missing calcium. Why does a valid Gaussian job not establish RESP provenance or an EVB activation reference?
+
+## Check execution (10–15 minutes)
 
 ```bash
-python scripts/run_wt_short.py --mode audit
+python scripts/lab_openmm.py --mode check --state R
 ```
 
-Find `classical_endpoint_inputs_passed: true`, `pairs: 84679`, `common_ions: 10`, and zero net endpoint charges. Why is `particle_index_order_identical` false? Why is `evb_ready` false even though the classical audit passes?
+This minimizes for at most 20 iterations and runs 20 steps × 0.1 fs = 0.002 ps. Results go to `runs/lab_gaussian_start/solvated/R/initial_check/`. It is a bounded software check.
 
-## 2. Run a timing test (10-minute slot)
+## Short run and outputs (15–25 minutes)
 
 ```bash
-python scripts/run_wt_short.py --mode run --state R --steps 20 --minimize-iterations 20 --output-dir runs/workshop_timing --run
+python scripts/lab_openmm.py --mode run --state R
+python -m json.tool runs/lab_gaussian_start/solvated/R/short_run/summary.json
 ```
 
-Twenty steps at 0.5 fs is **0.01 ps**. The 20-iteration minimization is deliberately bounded; this is an execution/timing check, not finished relaxation. Progress pauses during minimization are expected. Inspect `runs/workshop_timing/R/run_summary.json` for finite-energy checks and `md_seconds_per_step`. Very short runs may not reach the 100-step trajectory/CSV reporting interval; final PDB/state/checkpoint files are still written.
+Run mode uses 200 maximum minimizer iterations then 200 steps × 0.25 fs = 0.05 ps. Inspect `energy.csv`, `final.pdb` and `trajectory.dcd` in `short_run/`; load `solvated/R/start.pdb` as the DCD topology. Energy, forces and positions must remain finite. This duration cannot establish equilibration; minimization convergence is not established. Check residual forces and geometry before increasing steps or releasing restraints. For P, substitute `--state P`; default is both, sequentially.
 
-If runtime permits, start the default 1 ps test:
+## Discuss (25–30 minutes)
 
-```bash
-python scripts/run_wt_short.py --mode run --state R --output-dir runs/workshop_short --run
-```
+What model changes are needed for the His relay? Which reference data determine H12/alpha? Why can calcium/protonation or charge provenance matter even when MD runs? Compare with the Kemp two-replica SD/SEM exercise, keeping that enzyme's parameters separate.
 
-The default continues 200 maximum PME minimizer iterations, then 2,000 MD steps with solute-heavy-atom restraints. It may continue after the hands-on slot on slower machines. Do not rerun into an existing endpoint directory; choose a new `--output-dir`.
-
-## 3. Inspect outputs (5 minutes)
-
-```bash
-python -m json.tool runs/workshop_timing/R/run_summary.json
-```
-
-Open `final.pdb` in your lab's molecular viewer. For the longer run, inspect `trace.csv` and load `trajectory.dcd` with `minimized.pdb`. Check energies, temperature, protein/ligand geometry and whether anything has distorted. `completed_finite_short_test` means exactly that; it does not mean equilibrated, production-ready or chemically validated.
-
-## 4. Product and parameter discussion (5 minutes)
-
-The product is included. Run it independently when ready:
-
-```bash
-python scripts/run_wt_short.py --mode run --state P --output-dir runs/workshop_short --run
-```
-
-Identify the entries still unset in `amber_lane/p3_evb_parameter_record_AMBER_candidate.json`: soft-pair C/a, QM cutoff, state offset and coupling. None is needed for this conventional endpoint test. Classical R/P energy differences alone are not a reaction free energy or an EVB barrier.
-
-## Water bridge
-
-Keep using the [water practical](../evb_lab/HANDS_ON.md) for the Voth two-water reference fit and conditional PMF, and [old_water](../../old_water/README.md) for the compiler-free illustrative model. Their couplings/reactive terms must not be copied into MHETase.
-
-## Optional follow-on: provisional reactive mapping-FEP
-
-This is a separate software execution exercise, not the physical enzyme EVB result. From `WT_OpenMM_Start` with the environment active:
-
-```bash
-python -m pip install -e /home/hp/nayanika/github/EVBOpenMM
-python scripts/run_wt_evb_trial.py --mode fep --allow-provisional --run
-```
-
-Three windows, 90 total steps at 0.25 fs, 12 samples. The supplied soft-pair/cutoff defaults and Morse candidates are unfitted. The repaired adapter restores nonshared constrained bonds and the native water angle; it does not validate His528 relay chemistry. Inspect `runs/evb_trial/trial_summary.json` and `raw_mapping.json`; no barrier is produced. See [the WT guide](../../WT_OpenMM_Start/README.md) for details. Allow for setup, force-field reconstruction and minimization time even for tiny dynamics budgets.
+Timing depends on hardware. Use the compact executed checks in `WT_OpenMM_Start/docs/lab_executed_checks.json` if the live calculation exceeds the practical slot. Large trajectories remain outside Git.

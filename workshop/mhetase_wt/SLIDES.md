@@ -1,140 +1,131 @@
 # MHETase WT workshop slides and speaker notes
 
-## 1. MHETase WT: from water to an enzyme
+## 1. MHETase WT: audited lab inputs in OpenMM
 
-- 30-minute introduction + 30-minute hands-on
-- Goal: audit supplied enzyme inputs and execute a short restrained classical endpoint test.
-- Water EVB workshops remain separate; no enzyme reaction barrier is generated today.
+- 30-minute introduction + 30-minute practical.
+- Build and check classical endpoint candidates from the new Gaussian/Amber lab files.
+- Both R/P 0.05 ps restrained initialization tests ran with finite energies and DCD output.
+- Reactive EVB/FEP calibration and scientific validation remain separate tasks.
 
-Speaker notes: 2 min. Establish the scope before demonstrating commands.
+Speaker notes: 2 min. Execution is demonstrated; equilibrium and chemical accuracy are not.
 
-## 2. What chemical system is supplied?
+## 2. The chemical system and numbering
 
-- Wild-type MHETase deacylation: acyl-Ser225–TPA plus attacking water → regenerated Ser225 plus TPA.
-- R is an acyl-enzyme endpoint; P is the regenerated-Ser/product endpoint.
-- Mapped structure numbering: Ser225 → residue 183; His528 → residue 486.
-- These are not PETase structures or an apo-protein model.
+- MHETase deacylation: acyl-Ser plus attacking water -> regenerated Ser plus TPA.
+- Local Ser183 / His486 / Asp450 correspond to paper Ser225 / His528 / Asp492.
+- R uses the 25-atom STP acyl-serine unit. P has regenerated Ser and 17-atom monoanionic TPA.
+- The 27-atom STM unit is an intermediate candidate, requiring a matching His protonation change.
 
-Speaker notes: 3 min. Endpoint labels describe different chemical connectivities. An ordinary MD run does not switch between them.
+Speaker notes: 3 min. This is MHETase, not PETase. Follow the proton and conserve total charge.
 
-## 3. Classical MD, EVB and OpenMM
+## 3. The two-state EVB Hamiltonian
 
-- Classical endpoint MD evolves one fixed-connectivity force field.
-- EVB combines diabatic states with an offset and coupling to describe a reaction surface.
-- For two states: E− = (V_R + V_P)/2 − sqrt(((V_R − V_P)/2)^2 + H12^2).
-- OpenMM is the simulation engine; EVB requires an additional Hamiltonian implementation and reactive parameters.
+- H = [[V_R, H12], [H12, V_P+alpha]] in the reactant/product diabatic basis.
+- The lower eigenvalue is (V_R+V_P+alpha)/2 - sqrt(((V_R-V_P-alpha)/2)^2+H12^2).
+- H12 is state coupling; alpha shifts the product diagonal energy. Neither is itself a free-energy barrier.
+- A barrier comes from sampled and reconstructed free energies, relative to the reactant basin.
 
-Speaker notes: 3 min. Explain state offset as part of the state energies; H12 is not the barrier.
+Speaker notes: 3 min. A model needs correct state chemistry, not only a chosen peak height.
 
-## 4. Q versus EVB in OpenMM
+## 4. Q6 and EVBOpenMM
 
-- Q provides established EVB/mapping workflows within its own parameter and topology conventions.
-- OpenMM supplies programmable forces, integrators and CPU/GPU platforms; EVB is implemented through an added model/workflow.
-- Equivalent results require equivalent states, electrostatics, bonded/exclusion terms, coupling, ensembles and analysis.
-- Q input files and parameters cannot be copied blindly into OpenMM. Today’s enzyme runner is ordinary OpenMM endpoint MD.
+- Q6 supplies its own topology, force-field, boundary, mapping-energy and QFEP workflow.
+- OpenMM supplies forces, integrators, platforms and reporters. EVBOpenMM adds a reactive Hamiltonian and analysis.
+- Compare states, energy conventions, exclusions, electrostatics, sampling and analysis before claiming equivalent results.
+- The new MHETase lab runner is classical OpenMM endpoint MD; it does not yet run reactive EVB.
 
-Speaker notes: 3 min. No Q run or numerical Q/OpenMM equivalence is claimed.
+Speaker notes: 3 min. The Kemp workshop contains actual native-Q6 and changed-model EVBOpenMM examples.
 
-## 5. What the water tests teach
+## 5. What the water and Kemp examples teach
 
-- The old_water model is an illustrative seven-atom constant-coupling software test.
-- The Voth two-water workflow checks a restricted model against native reference energies, then analyzes a conditional PMF.
-- Coupling scans, missing-bin diagnostics and reference fitting are distinct tasks.
-- Neither water model supplies MHETase reactive parameters; keep both as teaching examples.
+- The separate old_water model is an illustrative software test; the Voth workflow has its own native-reference checks.
+- Kemp shows how an archived model can be adapted, and why changed electrostatics/sampling affect comparison.
+- Grey in the Kemp viewer is the published barrier; blue is the explicitly identified computed profile.
+- Water/Kemp H12 and alpha values do not supply MHETase calibration.
 
-Speaker notes: 3 min. Link the existing water workshop and show how scope differs from the enzyme.
+Speaker notes: 2 min. Keep all three systems and their evidence separate.
 
-## 6. The uploaded Amber v2 input set
+## 6. New Gaussian and Amber inputs
 
-- Both endpoint structures and complete classical OpenMM Systems are supplied.
-- 84,679 particles each; 9.613 nm cubic box; PME real-space cutoff 1.0 nm.
-- Explicit solvent and 10 Na+ ions; net charge approximately zero in R and P.
-- Amber ff14SB + TIP3P + GAFF2/Psi4-RESP. Keep this family separate from OPLS/FFLD.
+- STP: 25 library atoms, charge -1; 37-atom Gaussian fragment. STM: 27/-2; 39-atom fragment. TPA: 17/-1.
+- All optimization and charge jobs terminate normally. Charges were calculated with B3LYP/6-31G(d,p), Pop=MK.
+- MK/ESP logs are not evidence of a subsequent RESP fit; retain supplied library charges as supplied.
+- The 18-atom TPA xTB XYZ is inconsistent with the 17-atom Gaussian job and is excluded.
 
-Speaker notes: 3 min. Clarify that neutralization-only is not a chosen physiological salt concentration.
+Speaker notes: 3 min. Explain fragment caps, atom mapping and charge-fit provenance.
 
-## 7. Audit atom identity, not just atom count
+## 7. Structure and parameter audit
 
-- The explicit R-to-P map covers all 84,679 atoms, including common ions.
-- Particle-index order differs around the reacting Ser/TPA region.
-- The audit checks mapping bijection, mapped masses, PME/box, neutral charge and plausible bond lengths.
-- The serialized XML is authoritative; a stale uploaded product mass sidecar is excluded from the active inputs.
+- 561 aligned protein residues, no substitutions versus aligned 6QZ4, seven missing N-terminal reference residues.
+- Five disulfide-distance pairs retained; catalytic residue numbering checked.
+- Custom residue types are namespaced. Internal library terms are retained; peptide boundary terms use ff14SB aliases.
+- The supplied structures omit the calcium present in 6QZ4: review this with the lab before scientific production.
 
-Speaker notes: 3 min. Count agreement alone cannot establish atom-order or chemical correctness.
+Speaker notes: 3 min. Matching names/counts and finite energies do not establish chemical correctness.
 
-## 8. Minimal installation and commands
+## 8. Install and prepare before the practical
 
-- conda env create -f environment.yml
-- conda activate mhetase-wt-short
-- python scripts/run_wt_short.py --mode audit
-- python scripts/run_wt_short.py --mode run --state R --run
-- Run from WT_OpenMM_Start. OpenMM + NumPy suffice; no Voth compiler or parameter-generation tool is needed.
+- From WT_OpenMM_Start: conda env create -f environment_lab.yml
+- conda activate mhetase-lab-openmm
+- python scripts/lab_openmm.py --mode audit
+- python scripts/lab_openmm.py --mode prepare
+- OpenMM 8.4, NumPy, ParmEd, NetworkX and Biopython; no Voth compiler or AmberTools build is needed for this route.
 
-Speaker notes: 2 min. Environment creation is pre-work. Show the exact working directory.
+Speaker notes: 2 min. Install beforehand. Preserve old Psi4/OPLS models as separate routes.
 
-## 9. What the short protocol does
+## 9. The actual short protocol
 
-- Continue restrained PME minimization from supplied partially minimized coordinates.
-- Default: 200 maximum minimizer iterations, then 2,000 steps × 0.5 fs = 1 ps.
-- 300 K Langevin NVT, 5 ps−1 friction, CPU with 2 threads.
-- Protein/ligand heavy atoms restrained at 1,000 kJ mol−1 nm−2 throughout.
-- A bounded minimizer and finite trajectory are execution checks, not evidence of equilibrium.
+- New R/P candidates: 84,829 particles each, shared TIP3P solvent, 10 Na+, 9.613 nm box, PME.
+- Check mode: 20 bounded minimizer iterations, 20 steps at 0.1 fs.
+- Run mode: 200 bounded minimizer iterations, 200 steps at 0.25 fs = 0.05 ps.
+- 300 K Langevin, friction 5/ps, one CPU thread; heavy-solute restraints 1000 kJ/mol/nm2 remain on.
+- Both endpoints completed. Minimization convergence and equilibration are not established.
 
-Speaker notes: 3 min. Explain why the constraints and small timestep are kept initially.
+Speaker notes: 3 min. Residual forces remain high: inspect geometry/minimization before extending.
 
-## 10. Read outputs and change duration
+## 10. Outputs and duration
 
-- runs/wt_short/R/run_summary.json: actual settings, force/energy checks and timing.
-- trace.csv and trajectory.dcd: reporting every 100 steps; final.pdb and checkpoints are also saved.
-- Edit amber_lane/configs/wt_short.json: steps, minimizer budget, reports, CPU threads and platform.
-- 20,000 steps at 0.5 fs gives 10 ps. Estimate runtime from your own timing result.
-- Generated run results stay under ignored runs/ and are not added to GitHub.
+- python scripts/lab_openmm.py --mode check
+- python scripts/lab_openmm.py --mode run --state R
+- Outputs: runs/lab_gaussian_start/solvated/R/short_run/trajectory.dcd, energy.csv, final.pdb, checkpoint.chk, summary.json.
+- Use that endpoint's start.pdb as the trajectory topology. P runs independently.
+- Edit templates/lab_amber_short.json: steps controls duration; report_interval controls frames. 4000 steps at 0.25 fs = 1 ps.
 
-Speaker notes: 2 min. Very short timing tests may not reach a trajectory reporting interval.
+Speaker notes: 2 min. A repeated run is newly initialized, not checkpoint continuation.
 
-## 11. What still blocks enzyme EVB/FEP?
+## 11. What remains for reactive EVB/FEP?
 
-- Missing C/O/H soft-pair C/a parameters and compatible QM-region cutoff.
-- Gas-phase Morse candidates need reaction-path/environment validation.
-- His528 relay and C1–O2 valence response need evidence; the current four-pair adapter lacks a transient His–H pair.
-- The EVB builder needs validated ion-aware mapping/count support for the v2 inputs.
-- Endpoint equilibration and adequate FEP sampling precede justified α/H12 calibration.
+- Validated reaction-state geometries, connectivity, proton relay and charge/protonation balance.
+- A consistent reactive Hamiltonian: bond changes, soft pairs and applicable nonbonded treatment.
+- Same-model reference data and calibration of H12/alpha; endpoint ESP jobs alone do not provide an activation reference.
+- Equilibration, adequate overlap, independent replicas and uncertainty analysis.
+- Review calcium, intended pH/TPA protonation and fragment-charge provenance with the lab.
 
-Speaker notes: 2 min. Do not replace these tasks by forcing a desired barrier.
+Speaker notes: 2 min. Do not use arbitrary parameters to force an enzyme barrier.
 
-## 12. When the laboratory structures arrive
+## 12. When lab structures change
 
-- A coordinate-only replacement works only for an exactly compatible parameterized atom inventory and topology.
-- Otherwise rebuild state Systems and mapping for atom order, protonation, ligand connectivity, solvent/ions and box.
-- Repeat input audit, restrained minimization, geometry/force inspection and timing test.
-- The workflow is reusable; the current parameterization is not automatically portable to a different PTase.
+- A coordinate-only replacement is safe only for compatible atom identities/order, connectivity, protonation and box.
+- Otherwise rebuild both Systems and the map; recheck disulfides, ions, residue graph and custom parameters.
+- Repeat restrained minimization, force/geometry checks and short timing before extending.
+- Current candidates are runnable classical starting points, not a validated MHETase reaction model.
 
-Speaker notes: 1 min. Talk total: 30 minutes. Invite one practical question.
+Speaker notes: 2 min. Talk total: 30 minutes.
 
-## 13. Hands-on: first 15 minutes
+## 13. Practical: first 15 minutes
 
-- 0–5 min: activate the prepared environment and check OpenMM platforms.
-- 5–10 min: audit R/P and identify the explicit map, ions and different particle order.
-- 10–15 min: start the 20-step/20-minimizer-iteration timing test.
-- Use HANDS_ON.md for exact commands. Runtime varies; allow minimization to finish.
+- 0-5: activate the installed environment; run the parameter and structure audit.
+- 5-10: identify STP versus STM, the missing calcium, atom map and source hashes.
+- 10-15: use preprepared endpoints to run check mode for R.
+- Preparation and installation are pre-work if the laptop is slow; use saved audit evidence as fallback.
 
-Speaker notes: Practical 0–15 min. Keep package installation out of the live slot.
+Speaker notes: Practical 0-15 minutes. Use HANDS_ON.md.
 
-## 14. Hands-on: next 15 minutes
+## 14. Practical: next 15 minutes
 
-- 15–20 min: inspect progress/summary; optionally start the default 1 ps run.
-- 20–25 min: inspect final coordinates, trace and actual settings.
-- 25–30 min: identify missing EVB parameters and discuss lab-structure changes.
-- Use a fresh output directory for repeated tests. Do not interpret a finite short run as a reaction or convergence result.
+- 15-20: run the short R endpoint if timing permits; inspect finite energy/force results.
+- 20-25: load start.pdb plus trajectory.dcd; inspect energy.csv and final geometry.
+- 25-30: identify missing reactive model/calibration work and compare the Kemp replica exercise.
+- The default both-state run is sequential; no wall-time guarantee. Preserve outputs in new preparation directories.
 
-Speaker notes: Practical 15–30 min. Slow CPU runs may finish after the session; no runtime guarantee.
-
-## 15. Optional: provisional reactive mapping test
-
-- The later upload supplies default soft-pair values and proposed cutoffs, not fitted enzyme terms.
-- run_wt_evb_trial.py --mode fep --allow-provisional --run
-- 3 windows; 90 steps at 0.25 fs; 12 samples. Actual mapping dynamics, insufficient for a PMF/barrier.
-- The adapter repairs ion labels, native unshared bonds/angles and mapped-coordinate comparisons.
-- Use HANDS_ON.md for installation. This optional follow-on is separate from the 30-minute classical practical.
-
-Speaker notes: Appendix. No physical barrier, convergence, calibrated alpha/H12 or His528 path validation is claimed.
+Speaker notes: Practical 15-30 minutes. Avoid calling 0.05 ps equilibrium or production.
