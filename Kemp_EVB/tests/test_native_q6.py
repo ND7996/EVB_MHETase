@@ -39,6 +39,16 @@ class NativeQ6Tests(unittest.TestCase):
             self.assertNotIn('3987',text)
             self.assertFalse(list(out.glob('fep_*.inp')))
 
+    def test_short_workshop_preserves_windows_but_changes_sampling(self):
+        with tempfile.TemporaryDirectory() as directory:
+            out=Path(directory)/'new';m=prepare(out,short_workshop=True)
+            self.assertEqual(len(m['steps']),65)
+            self.assertTrue(m['shortened_workshop_protocol'])
+            self.assertEqual(len(list(out.glob('fep_*.inp'))),51)
+            self.assertRegex((out/'fep_100.inp').read_text(),r'(?m)^steps\s+200\s*$')
+            self.assertIn('0.596 20',(out/'qfep_related_protocol.inp').read_text())
+            with self.assertRaises(ValueError):resume_manifest(out,101,False,False)
+
     def test_resume_refuses_changed_input_or_seed(self):
         with tempfile.TemporaryDirectory() as directory:
             out=Path(directory)/'new';prepare(out,initial_check=True)

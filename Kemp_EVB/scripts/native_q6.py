@@ -22,7 +22,7 @@ Q6_COMMIT='f04f99ed0722be0611f22dd963263bcc5bc78290'
 def digest(b):return hashlib.sha256(b).hexdigest()
 
 
-def prepare(out,seed=101,initial_check=False):
+def prepare(out,seed=101,initial_check=False,short_workshop=False):
     out=Path(out)
     if out.exists():raise FileExistsError(f'Use a new output directory: {out}')
     if not 1<=seed<2147483647:raise ValueError('seed must be a positive 32-bit integer.')
@@ -76,8 +76,24 @@ def prepare(out,seed=101,initial_check=False):
             steps.append({'input':name,'source':str(path.relative_to(ROOT)),'source_sha256':digest(path.read_bytes()),
                 'recovered_or_generated':recovered,'note':'Sibling lambda/restart/file names changed for empty production stage.' if recovered else 'Nonempty native template; placeholders substituted.'})
         (out/'qfep_related_protocol.inp').write_bytes((ROOT/'inputs/protocol_reference/qfep.inp').read_bytes())
-    manifest={'case':'Des27_7_IN','required_Q6_revision':Q6_COMMIT,'seed':seed,
-        'initial_execution_check_only':initial_check,'exact_original_run_scripts_recovered':False,
+    if short_workshop:
+        if initial_check:raise ValueError('Choose initial-check or shortened-workshop mode, not both.')
+        for stage in steps:
+            path=out/stage['input'];text=path.read_text();production=stage['input'].startswith('fep_')
+            count=200 if production or not stage['input'].startswith('1.') else 1000
+            text=re.sub(r'(?m)^steps\s+\d+[^\n]*',f'steps                {count}',text)
+            text=re.sub(r'(?m)^output\s+\d+[^\n]*','output               100',text)
+            text=re.sub(r'(?m)^trajectory\s+\d+[^\n]*','trajectory            200',text)
+            if production:text=re.sub(r'(?m)^energy\s+\d+[^\n]*','energy                 2',text)
+            path.write_text(text);stage['shortened_steps']=count
+        qfep=out/'qfep_related_protocol.inp';lines=qfep.read_text().splitlines()
+        lines[2]='0.596 20 # Shortened-workshop discard; not native production settings'
+        lines[3]='18 # Coarse workshop bins';lines[4]='5 # Short-trial minimum count; not native production settings'
+        qfep.write_text('\n'.join(lines)+'\n')
+    manifest={'case':'Des27_7_IN' ,'required_Q6_revision':Q6_COMMIT,'seed':seed,
+        'initial_execution_check_only':initial_check,'shortened_workshop_protocol':short_workshop,
+        'workshop_sampling_note':'1 replica;14 shortened prep stages;51 windows x200steps x1fs=10.2ps production;20-record skip,18bins,min5. Not published sampling.' if short_workshop else None,
+        'exact_original_run_scripts_recovered':False,
         'recovered_template_warning':'Not all missing Nature files are recovered byte-for-byte. Related/sibling templates are explicitly substituted; author confirmation is required for exact-protocol provenance.',
         'steps':steps,'input_sha256':{p.name:digest(p.read_bytes()) for p in out.iterdir() if p.is_file()},
         'physical_barrier_available':False}
@@ -85,9 +101,9 @@ def prepare(out,seed=101,initial_check=False):
     return manifest
 
 
-def resume_manifest(out,seed,initial_check):
+def resume_manifest(out,seed,initial_check,short_workshop=False):
     out=Path(out);manifest=json.loads((out/'preparation.json').read_text())
-    if manifest['seed']!=seed or manifest['initial_execution_check_only']!=initial_check:
+    if manifest['seed']!=seed or manifest['initial_execution_check_only']!=initial_check or manifest.get('shortened_workshop_protocol',False)!=short_workshop:
         raise ValueError('Resume seed/mode differs from the prepared calculation.')
     for name,expected in manifest['input_sha256'].items():
         path=out/name
@@ -122,7 +138,9 @@ def run(out,manifest,qdyn,resume=False):
         text=log.read_text(errors='replace')
         if completed.returncode or 'terminated normally' not in text or not final.is_file() or not final.stat().st_size:
             raise RuntimeError(f'Qdyn did not complete {name}; inspect {log}. No barrier is established.')
-    if not manifest['initial_execution_check_only']:
+    if manifest.get('shortened_workshop_protocol'):
+        print('Shortened native Q6 mapping completed; not the published production protocol or a validated barrier.')
+    elif not manifest['initial_execution_check_only']:
         print('Native mapping completed. Analyse every replica with QFEP; this run alone is not the published replica mean.')
     else:print('Native Q6 first-stage execution check completed. No production/FEP barrier calculated.')
 
@@ -130,12 +148,15 @@ def run(out,manifest,qdyn,resume=False):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output-dir',type=Path,required=True);parser.add_argument('--seed',type=int,default=101)
-    parser.add_argument('--initial-check',action='store_true');parser.add_argument('--run',action='store_true')
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument('--initial-check',action='store_true')
+    mode.add_argument('--short-workshop',action='store_true',help='Run a shortened51-window teaching pilot, not a paper reproduction.')
+    parser.add_argument('--run',action='store_true')
     parser.add_argument('--qdyn',type=Path)
     parser.add_argument('--resume',action='store_true',help='Resume verified inputs, skipping only completed restart stages.')
     args=parser.parse_args()
     if args.run and args.qdyn is None:parser.error('--run requires --qdyn /path/to/Qdyn6')
     out=args.output_dir.resolve()
-    manifest=resume_manifest(out,args.seed,args.initial_check) if args.resume and out.exists() else prepare(out,args.seed,args.initial_check)
+    manifest=resume_manifest(out,args.seed,args.initial_check,args.short_workshop) if args.resume and out.exists() else prepare(out,args.seed,args.initial_check,args.short_workshop)
     print(f'Prepared {len(manifest["steps"])} stages in {args.output_dir}; see preparation.json for recovery provenance.')
     if args.run:run(out,manifest,args.qdyn,args.resume)

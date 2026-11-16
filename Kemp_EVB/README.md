@@ -2,7 +2,19 @@
 
 The goal is to teach EVB using **Listov et al., “Complete computational design of high-efficiency Kemp elimination enzymes”**, Nature (2025), [DOI:10.1038/s41586-025-09136-2](https://doi.org/10.1038/s41586-025-09136-2), and to prepare a full Q6-to-EVBOpenMM port.
 
-**The workshop and reduced OpenMM EVB demonstration run now. Full reproduction of the paper's enzyme free-energy profiles is not implemented or validated.** The live teaching model uses a reduced reactive core, with explicitly illustrative coupling/offset. It must not be presented as the paper's full enzyme calculation.
+**The workshop and reduced OpenMM EVB demonstration run now. Full reproduction of the paper's enzyme free-energy profiles is not validated. A native shortened Q6/QFEP reconstruction now runs and is documented below.** The live teaching model uses a reduced reactive core, with explicitly illustrative coupling/offset. It must not be presented as the paper's full enzyme calculation.
+
+## Native Q6 hands-on and replica sampling
+
+The actual seed101 shortened Qdyn6/Qfep6 calculation gives **9.82kcal/mol**, reactionDG−37.46; it does not reproduce the reported13.2±0.6. It uses51windows but only10.2ps production, with documented reconstructed preparation stages. A second independently seeded replica is running for an SD/SEM comparison. [View native output](demo_results/native_q6_short/profile.html).
+
+Build/install Q6 using [the pinned compiler and setup instructions](docs/NATIVE_Q6_REPRODUCTION.md), then from the repository root:
+
+```bash
+python Kemp_EVB/scripts/run_q6_workshop_replicas.py --qdyn /absolute/path/Q6/src/Qdyn6 --qfep /absolute/path/Q6/src/Qfep6 --seeds 101 202 --run
+```
+
+This runs both short replicas, QFEP and the replica comparison automatically; it resumes completed stages on repetition. Each replica can require about an hour or more on CPU. Open `Kemp_EVB/runs/q6_workshop_replicas/comparison/replicas.html`. Sample SD describes the between-replica spread; **SEM=SD/√n** estimates the precision of the mean under independence assumptions. Two replicas are a teaching example, not a convergence study. Shared short-run/model bias is not captured. Full-protocol and30-replica cluster commands are in the same native instructions.
 
 ## Full enzyme: relaxation through production
 
@@ -63,21 +75,19 @@ Explicit `--coupling/--offset` still selects the older illustrative eigenvalue-o
 python scripts/full_enzyme.py --mode scan --open
 ```
 
-This reads the existing short-run energies and opens an offline interactive viewer. It computes25 combinations (H12=60,80,100.4,120,140; Q-convention offsets−130,−120,−110,−100,−90 kcal/mol), then finds target-matching couplings where possible at each fixed offset. Defaults are18 coarse bins, minimum20/window/bin and chosen target13.2. Switch candidates using the dropdown or clickable table; the archived baseline stays visible by default. Forward barrier **and reaction free energy** are reported for every candidate.
+This reads the existing short-run energies and opens an offline interactive viewer. It computes25 combinations (H12=60,80,100.4,120,140; Q-convention offsets−130,−120,−110,−100,−90 kcal/mol), then finds target-matching couplings where possible at each fixed offset. Defaults are18 coarse bins, minimum20/window/bin and chosen target13.2. Switch candidates using the dropdown or clickable table; the viewer starts with the archived-parameter computed profile in blue; enable the optional amber baseline when comparing candidates. Forward barrier **and reaction free energy** are reported for every candidate.
 
-For the uploaded run, five different combinations match13.2. The selected example keeps archived alpha−110 and uses H12≈**88.721774**, giving a workshop barrier≈**13.2000** and conditional reaction ΔG≈**−47.8122 kcal/mol**. Selection prefers the offset closest to the archived offset; it is not a unique physical fit. [Saved viewer, table and comparison](demo_results/workshop_parameter_scan/README.md).
+For the uploaded run, five different combinations match13.2. The saved target-matched example keeps archived alpha−110 and uses H12≈**88.721774**, giving a workshop barrier≈**13.2000** and conditional reaction ΔG≈**−47.8122 kcal/mol**. Selection prefers the offset closest to the archived offset; it is not a unique physical fit. [Saved viewer, table and comparison](demo_results/workshop_parameter_scan/README.md).
 
 All outputs are labelled **WORKSHOP ONLY / NOT A PREDICTION**. No new dynamics, interpolated bins, artificial peak or vertical energy scaling is used. Raw records and archived parameters remain unchanged. Matching one barrier does not establish coupling/offset uniquely, reaction thermochemistry, convergence or transfer validity. A longer simulation is not required for this teaching exercise; it remains relevant to independent physical validation.
 
 Outputs: `runs/full_enzyme_short/workshop_scan_target13.2_bins18_min20/scan.html`, `combinations.csv`, `scan.json` and `selected_example/profile.html`. Grid values can be changed with `--couplings` and `--offsets`; `--target-barrier` chooses another teaching target and `--no-refine` keeps only the grid.13.2 is the Des27.7-IN computed mean used here as an imposed workshop target, not a universal barrier. Use an appropriate explicit target for another case. Curves use a common raw-gap axis so different offsets can be compared without forcing a TS coordinate to zero.
 
-### Grey baseline, estimated TS and x = 0
+### Grey paper reference, blue computed curve and x = 0
 
-The scan viewer now includes an in-plot legend: **grey dashed** is the same saved OpenMM data analysed with archived H12=100.4 and alpha−110; **blue** is the selected candidate; **red dashed** is the chosen barrier target. The selected binned maximum is marked with a blue diamond, and the archived maximum with an open grey circle. Raw/corrected peak gaps, bin width and whether the peak bin contains zero are reported.
+**Grey horizontal line/band = paper Q6 barrier13.2±0.6 kcal/mol (replicaSD), not a full paper profile. Blue = selected computed OpenMM profile. Optional amber = archived-parameter OpenMM baseline on the same saved samples.** The default blue curve uses archived parameters and gives9.57; target-matched candidates are selectable and labelled as teaching fits. ChangingH12/alpha cannot change the grey paper reference. A different teaching target is drawn separately.
 
-The x-axis explicitly marks0. A free-energy maximum need not coincide with raw gap0 or offset-corrected gap0. Those zeros indicate equality of the corresponding diagonal energies, not a definition or validation of a molecular transition state.18 coarse bins provide only a binned TS estimate.
-
-For a TS-at-zero presentation, check **Centre selected profile maximum at x = 0 (display only)**. This subtracts the selected peak's original raw gap from **both curves**, with a labelled display-shift axis. It preserves original gaps, energies and barrier heights; it does not independently centre the grey curve or claim that a physical TS must have zero energy gap. Uncheck it to return to the raw coordinate. Re-run the same scan command after pulling to regenerate an existing viewer. [Illustrated axis explanation](demo_results/workshop_parameter_scan/reading_axes.png).
+The blue diamond marks the coarse binned maximum. The raw energy-gap axis explicitly marks0, but a maximum need not lie there. The optional **Centre selected profile maximum at x = 0 (display only)** subtracts the same original peak coordinate from both computed curves; it does not change energies, barriers, raw records or the physical model. An energy-gap zero is equality of diagonal energies, not a requirement for the true transition state.
 
 ### Physical calibration status
 

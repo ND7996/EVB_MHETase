@@ -150,15 +150,15 @@
       "One example: H12 about 88.72, native alpha = -110 kcal/mol.",
       "Matching pairs have different reaction free energies; this is not unique physical calibration."
     ],
-    "notes": "2 min. Keep the archived grey baseline visible. These are explicitly labelled workshop target matches, not predictions.",
+    "notes": "2 min. Keep the optional amber archived-parameter baseline visible. These are explicitly labelled workshop target matches, not predictions.",
     "image": "workshop_parameter_combinations.png",
     "section": "talk",
     "minutes": 2
   },
   {
-    "title": "Grey baseline, profile maximum and coordinate zero",
+    "title": "Paper reference, profile maximum and coordinate zero",
     "bullets": [
-      "Grey dashed: archived baseline on the same energies; blue: selected candidate.",
+      "Grey: paper barrier mean/SD; blue: selected candidate; optional amber: archived OpenMM.",
       "The diamond marks a binned maximum, not a validated molecular TS.",
       "Raw or corrected gap zero need not be a free-energy maximum.",
       "TS-centred view applies the same display shift to both curves; energies/barriers do not change."
@@ -186,7 +186,7 @@
     "bullets": [
       "15-25: compare parameter pairs matching one barrier; record reaction free energies.",
       "25-30: select H12=80, alpha = -90 and toggle the common display shift.",
-      "Identify grey baseline, blue maximum marker and coordinate zero.",
+      "Identify grey paper height, blue maximum marker and coordinate zero.",
       "Discuss one shared EVB concept and one Q6/OpenMM implementation difference."
     ],
     "notes": "Practical instruction slide. No long simulation is required. Use saved viewers immediately if computation fails. Instructor answers are in INSTRUCTOR_GUIDE.md.",

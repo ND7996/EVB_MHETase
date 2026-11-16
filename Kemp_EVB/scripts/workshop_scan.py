@@ -9,6 +9,13 @@ from source_profile import read_qfep,reconstruct_source
 from kemp_profile import write_outputs
 
 
+def published_reference(case):
+    values={'Des27_7_IN':(13.2,.6),'Des27_7_OUT':(15.5,1.5),'Des27_WT_IN':(16.6,2.1),'Des27_WT_OUT':(17.1,2.4)}
+    if case not in values:return None
+    mean,sd=values[case]
+    return {'case':case,'barrier_kcal_mol':mean,'replica_sd_kcal_mol':sd,'doi':'10.1038/s41586-025-09136-2','location':'Supplementary Table3','interpretation':'Reported mean/SD, not a full paper profile.'}
+
+
 def scan(raw,couplings,offsets,target=13.2,bins=18,min_points=20,skip=0,refine=True):
     if not math.isfinite(target) or target<=0:raise ValueError('Positive finite workshop target required.')
     hs=sorted(set(couplings));alphas=sorted(set(offsets))
@@ -89,6 +96,7 @@ def scan(raw,couplings,offsets,target=13.2,bins=18,min_points=20,skip=0,refine=T
     displayed=grid+matches
     if baseline not in displayed:displayed.append(baseline)
     return {'workshop_only':True,'calibrated':False,'convergence_established':False,'physical_barrier_available':False,
+        'case':raw.get('metadata',{}).get('case'),'published_reference':published_reference(raw.get('metadata',{}).get('case')),
         'target_barrier_kcal_mol':target,'bins':bins,'minimum_per_window_bin':min_points,'extra_skip_samples':skip,
         'archived_parameters':archived,'baseline':baseline,'grid_candidates':grid,'target_matches':matches,'displayed_candidates':displayed,
         'best':best,'numerical_evaluations':len(cache),'grid_couplings':hs,'grid_native_offsets':alphas,

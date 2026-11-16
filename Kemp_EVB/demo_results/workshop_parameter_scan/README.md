@@ -1,3 +1,5 @@
+Current legend: grey horizontal line/band is the published Q6 barrier13.2±0.6 (replica SD), not a full paper curve. Blue is the selected computed OpenMM profile, starting with archived parameters; optional amber is the archived-parameter OpenMM overlay. Target-matched examples remain teaching fits.
+
 # Workshop-only coupling/offset combinations
 
 Open scan.html locally for a dropdown and clickable table of25 grid combinations plus5 refined target matches. It works offline without Matplotlib. The selected example and archived baseline are overlaid by default. Every candidate's forward barrier, reaction free energy and energy reference are visible. No MD is rerun and no force parameters, raw records or archived input are overwritten.

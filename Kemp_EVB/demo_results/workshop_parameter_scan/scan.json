@@ -4090,5 +4090,14 @@
     "No new sampling, interpolation, synthetic peak or vertical energy rescaling is used.",
     "Same short correlated trajectory and changed-model validation limits apply."
   ],
-  "raw_sha256": "99946c99cd0d8769044d70a611146f4a5438001e728cbd0e4e05a833401978a1"
+  "raw_sha256": "99946c99cd0d8769044d70a611146f4a5438001e728cbd0e4e05a833401978a1",
+  "case": "Des27_7_IN",
+  "published_reference": {
+    "case": "Des27.7-IN",
+    "barrier_kcal_mol": 13.2,
+    "replica_sd_kcal_mol": 0.6,
+    "doi": "10.1038/s41586-025-09136-2",
+    "location": "Supplementary Table3",
+    "interpretation": "Reported replica mean/SD; horizontal barrier reference, not a full Q6 profile."
+  }
 }

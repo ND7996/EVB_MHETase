@@ -10,7 +10,7 @@ Verified in the execution workspace:
 - The profile runner uses the bundled21-window/1050-record sample and produces the source comparison9.572629 kcal/mol at 18 bins, without new enzyme MD.
 - The scan runner generates25 grid pairs and five workshop target matches. The selected example is H12 ≈88.721774, alpha −110, conditional barrier≈13.2000 kcal/mol; it is explicitly not a prediction.
 - All offline browser pages are copied with embedded data; no participant's ignored local run directory is needed. Relative landing-page links and source hashes are checked.
-- The viewer's grey/blue/red legend, explicit zero, maximum markers and common display-shift controls have been tested in a headless browser. Original data remain unchanged. A coarse maximum is not a validated molecular TS.
+- The viewer's grey published reference / blue computed / optional amber baseline legend, explicit zero, maximum markers and common display-shift controls have been tested in a headless browser. Original data remain unchanged. A coarse maximum is not a validated molecular TS.
 - Talk slides1–13 have30 minutes of declared timings. Practical slides14–15 support the30-minute worksheet; later slides are optional backup.
 - The participant handout is a two-page PDF. Slide and image layout are checked during material generation and representative pages are visually inspected.
 
