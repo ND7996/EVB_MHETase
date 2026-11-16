@@ -1,0 +1,39 @@
+"""Native preparation must preserve the stage chain and label reconstruction."""
+from pathlib import Path
+import re
+import sys
+import tempfile
+import unittest
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+from native_q6 import prepare
+
+
+class NativeQ6Tests(unittest.TestCase):
+    def test_full_stage_chain_is_continuous_and_provenance_explicit(self):
+        with tempfile.TemporaryDirectory() as directory:
+            out=Path(directory)/'new';manifest=prepare(out)
+            self.assertEqual(len(manifest['steps']),65)
+            self.assertFalse(manifest['exact_original_run_scripts_recovered'])
+            previous=None
+            for stage in manifest['steps']:
+                text=(out/stage['input']).read_text()
+                self.assertNotIn('SYSTEM_',text);self.assertNotIn('@SEED',text)
+                self.assertTrue(stage['source_sha256'])
+                if previous:
+                    restart=re.search(r'(?m)^restart\s+(\S+)',text).group(1)
+                    self.assertEqual(restart,previous,stage['input'])
+                previous=re.search(r'(?m)^final\s+(\S+)',text).group(1)
+            self.assertEqual(previous,'fep_000.re')
+            self.assertIn('1.00   0.00',(out/'fep_100.inp').read_text())
+            self.assertIn('0.00   1.00',(out/'fep_000.inp').read_text())
+            with self.assertRaises(FileExistsError):prepare(out)
+
+    def test_short_native_check_cannot_be_called_production(self):
+        with tempfile.TemporaryDirectory() as directory:
+            out=Path(directory)/'new';m=prepare(out,initial_check=True)
+            self.assertEqual(len(m['steps']),1)
+            self.assertTrue(m['initial_execution_check_only']);self.assertFalse(m['physical_barrier_available'])
+            text=(out/m['steps'][0]['input']).read_text()
+            self.assertRegex(text,r'(?m)^steps\s+50\s*$')
+            self.assertNotIn('3987',text)
+            self.assertFalse(list(out.glob('fep_*.inp')))
