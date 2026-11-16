@@ -68,7 +68,7 @@ Original KE07 calibration/parameter source identified through Risso2020 referenc
 
 Full Methods and complete 38-page SI inspected. SI Table10 at PDFpage23: Hij225, alpha−324 kcal/mol. Tables10–21 provide reactive parameter tables.
 
-[Full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC6156567/) · [Supporting information](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-018-06305-y/MediaObjects/41467_2018_6305_MOESM1_ESM.pdf) · 
+[Full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC6156567/) · [Supporting information](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-018-06305-y/MediaObjects/41467_2018_6305_MOESM1_ESM.pdf)
 
 ### risso2020
 
@@ -78,7 +78,7 @@ Connects GNCA Kemp model to Hong2018 reference59 and reuses its solution calibra
 
 Full-text Methods inspected through Europe PMC. Q5.10, older 100ps windows and no new reference calibration; not the later Q6/200ps protocol. RSC direct retrieval blocked403; supplementary bundle download was incomplete.
 
-[Full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC7407621/) · 
+[Full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC7407621/)
 
 ### gutierrez2025
 
@@ -88,7 +88,7 @@ Updated Q6 protocol and actual GNCA input archive matching normalized reactive s
 
 Full EVB Methods and downloaded archive inspected. Authors explicitly report reactive Morse/LJ updates to reduce product-state instabilities. Archived qfep.inp gives constant100.4 and alpha−110. First-stage template recovered; no native Des27 trajectories supplied.
 
-[Full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC12151457/) · [Supporting information](https://acs.figshare.com/doi/suppl/10.1021/jacs.4c09428) · [Data archive](https://doi.org/10.5281/zenodo.12666978) · 
+[Full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC12151457/) · [Supporting information](https://acs.figshare.com/doi/suppl/10.1021/jacs.4c09428) · [Data archive](https://doi.org/10.5281/zenodo.12666978)
 
 ### listov2025
 
@@ -98,7 +98,7 @@ Target Des27/Des27.7 enzyme and reported Q6 barriers.
 
 Article/Methods, SI Table3 and re-downloaded EVB ZIP inspected. Reported Des27.7-IN13.2±0.6; not an original-energy-file reproduction.
 
-[Full text](https://www.nature.com/articles/s41586-025-09136-2) · [Supporting information](https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-025-09136-2/MediaObjects/41586_2025_9136_MOESM3_ESM.pdf) · [Data archive](https://doi.org/10.5281/zenodo.14563437) · 
+[Full text](https://www.nature.com/articles/s41586-025-09136-2) · [Supporting information](https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-025-09136-2/MediaObjects/41586_2025_9136_MOESM3_ESM.pdf) · [Data archive](https://doi.org/10.5281/zenodo.14563437)
 
 ### risso2017
 
@@ -108,7 +108,7 @@ Earlier GNCA structural/conventional-MD context.
 
 Main Methods/data availability inspected: deposited transition-state-analogue force fields and MD examples are not a substitute for a complete reactive Des27 EVB model.
 
-[Data archive](https://doi.org/10.5061/dryad.53629) · 
+[Data archive](https://doi.org/10.5061/dryad.53629)
 
 ## Remaining distinctions
 
