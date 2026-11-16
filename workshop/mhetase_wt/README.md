@@ -1,3 +1,25 @@
+# MHETase lab-input practical
+
+Use the new [Gaussian/Amber OpenMM instructions](../../WT_OpenMM_Start/README.md). Both endpoints have been assembled and tested in OpenMM; this is a classical initialization practical, not reactive EVB/FEP.
+
+```bash
+cd WT_OpenMM_Start
+conda env create -f environment_lab.yml
+conda activate mhetase-lab-openmm
+python scripts/lab_openmm.py --mode audit
+python scripts/lab_openmm.py --mode prepare
+python scripts/lab_openmm.py --mode check
+python scripts/lab_openmm.py --mode run
+```
+
+Discuss the25-atom STP vs27-atom STM distinction, Gaussian MK/ESP vs documented RESP, peptide boundary terms, missing calcium review, and why finite energies do not validate an EVB model. Compare [the new audit](../../WT_OpenMM_Start/docs/LAB_GAUSSIAN_AMBER_AUDIT.md) with [the Kemp workshop](../kemp_evb/README.md): H12/alpha calibration and reactive state definitions are system-specific. Both R/P runs save DCD and energy CSV. Duration settings are in `WT_OpenMM_Start/templates/lab_amber_short.json`.
+
+The pre-existing PDF/slides and old Psi4 endpoint practical are retained as historical material; their84,679-particle route is distinct from the new84,829-particle Gaussian/lab route described here.
+
+---
+
+## Previous workshop material
+
 # MHETase WT workshop — 30-minute introduction + 30-minute practical
 
 This is the enzyme follow-on to the existing [water workshop](../evb_lab/README.md). Keep the water models: they teach EVB mixing and sampling; this practical teaches auditing an enzyme input set and running a restrained **classical** endpoint test. The main practical is classical; an optional follow-on executes a provisional reactive mapping-FEP smoke test without producing a calibrated enzyme barrier.

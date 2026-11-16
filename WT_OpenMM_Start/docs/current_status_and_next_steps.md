@@ -1,3 +1,5 @@
+> Current lab-input update: [Gaussian/Amber audit](LAB_GAUSSIAN_AMBER_AUDIT.md) and [new OpenMM commands](../README.md). The material below describes earlier routes and is retained for provenance.
+
 # MHETase deacylation EVB: current status and next steps
 
 For Linux installation and the single step-by-step operating workflow, use [P3_OPENMM_EVB_LINUX_WORKFLOW.md](P3_OPENMM_EVB_LINUX_WORKFLOW.md). This file records project status and evidence; older machine-specific paths in the audit history are not run instructions.

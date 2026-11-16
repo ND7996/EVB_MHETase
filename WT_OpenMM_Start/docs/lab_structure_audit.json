@@ -1,0 +1,211 @@
+{
+  "reference": "6QZ4 chain A",
+  "reference_calcium_residues": [
+    {
+      "chain": "A",
+      "id": 801
+    },
+    {
+      "chain": "B",
+      "id": 801
+    }
+  ],
+  "states": {
+    "R": {
+      "protein_residues": 561,
+      "reference_residues": 568,
+      "aligned_residues": 561,
+      "amino_acid_substitutions": [],
+      "unaligned_reference_ids": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "unaligned_local_ids": [],
+      "catalytic_numbering": [
+        {
+          "local_id": 183,
+          "reference_id": 225,
+          "residue": "SMT",
+          "hydrogen_names": [
+            "H6",
+            "H7",
+            "H4",
+            "H3",
+            "HB2",
+            "HB3",
+            "H",
+            "HA"
+          ]
+        },
+        {
+          "local_id": 450,
+          "reference_id": 492,
+          "residue": "ASP",
+          "hydrogen_names": [
+            "H",
+            "HA",
+            "HB2",
+            "HB3"
+          ]
+        },
+        {
+          "local_id": 486,
+          "reference_id": 528,
+          "residue": "HIS",
+          "hydrogen_names": [
+            "H",
+            "HA",
+            "HB2",
+            "HB3",
+            "HD1",
+            "HE1",
+            "HD2"
+          ]
+        }
+      ],
+      "short_SG_distance_pairs": [
+        {
+          "residue_ids": [
+            9,
+            50
+          ],
+          "distance_angstrom": 1.999441421997654
+        },
+        {
+          "residue_ids": [
+            182,
+            487
+          ],
+          "distance_angstrom": 2.072257223416054
+        },
+        {
+          "residue_ids": [
+            261,
+            278
+          ],
+          "distance_angstrom": 2.040622944103101
+        },
+        {
+          "residue_ids": [
+            298,
+            306
+          ],
+          "distance_angstrom": 2.090542752492761
+        },
+        {
+          "residue_ids": [
+            535,
+            557
+          ],
+          "distance_angstrom": 2.018412247287461
+        }
+      ],
+      "calcium_residues": []
+    },
+    "P": {
+      "protein_residues": 561,
+      "reference_residues": 568,
+      "aligned_residues": 561,
+      "amino_acid_substitutions": [],
+      "unaligned_reference_ids": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "unaligned_local_ids": [],
+      "catalytic_numbering": [
+        {
+          "local_id": 183,
+          "reference_id": 225,
+          "residue": "SER",
+          "hydrogen_names": [
+            "H",
+            "HA",
+            "HB2",
+            "HB3",
+            "HG"
+          ]
+        },
+        {
+          "local_id": 450,
+          "reference_id": 492,
+          "residue": "ASP",
+          "hydrogen_names": [
+            "H",
+            "HA",
+            "HB2",
+            "HB3"
+          ]
+        },
+        {
+          "local_id": 486,
+          "reference_id": 528,
+          "residue": "HIS",
+          "hydrogen_names": [
+            "H",
+            "HA",
+            "HB2",
+            "HB3",
+            "HD1",
+            "HE1",
+            "HD2"
+          ]
+        }
+      ],
+      "short_SG_distance_pairs": [
+        {
+          "residue_ids": [
+            9,
+            50
+          ],
+          "distance_angstrom": 1.999441421997654
+        },
+        {
+          "residue_ids": [
+            182,
+            487
+          ],
+          "distance_angstrom": 2.072257223416054
+        },
+        {
+          "residue_ids": [
+            261,
+            278
+          ],
+          "distance_angstrom": 2.040622944103101
+        },
+        {
+          "residue_ids": [
+            298,
+            306
+          ],
+          "distance_angstrom": 2.090542752492761
+        },
+        {
+          "residue_ids": [
+            535,
+            557
+          ],
+          "distance_angstrom": 2.018412247287461
+        }
+      ],
+      "calcium_residues": []
+    }
+  },
+  "source_sha256": {
+    "6QZ4_reference.pdb": "4f89953c7b86190b734e1a631c57fba5cffbf876475b684fddd2bb1d14309738",
+    "mhetase_P3_reactant_endpoint.pdb": "11bb88649b84612d3e1695ef5dd71d9e8376b87cd80a9b0d9bceb618f105ea83",
+    "mhetase_P3_product_endpoint_candidate.pdb": "36f5b9e94a43a428e2be1b8fe48307f6e2cf867ce259b625f0130f6461ee915f"
+  },
+  "calcium_treatment_review_required": true,
+  "physical_model_validated": false
+}
