@@ -332,8 +332,86 @@
       "Difference=-3.63 kcal/mol; different boundary and limited sampling prevent an agreement claim.",
       "A target-matched 13.2 workshop curve is not independent reproduction."
     ],
-    "notes": "Original article intro/mechanism/results pages and SI Table3 are available in the HTML with full attribution. Native Q6 was not rerun here. Experiment Des27.7=16.7+/-0.3 is an apparent barrier, not the same observable.",
+    "notes": "Original article intro/mechanism/results pages and SI Table3 are available in the HTML with full attribution. Native Q6 production was not rerun here. Experiment Des27.7=16.7+/-0.3 is an apparent barrier, not the same observable.",
     "image": "q_openmm_comparison.png",
+    "section": "backup",
+    "minutes": null
+  },
+  {
+    "title": "H12 belongs to the off-diagonal Hamiltonian entries",
+    "bullets": [
+      "H=[[VR,H12],[H12,VP+alpha]]; same molecular coordinates, two bonding/charge descriptions.",
+      "Alpha shifts the P diagonal; H12 couples R/P. Both have energy units; neither is the barrier.",
+      "Diagonalization gives mixed energies and state weights. At equal diagonals, splitting=2|H12|.",
+      "The webpage matrix calculator shows eigenvalues/weights; free energies still require ensemble sampling."
+    ],
+    "notes": "An eigenvector is cR|R>+cP|P>; squared coefficients are mixing weights. The constant-coupling ground-state potential follows the lower eigenvalue. Explain the difference between lambda mapping weights and electronic-state coefficients.",
+    "image": null,
+    "section": "backup",
+    "minutes": null
+  },
+  {
+    "title": "Native Q6 reconstruction: what the archive actually contains",
+    "bullets": [
+      "Fresh Zenodo inspection: matching source hash; 89 nonmetadata files; 25 empty members.",
+      "No native .en energy trajectories or QFEP files in the Nature archive.",
+      "13.2 +/-0.6 is the reported SI result; its original replica profiles have not been regenerated.",
+      "OpenMM can run EVB, but current boundary/LRF treatment and short samples prevent an exact-Q6 claim."
+    ],
+    "notes": "Recover original native energies and QFEP outputs or complete run scripts before a faithful rerun. The related GNCA QFEP input is evidence, not a Des27 native output. A numerical match after target fitting is not independent validation.",
+    "image": null,
+    "section": "backup",
+    "minutes": null
+  },
+  {
+    "title": "Grey curve: a baseline, not the paper profile",
+    "bullets": [
+      "Grey=archived parameters evaluated on our saved OpenMM samples.",
+      "Blue=selected alternative parameters on those same samples.",
+      "Red=chosen 13.2 kcal/mol target; not a reconstructed native Q6 profile.",
+      "We compare a short unvalidated 9.57 estimate with the reported Q6 mean, not two converged reproductions."
+    ],
+    "notes": "Use the inline website comparison and audit. No native Q6 production or new full OpenMM production is claimed. Common display centring does not change barriers or prove the molecular TS.",
+    "image": null,
+    "section": "backup",
+    "minutes": null
+  },
+  {
+    "title": "Native Q6 now executes; reproduction still needs production",
+    "bullets": [
+      "Qdyn6/Qfep6 built at the topology-recorded Q6 revision; native first-stage check terminated normally.",
+      "50 steps x0.1 fs=5 fs; hot-atom warnings during relaxation. No production barrier follows from this check.",
+      "65-stage reconstruction driver prepared: source inputs retained; missing stages recovered/generated with provenance.",
+      "Actual EVBOpenMM full-enzyme checks passed; saved-profile estimate rerun=9.572629. Published Q6 minus OpenMM=3.627371 kcal/mol."
+    ],
+    "notes": "A native first-stage engineering check is not reproduction of the30-replica result. Full equilibration/production and original Des27 analysis confirmation remain required. Original energy trajectories are absent from the source archive.",
+    "image": null,
+    "section": "backup",
+    "minutes": null
+  },
+  {
+    "title": "Parameter history: do not mix model generations",
+    "bullets": [
+      "Hong et al.2018, doi:10.1038/s41467-018-06305-y, SI Table10: H12=225, alpha=-324 kcal/mol.",
+      "Historical aqueous-reference target=21.2 kcal/mol; reactive force-field Tables10-21 are available.",
+      "Risso et al.2020, doi:10.1039/D0SC01935F, reuses that calibration with Q5.10.",
+      "Later JACS/Q6 model updates Morse/LJ terms; archived H12=100.4, alpha=-110. Model generations must not be mixed."
+    ],
+    "notes": "The full38-page Hong SI was inspected. Its main-text reference substrate naming differs from the enzyme description; check structures. Historical reference evidence is located; updated-model OpenMM reference validation remains absent. See the HTML parameter-history section for all source links.",
+    "image": null,
+    "section": "backup",
+    "minutes": null
+  },
+  {
+    "title": "Which paper supports which statement?",
+    "bullets": [
+      "EVB Hamiltonian: Warshel and Weiss1980, doi:10.1021/ja00540a008.",
+      "Q implementation: Marelius et al., doi:10.1016/S1093-3263(98)80006-5; Q6: Bauer et al.2018, doi:10.1016/j.softx.2017.12.001.",
+      "Calibration lineage: Hong2018 cites Frushicheva2010/2011 (doi:10.1073/pnas.1010381107; doi:10.1021/bi200063a).",
+      "Current target: Listov2025 plus SI/Zenodo; updated protocol: Gutierrez-Rus2025, doi:10.1021/jacs.4c09428."
+    ],
+    "notes": "The webpage distinguishes papers read in full from bibliographic antecedents. Numerical historical parameters are taken from verified Hong SI Table10, not inferred from unavailable full texts. A published parameter table is not a completed native30-replica simulation.",
+    "image": null,
     "section": "backup",
     "minutes": null
   }

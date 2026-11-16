@@ -224,3 +224,5 @@ python -m unittest discover -s tests -v
 The component replay checks the source Q6 Morse expression and forces in an actual OpenMM Context. Native Q6 Morse wells have minimum **−De**. Switching these three wells to zero-minimum form changes the P−R energy zero by −44.5 kcal/mol; if changing only this convention, an additional **+44.5 kcal/mol product-state offset** is required to preserve the same energy gap. This is bookkeeping, not a physical target or a fitted enzyme correction.
 
 Generated working files stay in ignored `runs/`. Small, labelled recorded teaching results are included under `demo_results/` as requested.
+
+Native Q6 reconstruction status, recovered-template provenance and execution commands are in [NATIVE_Q6_REPRODUCTION.md](docs/NATIVE_Q6_REPRODUCTION.md). A first-stage native Q6 check has executed; the published replica barrier has not been independently reproduced.

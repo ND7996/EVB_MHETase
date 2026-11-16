@@ -1,6 +1,6 @@
 # Source attribution
 
-The original `qfep.inp`, `GNCA4-WT.fep` and `README.source.txt` are selected unchanged files from the user-supplied **Kemp_variants.zip** / accompanying README for:
+The original `qfep.inp`, `GNCA4-WT.fep` `README.source.txt` and `1.dyn_min_wat_noshake_template` are selected unchanged files from the user-supplied **Kemp_variants.zip** / accompanying README for:
 
 Gutierrez-Rus, L. I., Vos, E., Pantoja-Uceda, D., Hoffka, G., Gutierrez-Cardenas, J., Ortega-Muñoz, M., Risso, V. A., Jimenez, M. A., Kamerlin, S. C. L., and Sanchez-Ruiz, J. M. *Enzyme Enhancement Through Computational Stability Design Targeting NMR-Determined Catalytic Hotspots*. JACS2025, DOI10.1021/jacs.4c09428.
 

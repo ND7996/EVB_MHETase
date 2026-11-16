@@ -74,4 +74,4 @@ python -m unittest discover -s tests -v
 
 Open the [results index](results/README.md) for all recovered profile images, CSVs, raw FEP records, diagnostics, fit outputs and historical versions.
 
-The [11 original coupling case studies](case_studies/README.md) include individual plots, CSVs, metadata, thermochemistry and the complete HTML comparison viewer.
+The [11 archived coupling case studies](case_studies/README.md) include individual plots, CSVs, metadata, thermochemistry and an HTML viewer. A [full compilation and provenance audit](case_studies/COUPLING_SCAN_COMPILATION.md) compares all profiles and records the current hash mismatch.

@@ -63,3 +63,9 @@ python workshop/kemp_evb/start_workshop.py --check
 This rebuilds slides, participant PDF, copied viewers, landing page and hash manifest. It does not run MD. The original small raw-energy sample must remain present and match its provenance. Readiness checks cover file integrity and live practical execution; they do not establish physical calibration/convergence.
 
 For MHETase/PTE extensions, reuse the state-mapping/sampling/validation ideas, not the Kemp numerical parameters. A new reaction requires its own mechanism, reference evidence and reactive parameters.
+
+## Explain the Hamiltonian and native reconstruction status
+
+Use the website matrix calculator to show off-diagonal H12, the alpha shift of the product diagonal, the eigenvalue split and state weights. Mapping lambda is a sampling weight, not an eigenvector coefficient. Grey means archived parameters on our saved OpenMM energies, never the authors’ Q6 profile.
+
+Native Q6 now executes a first-stage check with a recovered related-protocol template. That is not production or a barrier reproduction. See `Kemp_EVB/docs/NATIVE_Q6_REPRODUCTION.md` from the repository root for the 65-stage reconstruction attempt and missing exact-protocol provenance. The saved OpenMM estimate was recomputed through EVBOpenMM: 9.572629 kcal/mol versus the reported Q6 13.2±0.6.

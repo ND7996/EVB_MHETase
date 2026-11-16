@@ -371,6 +371,24 @@
     "inputs/protocol_reference/qfep.inp"
   ],
   "reference_calibration_recovered": false,
+  "historical_reference_definition_located": true,
+  "literature_parameter_history": {
+    "older_model": {
+      "H12": 225.0,
+      "alpha": -324.0,
+      "solution_reference_activation": 21.2,
+      "source": "Hong2018 SI Table10, PDFpage23",
+      "reactive_parameter_tables": "Tables10\u201321"
+    },
+    "later_model": {
+      "H12": 100.4,
+      "alpha": -110.0,
+      "source": "Gutierrez-Rus archive qfep.inp",
+      "changes": "Morse and van der Waals updates explicitly stated in main text; same normalized reactive sections as supplied Des27 inputs."
+    },
+    "do_not_mix": "Do not insert the older coupling/offset into the newer force field or claim updated-model solution calibration is validated merely because historical targets are known."
+  },
+  "current_model_reference_validation_note": "Historical KE07 solution-reference target/parameters are now located. This does not recover or validate the updated-model solution reference or changed OpenMM boundary.",
   "paper_methods_reference": {
     "number": 50,
     "doi": "10.1021/jacs.4c09428",
@@ -379,10 +397,10 @@
     "year": 2025
   },
   "confirmed": "The Nature2025 Methods say the EVB simulations follow the protocol described in reference50. The supplied supplementary Table3 reports enzyme barriers, not a reference calibration.",
-  "next_action": "Archived QFEP input recovered from supplied Kemp_variants.zip. Compare using its parameters without fitting the enzyme barrier; assess reference/boundary transfer and improve sampling.",
+  "next_action": "Use the updated archived QFEP model for the native reconstruction attempt. Audit its solution-reference calibration against the historical Hong2018 tables; do not mix old225/\u2212324 parameters with newer100.4/\u2212110 force-field terms.",
   "missing": [
     "Original binary energy outputs and native QFEP results for numerical parity; the QFEP analysis input and its shift/coupling are now recovered.",
-    "Reference reaction definition: substrate/base identities and protonation, solvent, temperature, reference activation and reaction free energies with sources.",
+    "Updated-model reference-system inputs/trajectories and reaction free-energy evidence. Historical Hong2018 aqueous-reference definition and21.2 activation target are located, with the source substrate-naming discrepancy documented.",
     "Reference-system structures/topology/FEP and calibration data if available."
   ],
   "changed_model_note": "Native Q6 SCAAS/LRF parameters are a comparison reference, not automatically transferable to the changed finite-droplet/direct-Coulomb OpenMM model.",
