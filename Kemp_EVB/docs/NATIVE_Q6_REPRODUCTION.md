@@ -1,6 +1,6 @@
 # Native Q6 reconstruction: execution is established; the barrier is not reproduced
 
-The actual Q6 source at revision `f04f99ed0722be0611f22dd963263bcc5bc78290` was built as Qdyn6/Qfep6 and executed on the supplied Des27.7-IN topology and FEP. A 50-step, 0.1 fs first-stage check terminated normally. It used a first-stage template recovered from the related GNCA archive, with documented Des27 substitutions. It showed hot-atom warnings and is **not equilibrated production**. No Q6 barrier is inferred from it.
+Qdyn6/Qfep6 at revision `f04f99ed0722be0611f22dd963263bcc5bc78290` completed two reconstructed shortened Des27.7-IN replicas, including all 65 stages and native QFEP analysis. The conditional barriers are **9.82 and 8.10 kcal/mol**; mean **8.96**, sample SD **1.216**, SEM **0.860** (n=2). This is not a full-duration/30-replica reproduction. The earlier 50-step first-stage check was only an execution diagnostic; the completed short replicas are separate calculations.
 
 The published result is **13.2 ± 0.6 kcal/mol**, Supplementary Table 3 (30-replica mean/SD). Freshly downloaded Zenodo record 14563437 has the same EVB ZIP SHA256 as the supplied archive, 89 nonmetadata files, 25 zero-byte members, no native `.en` trajectories and no QFEP files. Those empty inputs do not mean a fresh native run is impossible. They mean reconstruction choices must be explicit and original profiles cannot be directly reanalysed from this archive.
 
@@ -11,7 +11,7 @@ The published result is **13.2 ± 0.6 kcal/mol**, Supplementary Table 3 (30-repl
 - Uses the complete GNCA first-stage template (Zenodo12666978) for the absent Des27 first stage, with Des27 filenames, seed and restraint end substituted.
 - Generates absent 5 ns equilibration stages from the nonempty Des27 sibling stage, changing only the restart/final names.
 - Generates absent production windows from a nonempty Des27 sibling window, changing only lambda and filenames/restart chain.
-- Leaves nonempty native templates intact apart from symbolic placeholder substitution.
+- Full-duration mode leaves nonempty native templates intact apart from symbolic placeholder substitution; shortened-workshop mode explicitly changes counts/record intervals and records those changes in its manifest.
 - Writes `preparation.json` with per-stage source/hash and recovery flags. It refuses an existing output directory.
 
 This is a **documented reconstruction attempt**, not byte-for-byte recovery of all author scripts. Original scripts/seeds/restarts and confirmation of the exact Des27 analysis settings remain desirable for an exact-protocol claim. A nonempty input called “min” can specify restrained MD; the supplied Q-ready structures were already prepared/minimized through the authors' Amber route.
@@ -51,6 +51,8 @@ After successful complete mapping, analyse from that replica directory:
 The input is explicitly labelled **related protocol** because its provenance is GNCA, not native Des27 output. Confirm its applicability with the original Des27 analysis setup. Inspect warnings, bins, profile shape and overlap. Repeat with independent seeds before comparing means/SD. Do not force a barrier from disconnected or inadequately sampled bins.
 
 ## What actually ran in this session
+
+- Two shortened native Q6/QFEP replicas completed: 9.82, 8.10; mean 8.96, sample SD 1.216, SEM 0.860 kcal/mol. These are conditional, unconverged short-protocol results.
 
 - Qdyn6 native first-stage 50-step execution check: normal termination, hot-atom warnings, no production barrier.
 - Full 6,330-particle EVBOpenMM scaffold: finite R/midpoint/P energies/forces, linear mapping energy and one-coordinate finite-difference force check. This is an internal implementation check, not Q/OpenMM energy parity.
@@ -114,3 +116,15 @@ python Kemp_EVB/scripts/run_q6_workshop_replicas.py --qdyn /absolute/path/Q6/src
 ```
 
 The command resumes completed stages on repetition and saves `runs/q6_workshop_replicas/comparison/replicas.html` plus `replica_statistics.json`. It does not shorten the second replica further to finish faster: both have identical durations/settings. Each can require about an hour or more on CPU. SD uses the sample denominator n−1; SEM=SD/√n. At n=2 the SEM is very uncertain and captures no common model/starting-state bias. The paper reports SD, not SEM. If either replica has an unresolved barrier, the summary stops rather than quietly excluding it.
+
+<!-- BEGIN EXECUTED REPLICA STATS -->
+## Actual two-replica result
+
+| Native Q6 seed | Conditional barrier, kcal/mol |
+|---|---:|
+|101|9.82|
+|202|8.10|
+
+Mean **8.96**, sample SD **1.216**, SEM **0.860 kcal/mol** (n=2). Both completed65stages with the same normalized prepared-input hash and same QFEP settings. The mean differs from paper13.2 by **-4.24 kcal/mol**. Both are shortened reconstructions, not a30-replica/full-duration reproduction. SEM does not include shared short-run, model/protocol or binning bias; n=2 cannot establish convergence. The paper reports SD, not SEM.
+
+Compact outputs: `demo_results/native_q6_short/`, `native_q6_short_202/` and `native_q6_replicas/`. Independent native results are never pooled with the saved changed-model OpenMM result. The comparison viewer shows individual estimates and mean±SEM in blue versus the published mean±SD in grey.

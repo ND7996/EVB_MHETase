@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from analyze_native_q6 import parse,summarize
+from analyze_native_q6 import parse,summarize,analysis_settings
 
 class NativeAnalysisTests(unittest.TestCase):
     def rows(self):
@@ -16,6 +16,15 @@ class NativeAnalysisTests(unittest.TestCase):
         rows=self.rows();rows.pop(2);d=summarize(rows)
         self.assertEqual(d['internal_missing_bins'],[3])
         self.assertIsNone(d['conditional_barrier_kcal_mol'])
+    def test_actual_native_output_columns_and_echoed_settings(self):
+        text=(Path(__file__).resolve().parents[1]/'demo_results/native_q6_short/qfep.out').read_text()
+        d=analysis_settings(text)
+        self.assertEqual(d['windows'],51);self.assertEqual(d['skip_records'],20)
+        self.assertEqual(d['bins'],18);self.assertEqual(d['minimum_per_window_bin'],5)
+        self.assertEqual(d['coupling_kcal_mol'],100.4)
+        self.assertEqual(d['native_alpha_kcal_mol'],-110)
+        self.assertEqual(summarize(parse(text))['conditional_barrier_kcal_mol'],9.82)
+
     def test_one_state_cannot_yield_barrier(self):
         rows=self.rows()[:2];self.assertIsNone(summarize(rows)['conditional_barrier_kcal_mol'])
 

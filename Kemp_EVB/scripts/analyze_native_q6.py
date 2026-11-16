@@ -45,12 +45,35 @@ def summarize(rows):
     return {'conditional_barrier_kcal_mol':round(barrier,2) if barrier is not None else None,'conditional_reaction_dg_kcal_mol':round(reaction,2) if reaction is not None else None,'reactant_bin':rows[rs]['bin'] if rs is not None else None,'product_bin':rows[ps]['bin'] if ps is not None else None,'maximum_bin':rows[ts]['bin'] if ts is not None else None,'internal_missing_bins':missing,'warnings':warnings,'reference_shift_kcal_mol':shift,'convergence_established':False,'paper_barrier_reproduced':False}
 
 
+def analysis_settings(text):
+    header=text.split('# Part 0:',1)[0]
+    patterns={'windows':r'Number of files\s*=\s*(\d+)','skip_records':r'Number of data points to skip\s*=\s*(\d+)','bins':r'Number of gap-bins\s*=\s*(\d+)','minimum_per_window_bin':r'Minimum number of points per bin\s*=\s*(\d+)','kT_kcal_mol':r'# kT\s*=\s*([-+.\d]+)'}
+    result={}
+    for name,pattern in patterns.items():
+        match=re.search(pattern,header)
+        if not match:raise ValueError('Missing native QFEP setting: '+name)
+        result[name]=float(match[1]) if name=='kT_kcal_mol' else int(match[1])
+    for name,pattern in {'native_alpha_kcal_mol':r'# Alpha for state\s+2\s*=\s*([-+.\d]+)','coupling_kcal_mol':r'#\s+1\s+2\s+([-+.\d]+)'}.items():
+        match=re.search(pattern,header)
+        if not match:raise ValueError('Missing native two-state parameter: '+name)
+        result[name]=float(match[1])
+    return result
+
+
 def write_report(source,out):
     text=source.read_text(errors='replace');rows=parse(text);summary=summarize(rows);out.mkdir(parents=True,exist_ok=True)
     manifest=source.parent/'preparation.json'
     if manifest.is_file():
         prepared=json.loads(manifest.read_text());summary['seed']=prepared['seed'];summary['shortened_workshop_protocol']=prepared.get('shortened_workshop_protocol',False)
-    summary.update({'engine':'Native Qdyn6/Qfep6','case':'Des27.7-IN reconstructed shortened protocol','source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'coupling_kcal_mol':100.4,'native_alpha_kcal_mol':-110,'paper_mean_kcal_mol':13.2,'paper_replica_sd_kcal_mol':.6,'paper_doi':'10.1038/s41586-025-09136-2','paper_location':'Supplementary Table3','estimate_method':'R/P minima selected by native c1/c2 state character; highest interior bin between them. Gaps are not interpolated. QFEP output precision is0.01kcal/mol.','rows':rows})
+        summary['model_input_sha256']={k:v for k,v in prepared['input_sha256'].items() if k.endswith(('.top','.pdb','.fep'))}
+        normalized=[]
+        for stage in prepared['steps']:
+            path=source.parent/stage['input']
+            if not path.is_file():break
+            normalized.append(stage['input']+'\n'+re.sub(r'(?m)^random_seed\s+\d+','random_seed REPLICA_SEED',path.read_text()))
+        if len(normalized)==len(prepared['steps']):summary['sampling_protocol_sha256']=hashlib.sha256('\n'.join(normalized).encode()).hexdigest()
+    summary['analysis_settings']=analysis_settings(text)
+    summary.update({'engine':'Native Qdyn6/Qfep6','case':'Des27.7-IN reconstructed shortened protocol','source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'coupling_kcal_mol':summary['analysis_settings']['coupling_kcal_mol'],'native_alpha_kcal_mol':summary['analysis_settings']['native_alpha_kcal_mol'],'paper_mean_kcal_mol':13.2,'paper_replica_sd_kcal_mol':.6,'paper_doi':'10.1038/s41586-025-09136-2','paper_location':'Supplementary Table3','estimate_method':'R/P minima selected by native c1/c2 state character; highest interior bin between them. Gaps are not interpolated. QFEP output precision is0.01kcal/mol.','rows':rows})
     b=summary['conditional_barrier_kcal_mol'];summary['difference_from_paper_kcal_mol']=round(b-13.2,2) if b is not None else None
     (out/'summary.json').write_text(json.dumps(summary,indent=2,allow_nan=False)+'\n')
     with (out/'profile.csv').open('w') as f:

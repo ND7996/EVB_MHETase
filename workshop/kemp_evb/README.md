@@ -26,3 +26,6 @@ python run_practical.py --step scan
 `start_workshop.py` is an optional launcher, and `workshop_manifest.json` checks the workshop files. The practical uses saved data, so no long MD run is needed. Curves adjusted to a chosen target are exercises in parameter effects, not validated predictions.
 
 The browser slides and PDF are included in this folder. Workshop build tools live separately in `Kemp_EVB/workshop_tools/`.
+
+<!-- BEGIN NATIVE REPLICA LINKS -->
+Actual shortened native Q6 replicas: **9.82, 8.10 kcal/mol**; mean **8.96**, sample SD **1.216**, SEM **0.860** (n=2). [Open the replica exercise](viewers/native_q6_replicas.html). The paper reports13.2±0.6 (SD over30replicas); our two-replica SEM does not establish convergence or accuracy.

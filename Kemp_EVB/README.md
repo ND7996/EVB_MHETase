@@ -6,7 +6,7 @@ The goal is to teach EVB using **Listov et al., “Complete computational design
 
 ## Native Q6 hands-on and replica sampling
 
-The actual seed101 shortened Qdyn6/Qfep6 calculation gives **9.82kcal/mol**, reactionDG−37.46; it does not reproduce the reported13.2±0.6. It uses51windows but only10.2ps production, with documented reconstructed preparation stages. A second independently seeded replica is running for an SD/SEM comparison. [View native output](demo_results/native_q6_short/profile.html).
+The actual seed101 shortened Qdyn6/Qfep6 calculation gives **9.82kcal/mol**, reactionDG−37.46; it does not reproduce the reported13.2±0.6. It uses51windows but only10.2ps production, with documented reconstructed preparation stages. The second replica gives 8.10; the two-replica mean is 8.96, sample SD 1.216, SEM 0.860 kcal/mol. This does not establish convergence. [View native output](demo_results/native_q6_short/profile.html).
 
 Build/install Q6 using [the pinned compiler and setup instructions](docs/NATIVE_Q6_REPRODUCTION.md), then from the repository root:
 
