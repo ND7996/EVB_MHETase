@@ -1,0 +1,21 @@
+Error: segmentation violation
+   rax 0000000000000000, rbx ffffffffffffffff, rcx 000014b73217d5ab
+   rdx 0000000000000000, rsp 00007ffd8151fae8, rbp 00007ffd81520060
+   rsi 000000000000000b, rdi 00000000000bcb05, r8  0000000100001000
+   r9  0000000000000401, r10 fffffffffffff108, r11 0000000000000206
+   r12 00007ffd815200a8, r13 0000000000000000, r14 0000000000000000
+   r15 00000000000003e6
+  /lib64/libpthread.so.0(+0x12990) [0x14b7328c4990]
+  /lib64/libc.so.6(kill+0xb) [0x14b73217d5ab]
+  /usr/local/g16/g16/l101.exe() [0x4acdd5]
+  /usr/local/g16/g16/l101.exe() [0x4c899a]
+  /usr/local/g16/g16/l101.exe() [0x4f3b7b]
+  /usr/local/g16/g16/l101.exe() [0x4da186]
+  /usr/local/g16/g16/l101.exe() [0x4d99fc]
+  /usr/local/g16/g16/l101.exe() [0x528cff]
+  /usr/local/g16/g16/l101.exe() [0x4191d5]
+  /usr/local/g16/g16/l101.exe() [0x4139ac]
+  /usr/local/g16/g16/l101.exe() [0x410f9b]
+  /usr/local/g16/g16/l101.exe() [0x410ea4]
+  /lib64/libc.so.6(__libc_start_main+0xe5) [0x14b732194865]
+  /usr/local/g16/g16/l101.exe() [0x40b5e9]

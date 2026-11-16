@@ -1,0 +1,17 @@
+Error: segmentation violation
+   rax 0000000000000000, rbx ffffffffffffffff, rcx 00001554a20775ab
+   rdx 0000000000000000, rsp 00007ffc565246c8, rbp 00007ffc56524c40
+   rsi 000000000000000b, rdi 00000000003d3dcc, r8  0000000100001000
+   r9  0000000000000401, r10 fffffffffffff108, r11 0000000000000202
+   r12 00007ffc56524c88, r13 0000000000000000, r14 0000000000000000
+   r15 00000000000003e6
+  /lib64/libpthread.so.0(+0x12990) [0x1554a27be990]
+  /lib64/libc.so.6(kill+0xb) [0x1554a20775ab]
+  /usr/local/g16/g16/l301.exe() [0x63c435]
+  /usr/local/g16/g16/l301.exe() [0x65f49a]
+  /usr/local/g16/g16/l301.exe() [0x6e27fb]
+  /usr/local/g16/g16/l301.exe() [0x414d7e]
+  /usr/local/g16/g16/l301.exe() [0x4111db]
+  /usr/local/g16/g16/l301.exe() [0x4110e4]
+  /lib64/libc.so.6(__libc_start_main+0xe5) [0x1554a208e865]
+  /usr/local/g16/g16/l301.exe() [0x40b829]
