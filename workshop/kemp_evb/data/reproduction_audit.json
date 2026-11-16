@@ -371,5 +371,23 @@
       "Native binning, burn-in and minimum counts are recorded but not copied blindly into the short-run comparison.",
       "Actual extra skip=0; archived analysis uses 4000 records/window. Original simulation equilibration was discarded before these raw production records."
     ]
-  }
+  },
+  "literature_parameter_history": {
+    "older_model": {
+      "H12": 225.0,
+      "alpha": -324.0,
+      "solution_reference_activation": 21.2,
+      "source": "Hong2018 SI Table10, PDFpage23",
+      "reactive_parameter_tables": "Tables10\u201321"
+    },
+    "later_model": {
+      "H12": 100.4,
+      "alpha": -110.0,
+      "source": "Gutierrez-Rus archive qfep.inp",
+      "changes": "Morse and van der Waals updates explicitly stated in main text; same normalized reactive sections as supplied Des27 inputs."
+    },
+    "do_not_mix": "Do not insert the older coupling/offset into the newer force field or claim updated-model solution calibration is validated merely because historical targets are known."
+  },
+  "historical_reference_definition_located": true,
+  "updated_model_reference_validated_for_OpenMM": false
 }

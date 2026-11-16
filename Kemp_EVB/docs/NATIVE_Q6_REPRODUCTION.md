@@ -58,3 +58,7 @@ The input is explicitly labelled **related protocol** because its provenance is 
 - Difference from the reported Q6 mean: **−3.627370987784016 kcal/mol**. This is a reported-Q6 versus short-OpenMM comparison. A measured difference between two newly converged reproduced barriers is **not available**.
 
 Machine-readable evidence is in `workshop/kemp_evb/data/reproduction_audit.json`. No native production or independent physical barrier agreement is claimed.
+
+## Historical reference calibration located
+
+The backward citation search now locates Hong2018 SI Tables10–21 (H12=225, alpha=−324; aqueous-reference activation21.2 kcal/mol), reused by Risso2020. The2025 archive uses a later force-field update and100.4/−110. This improves parameter provenance, but is not permission to insert the older pair into the new model. See [KEMP_LITERATURE_REVIEW.md](KEMP_LITERATURE_REVIEW.md) for the cited evidence and remaining updated-model reference-validation requirements.

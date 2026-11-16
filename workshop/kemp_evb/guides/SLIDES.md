@@ -269,3 +269,21 @@ Speaker notes: Use the inline website comparison and audit. No native Q6 product
 - Actual EVBOpenMM full-enzyme checks passed; saved-profile estimate rerun=9.572629. Published Q6 minus OpenMM=3.627371 kcal/mol.
 
 Speaker notes: A native first-stage engineering check is not reproduction of the30-replica result. Full equilibration/production and original Des27 analysis confirmation remain required. Original energy trajectories are absent from the source archive.
+
+## 31. Parameter history: do not mix model generations
+
+- Hong et al.2018, doi:10.1038/s41467-018-06305-y, SI Table10: H12=225, alpha=-324 kcal/mol.
+- Historical aqueous-reference target=21.2 kcal/mol; reactive force-field Tables10-21 are available.
+- Risso et al.2020, doi:10.1039/D0SC01935F, reuses that calibration with Q5.10.
+- Later JACS/Q6 model updates Morse/LJ terms; archived H12=100.4, alpha=-110. Model generations must not be mixed.
+
+Speaker notes: The full38-page Hong SI was inspected. Its main-text reference substrate naming differs from the enzyme description; check structures. Historical reference evidence is located; updated-model OpenMM reference validation remains absent. See the HTML parameter-history section for all source links.
+
+## 32. Which paper supports which statement?
+
+- EVB Hamiltonian: Warshel and Weiss1980, doi:10.1021/ja00540a008.
+- Q implementation: Marelius et al., doi:10.1016/S1093-3263(98)80006-5; Q6: Bauer et al.2018, doi:10.1016/j.softx.2017.12.001.
+- Calibration lineage: Hong2018 cites Frushicheva2010/2011 (doi:10.1073/pnas.1010381107; doi:10.1021/bi200063a).
+- Current target: Listov2025 plus SI/Zenodo; updated protocol: Gutierrez-Rus2025, doi:10.1021/jacs.4c09428.
+
+Speaker notes: The webpage distinguishes papers read in full from bibliographic antecedents. Numerical historical parameters are taken from verified Hong SI Table10, not inferred from unavailable full texts. A published parameter table is not a completed native30-replica simulation.
