@@ -18,3 +18,6 @@ mhetase_openmm_inputs/external_reference/Pedro_2023_MD_SMD_data.tar.bz2
 
 # Generated Linux working configs, systems, trajectories and analysis outputs
 /WT_OpenMM_Start/runs/
+
+# Logs from the new MHETase cluster pilot template.
+/WT_OpenMM_Start/slurm-mhetase-lab-*.out

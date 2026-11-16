@@ -28,3 +28,7 @@ Outputs per endpoint: `initial_check/` and `short_run/`, each with `trajectory.d
 Both R and P passed local template/force coverage, charge/mass mapping and shared-solvent checks, then completed the 0.05 ps restrained OpenMM test with finite energies/forces. See [the lab audit](docs/LAB_GAUSSIAN_AMBER_AUDIT.md) and compact [executed checks](docs/lab_executed_checks.json). This confirms software execution, not parameter accuracy or convergence.
 
 Important model review remains: the supplied P3 structures omit calcium present in 6QZ4; confirm the intended calcium treatment with the lab. The logs demonstrate MK/ESP calculations, **not a documented subsequent RESP fit**. The 18-atom `03_TPA.opt.xyz` is inconsistent with the 17-atom Gaussian job and is excluded. Full reactive EVB requires a validated reaction-state model, protonation/charge balance, reactive terms and reference calibration; endpoint Gaussian geometries and charges alone do not supply these.
+
+## Longer runs on a cluster
+
+See [cluster/README.md](cluster/README.md) for installation/resources, review items, a SLURM GPU job and a 10 ps restrained pilot configuration. It identifies the duration/reporting parameters, output files, checkpoint/resume limitations, and the remaining requirements for reactive EVB/FEP. The cluster template has not been submitted to a scheduler here.

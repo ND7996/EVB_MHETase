@@ -16,3 +16,5 @@ Edit `WT_OpenMM_Start/templates/lab_amber_short.json`.
 | seed |1101|R; P uses seed + 100|
 
 Outputs are independent initialized checks, not checkpoint continuations. Repeating into an existing state output directory stops to preserve files. Build a new preparation directory for a fresh run. Increase duration only after reviewing calcium/protonation, minimization, geometry and stability. These settings control classical endpoint MD; they do not enable reactive EVB/FEP.
+
+For cluster resources, a SLURM GPU pilot, duration examples and current restart limitations, see [the MHETase cluster guide](../../WT_OpenMM_Start/cluster/README.md). A longer classical endpoint run does not supply the missing reactive EVB/FEP model.
