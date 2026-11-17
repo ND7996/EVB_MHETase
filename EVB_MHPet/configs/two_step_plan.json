@@ -1,13 +1,13 @@
 {
   "schema": "mhpet_two_step_plan_v1",
-  "status": "not_ready_for_reactive_fep",
+  "status": "provisional_diagnostic_adapter_available_not_production_ready",
   "state_R": "classical/inputs/coordinates/mhetase_P3_reactant_endpoint.pdb",
   "state_I_validated_system": null,
   "state_P": "classical/inputs/coordinates/mhetase_P3_product_endpoint_candidate.pdb",
   "path_candidate_only": "classical/inputs/coordinates/relay_path_candidate.pdb",
   "TS3_reference_coordinates": null,
   "TS4_reference_coordinates": null,
-  "intermediate_proton_microstate": "unresolved_method_matched_His_Asp_assignment",
+  "intermediate_proton_microstate": "provisional HIE486 + ASH450, option B",
   "leg1": {
     "RS": "AEI",
     "PS": "TI2",
@@ -15,7 +15,7 @@
     "H12_kcal_mol": null,
     "alpha_kcal_mol": null,
     "reported_reference_barrier_kcal_mol": 19.35,
-    "reference_reaction_dg_kcal_mol": null,
+    "reference_reaction_dg_kcal_mol": 11.36,
     "ready": false
   },
   "leg2": {
@@ -26,8 +26,13 @@
     "alpha_kcal_mol": null,
     "exact_reference_barrier_kcal_mol": null,
     "approximate_literature_barrier_kcal_mol": 2.0,
-    "reference_reaction_dg_kcal_mol": null,
-    "ready": false
+    "reference_reaction_dg_kcal_mol": -21.82,
+    "ready": false,
+    "supplied_local_barrier_kcal_mol": 1.86
   },
-  "note": "Not an executable FEP configuration. Unknowns stay null. Changing readiness/status flags cannot enable the missing validated model/adapter."
+  "note": "New numerical targets retain the handoff provenance and require independent source verification. Validated structures and alpha/H12 remain null. No production readiness inferred.",
+  "provisional_I_builder": "scripts/build_provisional_I.py",
+  "mapping_driver": "scripts/run_leg_mapping_fep.py",
+  "reactive_parameter_record": "configs/reactive_parameters_literature_v1.json",
+  "supplied_reference_targets": "reference/pinto2021_targets.json"
 }

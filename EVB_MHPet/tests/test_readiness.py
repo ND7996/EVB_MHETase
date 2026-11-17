@@ -27,7 +27,7 @@ class ReadinessTests(unittest.TestCase):
     def test_fep_gate_cannot_launch_net_endpoint_adapter(self):
         out=ROOT/'runs/should_not_be_created_by_fep'
         r=subprocess.run([sys.executable,str(ROOT/'scripts/two_step_protocol.py'),'--mode','fep','--leg','both','--run','--output-dir',str(out)],capture_output=True,text=True)
-        self.assertEqual(r.returncode,2);self.assertIn('not implemented',r.stderr);self.assertIn('TI2',r.stderr);self.assertFalse(out.exists())
+        self.assertEqual(r.returncode,2);self.assertIn('validated-production readiness gate',r.stderr);self.assertIn('provisional',r.stderr);self.assertFalse(out.exists())
     def test_output_cannot_escape_requested_folder(self):
         with self.assertRaises(ValueError):scoped(ROOT.parent/'outside_the_requested_folder')
         self.assertEqual(scoped(ROOT/'runs/example'),ROOT/'runs/example')

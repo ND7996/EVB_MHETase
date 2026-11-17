@@ -60,11 +60,20 @@ def audit():
     components=component_audit(CLASSICAL);geometry=geometry_audit();geometry.pop('R_to_path_indices');geometry.pop('R_to_P_indices')
     libraries=components['states']
     return {'schema':'mhpet_two_step_readiness_v1','mechanism':'Pinto2021 deacylation: AEI -> TS3 -> TI2 -> TS4 -> products; not acylation plus deacylation.','components':components,'sequence_and_ions':sequence_audit(),'geometry':geometry,
-        'available':{'full_R_candidate':True,'full_P_candidate':True,'full_validated_TI2_system':False,'validated_TS3_cartesian_coordinates':False,'validated_TS4_cartesian_coordinates':False,'STP_STM_TPA_internal_classical_terms':True,'documented_RESP_refit_from_these_Gaussian_jobs':False},
+        'available':{'provisional_I_builder_available':True,'per_leg_mapping_driver_available':True,'full_R_candidate':True,'full_P_candidate':True,'full_validated_TI2_system':False,'validated_TS3_cartesian_coordinates':False,'validated_TS4_cartesian_coordinates':False,'STP_STM_TPA_internal_classical_terms':True,'documented_RESP_refit_from_these_Gaussian_jobs':False},
         'charge_balance':{'R_local_unit_plus_water_e':round(libraries['STP']['charge_e'],6),'I_local_unit_e':round(libraries['STM']['charge_e'],6),'P_TPA_plus_neutral_SER_e':round(libraries['TPA']['charge_e'],6),'I_requires_environment_charge_increase_e':1,'candidate_HIP_plus_ASP':['STM -2','HIP +1','ASP -1'],'alternative_His_plus_ASH':['STM -2','neutral His 0','ASH 0'],'note':'Both have the same total active-group charge as STP -1 + neutral His + ASP -1; only method-matched path data can select the intermediate proton microstate.'},
         'literature':json.loads((PROJECT/'reference/literature_targets.json').read_text()),
-        'missing_for_two_step_fep':['Validated full-enzyme TI2 topology/geometry and His/Asp proton microstate, with the conserved mobile proton and identical atom inventory.','Matched complete R/I/P force fields and a verified shared-solvent/ion atom map; the candidate path map is not an I System.','TS3/TS4/path reference coordinates and energies or corresponding method-matched PMF data for validation; the SI pictures are not Cartesian files.','Verified quantitative per-leg barriers AND reaction free energies; step2 exact target is not available in the inspected files.','Reactive bond/order and soft-pair treatment, constraint handling, QM-region/nonbonded definition and reference-calibrated H12/alpha for each leg.','Implemented and tested R/I and I/P mapping adapters, equilibration, overlap/replica diagnostics and shared-I energy alignment.'],
-        'two_step_fep_runner_implemented':False,'leg1_ready_for_fep':False,'leg2_ready_for_fep':False,'physical_barrier_predicted':False}
+        'missing_for_two_step_fep':[
+            'Validate the provisional HIE486/ASH450 intermediate geometry, interfaces and protonation against the chosen reference mechanism.',
+            'Review transferred Morse/soft-pair parameters and dispersion-energy convention; their literature provenance does not establish Amber transferability.',
+            'Independently verify newly supplied main-text/figure target numbers against the article PDF; choose enzyme-target calibration versus an aqueous reference.',
+            'Execute GPU preflight, both-leg smoke tests, meaningful equilibration and >=3 independent replicas per leg; inspect overlap, correlation, hysteresis and stability.',
+            'Calibrate alpha/H12 from acceptable data, validate native fitted profiles, and assemble both legs with a documented shared-I energy zero.'
+        ],
+        'two_step_fep_runner_implemented':True,'leg1_ready_for_fep':False,'leg2_ready_for_fep':False,'physical_barrier_predicted':False,
+        'supplied_target_record':'reference/pinto2021_targets.json',
+        'note':'Source availability is not run completion. The separate per-leg driver supports diagnostic sampling; the production gate remains closed.'}
+
 
 
 if __name__=='__main__':

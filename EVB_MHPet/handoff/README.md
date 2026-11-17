@@ -1,3 +1,5 @@
+> This ZIP is the **earlier input snapshot**, not the updated reviewed code. For the merged Claude handoff, use the current [parent README](../README.md) and [review](../docs/REVIEW_2026-11-17.md).
+
 # Download the Claude input handoff
 
 [Download the ZIP directly](https://raw.githubusercontent.com/ND7996/EVB_MHETase/main/EVB_MHPet/handoff/MHETase_two_step_EVB_Claude_handoff.zip)

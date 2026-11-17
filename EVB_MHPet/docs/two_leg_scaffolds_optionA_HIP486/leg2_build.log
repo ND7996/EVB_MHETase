@@ -1,0 +1,5 @@
+I particles 84829
+P particles 84829
+QM atoms 38
+detected reactive pairs: 3 expected: 3
+Wrote /home/claude/h/EVB_MHPet/runs/classical/leg2_I_P_scaffold.xml (84829 particles, 30 forces)

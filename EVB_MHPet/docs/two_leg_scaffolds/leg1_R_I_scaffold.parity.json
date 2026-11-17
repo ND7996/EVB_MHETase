@@ -1,0 +1,52 @@
+{
+ "scaffold": "runs/classical/leg1_R_I_scaffold.xml",
+ "global_parameters": [
+  "ONE_4PI_EPS0",
+  "evb_pme_g_I",
+  "evb_pme_g_R",
+  "g_regular_ff",
+  "k_coul",
+  "lambda_I",
+  "lambda_R"
+ ],
+ "cases": [
+  {
+   "state": "R",
+   "geometry": "runs/classical/solvated/R/short_run/final.pdb",
+   "E_scaffold": -1179100.310942549,
+   "E_state_System": -1184574.6324846447,
+   "dE_kJ_mol": 5474.321542095626,
+   "rel_dE": 0.0046213395019385475,
+   "max_abs_dF_kJ_mol_nm": 196.9716243148983,
+   "atoms_with_dF>10": 5,
+   "top_dF_atoms": [
+    6999,
+    6487,
+    6998,
+    8088,
+    2596,
+    8090
+   ],
+   "rms_F_state": 889.3577433811683
+  },
+  {
+   "state": "I",
+   "geometry": "runs/classical/solvated/I/short_run/final.pdb",
+   "E_scaffold": -1182400.1001277915,
+   "E_state_System": -1187869.7658903156,
+   "dE_kJ_mol": 5469.6657625241205,
+   "rel_dE": 0.004604600537521529,
+   "max_abs_dF_kJ_mol_nm": 1116.9195075252433,
+   "atoms_with_dF>10": 6,
+   "top_dF_atoms": [
+    2596,
+    8088,
+    8090,
+    6999,
+    6487,
+    7002
+   ],
+   "rms_F_state": 889.6559253646083
+  }
+ ]
+}

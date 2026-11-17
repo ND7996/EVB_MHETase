@@ -25,7 +25,7 @@ def main():
         report=audit()
         print('Two-step FEP is NOT READY and no mapping run was launched.',file=sys.stderr)
         for reason in report['missing_for_two_step_fep']:print('- '+reason,file=sys.stderr)
-        print('R/P classical preparation does not create the missing TI2 state. The two-leg reactive adapter is not implemented; changing a status flag will not enable it.',file=sys.stderr)
+        print('Use build_provisional_I.py and run_leg_mapping_fep.py for the provisional diagnostic path in RUN_ON_GPU.md. This command remains the validated-production readiness gate.',file=sys.stderr)
         return 2
     if not a.run:raise ValueError('Use --run for preparation or bounded classical relaxation.')
     out=scoped(a.output_dir)

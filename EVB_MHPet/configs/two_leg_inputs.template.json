@@ -1,0 +1,26 @@
+{
+  "schema": "mhpet_two_leg_inputs_v1",
+  "status": "template_all_unknown_do_not_fill_with_guesses",
+  "note": "Every null must be supplied from a documented calculation or author/lab data. Provenance fields are mandatory. scripts/two_leg_inputs_check.py refuses to pass while any item is null or inconsistent.",
+  "states": {
+    "R": {"pdb": null, "system_xml": null},
+    "I": {"pdb": null, "system_xml": null, "proton_microstate": null, "microstate_justification": null,
+          "structure_validation": {"method": null, "stationary_or_PMF_region_check": null, "incoming_O_C_distance_A": null}},
+    "P": {"pdb": null, "system_xml": null}
+  },
+  "maps": {"R_to_I": null, "I_to_P": null, "format": "json(.gz) with 'pairs': [[index_in_first_state, index_in_second_state], ...]; must be a bijection over all particles"},
+  "environment": {"box_nm": null, "ions_identical_in_all_states": null, "calcium_treatment": null, "pH_or_protonation_policy": null},
+  "legs": {
+    "1": {"states": ["R", "I"], "reactive_atom_indices": null,
+          "morse": [], "soft_pair": {"by_element": null, "provenance": null}, "state_dependent_exclusions": null, "constraints_promoted_to_bonds": null,
+          "nonbonded_cutoffs_nm": {"mm": null, "qm": null},
+          "reference": {"method": null, "temperature_K": null, "embedding": null, "dg_reaction_kcal_mol": null, "dg_barrier_kcal_mol": null, "uncertainty_kcal_mol": null, "source": null},
+          "alpha_kcal_mol": null, "H12_kcal_mol": null, "calibration_provenance": null},
+    "2": {"states": ["I", "P"], "reactive_atom_indices": null,
+          "morse": [], "soft_pair": {"by_element": null, "provenance": null}, "state_dependent_exclusions": null, "constraints_promoted_to_bonds": null,
+          "nonbonded_cutoffs_nm": {"mm": null, "qm": null},
+          "reference": {"method": null, "temperature_K": null, "embedding": null, "dg_reaction_kcal_mol": null, "dg_barrier_kcal_mol": null, "uncertainty_kcal_mol": null, "source": null},
+          "alpha_kcal_mol": null, "H12_kcal_mol": null, "calibration_provenance": null}
+  },
+  "shared_I_alignment": {"method": null, "note": "Leg 2 V_I and leg 1 V_I+alpha1 must refer to the same I energy origin; state how."}
+}

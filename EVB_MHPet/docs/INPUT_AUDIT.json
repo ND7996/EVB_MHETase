@@ -543,6 +543,8 @@
     "map_note": "Atom identity candidate only. Explicit N-terminal H/H1 alias; water O/H1/H2 map to path SMT183 OH/HH and HIP486 HE2. No I topology or stationary-state energy is inferred."
   },
   "available": {
+    "provisional_I_builder_available": true,
+    "per_leg_mapping_driver_available": true,
     "full_R_candidate": true,
     "full_P_candidate": true,
     "full_validated_TI2_system": false,
@@ -614,18 +616,21 @@
       "doi": "10.1073/pnas.2006753117",
       "overall_deacylation_barrier_kcal_mol": 19.8,
       "scope": "Prior DFTB3/MM 2D-PMF comparison cited by Pedro; distinct method/path from Pinto B3LYP/MM. Not a replacement for two method-matched local targets."
-    }
+    },
+    "status": "Earlier independently inspected literature audit; nulls mean not verified in that audit. New supplied transcription is separate.",
+    "updated_supplied_targets": "reference/pinto2021_targets.json"
   },
   "missing_for_two_step_fep": [
-    "Validated full-enzyme TI2 topology/geometry and His/Asp proton microstate, with the conserved mobile proton and identical atom inventory.",
-    "Matched complete R/I/P force fields and a verified shared-solvent/ion atom map; the candidate path map is not an I System.",
-    "TS3/TS4/path reference coordinates and energies or corresponding method-matched PMF data for validation; the SI pictures are not Cartesian files.",
-    "Verified quantitative per-leg barriers AND reaction free energies; step2 exact target is not available in the inspected files.",
-    "Reactive bond/order and soft-pair treatment, constraint handling, QM-region/nonbonded definition and reference-calibrated H12/alpha for each leg.",
-    "Implemented and tested R/I and I/P mapping adapters, equilibration, overlap/replica diagnostics and shared-I energy alignment."
+    "Validate the provisional HIE486/ASH450 intermediate geometry, interfaces and protonation against the chosen reference mechanism.",
+    "Review transferred Morse/soft-pair parameters and dispersion-energy convention; their literature provenance does not establish Amber transferability.",
+    "Independently verify newly supplied main-text/figure target numbers against the article PDF; choose enzyme-target calibration versus an aqueous reference.",
+    "Execute GPU preflight, both-leg smoke tests, meaningful equilibration and >=3 independent replicas per leg; inspect overlap, correlation, hysteresis and stability.",
+    "Calibrate alpha/H12 from acceptable data, validate native fitted profiles, and assemble both legs with a documented shared-I energy zero."
   ],
-  "two_step_fep_runner_implemented": false,
+  "two_step_fep_runner_implemented": true,
   "leg1_ready_for_fep": false,
   "leg2_ready_for_fep": false,
-  "physical_barrier_predicted": false
+  "physical_barrier_predicted": false,
+  "supplied_target_record": "reference/pinto2021_targets.json",
+  "note": "Source availability is not run completion. The separate per-leg driver supports diagnostic sampling; the production gate remains closed."
 }

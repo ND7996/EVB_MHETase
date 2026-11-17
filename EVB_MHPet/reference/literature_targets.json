@@ -44,5 +44,7 @@
     "doi": "10.1073/pnas.2006753117",
     "overall_deacylation_barrier_kcal_mol": 19.8,
     "scope": "Prior DFTB3/MM 2D-PMF comparison cited by Pedro; distinct method/path from Pinto B3LYP/MM. Not a replacement for two method-matched local targets."
-  }
+  },
+  "status": "Earlier independently inspected literature audit; nulls mean not verified in that audit. New supplied transcription is separate.",
+  "updated_supplied_targets": "reference/pinto2021_targets.json"
 }

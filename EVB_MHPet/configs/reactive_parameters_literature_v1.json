@@ -1,0 +1,261 @@
+{
+  "schema": "mhpet_reactive_parameters_literature_v1",
+  "status": "LITERATURE-SOURCED PROVISIONAL: transferred from a chemically analogous but different EVB (OPLS-AA, epoxide hydrolase); NOT calibrated to this system; alpha and H12 are NOT included and must be re-calibrated",
+  "source": {
+    "citation": "Bauer P., Janfalk Carlsson A., Amrein B. A., Dobritzsch D., Widersten M., Kamerlin S. C. L., Org. Biomol. Chem. 2016, ESI file c6ob00060f1.pdf (Potato epoxide hydrolase 1), Tables S4, S5, S8",
+    "doi_derived_from_ESI_id": "10.1039/C6OB00060F",
+    "esi_url": "https://www.rsc.org/suppdata/c6/ob/c6ob00060f/c6ob00060f1.pdf",
+    "retrieved": "2026-11-16",
+    "what_it_is": "Q-style EVB (OPLS-AA) of the HYDROLYSIS step: His-assisted attack of water on the alkyl-enzyme ESTER intermediate to give the tetrahedral state (their State II -> III): forming C(ester)-O(water), breaking O-H(water), forming N(His)-H. Chemically the same event as our leg 1.",
+    "units": "Morse V=De{1-exp[-alpha(r-r0)]}^2 : De kcal/mol, alpha 1/A (the table header prints A^-2 but the formula requires A^-1), r0 A. Soft pair Vreact=Ci*Cj*exp(-ai*aj*rij), Ci kcal/mol, rij A (EVBOpenMM: A=Ci*Cj, B=ai*aj, converted to kJ/mol and 1/nm below).",
+    "review_2026_11_17": "Arithmetic checked, original RSC SI retrieval returned HTTP 403. Numeric transcription and soft-pair dimensional convention need independent source confirmation; analogous OPLS terms are not validated Amber MHETase parameters."
+  },
+  "morse_literature": {
+    "type26_C(ester)-O(water)_forming": {
+      "De_kcal_mol": 80.0,
+      "alpha_per_A": 2.0,
+      "r0_A": 1.38,
+      "De_kJ_mol": 334.72,
+      "alpha_per_nm": 20.0,
+      "r0_nm": 0.13799999999999998
+    },
+    "type25_generic_C-O": {
+      "De_kcal_mol": 80.0,
+      "alpha_per_A": 2.0,
+      "r0_A": 1.41,
+      "De_kJ_mol": 334.72,
+      "alpha_per_nm": 20.0,
+      "r0_nm": 0.141
+    },
+    "type28_water_O-H": {
+      "De_kcal_mol": 245.8,
+      "alpha_per_A": 1.5,
+      "r0_A": 0.9572,
+      "De_kJ_mol": 1028.4272,
+      "alpha_per_nm": 15.0,
+      "r0_nm": 0.09572
+    },
+    "type27_N(imidazole)-H": {
+      "De_kcal_mol": 284.7,
+      "alpha_per_A": 1.2,
+      "r0_A": 1.01,
+      "De_kJ_mol": 1191.1848,
+      "alpha_per_nm": 12.0,
+      "r0_nm": 0.101
+    }
+  },
+  "softpair_literature_by_type": {
+    "CO4_ester_carbon": {
+      "C": 250.0,
+      "a": 1.7
+    },
+    "OT3_OH2_water_O": {
+      "C": 100.0,
+      "a": 2.8
+    },
+    "H_transferred_proton": {
+      "C": 30.0,
+      "a": 2.8
+    },
+    "NA_imidazole_N": {
+      "C": 180.0,
+      "a": 2.5
+    },
+    "OS_ester_alkoxy_O": {
+      "C": 90.0,
+      "a": 2.0
+    },
+    "O_carbonyl_O": {
+      "C": 90.0,
+      "a": 2.2
+    },
+    "OCRB_carboxylate_O": {
+      "C": 90.0,
+      "a": 1.8
+    }
+  },
+  "legs": {
+    "1": {
+      "states": [
+        "R",
+        "I"
+      ],
+      "pairs": {
+        "C1-Ow": {
+          "event": "forming (R->I)",
+          "morse_from": "type26_C(ester)-O(water)_forming",
+          "match": "direct analogue (same bond in the same event)",
+          "softpair": {
+            "types": [
+              "CO4_ester_carbon",
+              "OT3_OH2_water_O"
+            ],
+            "A_kcal_mol": 25000.0,
+            "B_per_A": 4.76,
+            "A_kJ_mol": 104600.0,
+            "B_per_nm": 47.6
+          }
+        },
+        "Ow-Hw2": {
+          "event": "breaking (R->I)",
+          "morse_from": "type28_water_O-H",
+          "match": "direct analogue",
+          "softpair": {
+            "types": [
+              "OT3_OH2_water_O",
+              "H_transferred_proton"
+            ],
+            "A_kcal_mol": 3000.0,
+            "B_per_A": 7.839999999999999,
+            "A_kJ_mol": 12552.0,
+            "B_per_nm": 78.4
+          }
+        },
+        "Hw2-NE2": {
+          "event": "forming (R->I)",
+          "morse_from": "type27_N(imidazole)-H",
+          "match": "direct analogue",
+          "softpair": {
+            "types": [
+              "H_transferred_proton",
+              "NA_imidazole_N"
+            ],
+            "A_kcal_mol": 5400.0,
+            "B_per_A": 7.0,
+            "A_kJ_mol": 22593.6,
+            "B_per_nm": 70.0
+          }
+        },
+        "ND1-HD1": {
+          "morse_from": "type27_N(imidazole)-H",
+          "match": "direct analogue for the imidazole N-H bond (same Morse as the paper N-H); the relay itself (His -> Asp) is not part of the cited reaction",
+          "softpair": {
+            "types": [
+              "H_transferred_proton",
+              "NA_imidazole_N"
+            ],
+            "A_kcal_mol": 5400.0,
+            "B_per_A": 7.0,
+            "A_kJ_mol": 22593.6,
+            "B_per_nm": 70.0
+          },
+          "event": "breaking (R->I) [His486/Asp450 relay]"
+        },
+        "HD1-OD2": {
+          "morse_from": "type28_water_O-H",
+          "match": "ANALOGUE ONLY: carboxylic O-H taken as the water O-H Morse; carboxylate O soft-pair from the paper OCRB type",
+          "softpair": {
+            "types": [
+              "H_transferred_proton",
+              "OCRB_carboxylate_O"
+            ],
+            "A_kcal_mol": 2700.0,
+            "B_per_A": 5.04,
+            "A_kJ_mol": 11296.8,
+            "B_per_nm": 50.4
+          },
+          "event": "forming (R->I) [His486/Asp450 relay]"
+        }
+      }
+    },
+    "2": {
+      "states": [
+        "I",
+        "P"
+      ],
+      "pairs": {
+        "C1-O1": {
+          "event": "breaking (I->P)",
+          "morse_from": "type25_generic_C-O",
+          "match": "ANALOGUE ONLY: paper uses this generic C-O Morse for epoxide C-O; the ester C-O (Ser O1) leaving-group bond is harmonic there",
+          "softpair": {
+            "types": [
+              "CO4_ester_carbon",
+              "OS_ester_alkoxy_O"
+            ],
+            "A_kcal_mol": 22500.0,
+            "B_per_A": 3.4,
+            "A_kJ_mol": 94140.0,
+            "B_per_nm": 34.0
+          }
+        },
+        "O1-Hw2": {
+          "event": "forming (I->P)",
+          "morse_from": "type28_water_O-H",
+          "match": "ANALOGUE ONLY: alcohol O-H taken as the water O-H Morse; no Ser O-H set published there",
+          "softpair": {
+            "types": [
+              "OS_ester_alkoxy_O",
+              "H_transferred_proton"
+            ],
+            "A_kcal_mol": 2700.0,
+            "B_per_A": 5.6,
+            "A_kJ_mol": 11296.8,
+            "B_per_nm": 56.0
+          }
+        },
+        "Hw2-NE2": {
+          "event": "breaking (I->P)",
+          "morse_from": "type27_N(imidazole)-H",
+          "match": "direct analogue (reverse of leg 1)",
+          "softpair": {
+            "types": [
+              "H_transferred_proton",
+              "NA_imidazole_N"
+            ],
+            "A_kcal_mol": 5400.0,
+            "B_per_A": 7.0,
+            "A_kJ_mol": 22593.6,
+            "B_per_nm": 70.0
+          }
+        },
+        "ND1-HD1": {
+          "morse_from": "type27_N(imidazole)-H",
+          "match": "direct analogue for the imidazole N-H bond (same Morse as the paper N-H); the relay itself (His -> Asp) is not part of the cited reaction",
+          "softpair": {
+            "types": [
+              "H_transferred_proton",
+              "NA_imidazole_N"
+            ],
+            "A_kcal_mol": 5400.0,
+            "B_per_A": 7.0,
+            "A_kJ_mol": 22593.6,
+            "B_per_nm": 70.0
+          },
+          "event": "forming (I->P) [His486/Asp450 relay]"
+        },
+        "HD1-OD2": {
+          "morse_from": "type28_water_O-H",
+          "match": "ANALOGUE ONLY: carboxylic O-H taken as the water O-H Morse; carboxylate O soft-pair from the paper OCRB type",
+          "softpair": {
+            "types": [
+              "H_transferred_proton",
+              "OCRB_carboxylate_O"
+            ],
+            "A_kcal_mol": 2700.0,
+            "B_per_A": 5.04,
+            "A_kJ_mol": 11296.8,
+            "B_per_nm": 50.4
+          },
+          "event": "breaking (I->P) [His486/Asp450 relay]"
+        }
+      }
+    }
+  },
+  "not_transferable": [
+    "gas-phase shifts alpha_i (Table S4: 300-343 kcal/mol for the hydrolysis step) and H_ij (44-50 kcal/mol): tied to their OPLS charges/state definitions",
+    "all harmonic bond/angle/torsion/charge tables (OPLS-AA): our states keep the Amber/lab terms"
+  ],
+  "reference_reaction_for_calibration_leg1": {
+    "dG_barrier_kcal_mol": 19.0,
+    "dG_reaction_kcal_mol": 10.0,
+    "meaning": "uncatalysed water attack on an ester intermediate in water, derived by the cited authors from experimental ester-hydrolysis data (Table S1 footnote; their earlier work ref 1 SI). Usable as the aqueous reference-reaction target for leg 1 in the standard EVB protocol (calibrate alpha/H12 in water, then apply unchanged to the enzyme). No equivalent reference found for leg 2."
+  },
+  "caveats": [
+    "The paper is a different enzyme/force field; parameters are transferred by atom-type analogy.",
+    "Leg-2 C1-O1 and O1-Hw2 Morse terms are analogues, flagged above.",
+    "r0 values are taken as published; our Amber/lab equilibrium bond lengths differ slightly (see scaffold build report).",
+    "Relay pairs (ND1-HD1, HD1-OD2) are not in the cited reaction; the N-H Morse is the published imidazole N-H term, the carboxylic O-H is an analogue."
+  ],
+  "microstate": "Pinto-matched intermediate (option B): HIE486 + ASH450; 5 reactive pairs per leg (3 chemical + 2 relay)"
+}
