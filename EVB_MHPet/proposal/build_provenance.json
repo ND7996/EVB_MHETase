@@ -1,8 +1,10 @@
 {
-  "base_proposal": "WT_OpenMM_Start/project_docs/MHETase_project_proposal_updated_with_Kemp_EVB_Workshop.docx",
-  "base_sha256": "30d287b7de62a663d42510e17414491f8d84e495b466cc730a213233fd60b815",
-  "output_sha256": "30a5d01850a4b11d2990413cbf5a4d3da92ee9f6ab48a8f30af4a6c21a22ad3d",
-  "new_chapter_source": "proposal/PROPOSAL.md",
-  "existing_package_parts_preserved": true,
-  "note": "New chapter prepended; older project/water/Kemp material retained as history. Original proposal not modified."
+  "scope": "Standalone MHETase-only proposal; no historical proposal imported.",
+  "source": "proposal/PROPOSAL.md",
+  "source_sha256": "c79a9bde2d37a5203d3ef53c21bce2ecfe04ff8f5f6acf4aaa3768f29229d939",
+  "mechanism_image_source": "docs/two_step_mechanism.svg",
+  "output_sha256": "5a7aa98ca2dadb85a553465249f7963b27aaa15c888123796938c3fe8d3f875b",
+  "historical_document_parts_imported": false,
+  "contains_progress_table": true,
+  "note": "Only the MHETase mechanism image is embedded. Reaction water is part of the MHETase chemistry, not a separate water-model project."
 }

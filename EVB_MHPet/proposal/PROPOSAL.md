@@ -1,6 +1,24 @@
 # MHETase two-step deacylation: reviewed implementation and remaining validation
 
-Updated 17 November 2026. This chapter covers EVB_MHPet only. The lab Amber inputs and updated Claude handoff have been merged into a provisional, reproducible two-leg workflow. This supersedes treating the one-step net R→P pilot as both elementary deacylation events. Earlier project material in the Word proposal is retained as history.
+Updated 17 November 2026. This proposal covers only the MHETase two-step deacylation project in EVB_MHPet. The lab Amber inputs and updated Claude handoff have been merged into a provisional, reproducible two-leg workflow. This supersedes treating the one-step net R→P pilot as both elementary deacylation events. The proposal contains no separate model-system or workshop case studies.
+
+## Progress at a glance
+
+| Work package | Current status | Evidence or next requirement |
+|---|---|---|
+| Lab structures, libraries and force-field inputs | Available and integrated | Classical R/I/P builders and documented input provenance |
+| Classical system construction | Reproduced | 84,829 particles/state; ten Na+; charge and mapped masses conserved |
+| Intermediate TI2 | Built provisionally | HIE486/ASH450; geometry, protonation and interfaces still need validation |
+| Two-leg reactive scaffolds | Implemented and rebuilt | Five reactive pairs per leg; transferred potential remains provisional |
+| Software verification | Passed for tested paths | 30 tests and six-step CPU mapping checks for each leg |
+| GPU and long-term stability | Not established | GPU preflight and progressively longer both-leg tests required |
+| Meaningful equilibration | Not completed | Short relaxation/smoke checks do not establish equilibrated ensembles |
+| Independent FEP replicas | Not completed | At least three independently equilibrated replicas per leg; establish overlap and effective sampling |
+| Reference targets | Supplied, partly unverified | Check article transcriptions and figure-reading uncertainty |
+| α/H12 calibration | Not completed | Select reference route and fit acceptable sampled records |
+| Joined two-step profile and uncertainty | Not completed | Shared-I alignment, validated analysis and replica uncertainty |
+
+Current milestone: a reproducible diagnostic implementation is available. The project has not yet reached a calibrated or converged MHETase free-energy result. Software completion and physical validation are tracked separately; a percentage-complete estimate would obscure the remaining scientific work.
 
 ## Objective and reaction mechanism
 
@@ -43,3 +61,12 @@ The scaffold omits long-range dispersion correction. This is position independen
 - Calibrate α/H12 with an explicit reference route, validate fitted profiles and implement the final shared-intermediate assembly. No calibrated MHETase barrier or long production run is claimed.
 
 Calcium remains excluded by the chosen model scope. The separate one-step lane is untouched. Only inputs, scripts and small audit evidence are merged; full Systems, trajectories and MD results remain outside Git.
+
+## Next execution milestones and deliverables
+
+- First, verify the reference targets and review TI2 geometry/protonation and transferred potential conventions. Deliverable: approved model/reference record with documented limitations.
+- Next, follow RUN_ON_GPU.md for preflight, both-leg stress tests and equilibration. Deliverable: stable trajectories and reviewed density, energy, active-site geometry and aligned RMSD diagnostics.
+- Then collect at least three independent mapping replicas per leg, extending or refining windows according to measured overlap and effective sampling. Deliverable: complete diabatic-energy records and convergence/uncertainty diagnostics.
+- Finally calibrate both legs, validate fitted profiles and reconcile the shared-I energy origin. Deliverable: a two-step profile with per-leg reaction energies, local barriers and independent-replica uncertainty, clearly distinguished from its calibration targets.
+
+The immediate practical entry point is EVB_MHPet/RUN_ON_GPU.md after preparation in README.md. Wall time must be benchmarked on the available GPU; no overnight or cluster-production completion time has yet been established.

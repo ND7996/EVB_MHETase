@@ -433,16 +433,16 @@
       "sha256": "354f27e1065df6e87e21bc330c1585ce3486ba67b5de87732031e2ea21fd4f57"
     },
     "proposal/MHETase_project_proposal_two_step_deacylation.docx": {
-      "bytes": 1335406,
-      "sha256": "30a5d01850a4b11d2990413cbf5a4d3da92ee9f6ab48a8f30af4a6c21a22ad3d"
+      "bytes": 155353,
+      "sha256": "5a7aa98ca2dadb85a553465249f7963b27aaa15c888123796938c3fe8d3f875b"
     },
     "proposal/PROPOSAL.md": {
-      "bytes": 7517,
-      "sha256": "c3cbbfe3a1f7c0ba1229eafccd0ef98d4c903b547604012e64b5641182e890b7"
+      "bytes": 10470,
+      "sha256": "c79a9bde2d37a5203d3ef53c21bce2ecfe04ff8f5f6acf4aaa3768f29229d939"
     },
     "proposal/build_provenance.json": {
-      "bytes": 502,
-      "sha256": "9cf362b1e8bf58742dd0604903055a901a363f79e8c54e7f20c9a85287408de1"
+      "bytes": 579,
+      "sha256": "e7b020e3bf672e9e2ad2559489b14d15a2499261832cc8f9896fb2114f1bf5bd"
     },
     "reference/SOURCES.md": {
       "bytes": 4129,
@@ -501,8 +501,8 @@
       "sha256": "88d6eae3de7bddbab68a9ec20ee5269f531fce12261cefb2ab2092af2f806fc4"
     },
     "scripts/build_proposal.py": {
-      "bytes": 3199,
-      "sha256": "29b1cc45f711aa7e76be1bafa9486cdfb06e9ccefd76cc52fe3edb00305b7efa"
+      "bytes": 4095,
+      "sha256": "4fcd14d4658cfb3b432cdf91796437dba4b0fb898b210bff69e46a98ca4db580"
     },
     "scripts/build_provisional_I.py": {
       "bytes": 3193,
