@@ -1,10 +1,13 @@
 {
   "scope": "Standalone MHETase-only proposal; no historical proposal imported.",
   "source": "proposal/PROPOSAL.md",
-  "source_sha256": "4f8329bc51f49665292c7c916d8384c18f6031fae2b6cea196b351fdd93b5fdb",
+  "source_sha256": "ad33a81cce1375569acd90ff87121ca25d2d3dedcf026423e44755b9c467d2a6",
   "mechanism_image_source": "docs/two_step_mechanism.svg",
-  "output_sha256": "9b46f6e1a61ac0b7d40b8049f1706852eb95715d32e78a589594795107c28ba2",
+  "progress_flowchart_source": "docs/two_step_project_flowchart.svg",
+  "contains_progress_flowchart": true,
+  "output_sha256": "29fbeae53b946dbaad9e60e33dc5c4b6a8b5deb709c27805b98e4488866fe33c",
   "historical_document_parts_imported": false,
   "contains_progress_table": true,
-  "note": "Only the MHETase mechanism image is embedded. Reaction water is part of the MHETase chemistry, not a separate water-model project."
+  "contains_atom_map_table": true,
+  "note": "The proposal focuses on the two-step MHETase deacylation path; the reaction water is part of that enzyme mechanism."
 }

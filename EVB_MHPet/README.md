@@ -1,12 +1,12 @@
 # MHETase: two-step deacylation with EVBOpenMM
 
-This folder contains the lab Amber inputs and a **provisional two-leg EVB workflow**: AEI (R) → tetrahedral intermediate TI2 (I) → products (P). The intermediate builder and both mapping-FEP drivers are implemented. **There is no calibrated or converged MHETase EVB result yet.**
+This folder contains the lab Amber inputs and a **provisional two-event EVB workflow**: AEI (R) → tetrahedral intermediate TI2 (I) → products (P). The intermediate builder and both mapping-FEP drivers are implemented. **There is no calibrated or converged MHETase EVB result yet.**
 
 The uploaded Claude handoff has been merged and reviewed: 42 tests pass, both CPU mapping smoke tests complete, and both scaffolds rebuild. See [the review](docs/REVIEW_2026-11-17.md), [protocol](PROTOCOL.md), [proposal](proposal/PROPOSAL.md), and [GPU commands](RUN_ON_GPU.md). Supplied historical reports remain under `docs/`; newly run checks are distinguished in `docs/review_2026-11-17/`.
 
 ## Second handoff update
 
-Additional sampling-quality analysis and conditional two-leg level assembly tools are now available. The shared-I offset arithmetic was corrected; a physical joint profile still requires resolving the intermediate Hamiltonian mismatch. New source-verification/geometry reports are labelled as supplied evidence. See [the second review](docs/REVIEW_CLAUDE_REVISION2_2026-11-17.md). The older reviewed runners, canonical targets and MHETase-only proposal were preserved.
+Additional sampling-quality analysis and conditional two-event level assembly tools are now available. The shared-I offset arithmetic was corrected; a physical joint profile still requires resolving the intermediate Hamiltonian mismatch. New source-verification/geometry reports are labelled as supplied evidence. See [the second review](docs/REVIEW_CLAUDE_REVISION2_2026-11-17.md). The older reviewed runners, canonical targets and MHETase-only proposal were preserved.
 
 ## What is available
 
@@ -16,7 +16,7 @@ Additional sampling-quality analysis and conditional two-leg level assembly tool
 - Literature-derived Morse/soft-pair candidates; several are analogues from an OPLS epoxide-hydrolase model, not validated Amber MHETase parameters. Literature transfer does **not** establish that further QM/reference validation is unnecessary.
 - Preparation, bounded relaxation, NVT/NPT equilibration, mapping sampling and per-replica target fitting scripts, with checks for atom order, finite data, run identity and replica duplication.
 
-The new numerical reference record reports 19.35 and 1.86 kcal/mol local barriers, approximately +11.36 and −21.82 kcal/mol leg reaction free energies, and −10.46 kcal/mol overall. **The new main-text/figure transcriptions were supplied in the handoff and are not independently verified in this review.** Figure-derived and derived numbers are labelled in [the target record](reference/pinto2021_targets.json). The article PDF was not in the ZIP and retrieval returned HTTP 403.
+Pinto et al. (2021) describe deacylation as water attack to a transient tetrahedral intermediate, followed by collapse and TPA release. The proposal uses their event-specific profile: the reported rate-limiting barrier is 19.35 ± 0.15 kcal/mol; the roughly 1.86 ± 0.08 kcal/mol collapse barrier is a reading from the plotted profile. The corresponding event reaction energies and overall reaction energy are also figure-derived and remain provisional; see [the target record](reference/pinto2021_targets.json). Platero-Rochart et al. (2023) instead used steered DFTB3/MM dynamics with coupled water-attack and Ser–acyl-cleavage distances and reported a single overall barrier of 18.22 kcal/mol. They did not report separate barriers for the two events and did not identify a tetrahedral intermediate along their global path. We use Pinto for the two event-specific references; the Platero-Rochart value is an overall comparison only. Neither value sets EVB coupling or Morse parameters.
 
 ## Install and prepare
 
@@ -36,13 +36,13 @@ python scripts/relax_state.py --state I --platform CPU
 
 Preparation preserves existing `runs/classical` directories. Use a fresh checkout/worktree for a clean rebuild; do not delete previous results just to rerun these commands. The intermediate builder currently uses this default directory. Bounded relaxation is 200 steps × 0.25 fs = **0.05 ps**, not equilibration.
 
-For EVBOpenMM installation, GPU preflight, both-leg smoke checks, equilibration, sampling and fitting, follow **[RUN_ON_GPU.md](RUN_ON_GPU.md)**. Start with smoke tests on your GPU; this review had only CPU/Reference platforms. Durations and window counts are diagnostic starting choices, not validated production settings.
+For EVBOpenMM installation, GPU preflight, both-event smoke checks, equilibration, sampling and fitting, follow **[RUN_ON_GPU.md](RUN_ON_GPU.md)**. Start with smoke tests on your GPU; this review had only CPU/Reference platforms. Durations and window counts are diagnostic starting choices, not validated production settings.
 
 ## What is still needed
 
 1. Verify the target transcriptions from the article PDF and review TI2 geometry/protonation and transferred reactive parameters. TS3/TS4 Cartesian references are absent; they are useful for path validation, though EVB window sampling does not itself require a TS PDB.
-2. Run GPU preflight and both-leg stability checks, then meaningful equilibration with density/energy/site-geometry monitoring.
-3. Sample at least three independently equilibrated replicas per leg, establish window overlap, decorrelation, forward/reverse consistency and adequate effective sample sizes.
+2. Run GPU preflight and both-event stability checks, then meaningful equilibration with density/energy/site-geometry monitoring.
+3. Sample at least three independently equilibrated replicas per event, establish window overlap, decorrelation, forward/reverse consistency and adequate effective sample sizes.
 4. Fit α/H12 with a documented reference route. Enzyme-profile fitting reproduces chosen enzyme targets and is not an independent prediction. An aqueous-reference route requires a separate aqueous model and appropriate reference data.
 5. Validate the fitted profiles and align their shared-I energy origin before assembling the overall profile. Conditional level bookkeeping is implemented; physical joint-profile validation and long-run/restart support remain pending.
 

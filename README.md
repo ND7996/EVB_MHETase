@@ -14,7 +14,7 @@ The active Amber v2 lane contains both wild-type MHETase endpoint structures and
 
 A separate **explicitly provisional three-window mapping-FEP execution test** is now available in the WT guide. Physical **EVB/FEP parameterization remains unfinished**: fitted C/O/H soft-pair values, a validated QM-region cutoff, fitted α/H12 and reaction-path validation remain incomplete. The exploratory adapter repairs ion mapping and native constrained bonds/angles; the older gated adapter is unchanged. Classical smoke dynamics does not produce a reaction barrier. Historical 84,699-particle unneutralized candidates remain separate from the active v2 inputs.
 
-The literature values 18.22 kcal/mol for the steered-work barrier and +2.6 ± 0.07 kcal/mol for the separate QM/MM reaction free energy are comparison targets, not Morse or coupling parameters.
+The 18.22 kcal/mol value is Platero-Rochart et al.’s overall steered DFTB3/MM barrier for deacylation. Pinto et al. provide the two-event reference profile used in the proposal: 19.35 ± 0.15 kcal/mol for the rate-limiting water-attack event and an approximately 1.86 kcal/mol collapse barrier read from their plotted profile. Knott et al.’s +2.6 ± 0.07 kcal/mol value is a separate overall reaction free energy. These values have different meanings and none directly sets Morse or EVB coupling parameters.
 
 ## Folders
 
@@ -26,7 +26,7 @@ The endpoint XMLs are stored compressed to keep the GitHub checkout small. Linux
 
 ## Laboratory workshop
 
-A [30-minute EVB/OpenMM/Q presentation and 30-minute practical](workshop/evb_lab/README.md) includes an editable PowerPoint, PDF, speaker notes, installation instructions, exact longer-run settings, saved-result fallback and the current water/enzyme limitations.
+The [EVB/OpenMM/Q laboratory workshop](workshop/evb_lab/README.md) includes a short introduction, a hands-on practical, installation instructions, longer-run settings, saved-result fallback and current water/enzyme limitations.
 
 The updated proposal includes the [water-validation revision and new diagnostic figure](WT_OpenMM_Start/project_docs/WATER_VALIDATION_REVISION.md), distinguishing native-reference calibration from experimental and full bulk-water validation.
 
@@ -36,4 +36,4 @@ A separate [MHETase WT workshop](workshop/mhetase_wt/README.md) adds the enzyme 
 
 ## Kemp elimination paper and workshop
 
-The separate [Kemp_EVB project](Kemp_EVB/README.md) and [public Kemp workshop repository](https://github.com/ND7996/Kemp-EVB-Workshop) teach EVB in Q6 and OpenMM using Listov et al. (Nature, 2025). The workshop pairs a 30-minute introduction with a 30-minute hands-on practical. The workshop-only public repository is [Kemp-EVB-Workshop on GitHub](https://github.com/ND7996/Kemp-EVB-Workshop). Its website is intended at [nd7996.github.io/Kemp-EVB-Workshop](https://nd7996.github.io/Kemp-EVB-Workshop/) after GitHub Pages is enabled in that repository under **Settings → Pages → Build and deployment → Source: GitHub Actions**. The deployment publishes only the workshop folder. Four published Q6 starting cases are included. The full-enzyme EVBOpenMM adaptation now runs constrained relaxation, heating, equilibration and restartable mapping production, with corrected LJ conversion and recorded DCD/energy results. Reduced teaching exercises and the optional Amber trajectory remain separate. The adaptation changes the solvent boundary/electrostatics; it is not exact Q6 reproduction or a calibrated, converged barrier. See the [workshop index](workshop/README.md) for all tracks.
+The [public Kemp EVB workshop](https://github.com/ND7996/Kemp-EVB-Workshop) is a separate repository from this MHETase project. Its site now follows three parts: **What is EVB?**, **What has Kemp shown?**, and **Try it**. The page includes browser-based exercises and an optional short OpenMM/EVBOpenMM calculation for Linux. The slide deck and presentation page have been removed; the reaction scheme and participant worksheet remain. The site is published from the Kemp workshop repository, which contains the public teaching materials only.
