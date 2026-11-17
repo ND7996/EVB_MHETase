@@ -10,7 +10,7 @@ The reactant, intermediate and product systems, two EVB scaffolds, atom maps and
 |---|---|---|
 | R/I/P systems and atom maps | Built; TI2 provisional | 84,829 particles/state, ten Na+; charges and mapped masses checked; TI2 geometry and protonation need review |
 | Two EVB legs and reactive terms | Scaffolds rebuild | Five reactive pairs per leg; transferred terms and shared-I energy convention remain provisional |
-| Software checks | Passed for tested paths | 42 tests, CPU mapping smoke checks and synthetic analysis tests; none establishes a physical barrier |
+| Software checks | Passed for tested paths | 45 tests passed, one real-PDF test skipped; CPU mapping smoke checks and synthetic analysis tests; none establishes a physical barrier |
 | GPU stability and equilibration | Not established | Run GPU preflight, longer stability tests and justified equilibration |
 | Independent FEP sampling | Not completed | At least three replicas per leg; establish overlap, effective sampling and forward/reverse agreement |
 | Reference and parameter fitting | Incomplete | Verify literature transcriptions; select reference route and fit α/H12 only to acceptable sampled records |
@@ -118,6 +118,12 @@ This schedule is conditional on resolving the chemical-state and model-consisten
 ## Evidence and reproducibility records
 
 The preparation review and software checks document system construction, atom mapping and diagnostic execution. They do not represent production trajectories or a calibrated profile.
+
+## Latest selective handoff integration
+
+The latest review retained PDF provenance tools, an optional ESI table parser and an experimental opt-in native-matched Morse parameter record. The default sampling/fitting model and prior runtime fixes remain unchanged. The current suite runs 46 tests: 45 pass and the real-source-PDF integration check is skipped because those PDFs are not provided. Synthetic parser checks accept matching values and reject deliberately altered values; this does not verify the original source tables.
+
+The native-matched parameters constrain the bond potential near equilibrium only. The reported −0.172 mean and 0.089 kcal/mol SD come from 16 random local perturbations, not equilibrated sampling or a thermodynamic correction. They do not resolve the shared-I mismatch. The experimental record is limited to explicitly selected scaffold construction; no new native-variant MD, calibrated alpha/H12 or physical enzyme barrier is claimed. Older runtime files, the automatic default-model change and the unsupported offset correction were excluded. See docs/REVIEW_CLAUDE_REVISION3_MERGE.md and docs/claude_revision3/ for the merge selection, source provenance and test evidence.
 
 ## Selected references
 

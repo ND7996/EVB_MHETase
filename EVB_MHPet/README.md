@@ -2,7 +2,7 @@
 
 This folder contains the lab Amber inputs and a **provisional two-event EVB workflow**: AEI (R) → tetrahedral intermediate TI2 (I) → products (P). The intermediate builder and both mapping-FEP drivers are implemented. **There is no calibrated or converged MHETase EVB result yet.**
 
-The uploaded Claude handoff has been merged and reviewed: 42 tests pass, both CPU mapping smoke tests complete, and both scaffolds rebuild. See [the review](docs/REVIEW_2026-11-17.md), [protocol](PROTOCOL.md), [proposal](proposal/PROPOSAL.md), and [GPU commands](RUN_ON_GPU.md). Supplied historical reports remain under `docs/`; newly run checks are distinguished in `docs/review_2026-11-17/`.
+The uploaded Claude handoff has been merged and reviewed: 45 tests pass (one real-PDF check is skipped), both CPU mapping smoke tests complete, and both scaffolds rebuild. See [the review](docs/REVIEW_2026-11-17.md), [protocol](PROTOCOL.md), [proposal](proposal/PROPOSAL.md), and [GPU commands](RUN_ON_GPU.md). Supplied historical reports remain under `docs/`; newly run checks are distinguished in `docs/review_2026-11-17/`.
 
 ## Second handoff update
 
@@ -49,3 +49,5 @@ For EVBOpenMM installation, GPU preflight, both-event smoke checks, equilibratio
 `two_step_protocol.py --mode fep` remains the **validated-production readiness gate** and intentionally refuses. The provisional diagnostic sampler is `run_leg_mapping_fep.py`; changing a readiness flag does not validate the model.
 
 Calcium remains excluded by the chosen model scope. The one-step lane elsewhere is untouched. Generated Systems, trajectories, checkpoints and records stay under ignored `runs/`; only inputs, code and small audit reports are committed.
+
+The third Claude handoff was selectively integrated: source-PDF provenance/table parsing and an experimental opt-in scaffold parameter variant were retained. Reviewed runtime fixes and default sampling parameters remain in place; no unsupported offset correction was adopted. See [the merge review](docs/REVIEW_CLAUDE_REVISION3_MERGE.md) and the optional sections in [RUN_ON_GPU.md](RUN_ON_GPU.md).

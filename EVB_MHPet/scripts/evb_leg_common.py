@@ -83,7 +83,7 @@ def build_leg(a):
     for pname, (x, y) in pairdefs.items():
         ix, iy = to_state[S1](react_R[x]), to_state[S1](react_R[y])
         key = (refs_by_index[S1][ix], refs_by_index[S1][iy])
-        pd = leg['pairs'][pname]; mp = rec['morse_literature'][pd['morse_from']]
+        pd = leg['pairs'][pname]; mp = pd.get('morse_override') or rec['morse_literature'][pd['morse_from']]
         morse[key] = MorseBondParameter(r0_nm=mp['r0_nm'], de_kj_mol=mp['De_kJ_mol'], alpha_per_nm=mp['alpha_per_nm'])
         soft_ab[key] = (pd['softpair']['A_kJ_mol'], pd['softpair']['B_per_nm'])
         pair_report[pname] = {'refs': [list(key[0]), list(key[1])], 'morse': mp, 'softpair': pd['softpair'], 'match': pd['match']}
