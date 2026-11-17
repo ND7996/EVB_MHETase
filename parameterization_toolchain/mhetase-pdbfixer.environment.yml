@@ -1,7 +1,0 @@
-name: mhetase-pdbfixer
-channels:
-  - conda-forge
-dependencies:
-  - python=3.12
-  - openmm=8.6.1
-  - pdbfixer=1.12

@@ -1,6 +1,0 @@
-source leaprc.gaff2
-TPA = loadmol2 TPA.mol2
-check TPA
-charge TPA
-saveamberparm TPA frag_TPA.prmtop frag_TPA.inpcrd
-quit
