@@ -10,7 +10,7 @@ Updated 17 November 2026. This proposal covers only the MHETase two-step deacyla
 | Classical system construction | Reproduced | 84,829 particles/state; ten Na+; charge and mapped masses conserved |
 | Intermediate TI2 | Built provisionally | HIE486/ASH450; geometry, protonation and interfaces still need validation |
 | Two-leg reactive scaffolds | Implemented and rebuilt | Five reactive pairs per leg; transferred potential remains provisional |
-| Software verification | Passed for tested paths | 30 tests and six-step CPU mapping checks for each leg |
+| Software verification | Passed for tested paths | 42 tests and six-step CPU mapping checks for each leg |
 | GPU and long-term stability | Not established | GPU preflight and progressively longer both-leg tests required |
 | Meaningful equilibration | Not completed | Short relaxation/smoke checks do not establish equilibrated ensembles |
 | Independent FEP replicas | Not completed | At least three independently equilibrated replicas per leg; establish overlap and effective sampling |
@@ -32,7 +32,7 @@ Classical R/P and the new provisional I rebuild from the included inputs. Each s
 
 The path coordinate frame is aligned to R and reactive residues are spliced into the R environment; missing local bonds/interface terms are patched. The STM library's backbone names and state-specific CIF residue labels are handled. This establishes reproducible bookkeeping, not a validated TI2 structure. The short starting relaxations and solvent overlap reports are not equilibrated enzyme trajectories.
 
-Two EVBOpenMM scaffolds rebuild with five reactive pairs per leg, periodic PME, real periodic box and Amber Lorentz–Berthelot combining. Topology validation raises on errors. All 30 tests and both six-step CPU mapping smoke checks pass; these are software checks only. New endpoint energy comparisons do not prove an identical dispersion offset (leg 2 differs by about 3.28 kcal/mol between endpoints after reactive replacements); term decomposition remains necessary. Literature Morse and soft-pair candidates are recorded with analogue labels. Their source is Bauer et al., Org. Biomol. Chem. 2016, DOI https://doi.org/10.1039/C6OB00060F; SI https://www.rsc.org/suppdata/c6/ob/c6ob00060f/c6ob00060f1.pdf. These are transferred from an OPLS epoxide-hydrolase model, so chemical transferability and source dimensional conventions still require validation.
+Two EVBOpenMM scaffolds rebuild with five reactive pairs per leg, periodic PME, real periodic box and Amber Lorentz–Berthelot combining. Topology validation raises on errors. All 42 tests and both six-step CPU mapping smoke checks pass; these are software checks only. New endpoint energy comparisons do not prove an identical dispersion offset (leg 2 differs by about 3.28 kcal/mol between endpoints after reactive replacements); term decomposition remains necessary. Literature Morse and soft-pair candidates are recorded with analogue labels. Their source is Bauer et al., Org. Biomol. Chem. 2016, DOI https://doi.org/10.1039/C6OB00060F; SI https://www.rsc.org/suppdata/c6/ob/c6ob00060f/c6ob00060f1.pdf. These are transferred from an OPLS epoxide-hydrolase model, so chemical transferability and source dimensional conventions still require validation.
 
 The review corrected an NVT barostat bug: zero pressure was previously used to mean disabled. Heating now uses zero barostat frequency; NPT is activated separately. Additional checks protect atom order, finite coordinates, equilibration provenance, completed records, unique replicas, coverage and fit serialization. See docs/REVIEW_2026-11-17.md for independently executed checks and supplied-versus-new evidence.
 
@@ -50,7 +50,7 @@ The GPU guide gives preparation, bounded relaxation, preflight, both-leg smoke t
 
 Fitting now records optimizer/target/profile failures and replica parameter spread, while refusing incompatible or duplicated records. It has not yet been validated on real converged two-leg datasets. Automatic restart of partially collected energy records is not implemented; periodic checkpoints/energies and DCD are diagnostic output.
 
-The scaffold omits long-range dispersion correction. This is position independent at fixed volume but can be state dependent and changes with volume; it is not solely a constant-pressure concern. Its energy convention must be reconciled across replica boxes and the shared intermediate. A final shared-I profile assembly is still pending. With a consistent convention, I=ΔG1, TS3=ΔG†1, TS4=ΔG1+ΔG†2 and P=ΔG1+ΔG2 relative to R=0. Local barriers must not be added.
+The scaffold omits long-range dispersion correction. This is position independent at fixed volume but can be state dependent and changes with volume; it is not solely a constant-pressure concern. Its energy convention must be reconciled across replica boxes and the shared intermediate. A conditional level-assembly tool is now implemented and reports replica SD and SEM separately, but physical shared-I profile validation is still pending. Uniform energy-zero shifts cancel within a leg and must not be added to its reaction free energy. The supplied I energy mismatch changes with geometry; it requires matched Hamiltonians or a sampled free-energy correction, not a single endpoint offset. With a consistent convention, I=ΔG1, TS3=ΔG†1, TS4=ΔG1+ΔG†2 and P=ΔG1+ΔG2 relative to R=0. Local barriers must not be added.
 
 ## Still required before a meaningful two-step result
 
@@ -58,7 +58,7 @@ The scaffold omits long-range dispersion correction. This is position independen
 - Validate the intermediate geometry, reactive-residue interfaces, protonation and bond-order changes against appropriate reference data. TS3/TS4 Cartesian references are absent; EVB execution need not start at a TS, but path validation remains necessary.
 - Validate transferred Morse/soft-pair terms and reconcile dispersion/state-energy conventions. Literature transfer alone does not prove that additional QM/reference validation is unnecessary.
 - Execute GPU preflight and progressively longer both-leg stress tests, equilibration and at least three independent replicas per leg; inspect overlap, hysteresis, effective sampling and replica uncertainty.
-- Calibrate α/H12 with an explicit reference route, validate fitted profiles and implement the final shared-intermediate assembly. No calibrated MHETase barrier or long production run is claimed.
+- Calibrate α/H12 with an explicit reference route, validate fitted profiles and validate the physical shared-intermediate assembly. No calibrated MHETase barrier or long production run is claimed.
 
 Calcium remains excluded by the chosen model scope. The separate one-step lane is untouched. Only inputs, scripts and small audit evidence are merged; full Systems, trajectories and MD results remain outside Git.
 
@@ -70,3 +70,9 @@ Calcium remains excluded by the chosen model scope. The separate one-step lane i
 - Finally calibrate both legs, validate fitted profiles and reconcile the shared-I energy origin. Deliverable: a two-step profile with per-leg reaction energies, local barriers and independent-replica uncertainty, clearly distinguished from its calibration targets.
 
 The immediate practical entry point is EVB_MHPet/RUN_ON_GPU.md after preparation in README.md. Wall time must be benchmarked on the available GPU; no overnight or cluster-production completion time has yet been established.
+
+## Second handoff review: additional progress
+
+The second Claude handoff adds MBAR/BAR sampling diagnostics, effective-sample estimates, forward/reverse work comparisons, intermediate/dispersion reports and conditional level assembly. The assembler’s incorrect post-hoc shared-I offset was removed, unknown uncertainty is preserved, and SD is distinguished from SEM. Synthetic analysis tests assess known free energies, poor overlap and correlated samples; they are not new MHETase production results.
+
+The new source-pattern report and SI vector extraction are retained as supplied evidence. PDFs are still absent, so the new figure-derived +11.58/−22.04 kcal/mol alternatives have not replaced canonical targets. Local curvature agreement does not validate transferred reactive potentials; reported geometry and torsion findings still need physical review. The shared-I Hamiltonian mismatch remains a specific blocker to a validated joint profile. Calibration-route selection and all meaningful GPU equilibration/replica sampling milestones remain pending. See docs/REVIEW_CLAUDE_REVISION2_2026-11-17.md.

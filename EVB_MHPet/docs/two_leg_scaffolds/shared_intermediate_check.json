@@ -1,0 +1,18 @@
+{
+  "note": "both scaffolds lack the long-range dispersion correction, so it cancels; differences come from the different reactive-pair treatment of the same diabat",
+  "rows": [
+    {
+      "geometry": "runs/classical/solvated/I/short_run/final.pdb",
+      "V_I_leg1_kJ": -1178807.6340810824,
+      "V_I_leg2_kJ": -1178804.9531821527,
+      "V_I_leg1_minus_leg2_kcal_mol": -0.641
+    },
+    {
+      "geometry": "runs/classical/region_relaxed_I/region_relaxed.pdb",
+      "V_I_leg1_kJ": -1301238.2370945127,
+      "V_I_leg2_kJ": -1301236.7126607716,
+      "V_I_leg1_minus_leg2_kcal_mol": -0.364
+    }
+  ],
+  "review_status": "Supplied Claude revision-2 evidence; not independently rerun/source-verified in this review. See docs/REVIEW_CLAUDE_REVISION2_2026-11-17.md."
+}

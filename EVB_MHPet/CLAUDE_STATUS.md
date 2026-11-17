@@ -7,3 +7,5 @@ R/P and provisional HIE486/ASH450 I rebuild, with 84,829 particles, conserved ch
 The review fixes NVT barostat control, intermediate metadata, map checking, atom-order/equilibration provenance checks, replica identity, fit safeguards and JSON serialization. Newly transcribed paper targets are retained provisionally because the article was absent and source retrieval returned HTTP 403. Transferred analogue parameters require validation; the claim that QM/reference checks are unnecessary is not established.
 
 No GPU run, meaningful equilibration, converged multi-replica sampling or validated final two-leg profile has been completed. The old one-step lane is unchanged; calcium remains excluded by scope. Historical detailed claims are retained in docs/CLAUDE_ASSESSMENT_2026-11-16.md.
+
+Second handoff update: 42 tests now pass, including synthetic MBAR/BAR/decorrelation and assembly tests. Added tools and supplied evidence are reviewed in docs/REVIEW_CLAUDE_REVISION2_2026-11-17.md. Physical joint assembly remains blocked by the shared-I Hamiltonian mismatch; no new production MD or calibrated barrier is claimed.

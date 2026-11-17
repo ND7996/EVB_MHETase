@@ -9,6 +9,7 @@ dependencies:
   - parmed
   - networkx
   - scipy
+  - pymbar=4.*
   - biopython
   - pip
   - setuptools>=61

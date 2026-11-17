@@ -17,20 +17,20 @@
       "sha256": "91a4b89e1e20a8be569eeb8ed05eb30be5a2d7e53a171c07f2c055208c62eb13"
     },
     "CLAUDE_STATUS.md": {
-      "bytes": 1204,
-      "sha256": "b18f6af2f68dbedfec173b4fd7f9133eaf187e4aad35635e37381cc2e5790585"
+      "bytes": 1537,
+      "sha256": "4350bfa4960e425be1df26a02d3eba7ada00a9ec41a453a86a09fc1fd5a870ee"
     },
     "PROTOCOL.md": {
-      "bytes": 3512,
-      "sha256": "ff8745bb3843ec6577f8bfb5c0e4515c67ff0ec795ec670bf4034b9d7a27a0f8"
+      "bytes": 3762,
+      "sha256": "082e097f0ab3830f73cdcc0e7225d2013ffea20fd9b6faee88a92a0ba5955a77"
     },
     "README.md": {
-      "bytes": 4921,
-      "sha256": "1338f21b0ba899746d8af3bd16af9a6124d9e9c857366e1c0301cefda578cae3"
+      "bytes": 5469,
+      "sha256": "a626333c0d51455187094d1746bee8c03f40b9f4aa00a4745779cf2f6f5c7932"
     },
     "RUN_ON_GPU.md": {
-      "bytes": 6758,
-      "sha256": "322868422a437ad89ea2680852ff787f807b483011ebd4ba3f6a385c411aee20"
+      "bytes": 8205,
+      "sha256": "dea674bc3fad6bee38c69b36b1645ee0067063b9ccc87b6d935ebe8b1a2f3e04"
     },
     "UPSTREAM_REFERENCES.md": {
       "bytes": 1296,
@@ -196,6 +196,10 @@
       "bytes": 1595,
       "sha256": "44581d71bb348ddea1422509326aa67f262a1f06728688b7abe1e95bec563c62"
     },
+    "docs/CALIBRATION_ROUTE_DECISION.md": {
+      "bytes": 3505,
+      "sha256": "82ea65b03c7d1a57efaff04b1d752f01a0b9a87bd95ae171184b9d56b268cc74"
+    },
     "docs/CLAUDE_ASSESSMENT_2026-11-16.md": {
       "bytes": 36331,
       "sha256": "ab0861eb4286f45af443b095f7de162d236aa36f32c4135a22f85a560e922716"
@@ -211,6 +215,14 @@
     "docs/REVIEW_2026-11-17.md": {
       "bytes": 8740,
       "sha256": "a9979b4f688afb923b6acc39e15bd970c0f70fc07335f241be854ba7d622877e"
+    },
+    "docs/REVIEW_CLAUDE_REVISION2_2026-11-17.md": {
+      "bytes": 6480,
+      "sha256": "fd2aec935e2e1ef3784451349e79edfa856254a8b4926b35bd4b9e8938976063"
+    },
+    "docs/author_data_request_draft.md": {
+      "bytes": 1495,
+      "sha256": "8984054c1366f34cb560098b2e9e1bc5566b7f76c02ca168e0f2b08e6b8dcf65"
     },
     "docs/candidate_R_path_P_map.json.gz": {
       "bytes": 75360,
@@ -264,9 +276,37 @@
       "bytes": 2363,
       "sha256": "cd4c11b57b2573ef5c5624c460c6e5c2df776b1eb029dd2910a310863833cdee"
     },
+    "docs/claude_revision2/CLAUDE_ASSESSMENT_supplied.md": {
+      "bytes": 44246,
+      "sha256": "dcf3bba05fe3ce7d322f9bfdccc92116a15c4fbec1605963c88d673128721d77"
+    },
+    "docs/claude_revision2/pinto2021_targets_supplied.json": {
+      "bytes": 6110,
+      "sha256": "e34185ff2822961613383f02cc52945907fe79fdec344c04d74b0fabc5e56687"
+    },
+    "docs/claude_revision2/review_provenance.json": {
+      "bytes": 644,
+      "sha256": "e79a4d879830654c8205f75f008c23e1c8010d5f7e10074c8cb17852b7539aca"
+    },
+    "docs/claude_revision2/tests.log": {
+      "bytes": 6052,
+      "sha256": "2142fab21145c0e58d484c24cbb77db8bb40e8857c1af7603489b1888a4eb5c1"
+    },
     "docs/input_provenance.json": {
       "bytes": 11578,
       "sha256": "43d766893fedcf2c14771d64adcd2192913571bba8639ee1ba79a14fbfbf982b"
+    },
+    "docs/intermediate_geometry_vs_DFT.json": {
+      "bytes": 1079,
+      "sha256": "3e318f3f554bf7c6e17030c133e1fcaf355dac920ee2e2143fdce09bc574337f"
+    },
+    "docs/intermediate_region_relaxed_summary.json": {
+      "bytes": 558,
+      "sha256": "bfc02d3fa3967d0f4fe03dc37fc5807ea100671f5d35eda22c8ad974019c12b0"
+    },
+    "docs/intermediate_topology_validation.json": {
+      "bytes": 15729,
+      "sha256": "56611ef0c246aacc5edc00945018e5618545a59bb634dba41ea1e664ee7ceb97"
     },
     "docs/path_candidate_metrics.json": {
       "bytes": 897,
@@ -275,6 +315,14 @@
     "docs/pinto2021_fig8_digitised.json": {
       "bytes": 663,
       "sha256": "718b94f6a0a413db1e170fe7d780a1863727160a7b2756d7b6ce55f6d39d0ed4"
+    },
+    "docs/pinto2021_si_curves.json": {
+      "bytes": 5814,
+      "sha256": "b5cac2bdc4abe9d0c4ebea3f3398c31cb106c6b6525b161d6e4ef1428156b5d7"
+    },
+    "docs/pinto2021_verification.json": {
+      "bytes": 6260,
+      "sha256": "83621f9d0c67674bc18b6cf6793912d9cb7a10284c0788120047127ddd236fb5"
     },
     "docs/provisional_I_consistency.json": {
       "bytes": 1364,
@@ -332,6 +380,14 @@
       "bytes": 472,
       "sha256": "6851ad72862b2461541256cec238f50fdf59105be6e47440c7fdc5b164b3be4b"
     },
+    "docs/two_leg_scaffolds/dispersion_correction_by_state.json": {
+      "bytes": 454,
+      "sha256": "2957dd5a8b6bd2123865593036e02ead0878dd0c8d91629441bb4221cd03b5e5"
+    },
+    "docs/two_leg_scaffolds/leg1_R_I_scaffold.compat.json": {
+      "bytes": 1278,
+      "sha256": "523cbd4eb348bc3a01af0ecc44295bd662fc5859723f5c275e3e22b7ad99ed9b"
+    },
     "docs/two_leg_scaffolds/leg1_R_I_scaffold.gap_probe.json": {
       "bytes": 448,
       "sha256": "382e58f40800ce229de8833d8798426642473d72460bfad759330993823537e0"
@@ -348,6 +404,10 @@
       "bytes": 184,
       "sha256": "eb81511fbbf874261469576dbe76168e9d0aca9fb082bc8b7ec3e7b85c14fb87"
     },
+    "docs/two_leg_scaffolds/leg2_I_P_scaffold.compat.json": {
+      "bytes": 1282,
+      "sha256": "727cb8c6ce6ebec2de734b986b9b1e80be80c95d54621980b5cdeedf001b280b"
+    },
     "docs/two_leg_scaffolds/leg2_I_P_scaffold.gap_probe.json": {
       "bytes": 449,
       "sha256": "0e969b5bb0aff334568f98d93be1dc9c7092ccc5b80630aa04142d18bce8f8af"
@@ -363,6 +423,10 @@
     "docs/two_leg_scaffolds/leg2_build.log": {
       "bytes": 184,
       "sha256": "8ae7c1e14fb456852627280d5aef692fc8f0a8526cb118bc0483336410461c4e"
+    },
+    "docs/two_leg_scaffolds/shared_intermediate_check.json": {
+      "bytes": 770,
+      "sha256": "f1668f2eb5ccae39fff05495bc1ca2e2a979ffdea17febeafa7db52b10cc20a0"
     },
     "docs/two_leg_scaffolds/smoke_equilibration_summary.json": {
       "bytes": 2114,
@@ -383,6 +447,14 @@
     "docs/two_leg_scaffolds/stress_leg1_run_summary.json": {
       "bytes": 519,
       "sha256": "af9e85bf3a0b18f356c863dd4817db5ca5a545de50e16dfc417d414c78a3a5c2"
+    },
+    "docs/two_leg_scaffolds/stress_leg2_gaps.json": {
+      "bytes": 769,
+      "sha256": "3515ac63ee930febc32d04040bbbbb6093eae2fa58dd9373c9b84d6bb9c81310"
+    },
+    "docs/two_leg_scaffolds/stress_leg2_run_summary.json": {
+      "bytes": 721,
+      "sha256": "ce2949a22e04ad3092274d237f66cb7968062f8c968ac2ef4811e764ecd03d8f"
     },
     "docs/two_leg_scaffolds_optionA_HIP486/leg1_R_I_scaffold.gap_probe.json": {
       "bytes": 447,
@@ -421,8 +493,8 @@
       "sha256": "be9f981bbcffe35e1e7edadabbc1fd08afd395618f997c5d45bee373e6dddd01"
     },
     "environment.yml": {
-      "bytes": 204,
-      "sha256": "0a3c98e18a4d77c8f487a78c1d2492b5598091b739ce3c69a922c7163f3991f0"
+      "bytes": 219,
+      "sha256": "0039db7b3b06953048cbc9cf309799d3b59ef5630468146ad84254f5e492acc9"
     },
     "handoff/MHETase_two_step_EVB_Claude_handoff.zip": {
       "bytes": 4983871,
@@ -433,16 +505,16 @@
       "sha256": "354f27e1065df6e87e21bc330c1585ce3486ba67b5de87732031e2ea21fd4f57"
     },
     "proposal/MHETase_project_proposal_two_step_deacylation.docx": {
-      "bytes": 155353,
-      "sha256": "5a7aa98ca2dadb85a553465249f7963b27aaa15c888123796938c3fe8d3f875b"
+      "bytes": 155885,
+      "sha256": "c726441205568ff9a5c3d1f5798586ab3a89e0800bbd2e37b37a7a4f6fd35b79"
     },
     "proposal/PROPOSAL.md": {
-      "bytes": 10470,
-      "sha256": "c79a9bde2d37a5203d3ef53c21bce2ecfe04ff8f5f6acf4aaa3768f29229d939"
+      "bytes": 11939,
+      "sha256": "b227b218a9b006f6f4e55bd9f4eed139443b3880b89f6323ed78c655ba9088b7"
     },
     "proposal/build_provenance.json": {
       "bytes": 579,
-      "sha256": "e7b020e3bf672e9e2ad2559489b14d15a2499261832cc8f9896fb2114f1bf5bd"
+      "sha256": "9ada7e08e98b7a939fb120ea972809d6099da46c561796ce287e5b7b0e9c2043"
     },
     "reference/SOURCES.md": {
       "bytes": 4129,
@@ -488,6 +560,10 @@
       "bytes": 303,
       "sha256": "d37b7ffeccfb604ed4ce3238283b05b18c3a093087590d8ab9c6409a5b573385"
     },
+    "reference/pinto2021_deletion_tests.json": {
+      "bytes": 2443,
+      "sha256": "f02f570199b071baa8c04b2ab64b8dd957d3c360cb1566e0660a0d389a567fb3"
+    },
     "reference/pinto2021_targets.json": {
       "bytes": 5644,
       "sha256": "b51f56687135acd47335e4b9e82eeb47429adca923dd1fbe54b24f48c2128403"
@@ -495,6 +571,14 @@
     "reference/source_audit.json": {
       "bytes": 840,
       "sha256": "71be329b82aee1cb1cae3966af86b0dfd4c2199e7d72b2a2105dc2a4058b0926"
+    },
+    "scripts/analyze_mapping_sampling.py": {
+      "bytes": 7966,
+      "sha256": "d11e9022ba7c564d2482c212b1f4e76aeed46961126f97101d868a006cf157bb"
+    },
+    "scripts/assemble_two_leg_profile.py": {
+      "bytes": 5135,
+      "sha256": "013ccd47019baad19c82f5c837475ffc5340926f8ce5173c85c64449e0699252"
     },
     "scripts/audit_two_step.py": {
       "bytes": 6349,
@@ -516,6 +600,10 @@
       "bytes": 4521,
       "sha256": "d36d4acf8722d32c1d77d2a213cc51cb9a15283ce7d83e4d8edda7669ee26863"
     },
+    "scripts/check_reactive_parameter_compatibility.py": {
+      "bytes": 4633,
+      "sha256": "c7c35d9d03520f8f001f0276b5ef8cd27fa848a2b8fa602571167f7a88e1dff4"
+    },
     "scripts/check_scaffold_parity.py": {
       "bytes": 3484,
       "sha256": "0dae5a36d3d86d88c99beecfa7adf77959892d81529f9297251c0f47d28bc6fa"
@@ -532,6 +620,10 @@
       "bytes": 2923,
       "sha256": "28af1e67958633955fcffa0a4360fa5fdcb7ba6034570abe884eff7dac9ac1bf"
     },
+    "scripts/dispersion_correction_by_state.py": {
+      "bytes": 1668,
+      "sha256": "435f7f2f664882fa0c0d4aaea481e59c07263ad2a680065fd5fbbe824f5e9986"
+    },
     "scripts/equilibrate_state.py": {
       "bytes": 7314,
       "sha256": "a14ae4eee6bbf7163b2f67afb1d956a2ba567f7b6202bbd4f21634cae4895f09"
@@ -539,6 +631,10 @@
     "scripts/evb_leg_common.py": {
       "bytes": 9677,
       "sha256": "add1b320167bead4be1ed2cdb5c254c786549d6d0ec70b2123fa6c6c21c9133a"
+    },
+    "scripts/extract_pinto_si_curves.py": {
+      "bytes": 5510,
+      "sha256": "b32ad35e24501b1551606a23358244aff505f109f78fee8843b0cee4edd5f7d0"
     },
     "scripts/fit_leg_alpha_h12.py": {
       "bytes": 5581,
@@ -560,6 +656,10 @@
       "bytes": 933,
       "sha256": "56dc627be10950c3f140e93ab536fa5b78a02f396553b7c5fbaaeffd2362d50d"
     },
+    "scripts/relax_region_unrestrained.py": {
+      "bytes": 4495,
+      "sha256": "1c7a5739dce27adb9dc23e017e9dcc9a4db807c2d210e9607280cb6ecd5c704b"
+    },
     "scripts/relax_state.py": {
       "bytes": 1822,
       "sha256": "e044dade3f474a701453af2c96f376a6693756e10b92da235a264f55c3f4916f"
@@ -571,6 +671,10 @@
     "scripts/scaffold_gap_probe.py": {
       "bytes": 2502,
       "sha256": "e8fcd7ab74430048237af6353e349483b0fac4f17a697fa72b3328268fbf2b79"
+    },
+    "scripts/shared_intermediate_check.py": {
+      "bytes": 2624,
+      "sha256": "ad090d42d482aff8153adfbb608439da724af80b130b3485ca26cc36eb83bf88"
     },
     "scripts/two_leg_energy_algebra.py": {
       "bytes": 1325,
@@ -584,6 +688,22 @@
       "bytes": 3177,
       "sha256": "31f07edd13d74c61b26b6bb753d2356d25064deb13978e49c56a43d27406d4f0"
     },
+    "scripts/validate_intermediate_topology.py": {
+      "bytes": 5258,
+      "sha256": "28f8a833083aeae5069ec4a5ccac8dd7e16675b7bbf6c2310f26c9975c2e2d3e"
+    },
+    "scripts/verify_literature_record.py": {
+      "bytes": 2453,
+      "sha256": "4d2d966e3f86905bfa348158d541315ec6f3ce878d4e1f092840c8b82c08f152"
+    },
+    "scripts/verify_pinto_numbers.py": {
+      "bytes": 3745,
+      "sha256": "e14dd4e62040db87728b712a499e3857f598d1d2c8744974909c8e9625cd3bc9"
+    },
+    "tests/test_assemble_profile.py": {
+      "bytes": 2792,
+      "sha256": "52431c99ed63088530a0fc68f7c67cc54517434e52fb732256ceebaa86b3d638"
+    },
     "tests/test_protocol_checks.py": {
       "bytes": 4266,
       "sha256": "900e00467b2bce7c607d2dadc15056063c7ca2286613f35a097effe9ce19fd72"
@@ -591,6 +711,10 @@
     "tests/test_readiness.py": {
       "bytes": 2042,
       "sha256": "3c8d9c260d6fea6653b7a1a2d53030bb0cf91f3523a37cc1eb8aa755a9f975ed"
+    },
+    "tests/test_sampling_analysis.py": {
+      "bytes": 2825,
+      "sha256": "02a5b2503d13b463aa461b2736b2092f93c10dbe074cae73236b53a0bd1bea66"
     },
     "tests/test_two_leg_tools.py": {
       "bytes": 7948,

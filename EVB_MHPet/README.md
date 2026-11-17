@@ -2,7 +2,11 @@
 
 This folder contains the lab Amber inputs and a **provisional two-leg EVB workflow**: AEI (R) → tetrahedral intermediate TI2 (I) → products (P). The intermediate builder and both mapping-FEP drivers are implemented. **There is no calibrated or converged MHETase EVB result yet.**
 
-The uploaded Claude handoff has been merged and reviewed: 30 tests pass, both CPU mapping smoke tests complete, and both scaffolds rebuild. See [the review](docs/REVIEW_2026-11-17.md), [protocol](PROTOCOL.md), [proposal](proposal/PROPOSAL.md), and [GPU commands](RUN_ON_GPU.md). Supplied historical reports remain under `docs/`; newly run checks are distinguished in `docs/review_2026-11-17/`.
+The uploaded Claude handoff has been merged and reviewed: 42 tests pass, both CPU mapping smoke tests complete, and both scaffolds rebuild. See [the review](docs/REVIEW_2026-11-17.md), [protocol](PROTOCOL.md), [proposal](proposal/PROPOSAL.md), and [GPU commands](RUN_ON_GPU.md). Supplied historical reports remain under `docs/`; newly run checks are distinguished in `docs/review_2026-11-17/`.
+
+## Second handoff update
+
+Additional sampling-quality analysis and conditional two-leg level assembly tools are now available. The shared-I offset arithmetic was corrected; a physical joint profile still requires resolving the intermediate Hamiltonian mismatch. New source-verification/geometry reports are labelled as supplied evidence. See [the second review](docs/REVIEW_CLAUDE_REVISION2_2026-11-17.md). The older reviewed runners, canonical targets and MHETase-only proposal were preserved.
 
 ## What is available
 
@@ -40,7 +44,7 @@ For EVBOpenMM installation, GPU preflight, both-leg smoke checks, equilibration,
 2. Run GPU preflight and both-leg stability checks, then meaningful equilibration with density/energy/site-geometry monitoring.
 3. Sample at least three independently equilibrated replicas per leg, establish window overlap, decorrelation, forward/reverse consistency and adequate effective sample sizes.
 4. Fit α/H12 with a documented reference route. Enzyme-profile fitting reproduces chosen enzyme targets and is not an independent prediction. An aqueous-reference route requires a separate aqueous model and appropriate reference data.
-5. Validate the fitted profiles and align their shared-I energy origin before assembling the overall profile. That final assembly and long-run/restart validation are not implemented.
+5. Validate the fitted profiles and align their shared-I energy origin before assembling the overall profile. Conditional level bookkeeping is implemented; physical joint-profile validation and long-run/restart support remain pending.
 
 `two_step_protocol.py --mode fep` remains the **validated-production readiness gate** and intentionally refuses. The provisional diagnostic sampler is `run_leg_mapping_fep.py`; changing a readiness flag does not validate the model.
 

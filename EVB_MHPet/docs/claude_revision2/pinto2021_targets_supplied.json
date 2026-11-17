@@ -1,0 +1,144 @@
+{
+  "schema": "pinto2021_targets_v1",
+  "source": "Pinto, Ferreira, Neves, Fernandes, Ramos, Magalhaes, ACS Catal. 2021, 11, 10416-10428 (article PDF and SI uploaded by the user; read directly)",
+  "method_of_reference": "B3LYP/MM umbrella sampling (CP2K), WHAM, 303.15 K, QM region 147 atoms (charge -1), 10 ps windows (first 4 ps discarded); separate collective variables xi3 (water attack) and xi4 (collapse); the authors level the xi3 and xi4 profiles on the tetrahedral intermediate",
+  "status_legend": {
+    "text": "stated numerically in the paper",
+    "figure": "read from Fig. 8 by raster digitisation (docs/pinto2021_fig8_digitised.json); not given by the authors",
+    "derived": "arithmetic from the above"
+  },
+  "deacylation": {
+    "leg1_AEI_to_TI2": {
+      "dG_barrier_kcal_mol": {
+        "value": 19.35,
+        "uncertainty": 0.15,
+        "status": "text",
+        "where": "abstract; results p. 10422",
+        "note": "rate-limiting step of the whole mechanism; TS3"
+      },
+      "dG_reaction_kcal_mol": {
+        "value": 11.58,
+        "status": "SI_vector",
+        "where": "SI Fig. S8/S9 vector data (tolerance 0.0001, 4-10 ps = main-text settings): TI2 level vs AEI",
+        "sensitivity_to_data_block": {
+          "mean": 10.555,
+          "std": 0.674,
+          "min": 9.882,
+          "max": 11.578
+        },
+        "note": "extracted exactly from the SI vector graphics (scripts/extract_pinto_si_curves.py); the same extraction reproduces the text values 19.35 (barrier) and -10.46 (overall). Not stated numerically by the authors. Sensitivity = spread across the 4-10 ... 9-10 ps data blocks of the SI (std 0.67): the profiles are only converged to ~0.7 kcal/mol in this sense"
+      }
+    },
+    "leg2_TI2_to_P": {
+      "dG_barrier_kcal_mol": {
+        "value": 1.86,
+        "uncertainty": 0.08,
+        "status": "text",
+        "where": "p. 10422: TI2 is a local minimum of depth 1.86 +/- 0.08 kcal/mol relative to TS4",
+        "note": "digitised TS4-TI2 = 1.69; half-life ~3 ps at 303.15 K corresponds to ~2 kcal/mol",
+        "curve_value_from_SI_vector": {
+          "value": 1.745,
+          "sensitivity_to_data_block": {
+            "mean": 1.867,
+            "std": 0.124,
+            "min": 1.744,
+            "max": 2.101
+          },
+          "note": "apex minus TI2 minimum; the text states 1.86 +/- 0.08"
+        }
+      },
+      "dG_reaction_kcal_mol": {
+        "value": -22.039,
+        "status": "SI_vector",
+        "where": "SI Fig. S10/S11 vector data (same settings): product end minus TI2 minimum",
+        "sensitivity_to_data_block": {
+          "mean": -21.822,
+          "std": 0.2,
+          "min": -22.04,
+          "max": -21.516
+        },
+        "note": "overall (leg1 + leg2) = -10.46, identical to the text value"
+      }
+    },
+    "overall_AEI_to_P": {
+      "dG_reaction_kcal_mol": {
+        "value": -10.46,
+        "uncertainty": 0.04,
+        "status": "text",
+        "where": "p. 10423",
+        "note": "Knott et al. (SCC-DFTB) report +2.6 +/- 0.07 for this step; different method"
+      }
+    },
+    "experimental_estimate_dG_barrier_kcal_mol": {
+      "value": 15.71,
+      "status": "text",
+      "where": "p. 10422",
+      "note": "transition-state-theory estimate from the reported turnover number; the authors call 19.35 in good agreement given method error"
+    },
+    "implied_levels_vs_AEI": {
+      "TS3": 19.35,
+      "TI2": 11.58,
+      "TS4": 13.44,
+      "P": -10.46,
+      "status": "TS3/P from text; TI2 from SI vectors; TS4 = TI2 + 1.86 (text depth)"
+    }
+  },
+  "acylation_context_not_modelled": {
+    "barrier_kcal_mol": 9.42,
+    "barrier_uncertainty": 0.13,
+    "dG_reaction_kcal_mol": -17.14,
+    "TI1_depth_kcal_mol": 1.97,
+    "where": "p. 10421"
+  },
+  "TI2_geometry_A": {
+    "umbrella_sampling_average": {
+      "new_C-O(hydroxyl)": [
+        1.47,
+        0.04
+      ],
+      "C-O(Ser225)": [
+        1.54,
+        0.07
+      ],
+      "C=O": [
+        1.31,
+        0.03
+      ],
+      "where": "p. 10422 and Fig. 8"
+    },
+    "ONIOM_B3LYP/6-31G(d):AMBER": {
+      "new_C-O": 1.47,
+      "C-O(Ser)": 1.48,
+      "C=O": 1.33,
+      "angles_deg": [
+        110,
+        103,
+        112
+      ],
+      "where": "SI Fig. S26, S31"
+    }
+  },
+  "TI2_proton_microstate": {
+    "finding": "At TI2 His528 is neutral with the proton on N-epsilon (the water proton) and the N-delta proton has moved to Asp492, i.e. Asp492 is protonated.",
+    "evidence": [
+      "SI S31: His528 shifts tautomer N-eps-H to N-delta-H ... deprotonated by the negatively charged Asp492 near TI2; positive charge on Asp492 increases",
+      "SI Table S3: Asp492 Hirshfeld charge -0.80 (AEI) -> -0.78 (TS3) -> -0.23 (TI2); His528 +0.13 -> +0.50 -> +0.23",
+      "main text p. 10423 (umbrella sampling: N-delta of His528 deprotonated by Asp492 at TI2) and Concluding remarks (protonated Asp492)"
+    ],
+    "at_TS3_ONIOM": "His528 is protonated and Asp492 is NOT yet protonated (no His->Asp transfer seen at the TS): the Asp relay completes after TS3"
+  },
+  "caveats_from_the_authors": [
+    "both tetrahedral intermediates have barriers within the error of B3LYP (the authors say no definitive conclusion about their existence can be drawn from simulation alone)",
+    "the four free-energy profiles use different coordinates and should not be merged; here they are leveled on the tetrahedral intermediate"
+  ],
+  "model_differences_to_note": [
+    "PDB 6QGA, AMBER99SB-ILDN + GAFF/RESP, calcium present in their structure (excluded in ours by user decision)",
+    "protonation by PROPKA at pH 7.0"
+  ],
+  "independent_checks": {
+    "text_claims_verified_against_pdf_text": "docs/pinto2021_verification.json (25/25 found)",
+    "SI_vector_curves": "docs/pinto2021_si_curves.json",
+    "raster_Fig8_digitisation": "docs/pinto2021_fig8_digitised.json (agrees for the xi3 end, 11.55; its xi4 start was affected by marker detection and is superseded)"
+  },
+  "review_status": "Supplied Claude revision-2 evidence; not independently rerun/source-verified in this review. See docs/REVIEW_CLAUDE_REVISION2_2026-11-17.md."
+}

@@ -25,7 +25,7 @@ For one leg, the diabatic Hamiltonian is `[[V1, H12], [H12, V2 + α]]`. Its lowe
 
 Mapping dynamics samples λV1+(1−λ)V2. The script saves both diabatic energies for later EVB reweighting/fitting. It does not obtain a barrier by plotting energy against λ. Validate coverage and reweighting before interpreting an energy-gap profile; do not fill unsampled regions by interpolation.
 
-Taking R=0, the joined levels would be I=ΔG1, TS3=ΔG†1, TS4=ΔG1+ΔG†2 and P=ΔG1+ΔG2, provided both legs share the same I definition and energy zero. The highest TS relative to the appropriate preceding basin controls the profile barrier; local barriers are not added. The final shared-I profile assembly is still pending.
+Taking R=0, the joined levels would be I=ΔG1, TS3=ΔG†1, TS4=ΔG1+ΔG†2 and P=ΔG1+ΔG2, provided both legs share the same I definition and energy zero. The highest TS relative to the appropriate preceding basin controls the profile barrier; local barriers are not added. Conditional level-assembly arithmetic is implemented, but a physical shared-I profile remains unvalidated. A uniform energy-zero shift cancels from local free-energy differences; a geometry-dependent Hamiltonian mismatch requires a sampled correction or matched potentials, not an added endpoint offset.
 
 ## Reference route and present limits
 

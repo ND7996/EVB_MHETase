@@ -1,9 +1,9 @@
 {
   "scope": "Standalone MHETase-only proposal; no historical proposal imported.",
   "source": "proposal/PROPOSAL.md",
-  "source_sha256": "c79a9bde2d37a5203d3ef53c21bce2ecfe04ff8f5f6acf4aaa3768f29229d939",
+  "source_sha256": "b227b218a9b006f6f4e55bd9f4eed139443b3880b89f6323ed78c655ba9088b7",
   "mechanism_image_source": "docs/two_step_mechanism.svg",
-  "output_sha256": "5a7aa98ca2dadb85a553465249f7963b27aaa15c888123796938c3fe8d3f875b",
+  "output_sha256": "c726441205568ff9a5c3d1f5798586ab3a89e0800bbd2e37b37a7a4f6fd35b79",
   "historical_document_parts_imported": false,
   "contains_progress_table": true,
   "note": "Only the MHETase mechanism image is embedded. Reaction water is part of the MHETase chemistry, not a separate water-model project."

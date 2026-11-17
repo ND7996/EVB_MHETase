@@ -1,0 +1,30 @@
+{
+  "what": "leg 2 stress test: consecutive windows lambda 1.0,0.9,0.7,0.5 (12 steps each, unequilibrated, CPU)",
+  "windows": [
+    {
+      "lambda_state1": 1.0,
+      "mean_gap_kcal_mol": 563.7,
+      "n_samples": 3,
+      "finite": true
+    },
+    {
+      "lambda_state1": 0.9,
+      "mean_gap_kcal_mol": 508.2,
+      "n_samples": 3,
+      "finite": true
+    },
+    {
+      "lambda_state1": 0.7,
+      "mean_gap_kcal_mol": 305.8,
+      "n_samples": 3,
+      "finite": true
+    },
+    {
+      "lambda_state1": 0.5,
+      "mean_gap_kcal_mol": -13.9,
+      "n_samples": 3,
+      "finite": true
+    }
+  ],
+  "review_status": "Supplied Claude revision-2 evidence; not independently rerun/source-verified in this review. See docs/REVIEW_CLAUDE_REVISION2_2026-11-17.md."
+}
