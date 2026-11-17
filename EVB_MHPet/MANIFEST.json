@@ -541,16 +541,16 @@
       "sha256": "354f27e1065df6e87e21bc330c1585ce3486ba67b5de87732031e2ea21fd4f57"
     },
     "proposal/MHETase_project_proposal_two_step_deacylation.docx": {
-      "bytes": 302340,
-      "sha256": "c3b830c7fde0ed074babdc459ba8db390d8db702e2c998d3da67c3900985902f"
+      "bytes": 302862,
+      "sha256": "7df307648f71942f42ce1e8088ef17583b40756211c173d0b4f2b23ab0452021"
     },
     "proposal/PROPOSAL.md": {
-      "bytes": 20980,
-      "sha256": "9c52175694c240d301bbd89ab64684afe9b3077a46c6b3bf223e2fe16baa3386"
+      "bytes": 22202,
+      "sha256": "d313b17887e81ebc914283379398138a4bc504c01b7aba055df65b02a2eb5afd"
     },
     "proposal/build_provenance.json": {
       "bytes": 708,
-      "sha256": "5f0f962c21b4fbdaa3e20979f44574b1a0ecdcb57f7c178c71156e9e2cdc5152"
+      "sha256": "bbcc3916768d04a1c9ac82648761bbb4c86effc3fcfef20e77dc9b454aea6b93"
     },
     "reference/SOURCES.md": {
       "bytes": 4129,

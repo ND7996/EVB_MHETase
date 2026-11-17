@@ -4,12 +4,16 @@ MHETase completes one stage of PET breakdown by hydrolysing MHET to terephthalic
 
 The reactant, intermediate and product systems, two EVB scaffolds, atom maps and analysis tools have been prepared. The TI2 structure, transferred reactive parameters, shared-intermediate energy convention, GPU stability and sampling still need validation before a physical profile can be reported.
 
+Updated 17 November 2026. The present deliverable is a reproducible wild-type MHETase diagnostic workflow. No calibrated activation barrier or converged two-step free-energy profile has been obtained.
+
 ## Progress at a glance
 
 | Work package | Current status | Evidence or next requirement |
 |---|---|---|
 | R/I/P systems and atom maps | Built; TI2 provisional | 84,829 particles/state, ten Na+; charges and mapped masses checked; TI2 geometry and protonation need review |
 | Two EVB legs and reactive terms | Scaffolds rebuild | Five reactive pairs per leg; transferred terms and shared-I energy convention remain provisional |
+| Source verification tools | Available; original PDFs needed | File hashes, selected text/figure checks and optional ESI table parsing; synthetic parser tests pass |
+| Experimental Morse variant | Opt-in scaffold construction only | Native bond lengths and curvature; not validated as a common TI2 potential or as a sampling model |
 | Software checks | Passed for tested paths | 45 tests passed, one real-PDF test skipped; CPU mapping smoke checks and synthetic analysis tests; none establishes a physical barrier |
 | GPU stability and equilibration | Not established | Run GPU preflight, longer stability tests and justified equilibration |
 | Independent FEP sampling | Not completed | At least three replicas per leg; establish overlap, effective sampling and forward/reverse agreement |
@@ -71,7 +75,7 @@ A review corrected the separation between constant-volume heating and constant-p
 
 ## Reference targets and their status
 
-Current figure readings from Pinto et al. give provisional local barriers of 19.35 ± 0.15 kcal/mol for leg 1 and 1.86 ± 0.08 kcal/mol for leg 2, with an overall reaction free energy of −10.46 ± 0.04 kcal/mol. The leg-1 reaction free energy is approximately +11.36 kcal/mol, read from Fig. 8 with about ±0.4 kcal/mol reading uncertainty; the leg-2 value of approximately −21.82 kcal/mol is derived from the overall change. These uncertainties are correlated. The values are figure readings, not raw simulation data, and remain provisional until checked against the original article and supporting information.
+The supplied transcription of the Pinto et al. article reports provisional local barriers of 19.35 ± 0.15 kcal/mol for leg 1 and 1.86 ± 0.08 kcal/mol for leg 2, with an overall reaction free energy of −10.46 ± 0.04 kcal/mol. The leg-1 reaction free energy is approximately +11.36 kcal/mol, read from Fig. 8 with about ±0.4 kcal/mol reading uncertainty; the leg-2 value of approximately −21.82 kcal/mol is derived from the overall change. The two leg reaction-energy estimates share correlated uncertainty. The local barrier and overall reaction-energy numbers are supplied article-text transcriptions; the +11.36 leg value is figure-derived and the −21.82 value is derived arithmetically. They remain provisional until checked against the original article and supporting information; none is a new result from this EVB calculation.
 
 A separate extraction of the supporting-information figures gives alternative leg reaction free energies of approximately +11.58 and −22.04 kcal/mol. These too are figure readings rather than the authors’ raw WHAM data. The difference between the two extractions indicates reading sensitivity; it is not independent-replica uncertainty.
 
@@ -117,13 +121,13 @@ This schedule is conditional on resolving the chemical-state and model-consisten
 
 ## Evidence and reproducibility records
 
-The preparation review and software checks document system construction, atom mapping and diagnostic execution. They do not represent production trajectories or a calibrated profile.
+System construction, atom mapping and CPU diagnostic evidence are recorded in docs/review_2026-11-17/. The subsequent analysis tests and supplied-evidence classifications are in docs/claude_revision2/ and docs/claude_revision3/, with source selection documented in docs/REVIEW_CLAUDE_REVISION3_MERGE.md. These records distinguish independently executed software checks from supplied geometry/source claims; they do not represent production trajectories or a calibrated profile.
 
-## Latest selective handoff integration
+## Current computational capability and validation limits
 
-The latest review retained PDF provenance tools, an optional ESI table parser and an experimental opt-in native-matched Morse parameter record. The default sampling/fitting model and prior runtime fixes remain unchanged. The current suite runs 46 tests: 45 pass and the real-source-PDF integration check is skipped because those PDFs are not provided. Synthetic parser checks accept matching values and reject deliberately altered values; this does not verify the original source tables.
+The current implementation includes PDF provenance tools, an optional ESI table parser and an experimental opt-in native-matched Morse parameter record. The default sampling/fitting model and prior runtime fixes remain unchanged. The current suite runs 46 tests: 45 pass and the real-source-PDF integration check is skipped because those PDFs are not provided. Synthetic parser checks accept matching values and reject deliberately altered values; this does not verify the original source tables.
 
-The native-matched parameters constrain the bond potential near equilibrium only. The reported −0.172 mean and 0.089 kcal/mol SD come from 16 random local perturbations, not equilibrated sampling or a thermodynamic correction. They do not resolve the shared-I mismatch. The experimental record is limited to explicitly selected scaffold construction; no new native-variant MD, calibrated alpha/H12 or physical enzyme barrier is claimed. Older runtime files, the automatic default-model change and the unsupported offset correction were excluded. See docs/REVIEW_CLAUDE_REVISION3_MERGE.md and docs/claude_revision3/ for the merge selection, source provenance and test evidence.
+The native-matched parameters constrain the bond potential near equilibrium only. The reported −0.172 mean and 0.089 kcal/mol SD come from 16 random local perturbations, not equilibrated sampling or a thermodynamic correction. They do not resolve the shared-I mismatch. The experimental record is limited to explicitly selected scaffold construction; no new native-variant MD, calibrated alpha/H12 or physical enzyme barrier is claimed. The reviewed NVT barostat handling, conservative timesteps, replica/data-provenance checks and fit serialization remain in place. The experimental variant does not change the default model, and no unsupported endpoint-offset correction is applied. See docs/REVIEW_CLAUDE_REVISION3_MERGE.md and docs/claude_revision3/ for the merge selection, source provenance and test evidence.
 
 ## Selected references
 
