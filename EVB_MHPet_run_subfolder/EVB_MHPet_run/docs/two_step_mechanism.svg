@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="430" viewBox="0 0 1100 430">
+<rect width="1100" height="430" fill="#f6f8fb"/><g font-family="Arial,sans-serif" fill="#183247">
+<text x="550" y="34" text-anchor="middle" font-size="23">MHETase: two elementary deacylation events</text>
+<text x="550" y="61" text-anchor="middle" font-size="15">Pinto2021 branch · schematic, not a calculated energy profile</text>
+<g stroke="#c3cfda" fill="white"><rect x="25" y="100" width="220" height="135" rx="12"/><rect x="440" y="100" width="220" height="135" rx="12"/><rect x="855" y="100" width="220" height="135" rx="12"/></g>
+<g text-anchor="middle"><text x="135" y="132" font-size="21">AEI / RS1</text><text x="135" y="161" font-size="15">Acyl-Ser + water</text><text x="135" y="188" font-size="14">Full R candidate present</text><text x="135" y="210" font-size="14">STP library present</text>
+<text x="550" y="132" font-size="21">TI2 / PS1 = RS2</text><text x="550" y="161" font-size="15">Tetrahedral state</text><text x="550" y="188" font-size="14">Provisional HIE + ASH</text><text x="550" y="210" font-size="14" fill="#a34c00">I built; validation pending</text>
+<text x="965" y="132" font-size="21">PS2</text><text x="965" y="161" font-size="15">Regenerated Ser + TPA</text><text x="965" y="188" font-size="14">Full P candidate present</text><text x="965" y="210" font-size="14">TPA + Ser terms present</text></g>
+<g stroke="#23679b" stroke-width="3"><path d="M255 167H428M413 158L428 167L413 176" fill="none"/><path d="M670 167H843M828 158L843 167L828 176" fill="none"/></g>
+<g text-anchor="middle"><text x="342" y="114" font-size="20">TS3</text><text x="342" y="140" font-size="13">Our deacylation TS1</text><text x="342" y="198" font-size="13">Water activation/attack</text><text x="342" y="220" font-size="13" fill="#a34c00">TS coordinates missing</text>
+<text x="757" y="114" font-size="20">TS4</text><text x="757" y="140" font-size="13">Our deacylation TS2</text><text x="757" y="198" font-size="13">Collapse / Ser reprotonation</text><text x="757" y="220" font-size="13" fill="#a34c00">TS coordinates missing</text></g>
+<text x="35" y="277" font-size="16">Supplied targets: formation 19.35; collapse 1.86 kcal/mol. New transcriptions require source verification.</text>
+<text x="35" y="307" font-size="16">Both proton identities are mapped; validate the provisional intermediate and transferred parameters.</text>
+<text x="35" y="337" font-size="16">Diagnostic mapping is implemented. No calibrated barrier or validated production is available.</text>
+<text x="35" y="379" font-size="14">Sources: Pinto et al., DOI10.1021/acscatal.1c02444, SI S1/S13/S14/S31/S32; lab input audit.</text>
+<text x="35" y="405" font-size="14">Pedro2023 gives a distinct overall DFTB3/MM sMD reference (18.22), not two local B3LYP/MM targets.</text>
+</g></svg>

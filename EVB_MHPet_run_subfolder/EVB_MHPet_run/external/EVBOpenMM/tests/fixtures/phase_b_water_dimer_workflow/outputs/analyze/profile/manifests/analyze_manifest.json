@@ -1,0 +1,78 @@
+{
+  "manifest_type": "analyze",
+  "project": {
+    "description": "Canonical Phase B benchmark fixture for prepare-run-analyze regression coverage.",
+    "manifest_version": "evb_workflow_v1",
+    "output_root": "outputs",
+    "project_root": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow",
+    "tags": [
+      "phase-b",
+      "benchmark",
+      "water-dimer"
+    ],
+    "workflow_name": "phase-b-water-dimer-benchmark"
+  },
+  "result": {
+    "manifest_path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile/manifests/analyze_manifest.json",
+    "plot_files": [],
+    "report_files": [
+      {
+        "label": "evb_thermochemistry_txt",
+        "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile/artifacts/reports/evb_thermochemistry.txt"
+      },
+      {
+        "label": "evb_profile_analysis_json",
+        "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile/artifacts/reports/evb_profile_analysis.json"
+      }
+    ],
+    "table_files": [
+      {
+        "label": "fep_windows_csv",
+        "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile/artifacts/tables/fep_windows.csv"
+      },
+      {
+        "label": "fep_edges_csv",
+        "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile/artifacts/tables/fep_edges.csv"
+      },
+      {
+        "label": "umbrella_profile_csv",
+        "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile/artifacts/tables/umbrella_profile.csv"
+      },
+      {
+        "label": "evb_profile_csv",
+        "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile/artifacts/tables/evb_profile.csv"
+      }
+    ]
+  },
+  "spec": {
+    "alpha_kcal_mol": 0.5,
+    "analysis_kind": "evb_profile",
+    "coupling_bounds_kcal_mol": [
+      -20.0,
+      20.0
+    ],
+    "coupling_pattern": [],
+    "diabatic_offset_pattern": null,
+    "hij_kcal_mol": 1.0,
+    "input_record_files": [],
+    "min_points_per_bin": 1,
+    "minimum_replicas_per_bin": 1,
+    "n_gap_bins": 4,
+    "offset_bounds_kcal_mol": [
+      -50.0,
+      50.0
+    ],
+    "output_directory": "analyze/profile",
+    "reaction_coordinate_states": null,
+    "reference_files": [],
+    "run_manifest_path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/run/mapping_profile/manifests/run_manifest.json",
+    "scipy_method": "Powell",
+    "scipy_tolerance": null,
+    "skip_samples": 0,
+    "target_dg0_kcal_mol": null,
+    "target_dg_dagger_kcal_mol": null,
+    "temperature_kelvin": null,
+    "weight_dg0": 1.0,
+    "weight_dg_dagger": 1.0
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "coordinate_report_interval_ps": null,
+  "equilibration_steps": 0,
+  "friction_per_ps": 1.5,
+  "lambda_schedule": [
+    {
+      "product": 0.0,
+      "reactant": 1.0
+    },
+    {
+      "product": 1.0,
+      "reactant": 0.0
+    }
+  ],
+  "prepared_runtime": {
+    "frozen_create_system_options": {},
+    "mode": "prepared_pdb_rebuild",
+    "parameter_bundle_path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/artifacts/shared/parameter_bundle.json",
+    "serialized_state_systems_available": true,
+    "uses_serialized_state_systems": false
+  },
+  "production_steps": 2,
+  "random_seed": 11,
+  "sample_counts": [
+    2,
+    2
+  ],
+  "sample_interval": 1,
+  "state_names": [
+    "reactant",
+    "product"
+  ],
+  "temperature_kelvin": 75.0,
+  "timestep_fs": 0.25,
+  "window_count": 2,
+  "workflow_kind": "mapping_fep_evb_profile"
+}

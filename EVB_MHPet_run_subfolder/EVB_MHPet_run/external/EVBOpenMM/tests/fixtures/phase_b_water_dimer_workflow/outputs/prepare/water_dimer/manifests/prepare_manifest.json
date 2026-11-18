@@ -1,0 +1,298 @@
+{
+  "manifest_type": "prepare",
+  "project": {
+    "description": "Canonical Phase B benchmark fixture for prepare-run-analyze regression coverage.",
+    "manifest_version": "evb_workflow_v1",
+    "output_root": "outputs",
+    "project_root": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow",
+    "tags": [
+      "phase-b",
+      "benchmark",
+      "water-dimer"
+    ],
+    "workflow_name": "phase-b-water-dimer-benchmark"
+  },
+  "result": {
+    "atom_mapping": [
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "A",
+          "residue_id": 1,
+          "state_name": "product"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "A",
+          "residue_id": 1,
+          "state_name": "reactant"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "A",
+          "residue_id": 1,
+          "state_name": "product"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "A",
+          "residue_id": 1,
+          "state_name": "reactant"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "A",
+          "residue_id": 1,
+          "state_name": "product"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "A",
+          "residue_id": 1,
+          "state_name": "reactant"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "A",
+          "residue_id": 2,
+          "state_name": "product"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "A",
+          "residue_id": 2,
+          "state_name": "reactant"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "A",
+          "residue_id": 2,
+          "state_name": "product"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "A",
+          "residue_id": 2,
+          "state_name": "reactant"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "A",
+          "residue_id": 2,
+          "state_name": "product"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "A",
+          "residue_id": 2,
+          "state_name": "reactant"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "B",
+          "residue_id": 1,
+          "state_name": "product"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "B",
+          "residue_id": 1,
+          "state_name": "reactant"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "B",
+          "residue_id": 1,
+          "state_name": "product"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "B",
+          "residue_id": 1,
+          "state_name": "reactant"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "B",
+          "residue_id": 1,
+          "state_name": "product"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "B",
+          "residue_id": 1,
+          "state_name": "reactant"
+        }
+      }
+    ],
+    "generated_files": [
+      {
+        "label": "prepare_summary",
+        "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/artifacts/shared/prepare_summary.json"
+      },
+      {
+        "label": "parameter_bundle",
+        "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/artifacts/shared/parameter_bundle.json"
+      }
+    ],
+    "manifest_path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/manifests/prepare_manifest.json",
+    "prepared_states": [
+      {
+        "metadata_path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/artifacts/states/reactant/metadata.json",
+        "positions_path": null,
+        "state_name": "reactant",
+        "system_xml_path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/artifacts/states/reactant/state_system.xml",
+        "topology_path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/artifacts/states/reactant/prepared.pdb"
+      },
+      {
+        "metadata_path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/artifacts/states/product/metadata.json",
+        "positions_path": null,
+        "state_name": "product",
+        "system_xml_path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/artifacts/states/product/state_system.xml",
+        "topology_path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/artifacts/states/product/prepared.pdb"
+      }
+    ]
+  },
+  "spec": {
+    "atom_mapping": [
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "A",
+          "residue_id": 1,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "A",
+          "residue_id": 1,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "A",
+          "residue_id": 1,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "A",
+          "residue_id": 1,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "A",
+          "residue_id": 1,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "A",
+          "residue_id": 1,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "A",
+          "residue_id": 2,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "A",
+          "residue_id": 2,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "A",
+          "residue_id": 2,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "A",
+          "residue_id": 2,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "A",
+          "residue_id": 2,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "A",
+          "residue_id": 2,
+          "state_name": "product"
+        }
+      }
+    ],
+    "auto_build_forces": true,
+    "box_size_nm": null,
+    "charge_method": "am1bcc",
+    "evb_initial_state": null,
+    "force_field": "amber14",
+    "force_field_files": [],
+    "ionic_strength_molar": null,
+    "ligand_charges": {},
+    "ligand_sdf_inputs": [],
+    "ligand_smiles": {},
+    "negative_ion": "Cl-",
+    "neutralize": false,
+    "num_added": 1,
+    "output_directory": "prepare/water_dimer",
+    "parameterizer": null,
+    "parameterizer_inputs": [],
+    "positive_ion": "Na+",
+    "reference_state": null,
+    "scaas_backend": "cpp",
+    "scaas_enabled": true,
+    "scaas_polarisation": false,
+    "scaas_radius_angstrom": 8.0,
+    "smirnoff_forcefield": "openff-2.2.0.offxml",
+    "solvent_padding_nm": null,
+    "solvent_residue_names": [],
+    "solvent_sphere_radius_angstrom": null,
+    "state_inputs": [
+      {
+        "pdb_path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/inputs/reactant.pdb",
+        "state_name": "reactant"
+      },
+      {
+        "pdb_path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/inputs/product.pdb",
+        "state_name": "product"
+      }
+    ],
+    "verbose": false,
+    "water_model": "tip3p"
+  }
+}

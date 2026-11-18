@@ -1,0 +1,4 @@
+# generated ORCA run dirs + outputs (regenerate via build_qm_inputs.py / fetch from MN5)
+runs/
+*.sh
+qm_reference_results.json

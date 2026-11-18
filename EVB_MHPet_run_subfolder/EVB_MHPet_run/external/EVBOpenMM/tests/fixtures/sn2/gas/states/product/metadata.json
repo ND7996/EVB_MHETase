@@ -1,0 +1,5 @@
+{
+  "n_atoms": 6,
+  "source_pdb_path": "/home/martin/repos/EVBOpenMM-adiabatic/tutorials/scaas_mapping_fep/ch3cl_cl_evb_scaas_mapping_fep_walkthrough/inputs/pdb/Cl-_CH3Cl.pdb",
+  "state_name": "product"
+}

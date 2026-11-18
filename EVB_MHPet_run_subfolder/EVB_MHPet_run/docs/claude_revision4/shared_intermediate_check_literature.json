@@ -1,0 +1,22 @@
+{
+ "leg1": "/home/claude/h/EVB_MHPet/runs/classical/leg1_R_I_scaffold.xml",
+ "leg2": "/home/claude/h/EVB_MHPet/runs/classical/leg2_I_P_scaffold.xml",
+ "note": "both scaffolds lack the long-range dispersion correction, so it cancels; differences come from the different reactive-pair treatment of the same diabat",
+ "rows": [
+  {
+   "geometry": "runs/classical/region_relaxed_I/region_relaxed.pdb",
+   "V_I_leg1_kJ": -1301238.2370945127,
+   "V_I_leg2_kJ": -1301236.7126607716,
+   "V_I_leg1_minus_leg2_kcal_mol": -0.364
+  }
+ ],
+ "perturbed_ensemble": {
+  "n": 16,
+  "sigma_nm": 0.002,
+  "radius_nm": 0.6,
+  "atoms_displaced": 81,
+  "mean_kcal_mol": -0.664,
+  "sd_kcal_mol": 0.738,
+  "max_abs_kcal_mol": 1.755
+ }
+}

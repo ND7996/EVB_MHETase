@@ -1,0 +1,60 @@
+{
+  "energy_unit": "kJ/mol",
+  "record_type": "fep_window_records",
+  "windows": [
+    {
+      "index": 0,
+      "lambda_values": [
+        1.0,
+        0.0
+      ],
+      "samples": [
+        {
+          "effective_energy_kj_mol": 1.2,
+          "md_step": 1,
+          "reaction_coordinate_kj_mol": -0.95,
+          "state_energies_kj_mol": [
+            1.2,
+            2.2
+          ]
+        },
+        {
+          "effective_energy_kj_mol": 1.4,
+          "md_step": 2,
+          "reaction_coordinate_kj_mol": -0.45,
+          "state_energies_kj_mol": [
+            1.4,
+            2.4000000000000004
+          ]
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "lambda_values": [
+        0.0,
+        1.0
+      ],
+      "samples": [
+        {
+          "effective_energy_kj_mol": 2.2,
+          "md_step": 1,
+          "reaction_coordinate_kj_mol": 0.55,
+          "state_energies_kj_mol": [
+            1.7,
+            2.2
+          ]
+        },
+        {
+          "effective_energy_kj_mol": 2.4000000000000004,
+          "md_step": 2,
+          "reaction_coordinate_kj_mol": 1.05,
+          "state_energies_kj_mol": [
+            1.9,
+            2.4000000000000004
+          ]
+        }
+      ]
+    }
+  ]
+}

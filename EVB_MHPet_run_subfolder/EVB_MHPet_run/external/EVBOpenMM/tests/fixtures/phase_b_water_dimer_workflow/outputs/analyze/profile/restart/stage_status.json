@@ -1,0 +1,119 @@
+{
+  "active_substage": null,
+  "attempt": 1,
+  "detail": "Analyze workflow completed successfully.",
+  "error_message": null,
+  "generated_files": [
+    {
+      "label": "analyze_manifest_json",
+      "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile/manifests/analyze_manifest.json"
+    },
+    {
+      "label": "fep_windows_csv",
+      "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile/artifacts/tables/fep_windows.csv"
+    },
+    {
+      "label": "fep_edges_csv",
+      "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile/artifacts/tables/fep_edges.csv"
+    },
+    {
+      "label": "umbrella_profile_csv",
+      "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile/artifacts/tables/umbrella_profile.csv"
+    },
+    {
+      "label": "evb_profile_csv",
+      "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile/artifacts/tables/evb_profile.csv"
+    },
+    {
+      "label": "evb_thermochemistry_txt",
+      "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile/artifacts/reports/evb_thermochemistry.txt"
+    },
+    {
+      "label": "evb_profile_analysis_json",
+      "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile/artifacts/reports/evb_profile_analysis.json"
+    }
+  ],
+  "record_type": "stage_resume_state",
+  "restart_metadata_file": null,
+  "stage_manifest_path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile/manifests/analyze_manifest.json",
+  "stage_name": "analyze",
+  "stage_root": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile",
+  "status": "completed",
+  "substages": [
+    {
+      "detail": null,
+      "generated_files": [],
+      "name": "load_input_records",
+      "restart_metadata_file": null,
+      "status": "completed"
+    },
+    {
+      "detail": null,
+      "generated_files": [
+        {
+          "label": "fep_windows_csv",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile/artifacts/tables/fep_windows.csv"
+        },
+        {
+          "label": "fep_edges_csv",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile/artifacts/tables/fep_edges.csv"
+        },
+        {
+          "label": "umbrella_profile_csv",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile/artifacts/tables/umbrella_profile.csv"
+        },
+        {
+          "label": "evb_profile_csv",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile/artifacts/tables/evb_profile.csv"
+        },
+        {
+          "label": "evb_thermochemistry_txt",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile/artifacts/reports/evb_thermochemistry.txt"
+        },
+        {
+          "label": "evb_profile_analysis_json",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile/artifacts/reports/evb_profile_analysis.json"
+        }
+      ],
+      "name": "evb_profile",
+      "restart_metadata_file": null,
+      "status": "completed"
+    },
+    {
+      "detail": null,
+      "generated_files": [
+        {
+          "label": "analyze_manifest_json",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile/manifests/analyze_manifest.json"
+        },
+        {
+          "label": "fep_windows_csv",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile/artifacts/tables/fep_windows.csv"
+        },
+        {
+          "label": "fep_edges_csv",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile/artifacts/tables/fep_edges.csv"
+        },
+        {
+          "label": "umbrella_profile_csv",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile/artifacts/tables/umbrella_profile.csv"
+        },
+        {
+          "label": "evb_profile_csv",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile/artifacts/tables/evb_profile.csv"
+        },
+        {
+          "label": "evb_thermochemistry_txt",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile/artifacts/reports/evb_thermochemistry.txt"
+        },
+        {
+          "label": "evb_profile_analysis_json",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile/artifacts/reports/evb_profile_analysis.json"
+        }
+      ],
+      "name": "write_analyze_outputs",
+      "restart_metadata_file": null,
+      "status": "completed"
+    }
+  ]
+}

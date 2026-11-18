@@ -1,0 +1,28 @@
+# Regenerable ORCA scratch / wavefunction (bulky; full copies on MN5 at
+# /gpfs/projects/bsc72/mfloor/chorismate_mutase/). The parsed data we rely on
+# (.dat/.allxyz/.chg/.xyz, fitted params) is kept.
+*.gbw
+*.molden.input
+*.densities*
+*.tmp
+*_property.txt
+*.cpcm
+*.bibtex
+*.ges
+*.bas
+*.opt
+*.engrad
+*.hess.bak
+# large relaxed-scan raw stdout (data captured in scan.relaxscanact.dat + scan.allxyz)
+**/scan_gas/scan.out
+**/scan_O7C5_gas/scan.out
+**/scan_C1C9_prod/scan.out
+
+# QM reference OUTPUT trees (ORCA opt/TS/IRC/scan .out/.hess/.property/.dat dumps)
+# kept LOCAL ONLY -- re-curated as tutorial examples later, not shipped in main.
+# The runtime EVB inputs (evb_inputs/) and the QM build scripts are version-controlled.
+qm_reference/runs_stageA/
+qm_reference/runs_stageB/
+qm_reference/runs_stageC/
+qm_reference/runs_phase1/
+qm_reference/stability_check/

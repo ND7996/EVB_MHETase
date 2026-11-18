@@ -1,0 +1,124 @@
+{
+  "artifacts": {
+    "parameterization_directory": "/home/martin/repos/EVBOpenMM-adiabatic/tests/fixtures/sn2/gas/openff_cache",
+    "prepared_states": [
+      {
+        "metadata_path": "/home/martin/repos/EVBOpenMM-adiabatic/tests/fixtures/sn2/gas/states/reactant/metadata.json",
+        "positions_path": null,
+        "state_name": "reactant",
+        "system_xml_path": "/home/martin/repos/EVBOpenMM-adiabatic/tests/fixtures/sn2/gas/states/reactant/state_system.xml",
+        "topology_path": "/home/martin/repos/EVBOpenMM-adiabatic/tests/fixtures/sn2/gas/states/reactant/prepared.pdb"
+      },
+      {
+        "metadata_path": "/home/martin/repos/EVBOpenMM-adiabatic/tests/fixtures/sn2/gas/states/product/metadata.json",
+        "positions_path": null,
+        "state_name": "product",
+        "system_xml_path": "/home/martin/repos/EVBOpenMM-adiabatic/tests/fixtures/sn2/gas/states/product/state_system.xml",
+        "topology_path": "/home/martin/repos/EVBOpenMM-adiabatic/tests/fixtures/sn2/gas/states/product/prepared.pdb"
+      }
+    ]
+  },
+  "bundle_type": "evb_parameter_bundle",
+  "bundle_version": "evb_parameter_bundle_v1",
+  "evb": {
+    "atom_mapping": [
+      {
+        "source": {
+          "atom_name": "C1",
+          "chain_id": "A",
+          "residue_id": 1,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "C1",
+          "chain_id": "B",
+          "residue_id": 2,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "A",
+          "residue_id": 1,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "B",
+          "residue_id": 2,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "A",
+          "residue_id": 1,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "B",
+          "residue_id": 2,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H3",
+          "chain_id": "A",
+          "residue_id": 1,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H3",
+          "chain_id": "B",
+          "residue_id": 2,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "CL1",
+          "chain_id": "A",
+          "residue_id": 1,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "CL1",
+          "chain_id": "A",
+          "residue_id": 1,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "CL1",
+          "chain_id": "B",
+          "residue_id": 2,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "CL1",
+          "chain_id": "B",
+          "residue_id": 2,
+          "state_name": "product"
+        }
+      }
+    ],
+    "auto_build_forces": true,
+    "evb_initial_state": null,
+    "reference_state": null
+  },
+  "force_field": {
+    "name": "amber14"
+  },
+  "project": {
+    "project_root": "/home/martin/repos/EVBOpenMM-adiabatic/tests/fixtures/sn2/gas"
+  },
+  "state_names": [
+    "reactant",
+    "product"
+  ]
+}

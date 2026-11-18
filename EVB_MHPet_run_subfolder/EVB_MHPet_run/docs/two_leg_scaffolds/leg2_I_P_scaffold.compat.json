@@ -1,0 +1,52 @@
+{
+  "scaffold": "leg2_I_P_scaffold.xml",
+  "rows": [
+    {
+      "state": "I",
+      "bond": "STM183:C6 - STM183:O4",
+      "r0_FF_A": 1.432,
+      "r0_Morse_A": 1.41,
+      "k_FF": 617.2,
+      "k_Morse": 640.0,
+      "E_Morse_at_FF_r0_kcal": 0.148
+    },
+    {
+      "state": "I",
+      "bond": "ASP450:HD2 - ASP450:OD2",
+      "r0_FF_A": 0.96,
+      "r0_Morse_A": 0.9572,
+      "k_FF": 1106.0,
+      "k_Morse": 1106.1,
+      "E_Morse_at_FF_r0_kcal": 0.004
+    },
+    {
+      "state": "I",
+      "bond": "HIS486:HE2 - HIS486:NE2",
+      "r0_FF_A": 1.01,
+      "r0_Morse_A": 1.01,
+      "k_FF": 868.0,
+      "k_Morse": 819.9,
+      "E_Morse_at_FF_r0_kcal": 0.0
+    },
+    {
+      "state": "P",
+      "bond": "STM183:O4 - HIS486:HE2",
+      "r0_FF_A": 0.96,
+      "r0_Morse_A": 0.9572,
+      "k_FF": 1106.0,
+      "k_Morse": 1106.1,
+      "E_Morse_at_FF_r0_kcal": 0.004
+    },
+    {
+      "state": "P",
+      "bond": "ASP450:HD2 - HIS486:ND1",
+      "r0_FF_A": 1.01,
+      "r0_Morse_A": 1.01,
+      "k_FF": 868.0,
+      "k_Morse": 819.9,
+      "E_Morse_at_FF_r0_kcal": 0.0
+    }
+  ],
+  "softpair_unit_check_ok": true,
+  "review_status": "Supplied Claude revision-2 evidence; not independently rerun/source-verified in this review. See docs/REVIEW_CLAUDE_REVISION2_2026-11-17.md."
+}

@@ -1,0 +1,35 @@
+{
+ "source": "Pinto et al., ACS Catal. 2021, 11, 10416-10428, Fig. 8 (raster digitisation; not numbers given by the authors)",
+ "calibration_max_residual_kcal_mol": 0.011,
+ "n_points": 65,
+ "xi3": {
+  "AEI_start": -0.04,
+  "TS3_max": 19.32,
+  "TI2_end": 11.55
+ },
+ "xi4": {
+  "TI2_start": 11.16,
+  "TS4_max": 12.86,
+  "P_end": -10.27
+ },
+ "TI2_level_vs_AEI_mean_of_curve_ends": 11.36,
+ "TI2_level_range": [
+  11.16,
+  11.55
+ ],
+ "cross_checks_vs_text": {
+  "TS3-AEI digitised/text": [
+   19.36,
+   19.35
+  ],
+  "P-AEI digitised/text": [
+   -10.23,
+   -10.46
+  ],
+  "TS4-TI2 digitised/text": [
+   1.69,
+   1.86
+  ],
+  "TS4-P digitised (handoff: 23-24)": 23.12
+ }
+}

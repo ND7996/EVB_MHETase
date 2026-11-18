@@ -1,0 +1,61 @@
+Warning on use of the timeseries module: If the inherent timescales of the system are long compared to those being analyzed, this statistical inefficiency may be an underestimate.  The estimate presumes the use of many statistically independent samples.  Tests should be performed to assess whether this condition is satisfied.   Be cautious in the interpretation of the data.
+
+********* JAX NOT FOUND *********
+ PyMBAR can run faster with JAX
+ But will work fine without it
+Either install with pip or conda:
+      pip install pybar[jax]
+               OR
+      conda install pymbar
+*********************************
+test_infinite_fit_is_rejected (test_assemble_profile.Assemble.test_infinite_fit_is_rejected) ... ok
+test_refuses_failed_fits (test_assemble_profile.Assemble.test_refuses_failed_fits) ... ok
+test_rejects_incorrect_posthoc_offset_correction (test_assemble_profile.Assemble.test_rejects_incorrect_posthoc_offset_correction) ... ok
+test_reproduces_targets_and_closes_the_cycle (test_assemble_profile.Assemble.test_reproduces_targets_and_closes_the_cycle) ... ok
+test_sem_differs_from_replica_sd (test_assemble_profile.Assemble.test_sem_differs_from_replica_sd) ... ok
+test_single_replica_does_not_invent_uncertainty (test_assemble_profile.Assemble.test_single_replica_does_not_invent_uncertainty) ... ok
+test_uncertainty_is_replica_spread_in_quadrature (test_assemble_profile.Assemble.test_uncertainty_is_replica_spread_in_quadrature) ... ok
+test_bad_map_out_of_range_returns_problem (test_protocol_checks.ProtocolChecks.test_bad_map_out_of_range_returns_problem) ... ok
+test_coverage_and_nonfinite_energies (test_protocol_checks.ProtocolChecks.test_coverage_and_nonfinite_energies) ... ok
+test_duplicate_replica_and_wrong_model_rejected (test_protocol_checks.ProtocolChecks.test_duplicate_replica_and_wrong_model_rejected) ... ok
+test_equilibration_evidence_and_geometry_hash (test_protocol_checks.ProtocolChecks.test_equilibration_evidence_and_geometry_hash) ... ok
+test_invalid_schedules (test_protocol_checks.ProtocolChecks.test_invalid_schedules) ... ok
+test_native_profile_internal_holes_and_truncation (test_protocol_checks.ProtocolChecks.test_native_profile_internal_holes_and_truncation) ... ok
+test_nonbonded_difference_indices_are_not_truncated (test_protocol_checks.ProtocolChecks.test_nonbonded_difference_indices_are_not_truncated) ... ok
+test_smoke_records_rejected_even_in_diagnostic_fit (test_protocol_checks.ProtocolChecks.test_smoke_records_rejected_even_in_diagnostic_fit) ... ok
+test_tuple_keys_numpy_and_nan_serialize (test_protocol_checks.ProtocolChecks.test_tuple_keys_numpy_and_nan_serialize) ... ok
+test_fep_gate_cannot_launch_net_endpoint_adapter (test_readiness.ReadinessTests.test_fep_gate_cannot_launch_net_endpoint_adapter) ... ok
+test_fragment_parameters_do_not_imply_ready_FEP (test_readiness.ReadinessTests.test_fragment_parameters_do_not_imply_ready_FEP) ... ok
+test_output_cannot_escape_requested_folder (test_readiness.ReadinessTests.test_output_cannot_escape_requested_folder) ... ok
+test_path_is_mapped_but_not_promoted_to_TI_or_TS (test_readiness.ReadinessTests.test_path_is_mapped_but_not_promoted_to_TI_or_TS) ... ok
+test_experimental_parameters_do_not_replace_default (test_revision3_additions.ExperimentalParameters.test_experimental_parameters_do_not_replace_default) ... ok
+test_overrides_are_finite_positive_and_consistent_units (test_revision3_additions.ExperimentalParameters.test_overrides_are_finite_positive_and_consistent_units) ... ok
+test_parser_accepts_matching_and_rejects_altered_pdf (test_revision3_additions.PaperVerification.test_parser_accepts_matching_and_rejects_altered_pdf) ... ok
+test_real_pdfs_pass_all_steps (test_revision3_additions.PaperVerification.test_real_pdfs_pass_all_steps) ... skipped 'needs the publisher PDFs (PINTO_MAIN_PDF, PINTO_SI_PDF)'
+test_coarse_schedule_is_flagged_for_poor_overlap (test_sampling_analysis.Sampling.test_coarse_schedule_is_flagged_for_poor_overlap) ... ok
+test_correlated_samples_have_fewer_effective_samples (test_sampling_analysis.Sampling.test_correlated_samples_have_fewer_effective_samples) ... ok
+test_fine_schedule_recovers_exact_free_energy_and_passes (test_sampling_analysis.Sampling.test_fine_schedule_recovers_exact_free_energy_and_passes) ... ok
+test_forward_backward_agree_when_sampling_is_good (test_sampling_analysis.Sampling.test_forward_backward_agree_when_sampling_is_good) ... ok
+test_short_nonfinite_and_wrong_schedule_are_rejected (test_sampling_analysis.Sampling.test_short_nonfinite_and_wrong_schedule_are_rejected) ... ok
+test_analogue_pairs_are_flagged_and_no_coupling_supplied (test_two_leg_tools.LiteratureRecord.test_analogue_pairs_are_flagged_and_no_coupling_supplied) ... ok
+test_softpair_product_rule (test_two_leg_tools.LiteratureRecord.test_softpair_product_rule) ... ok
+test_unit_conversions (test_two_leg_tools.LiteratureRecord.test_unit_conversions) ... ok
+test_built_scaffolds_detected_five_pairs_and_clean_audits (test_two_leg_tools.OptionBFivePairs.test_built_scaffolds_detected_five_pairs_and_clean_audits) ... ok
+test_five_pairs_per_leg_including_relay (test_two_leg_tools.OptionBFivePairs.test_five_pairs_per_leg_including_relay) ... ok
+test_supplied_parity_offsets_are_within_reported_tolerance (test_two_leg_tools.OptionBFivePairs.test_supplied_parity_offsets_are_within_reported_tolerance) ... ok
+test_figure_derived_values_are_labelled (test_two_leg_tools.PintoTargets.test_figure_derived_values_are_labelled) ... ok
+test_legs_close_the_overall_free_energy (test_two_leg_tools.PintoTargets.test_legs_close_the_overall_free_energy) ... ok
+test_rate_limiting_is_leg1_and_not_the_sum (test_two_leg_tools.PintoTargets.test_rate_limiting_is_leg1_and_not_the_sum) ... ok
+test_driver_refuses_unequilibrated_production (test_two_leg_tools.SamplingGates.test_driver_refuses_unequilibrated_production) ... ok
+test_fitter_refuses_without_replicas (test_two_leg_tools.SamplingGates.test_fitter_refuses_without_replicas) ... ok
+test_bad_map_and_mass_detected (test_two_leg_tools.TwoLegTools.test_bad_map_and_mass_detected) ... ok
+test_charge_nonconservation_detected (test_two_leg_tools.TwoLegTools.test_charge_nonconservation_detected) ... ok
+test_consistent_toy_and_nonbonded_difference_listed (test_two_leg_tools.TwoLegTools.test_consistent_toy_and_nonbonded_difference_listed) ... ok
+test_ground_energy (test_two_leg_tools.TwoLegTools.test_ground_energy) ... ok
+test_template_is_not_ready (test_two_leg_tools.TwoLegTools.test_template_is_not_ready) ... ok
+test_two_barriers_are_not_added (test_two_leg_tools.TwoLegTools.test_two_barriers_are_not_added) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 62.744s
+
+OK (skipped=1)

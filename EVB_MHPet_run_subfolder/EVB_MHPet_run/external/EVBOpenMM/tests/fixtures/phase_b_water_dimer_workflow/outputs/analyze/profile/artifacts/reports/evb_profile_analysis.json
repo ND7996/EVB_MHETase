@@ -1,0 +1,305 @@
+{
+  "analysis": {
+    "dg0_kcal_mol": null,
+    "dg_dagger_kcal_mol": null,
+    "energy_unit": "kcal/mol",
+    "evb_parameters": {
+      "coupling_form": "constant",
+      "coupling_matrix_kcal_mol": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "coupling_width_matrix_per_kcal2_mol2": null,
+      "diabatic_offsets_kcal_mol": [
+        0.0,
+        0.5
+      ],
+      "reaction_coordinate_states": [
+        0,
+        1
+      ],
+      "reference": "raw",
+      "storage": "raw"
+    },
+    "fep": {
+      "cumulative_average_kcal_mol": [
+        0.0,
+        0.17925430210325047
+      ],
+      "cumulative_forward_kcal_mol": [
+        0.0,
+        0.2390057361376673
+      ],
+      "cumulative_reverse_kcal_mol": [
+        -0.11950286806883365,
+        0.0
+      ],
+      "forward_edge_dg_kcal_mol": [
+        0.2390057361376673
+      ],
+      "reverse_edge_dg_kcal_mol": [
+        -0.11950286806883365
+      ]
+    },
+    "gap_coverage": {
+      "n_bins": 4,
+      "n_bins_dropped_high": 0,
+      "n_bins_dropped_low": 0,
+      "n_bins_resolved": 2,
+      "resolved_gap_kcal_mol": [
+        -0.22406787762906313,
+        -0.13444072657743786
+      ],
+      "sampled_gap_kcal_mol": [
+        -0.23900573613766735,
+        -0.11950286806883365
+      ],
+      "truncated_basins": []
+    },
+    "kT_kcal_mol": 0.1490403193980624,
+    "profile": {
+      "bin_counts": [
+        2,
+        0,
+        0,
+        1
+      ],
+      "gap_centers_kcal_mol": [
+        -0.22406787762906313,
+        -0.1941921606118547,
+        -0.16431644359464628,
+        -0.13444072657743786
+      ],
+      "gap_edges_kcal_mol": [
+        -0.23900573613766735,
+        -0.20913001912045895,
+        -0.1792543021032505,
+        -0.14937858508604207,
+        -0.11950286806883365
+      ],
+      "state_free_energies_kcal_mol": {
+        "evb_ground": [
+          -0.6965798536329552,
+          null,
+          null,
+          -0.6773715039961138
+        ],
+        "product": [
+          0.23900573613766735,
+          null,
+          null,
+          0.17925430210325047
+        ],
+        "reactant": [
+          0.0,
+          null,
+          null,
+          0.05975143403441677
+        ]
+      },
+      "state_free_energies_referenced_kcal_mol": {
+        "evb_ground": [
+          -0.6965798536329552,
+          null,
+          null,
+          -0.6773715039961138
+        ],
+        "product": [
+          0.23900573613766735,
+          null,
+          null,
+          0.17925430210325047
+        ],
+        "reactant": [
+          0.0,
+          null,
+          null,
+          0.05975143403441677
+        ]
+      }
+    },
+    "skip_samples": 0,
+    "state_names": [
+      "reactant",
+      "product"
+    ],
+    "thermochemistry": {
+      "dg0_kcal_mol": null,
+      "dg_dagger_kcal_mol": null,
+      "gap_coverage": {
+        "n_bins": 4,
+        "n_bins_dropped_high": 0,
+        "n_bins_dropped_low": 0,
+        "n_bins_resolved": 2,
+        "resolved_gap_kcal_mol": [
+          -0.22406787762906313,
+          -0.13444072657743786
+        ],
+        "sampled_gap_kcal_mol": [
+          -0.23900573613766735,
+          -0.11950286806883365
+        ],
+        "truncated_basins": []
+      },
+      "product": null,
+      "reactant": null,
+      "transition_states": [],
+      "warnings": [
+        "Not enough populated bins for robust RS/TS/PS detection.",
+        "No transition-state maximum detected in dGg profile."
+      ]
+    },
+    "transition_states": [],
+    "umbrella": {
+      "bin_counts": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "gap_centers_kcal_mol": [
+        -0.17925430210325047,
+        -0.05975143403441682,
+        0.05975143403441682,
+        0.17925430210325047
+      ],
+      "gap_edges_kcal_mol": [
+        -0.2390057361376673,
+        -0.11950286806883365,
+        0.0,
+        0.11950286806883365,
+        0.2390057361376673
+      ],
+      "state_free_energies_kcal_mol": {
+        "product": [
+          0.2390057361376673,
+          0.23900573613766735,
+          null,
+          0.17925430210325047
+        ],
+        "reactant": [
+          0.0,
+          0.0,
+          null,
+          0.05975143403441682
+        ]
+      },
+      "state_free_energies_normalized_kcal_mol": {
+        "product": [
+          0.05975143403441682,
+          0.05975143403441688,
+          null,
+          0.0
+        ],
+        "reactant": [
+          0.0,
+          0.0,
+          null,
+          0.05975143403441682
+        ]
+      }
+    },
+    "window_summaries": [
+      {
+        "cumulative_average_kcal_mol": 0.0,
+        "cumulative_forward_kcal_mol": 0.0,
+        "cumulative_reverse_kcal_mol": -0.11950286806883365,
+        "index": 0,
+        "lambda_values": {
+          "product": 0.0,
+          "reactant": 1.0
+        },
+        "mean_effective_energy_kcal_mol": 0.26290630975143403,
+        "mean_reaction_coordinate_kcal_mol": -0.17925430210325047,
+        "n_samples": 2
+      },
+      {
+        "cumulative_average_kcal_mol": 0.17925430210325047,
+        "cumulative_forward_kcal_mol": 0.2390057361376673,
+        "cumulative_reverse_kcal_mol": 0.0,
+        "index": 1,
+        "lambda_values": {
+          "product": 1.0,
+          "reactant": 0.0
+        },
+        "mean_effective_energy_kcal_mol": 0.5019120458891013,
+        "mean_reaction_coordinate_kcal_mol": 0.17925430210325047,
+        "n_samples": 2
+      }
+    ],
+    "windows": [
+      {
+        "index": 0,
+        "lambda_values": [
+          1.0,
+          0.0
+        ],
+        "samples": [
+          {
+            "effective_energy_kj_mol": 1.0,
+            "md_step": 1,
+            "reaction_coordinate_kj_mol": -1.0,
+            "state_energies_kj_mol": [
+              1.0,
+              2.0
+            ]
+          },
+          {
+            "effective_energy_kj_mol": 1.2,
+            "md_step": 2,
+            "reaction_coordinate_kj_mol": -0.5,
+            "state_energies_kj_mol": [
+              1.2,
+              2.2
+            ]
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "lambda_values": [
+          0.0,
+          1.0
+        ],
+        "samples": [
+          {
+            "effective_energy_kj_mol": 2.0,
+            "md_step": 1,
+            "reaction_coordinate_kj_mol": 0.5,
+            "state_energies_kj_mol": [
+              1.5,
+              2.0
+            ]
+          },
+          {
+            "effective_energy_kj_mol": 2.2,
+            "md_step": 2,
+            "reaction_coordinate_kj_mol": 1.0,
+            "state_energies_kj_mol": [
+              1.7,
+              2.2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "analysis_kind": "evb_profile",
+  "input_record_files": [
+    {
+      "label": "mapping_fep_evb_profile_window_records_json",
+      "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/run/mapping_profile/artifacts/records/mapping_fep_evb_profile_window_records.json"
+    }
+  ],
+  "run_manifest_path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/run/mapping_profile/manifests/run_manifest.json",
+  "state_names": [
+    "reactant",
+    "product"
+  ]
+}

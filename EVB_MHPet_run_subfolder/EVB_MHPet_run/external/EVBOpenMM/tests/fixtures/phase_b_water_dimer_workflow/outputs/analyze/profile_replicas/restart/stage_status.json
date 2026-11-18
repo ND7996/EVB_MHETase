@@ -1,0 +1,83 @@
+{
+  "active_substage": null,
+  "attempt": 1,
+  "detail": "Analyze workflow completed successfully.",
+  "error_message": null,
+  "generated_files": [
+    {
+      "label": "analyze_manifest_json",
+      "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile_replicas/manifests/analyze_manifest.json"
+    },
+    {
+      "label": "evb_replica_profile_ensemble_csv",
+      "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile_replicas/artifacts/tables/evb_replica_profile_ensemble.csv"
+    },
+    {
+      "label": "evb_replica_thermochemistry_txt",
+      "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile_replicas/artifacts/reports/evb_replica_thermochemistry.txt"
+    },
+    {
+      "label": "evb_profile_replicas_analysis_json",
+      "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile_replicas/artifacts/reports/evb_profile_replicas_analysis.json"
+    }
+  ],
+  "record_type": "stage_resume_state",
+  "restart_metadata_file": null,
+  "stage_manifest_path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile_replicas/manifests/analyze_manifest.json",
+  "stage_name": "analyze",
+  "stage_root": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile_replicas",
+  "status": "completed",
+  "substages": [
+    {
+      "detail": null,
+      "generated_files": [],
+      "name": "load_input_records",
+      "restart_metadata_file": null,
+      "status": "completed"
+    },
+    {
+      "detail": null,
+      "generated_files": [
+        {
+          "label": "evb_replica_profile_ensemble_csv",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile_replicas/artifacts/tables/evb_replica_profile_ensemble.csv"
+        },
+        {
+          "label": "evb_replica_thermochemistry_txt",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile_replicas/artifacts/reports/evb_replica_thermochemistry.txt"
+        },
+        {
+          "label": "evb_profile_replicas_analysis_json",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile_replicas/artifacts/reports/evb_profile_replicas_analysis.json"
+        }
+      ],
+      "name": "evb_profile_replicas",
+      "restart_metadata_file": null,
+      "status": "completed"
+    },
+    {
+      "detail": null,
+      "generated_files": [
+        {
+          "label": "analyze_manifest_json",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile_replicas/manifests/analyze_manifest.json"
+        },
+        {
+          "label": "evb_replica_profile_ensemble_csv",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile_replicas/artifacts/tables/evb_replica_profile_ensemble.csv"
+        },
+        {
+          "label": "evb_replica_thermochemistry_txt",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile_replicas/artifacts/reports/evb_replica_thermochemistry.txt"
+        },
+        {
+          "label": "evb_profile_replicas_analysis_json",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/analyze/profile_replicas/artifacts/reports/evb_profile_replicas_analysis.json"
+        }
+      ],
+      "name": "write_analyze_outputs",
+      "restart_metadata_file": null,
+      "status": "completed"
+    }
+  ]
+}

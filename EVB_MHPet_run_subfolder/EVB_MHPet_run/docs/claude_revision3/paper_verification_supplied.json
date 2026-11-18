@@ -1,0 +1,70 @@
+{
+  "files": {
+    "main": {
+      "file": "cs1c02444.pdf",
+      "sha256": "67d45f828992fb45313be1db8556ecc02e6845ebd62818c93564b8c4857a0d30",
+      "bytes": 6397153,
+      "pages": 13,
+      "recorded_sha256": "67d45f828992fb45313be1db8556ecc02e6845ebd62818c93564b8c4857a0d30",
+      "matches_recorded_file": true
+    },
+    "si": {
+      "file": "cs1c02444_si_001.pdf",
+      "sha256": "f98e1d661169d6ce06db75c19d806986ee82e898a7a5b7b1b75c2d95b6c0bace",
+      "bytes": 3988559,
+      "pages": 38,
+      "recorded_sha256": "f98e1d661169d6ce06db75c19d806986ee82e898a7a5b7b1b75c2d95b6c0bace",
+      "matches_recorded_file": true
+    }
+  },
+  "steps": {
+    "text claims (25) in article+SI": {
+      "returncode": 0,
+      "passed": true,
+      "tail": [
+        "OK   SI Table S5: His488 -2.4  (p.36)",
+        "OK   SI Table S4: Ala493 -3.3  (p.34)",
+        "OK   SI Table S5: Ser491 +2.2  (p.36)"
+      ]
+    },
+    "SI vector curves": {
+      "returncode": 0,
+      "passed": true,
+      "tail": [
+        "  barrier2_apex_minus_TI2min   mean    1.87 std  0.12 range [1.74, 2.10]",
+        "  dG2_P_minus_TI2min           mean  -21.82 std  0.20 range [-22.04, -21.52]",
+        "  overall_dG1_plus_dG2         mean  -11.27 std  0.62 range [-11.91, -10.46]"
+      ]
+    },
+    "Fig. 8 raster digitisation": {
+      "returncode": 0,
+      "passed": true,
+      "tail": [
+        "  \"TS4-P digitised (handoff: 23-24)\": 23.12",
+        " }",
+        "}"
+      ]
+    },
+    "literature record vs typed transcription (no ESI PDF given)": {
+      "returncode": 0,
+      "passed": true,
+      "tail": [
+        "  Morse type 27: 2*De*alpha^2 =   819.9 ; harmonic type 13: k = 868 (r0 1.01 vs Morse r0 1.01) ; ratio 0.945",
+        "",
+        "ALL TRANSCRIPTIONS AGREE"
+      ]
+    },
+    "SI curves reproduce the text values (19.35, -10.46)": {
+      "passed": true,
+      "values": {
+        "TS3_apex_vs_AEI": 19.351,
+        "dG1_TI2_vs_AEI": 11.58,
+        "dG2_P_minus_TI2min": -22.039,
+        "overall_dG1_plus_dG2": -10.459
+      }
+    }
+  },
+  "all_passed": true,
+  "note": "matches_recorded_file=True proves the identical file; False/None only means a different download/copy (the checks read text content).",
+  "review_status": "Supplied evidence, not independently reproduced here. Local Gaussian probes are not a Boltzmann ensemble or a sampled free-energy correction; original source PDFs are not included."
+}

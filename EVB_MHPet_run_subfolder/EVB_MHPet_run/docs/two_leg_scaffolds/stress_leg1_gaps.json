@@ -1,0 +1,29 @@
+{
+ "what": "leg 1 stress test: consecutive windows lambda 1.0,0.9,0.7,0.5 (12 steps each, unequilibrated, CPU); shows no blow-up and the gap falling toward ~0 near lambda=0.5; NOT evidence of stability over ps",
+ "windows": [
+  {
+   "lambda_state1": 1.0,
+   "mean_gap_kcal_mol": 426.7,
+   "n_samples": 3,
+   "finite": true
+  },
+  {
+   "lambda_state1": 0.9,
+   "mean_gap_kcal_mol": 345.3,
+   "n_samples": 3,
+   "finite": true
+  },
+  {
+   "lambda_state1": 0.7,
+   "mean_gap_kcal_mol": 189.8,
+   "n_samples": 3,
+   "finite": true
+  },
+  {
+   "lambda_state1": 0.5,
+   "mean_gap_kcal_mol": 18.4,
+   "n_samples": 3,
+   "finite": true
+  }
+ ]
+}

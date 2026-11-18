@@ -1,0 +1,51 @@
+{
+  "schema": "mhetase_provisional_I_option_A_v1",
+  "status": "PROVISIONAL classical intermediate (STM + HIP486) from the unvalidated path snapshot; NOT a validated TI2",
+  "particles": 84829,
+  "charge_e": 1.0000000237062132e-06,
+  "local_terms": {
+    "zeroed_preliminary_internal_terms": {
+      "HarmonicBondForce": 1,
+      "PeriodicTorsionForce": 11
+    },
+    "copied_exact_lab_terms": {
+      "HarmonicBondForce": 27,
+      "PeriodicTorsionForce": 52,
+      "HarmonicAngleForce": 43
+    }
+  },
+  "ions": [
+    "NA",
+    "NA",
+    "NA",
+    "NA",
+    "NA",
+    "NA",
+    "NA",
+    "NA",
+    "NA",
+    "NA"
+  ],
+  "mass_alignment_to_R": [
+    {
+      "R_index": 8088,
+      "I_index": 2589,
+      "I_original_mass_da": 16.0,
+      "set_to_R_mass_da": 15.99943
+    },
+    {
+      "R_index": 8089,
+      "I_index": 2590,
+      "I_original_mass_da": 1.008,
+      "set_to_R_mass_da": 1.007947
+    },
+    {
+      "R_index": 8090,
+      "I_index": 7005,
+      "I_original_mass_da": 1.008,
+      "set_to_R_mass_da": 1.007947
+    }
+  ],
+  "shared_solvent_identical_to_R": true,
+  "nonbonded": "PME 1.0 nm, flexible TIP3P, Lorentz-Berthelot (Amber14SB)"
+}

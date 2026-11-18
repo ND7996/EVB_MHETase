@@ -1,0 +1,136 @@
+!!index array str
+ "TPA"
+!entry.TPA.unit.atoms table  str name  str type  int typex  int resx  int flags  int seq  int elmnt  dbl chg
+ "O1" "O" 0 1 131072 1 8 -0.546946
+ "C1" "C" 0 1 131072 2 6 0.603770
+ "O4" "OH" 0 1 131072 3 8 -0.570917
+ "H1" "HO" 0 1 131072 4 1 0.391306
+ "C2" "CA" 0 1 131072 5 6 -0.053932
+ "C3" "CA" 0 1 131072 6 6 -0.149030
+ "H3" "HA" 0 1 131072 7 1 0.109932
+ "C4" "CA" 0 1 131072 8 6 -0.135589
+ "H2" "HA" 0 1 131072 9 1 0.102366
+ "C5" "CA" 0 1 131072 10 6 0.053754
+ "C8" "C" 0 1 131072 11 6 0.613243
+ "O2" "O2" 0 1 131072 12 8 -0.672819
+ "O3" "O2" 0 1 131072 13 8 -0.672819
+ "C6" "CA" 0 1 131072 14 6 -0.135589
+ "H5" "HA" 0 1 131072 15 1 0.102366
+ "C7" "CA" 0 1 131072 16 6 -0.149030
+ "H4" "HA" 0 1 131072 17 1 0.109932
+!entry.TPA.unit.atomspertinfo table  str pname  str ptype  int ptypex  int pelmnt  dbl pchg
+ "O1" "O" 0 -1 0.0
+ "C1" "C" 0 -1 0.0
+ "O4" "OH" 0 -1 0.0
+ "H1" "HO" 0 -1 0.0
+ "C2" "CA" 0 -1 0.0
+ "C3" "CA" 0 -1 0.0
+ "H3" "HA" 0 -1 0.0
+ "C4" "CA" 0 -1 0.0
+ "H2" "HA" 0 -1 0.0
+ "C5" "CA" 0 -1 0.0
+ "C8" "C" 0 -1 0.0
+ "O2" "O2" 0 -1 0.0
+ "O3" "O2" 0 -1 0.0
+ "C6" "CA" 0 -1 0.0
+ "H5" "HA" 0 -1 0.0
+ "C7" "CA" 0 -1 0.0
+ "H4" "HA" 0 -1 0.0
+!entry.TPA.unit.boundbox array dbl
+ -1.000000
+ 0.0
+ 0.0
+ 0.0
+ 0.0
+!entry.TPA.unit.childsequence single int
+ 2
+!entry.TPA.unit.connect array int
+ 1
+ 16
+!entry.TPA.unit.connectivity table  int atom1x  int atom2x  int flags
+ 1 2 1
+ 2 3 1
+ 2 5 1
+ 3 4 1
+ 5 6 1
+ 5 16 1
+ 6 7 1
+ 6 8 1
+ 8 9 1
+ 8 10 1
+ 10 11 1
+ 10 14 1
+ 11 12 1
+ 11 13 1
+ 14 15 1
+ 14 16 1
+ 16 17 1
+!entry.TPA.unit.hierarchy table  str abovetype  int abovex  str belowtype  int belowx
+ "U" 0 "R" 1
+ "R" 1 "A" 1
+ "R" 1 "A" 2
+ "R" 1 "A" 3
+ "R" 1 "A" 4
+ "R" 1 "A" 5
+ "R" 1 "A" 6
+ "R" 1 "A" 7
+ "R" 1 "A" 8
+ "R" 1 "A" 9
+ "R" 1 "A" 10
+ "R" 1 "A" 11
+ "R" 1 "A" 12
+ "R" 1 "A" 13
+ "R" 1 "A" 14
+ "R" 1 "A" 15
+ "R" 1 "A" 16
+ "R" 1 "A" 17
+!entry.TPA.unit.name single str
+ "TPA"
+!entry.TPA.unit.positions table  dbl x  dbl y  dbl z
+ 3.540003 1.419779 1.933042E-06
+ 4.218869 0.404898 3.279541E-06
+ 3.605638 -0.822429 3.107704E-06
+ 2.658315 -0.609308 1.814762E-06
+ 5.689201 0.334839 6.752270E-06
+ 6.384394 -0.889567 6.480612E-06
+ 5.824155 -1.819904 3.620025E-06
+ 7.775371 -0.897603 1.148275E-05
+ 8.349304 -1.819555 1.022351E-05
+ 8.506559 0.298629 1.683862E-05
+ 10.063403 0.276590 2.060364E-05
+ 10.603379 1.409485 2.683620E-05
+ 10.571216 -0.871082 1.844070E-05
+ 7.806706 1.513458 1.707173E-05
+ 8.403816 2.420571 1.998074E-05
+ 6.417931 1.538503 1.211647E-05
+ 5.867040 2.474406 1.100722E-05
+!entry.TPA.unit.residueconnect table  int c1x  int c2x  int c3x  int c4x  int c5x  int c6x
+ 1 16 0 0 0 0
+!entry.TPA.unit.residues table  str name  int seq  int childseq  int startatomx  str restype  int imagingx
+ "TPA" 1 18 1 "?" 0
+!entry.TPA.unit.residuesPdbSequenceNumber array int
+ 0
+!entry.TPA.unit.solventcap array dbl
+ -1.000000
+ 0.0
+ 0.0
+ 0.0
+ 0.0
+!entry.TPA.unit.velocities table  dbl x  dbl y  dbl z
+ 0.0 0.0 0.0
+ 0.0 0.0 0.0
+ 0.0 0.0 0.0
+ 0.0 0.0 0.0
+ 0.0 0.0 0.0
+ 0.0 0.0 0.0
+ 0.0 0.0 0.0
+ 0.0 0.0 0.0
+ 0.0 0.0 0.0
+ 0.0 0.0 0.0
+ 0.0 0.0 0.0
+ 0.0 0.0 0.0
+ 0.0 0.0 0.0
+ 0.0 0.0 0.0
+ 0.0 0.0 0.0
+ 0.0 0.0 0.0
+ 0.0 0.0 0.0

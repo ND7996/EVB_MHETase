@@ -1,0 +1,1519 @@
+<?xml version="1.0" ?>
+<System openmmVersion="8.2" type="System" version="1">
+	<PeriodicBoxVectors>
+		<A x="2.4" y="0" z="0"/>
+		<B x="0" y="2.4" z="0"/>
+		<C x="0" y="0" z="2.4"/>
+	</PeriodicBoxVectors>
+	<Particles>
+		<Particle mass="35.45"/>
+		<Particle mass="12.01078"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="35.4532"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="15.99943"/>
+		<Particle mass="1.007947"/>
+		<Particle mass="1.007947"/>
+	</Particles>
+	<Constraints>
+		<Constraint d=".09572" p1="6" p2="7"/>
+		<Constraint d=".09572" p1="6" p2="8"/>
+		<Constraint d=".09572" p1="9" p2="10"/>
+		<Constraint d=".09572" p1="9" p2="11"/>
+		<Constraint d=".09572" p1="12" p2="13"/>
+		<Constraint d=".09572" p1="12" p2="14"/>
+		<Constraint d=".09572" p1="15" p2="16"/>
+		<Constraint d=".09572" p1="15" p2="17"/>
+		<Constraint d=".09572" p1="18" p2="19"/>
+		<Constraint d=".09572" p1="18" p2="20"/>
+		<Constraint d=".09572" p1="21" p2="22"/>
+		<Constraint d=".09572" p1="21" p2="23"/>
+		<Constraint d=".09572" p1="24" p2="25"/>
+		<Constraint d=".09572" p1="24" p2="26"/>
+		<Constraint d=".09572" p1="27" p2="28"/>
+		<Constraint d=".09572" p1="27" p2="29"/>
+		<Constraint d=".09572" p1="30" p2="31"/>
+		<Constraint d=".09572" p1="30" p2="32"/>
+		<Constraint d=".09572" p1="33" p2="34"/>
+		<Constraint d=".09572" p1="33" p2="35"/>
+		<Constraint d=".09572" p1="36" p2="37"/>
+		<Constraint d=".09572" p1="36" p2="38"/>
+		<Constraint d=".09572" p1="39" p2="40"/>
+		<Constraint d=".09572" p1="39" p2="41"/>
+		<Constraint d=".09572" p1="42" p2="43"/>
+		<Constraint d=".09572" p1="42" p2="44"/>
+		<Constraint d=".09572" p1="45" p2="46"/>
+		<Constraint d=".09572" p1="45" p2="47"/>
+		<Constraint d=".09572" p1="48" p2="49"/>
+		<Constraint d=".09572" p1="48" p2="50"/>
+		<Constraint d=".09572" p1="51" p2="52"/>
+		<Constraint d=".09572" p1="51" p2="53"/>
+		<Constraint d=".09572" p1="54" p2="55"/>
+		<Constraint d=".09572" p1="54" p2="56"/>
+		<Constraint d=".09572" p1="57" p2="58"/>
+		<Constraint d=".09572" p1="57" p2="59"/>
+		<Constraint d=".09572" p1="60" p2="61"/>
+		<Constraint d=".09572" p1="60" p2="62"/>
+		<Constraint d=".09572" p1="63" p2="64"/>
+		<Constraint d=".09572" p1="63" p2="65"/>
+		<Constraint d=".09572" p1="66" p2="67"/>
+		<Constraint d=".09572" p1="66" p2="68"/>
+		<Constraint d=".09572" p1="69" p2="70"/>
+		<Constraint d=".09572" p1="69" p2="71"/>
+		<Constraint d=".09572" p1="72" p2="73"/>
+		<Constraint d=".09572" p1="72" p2="74"/>
+		<Constraint d=".09572" p1="75" p2="76"/>
+		<Constraint d=".09572" p1="75" p2="77"/>
+		<Constraint d=".09572" p1="78" p2="79"/>
+		<Constraint d=".09572" p1="78" p2="80"/>
+		<Constraint d=".09572" p1="81" p2="82"/>
+		<Constraint d=".09572" p1="81" p2="83"/>
+		<Constraint d=".09572" p1="84" p2="85"/>
+		<Constraint d=".09572" p1="84" p2="86"/>
+		<Constraint d=".09572" p1="87" p2="88"/>
+		<Constraint d=".09572" p1="87" p2="89"/>
+		<Constraint d=".09572" p1="90" p2="91"/>
+		<Constraint d=".09572" p1="90" p2="92"/>
+		<Constraint d=".09572" p1="93" p2="94"/>
+		<Constraint d=".09572" p1="93" p2="95"/>
+		<Constraint d=".09572" p1="96" p2="97"/>
+		<Constraint d=".09572" p1="96" p2="98"/>
+		<Constraint d=".09572" p1="99" p2="100"/>
+		<Constraint d=".09572" p1="99" p2="101"/>
+		<Constraint d=".09572" p1="102" p2="103"/>
+		<Constraint d=".09572" p1="102" p2="104"/>
+		<Constraint d=".09572" p1="105" p2="106"/>
+		<Constraint d=".09572" p1="105" p2="107"/>
+		<Constraint d=".09572" p1="108" p2="109"/>
+		<Constraint d=".09572" p1="108" p2="110"/>
+		<Constraint d=".09572" p1="111" p2="112"/>
+		<Constraint d=".09572" p1="111" p2="113"/>
+		<Constraint d=".09572" p1="114" p2="115"/>
+		<Constraint d=".09572" p1="114" p2="116"/>
+		<Constraint d=".09572" p1="117" p2="118"/>
+		<Constraint d=".09572" p1="117" p2="119"/>
+		<Constraint d=".09572" p1="120" p2="121"/>
+		<Constraint d=".09572" p1="120" p2="122"/>
+		<Constraint d=".09572" p1="123" p2="124"/>
+		<Constraint d=".09572" p1="123" p2="125"/>
+		<Constraint d=".09572" p1="126" p2="127"/>
+		<Constraint d=".09572" p1="126" p2="128"/>
+		<Constraint d=".09572" p1="129" p2="130"/>
+		<Constraint d=".09572" p1="129" p2="131"/>
+		<Constraint d=".09572" p1="132" p2="133"/>
+		<Constraint d=".09572" p1="132" p2="134"/>
+		<Constraint d=".09572" p1="135" p2="136"/>
+		<Constraint d=".09572" p1="135" p2="137"/>
+		<Constraint d=".09572" p1="138" p2="139"/>
+		<Constraint d=".09572" p1="138" p2="140"/>
+		<Constraint d=".09572" p1="141" p2="142"/>
+		<Constraint d=".09572" p1="141" p2="143"/>
+		<Constraint d=".09572" p1="144" p2="145"/>
+		<Constraint d=".09572" p1="144" p2="146"/>
+		<Constraint d=".09572" p1="147" p2="148"/>
+		<Constraint d=".09572" p1="147" p2="149"/>
+		<Constraint d=".09572" p1="150" p2="151"/>
+		<Constraint d=".09572" p1="150" p2="152"/>
+		<Constraint d=".09572" p1="153" p2="154"/>
+		<Constraint d=".09572" p1="153" p2="155"/>
+		<Constraint d=".09572" p1="156" p2="157"/>
+		<Constraint d=".09572" p1="156" p2="158"/>
+		<Constraint d=".09572" p1="159" p2="160"/>
+		<Constraint d=".09572" p1="159" p2="161"/>
+		<Constraint d=".09572" p1="162" p2="163"/>
+		<Constraint d=".09572" p1="162" p2="164"/>
+		<Constraint d=".09572" p1="165" p2="166"/>
+		<Constraint d=".09572" p1="165" p2="167"/>
+		<Constraint d=".09572" p1="168" p2="169"/>
+		<Constraint d=".09572" p1="168" p2="170"/>
+		<Constraint d=".09572" p1="171" p2="172"/>
+		<Constraint d=".09572" p1="171" p2="173"/>
+		<Constraint d=".09572" p1="174" p2="175"/>
+		<Constraint d=".09572" p1="174" p2="176"/>
+		<Constraint d=".09572" p1="177" p2="178"/>
+		<Constraint d=".09572" p1="177" p2="179"/>
+		<Constraint d=".09572" p1="180" p2="181"/>
+		<Constraint d=".09572" p1="180" p2="182"/>
+		<Constraint d=".09572" p1="183" p2="184"/>
+		<Constraint d=".09572" p1="183" p2="185"/>
+		<Constraint d=".09572" p1="186" p2="187"/>
+		<Constraint d=".09572" p1="186" p2="188"/>
+		<Constraint d=".09572" p1="189" p2="190"/>
+		<Constraint d=".09572" p1="189" p2="191"/>
+		<Constraint d=".09572" p1="192" p2="193"/>
+		<Constraint d=".09572" p1="192" p2="194"/>
+		<Constraint d=".09572" p1="195" p2="196"/>
+		<Constraint d=".09572" p1="195" p2="197"/>
+		<Constraint d=".09572" p1="198" p2="199"/>
+		<Constraint d=".09572" p1="198" p2="200"/>
+		<Constraint d=".09572" p1="201" p2="202"/>
+		<Constraint d=".09572" p1="201" p2="203"/>
+		<Constraint d=".09572" p1="204" p2="205"/>
+		<Constraint d=".09572" p1="204" p2="206"/>
+		<Constraint d=".09572" p1="207" p2="208"/>
+		<Constraint d=".09572" p1="207" p2="209"/>
+		<Constraint d=".09572" p1="210" p2="211"/>
+		<Constraint d=".09572" p1="210" p2="212"/>
+		<Constraint d=".09572" p1="213" p2="214"/>
+		<Constraint d=".09572" p1="213" p2="215"/>
+		<Constraint d=".09572" p1="216" p2="217"/>
+		<Constraint d=".09572" p1="216" p2="218"/>
+		<Constraint d=".09572" p1="219" p2="220"/>
+		<Constraint d=".09572" p1="219" p2="221"/>
+		<Constraint d=".09572" p1="222" p2="223"/>
+		<Constraint d=".09572" p1="222" p2="224"/>
+		<Constraint d=".09572" p1="225" p2="226"/>
+		<Constraint d=".09572" p1="225" p2="227"/>
+		<Constraint d=".09572" p1="228" p2="229"/>
+		<Constraint d=".09572" p1="228" p2="230"/>
+		<Constraint d=".09572" p1="231" p2="232"/>
+		<Constraint d=".09572" p1="231" p2="233"/>
+		<Constraint d=".09572" p1="234" p2="235"/>
+		<Constraint d=".09572" p1="234" p2="236"/>
+		<Constraint d=".09572" p1="237" p2="238"/>
+		<Constraint d=".09572" p1="237" p2="239"/>
+		<Constraint d=".09572" p1="240" p2="241"/>
+		<Constraint d=".09572" p1="240" p2="242"/>
+		<Constraint d=".09572" p1="243" p2="244"/>
+		<Constraint d=".09572" p1="243" p2="245"/>
+		<Constraint d=".09572" p1="246" p2="247"/>
+		<Constraint d=".09572" p1="246" p2="248"/>
+		<Constraint d=".09572" p1="249" p2="250"/>
+		<Constraint d=".09572" p1="249" p2="251"/>
+		<Constraint d=".09572" p1="252" p2="253"/>
+		<Constraint d=".09572" p1="252" p2="254"/>
+		<Constraint d=".09572" p1="255" p2="256"/>
+		<Constraint d=".09572" p1="255" p2="257"/>
+		<Constraint d=".09572" p1="258" p2="259"/>
+		<Constraint d=".09572" p1="258" p2="260"/>
+		<Constraint d=".09572" p1="261" p2="262"/>
+		<Constraint d=".09572" p1="261" p2="263"/>
+		<Constraint d=".09572" p1="264" p2="265"/>
+		<Constraint d=".09572" p1="264" p2="266"/>
+		<Constraint d=".09572" p1="267" p2="268"/>
+		<Constraint d=".09572" p1="267" p2="269"/>
+		<Constraint d=".09572" p1="270" p2="271"/>
+		<Constraint d=".09572" p1="270" p2="272"/>
+		<Constraint d=".09572" p1="273" p2="274"/>
+		<Constraint d=".09572" p1="273" p2="275"/>
+		<Constraint d=".09572" p1="276" p2="277"/>
+		<Constraint d=".09572" p1="276" p2="278"/>
+		<Constraint d=".09572" p1="279" p2="280"/>
+		<Constraint d=".09572" p1="279" p2="281"/>
+		<Constraint d=".09572" p1="282" p2="283"/>
+		<Constraint d=".09572" p1="282" p2="284"/>
+		<Constraint d=".09572" p1="285" p2="286"/>
+		<Constraint d=".09572" p1="285" p2="287"/>
+		<Constraint d=".09572" p1="288" p2="289"/>
+		<Constraint d=".09572" p1="288" p2="290"/>
+		<Constraint d=".09572" p1="291" p2="292"/>
+		<Constraint d=".09572" p1="291" p2="293"/>
+		<Constraint d=".09572" p1="294" p2="295"/>
+		<Constraint d=".09572" p1="294" p2="296"/>
+		<Constraint d=".09572" p1="297" p2="298"/>
+		<Constraint d=".09572" p1="297" p2="299"/>
+		<Constraint d=".09572" p1="300" p2="301"/>
+		<Constraint d=".09572" p1="300" p2="302"/>
+		<Constraint d=".09572" p1="303" p2="304"/>
+		<Constraint d=".09572" p1="303" p2="305"/>
+		<Constraint d=".09572" p1="306" p2="307"/>
+		<Constraint d=".09572" p1="306" p2="308"/>
+		<Constraint d=".09572" p1="309" p2="310"/>
+		<Constraint d=".09572" p1="309" p2="311"/>
+		<Constraint d=".09572" p1="312" p2="313"/>
+		<Constraint d=".09572" p1="312" p2="314"/>
+		<Constraint d=".09572" p1="315" p2="316"/>
+		<Constraint d=".09572" p1="315" p2="317"/>
+		<Constraint d=".09572" p1="318" p2="319"/>
+		<Constraint d=".09572" p1="318" p2="320"/>
+		<Constraint d=".09572" p1="321" p2="322"/>
+		<Constraint d=".09572" p1="321" p2="323"/>
+		<Constraint d=".09572" p1="324" p2="325"/>
+		<Constraint d=".09572" p1="324" p2="326"/>
+		<Constraint d=".09572" p1="327" p2="328"/>
+		<Constraint d=".09572" p1="327" p2="329"/>
+		<Constraint d=".09572" p1="330" p2="331"/>
+		<Constraint d=".09572" p1="330" p2="332"/>
+		<Constraint d=".09572" p1="333" p2="334"/>
+		<Constraint d=".09572" p1="333" p2="335"/>
+		<Constraint d=".09572" p1="336" p2="337"/>
+		<Constraint d=".09572" p1="336" p2="338"/>
+		<Constraint d=".09572" p1="339" p2="340"/>
+		<Constraint d=".09572" p1="339" p2="341"/>
+		<Constraint d=".09572" p1="342" p2="343"/>
+		<Constraint d=".09572" p1="342" p2="344"/>
+		<Constraint d=".09572" p1="345" p2="346"/>
+		<Constraint d=".09572" p1="345" p2="347"/>
+		<Constraint d=".09572" p1="348" p2="349"/>
+		<Constraint d=".09572" p1="348" p2="350"/>
+		<Constraint d=".09572" p1="351" p2="352"/>
+		<Constraint d=".09572" p1="351" p2="353"/>
+		<Constraint d=".09572" p1="354" p2="355"/>
+		<Constraint d=".09572" p1="354" p2="356"/>
+		<Constraint d=".09572" p1="357" p2="358"/>
+		<Constraint d=".09572" p1="357" p2="359"/>
+		<Constraint d=".09572" p1="360" p2="361"/>
+		<Constraint d=".09572" p1="360" p2="362"/>
+		<Constraint d=".09572" p1="363" p2="364"/>
+		<Constraint d=".09572" p1="363" p2="365"/>
+		<Constraint d=".09572" p1="366" p2="367"/>
+		<Constraint d=".09572" p1="366" p2="368"/>
+		<Constraint d=".15139006545247014" p1="7" p2="8"/>
+		<Constraint d=".15139006545247014" p1="10" p2="11"/>
+		<Constraint d=".15139006545247014" p1="13" p2="14"/>
+		<Constraint d=".15139006545247014" p1="16" p2="17"/>
+		<Constraint d=".15139006545247014" p1="19" p2="20"/>
+		<Constraint d=".15139006545247014" p1="22" p2="23"/>
+		<Constraint d=".15139006545247014" p1="25" p2="26"/>
+		<Constraint d=".15139006545247014" p1="28" p2="29"/>
+		<Constraint d=".15139006545247014" p1="31" p2="32"/>
+		<Constraint d=".15139006545247014" p1="34" p2="35"/>
+		<Constraint d=".15139006545247014" p1="37" p2="38"/>
+		<Constraint d=".15139006545247014" p1="40" p2="41"/>
+		<Constraint d=".15139006545247014" p1="43" p2="44"/>
+		<Constraint d=".15139006545247014" p1="46" p2="47"/>
+		<Constraint d=".15139006545247014" p1="49" p2="50"/>
+		<Constraint d=".15139006545247014" p1="52" p2="53"/>
+		<Constraint d=".15139006545247014" p1="55" p2="56"/>
+		<Constraint d=".15139006545247014" p1="58" p2="59"/>
+		<Constraint d=".15139006545247014" p1="61" p2="62"/>
+		<Constraint d=".15139006545247014" p1="64" p2="65"/>
+		<Constraint d=".15139006545247014" p1="67" p2="68"/>
+		<Constraint d=".15139006545247014" p1="70" p2="71"/>
+		<Constraint d=".15139006545247014" p1="73" p2="74"/>
+		<Constraint d=".15139006545247014" p1="76" p2="77"/>
+		<Constraint d=".15139006545247014" p1="79" p2="80"/>
+		<Constraint d=".15139006545247014" p1="82" p2="83"/>
+		<Constraint d=".15139006545247014" p1="85" p2="86"/>
+		<Constraint d=".15139006545247014" p1="88" p2="89"/>
+		<Constraint d=".15139006545247014" p1="91" p2="92"/>
+		<Constraint d=".15139006545247014" p1="94" p2="95"/>
+		<Constraint d=".15139006545247014" p1="97" p2="98"/>
+		<Constraint d=".15139006545247014" p1="100" p2="101"/>
+		<Constraint d=".15139006545247014" p1="103" p2="104"/>
+		<Constraint d=".15139006545247014" p1="106" p2="107"/>
+		<Constraint d=".15139006545247014" p1="109" p2="110"/>
+		<Constraint d=".15139006545247014" p1="112" p2="113"/>
+		<Constraint d=".15139006545247014" p1="115" p2="116"/>
+		<Constraint d=".15139006545247014" p1="118" p2="119"/>
+		<Constraint d=".15139006545247014" p1="121" p2="122"/>
+		<Constraint d=".15139006545247014" p1="124" p2="125"/>
+		<Constraint d=".15139006545247014" p1="127" p2="128"/>
+		<Constraint d=".15139006545247014" p1="130" p2="131"/>
+		<Constraint d=".15139006545247014" p1="133" p2="134"/>
+		<Constraint d=".15139006545247014" p1="136" p2="137"/>
+		<Constraint d=".15139006545247014" p1="139" p2="140"/>
+		<Constraint d=".15139006545247014" p1="142" p2="143"/>
+		<Constraint d=".15139006545247014" p1="145" p2="146"/>
+		<Constraint d=".15139006545247014" p1="148" p2="149"/>
+		<Constraint d=".15139006545247014" p1="151" p2="152"/>
+		<Constraint d=".15139006545247014" p1="154" p2="155"/>
+		<Constraint d=".15139006545247014" p1="157" p2="158"/>
+		<Constraint d=".15139006545247014" p1="160" p2="161"/>
+		<Constraint d=".15139006545247014" p1="163" p2="164"/>
+		<Constraint d=".15139006545247014" p1="166" p2="167"/>
+		<Constraint d=".15139006545247014" p1="169" p2="170"/>
+		<Constraint d=".15139006545247014" p1="172" p2="173"/>
+		<Constraint d=".15139006545247014" p1="175" p2="176"/>
+		<Constraint d=".15139006545247014" p1="178" p2="179"/>
+		<Constraint d=".15139006545247014" p1="181" p2="182"/>
+		<Constraint d=".15139006545247014" p1="184" p2="185"/>
+		<Constraint d=".15139006545247014" p1="187" p2="188"/>
+		<Constraint d=".15139006545247014" p1="190" p2="191"/>
+		<Constraint d=".15139006545247014" p1="193" p2="194"/>
+		<Constraint d=".15139006545247014" p1="196" p2="197"/>
+		<Constraint d=".15139006545247014" p1="199" p2="200"/>
+		<Constraint d=".15139006545247014" p1="202" p2="203"/>
+		<Constraint d=".15139006545247014" p1="205" p2="206"/>
+		<Constraint d=".15139006545247014" p1="208" p2="209"/>
+		<Constraint d=".15139006545247014" p1="211" p2="212"/>
+		<Constraint d=".15139006545247014" p1="214" p2="215"/>
+		<Constraint d=".15139006545247014" p1="217" p2="218"/>
+		<Constraint d=".15139006545247014" p1="220" p2="221"/>
+		<Constraint d=".15139006545247014" p1="223" p2="224"/>
+		<Constraint d=".15139006545247014" p1="226" p2="227"/>
+		<Constraint d=".15139006545247014" p1="229" p2="230"/>
+		<Constraint d=".15139006545247014" p1="232" p2="233"/>
+		<Constraint d=".15139006545247014" p1="235" p2="236"/>
+		<Constraint d=".15139006545247014" p1="238" p2="239"/>
+		<Constraint d=".15139006545247014" p1="241" p2="242"/>
+		<Constraint d=".15139006545247014" p1="244" p2="245"/>
+		<Constraint d=".15139006545247014" p1="247" p2="248"/>
+		<Constraint d=".15139006545247014" p1="250" p2="251"/>
+		<Constraint d=".15139006545247014" p1="253" p2="254"/>
+		<Constraint d=".15139006545247014" p1="256" p2="257"/>
+		<Constraint d=".15139006545247014" p1="259" p2="260"/>
+		<Constraint d=".15139006545247014" p1="262" p2="263"/>
+		<Constraint d=".15139006545247014" p1="265" p2="266"/>
+		<Constraint d=".15139006545247014" p1="268" p2="269"/>
+		<Constraint d=".15139006545247014" p1="271" p2="272"/>
+		<Constraint d=".15139006545247014" p1="274" p2="275"/>
+		<Constraint d=".15139006545247014" p1="277" p2="278"/>
+		<Constraint d=".15139006545247014" p1="280" p2="281"/>
+		<Constraint d=".15139006545247014" p1="283" p2="284"/>
+		<Constraint d=".15139006545247014" p1="286" p2="287"/>
+		<Constraint d=".15139006545247014" p1="289" p2="290"/>
+		<Constraint d=".15139006545247014" p1="292" p2="293"/>
+		<Constraint d=".15139006545247014" p1="295" p2="296"/>
+		<Constraint d=".15139006545247014" p1="298" p2="299"/>
+		<Constraint d=".15139006545247014" p1="301" p2="302"/>
+		<Constraint d=".15139006545247014" p1="304" p2="305"/>
+		<Constraint d=".15139006545247014" p1="307" p2="308"/>
+		<Constraint d=".15139006545247014" p1="310" p2="311"/>
+		<Constraint d=".15139006545247014" p1="313" p2="314"/>
+		<Constraint d=".15139006545247014" p1="316" p2="317"/>
+		<Constraint d=".15139006545247014" p1="319" p2="320"/>
+		<Constraint d=".15139006545247014" p1="322" p2="323"/>
+		<Constraint d=".15139006545247014" p1="325" p2="326"/>
+		<Constraint d=".15139006545247014" p1="328" p2="329"/>
+		<Constraint d=".15139006545247014" p1="331" p2="332"/>
+		<Constraint d=".15139006545247014" p1="334" p2="335"/>
+		<Constraint d=".15139006545247014" p1="337" p2="338"/>
+		<Constraint d=".15139006545247014" p1="340" p2="341"/>
+		<Constraint d=".15139006545247014" p1="343" p2="344"/>
+		<Constraint d=".15139006545247014" p1="346" p2="347"/>
+		<Constraint d=".15139006545247014" p1="349" p2="350"/>
+		<Constraint d=".15139006545247014" p1="352" p2="353"/>
+		<Constraint d=".15139006545247014" p1="355" p2="356"/>
+		<Constraint d=".15139006545247014" p1="358" p2="359"/>
+		<Constraint d=".15139006545247014" p1="361" p2="362"/>
+		<Constraint d=".15139006545247014" p1="364" p2="365"/>
+		<Constraint d=".15139006545247014" p1="367" p2="368"/>
+	</Constraints>
+	<Forces>
+		<Force forceGroup="0" name="HarmonicBondForce" type="HarmonicBondForce" usesPeriodic="0" version="2">
+			<Bonds>
+				<Bond d=".10942064607519998" k="299423.0625576252" p1="1" p2="2"/>
+				<Bond d=".10942064607519998" k="299423.0625576252" p1="1" p2="3"/>
+				<Bond d=".10942064607519998" k="299423.0625576252" p1="1" p2="4"/>
+				<Bond d=".18020321507649997" k="101834.96546890683" p1="1" p2="5"/>
+			</Bonds>
+		</Force>
+		<Force alpha="0" cutoff="1" dispersionCorrection="1" ewaldTolerance=".0005" exceptionsUsePeriodic="0" forceGroup="0" includeDirectSpace="1" ljAlpha="0" ljnx="0" ljny="0" ljnz="0" method="0" name="NonbondedForce" nx="0" ny="0" nz="0" recipForceGroup="-1" rfDielectric="78.3" switchingDistance="-1" type="NonbondedForce" useSwitchingFunction="0" version="4">
+			<GlobalParameters/>
+			<ParticleOffsets/>
+			<ExceptionOffsets/>
+			<Particles>
+				<Particle eps=".14891274399999999" q="-1" sig=".4477656957373345"/>
+				<Particle eps=".45538911611061844" q=".0143" sig=".337953176162662"/>
+				<Particle eps=".068656285380106" q=".0587" sig=".2583225710839196"/>
+				<Particle eps=".068656285380106" q=".0587" sig=".2583225710839196"/>
+				<Particle eps=".068656285380106" q=".0587" sig=".2583225710839196"/>
+				<Particle eps="1.111270837866897" q="-.1904" sig=".3307527806460624"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps=".635968" q="-.834" sig=".3150752406575124"/>
+				<Particle eps="0" q=".417" sig="1"/>
+				<Particle eps="0" q=".417" sig="1"/>
+			</Particles>
+			<Exceptions>
+				<Exception eps="0" p1="1" p2="2" q="0" sig="1"/>
+				<Exception eps="0" p1="1" p2="3" q="0" sig="1"/>
+				<Exception eps="0" p1="2" p2="3" q="0" sig="1"/>
+				<Exception eps="0" p1="1" p2="4" q="0" sig="1"/>
+				<Exception eps="0" p1="2" p2="4" q="0" sig="1"/>
+				<Exception eps="0" p1="3" p2="4" q="0" sig="1"/>
+				<Exception eps="0" p1="1" p2="5" q="0" sig="1"/>
+				<Exception eps="0" p1="2" p2="5" q="0" sig="1"/>
+				<Exception eps="0" p1="3" p2="5" q="0" sig="1"/>
+				<Exception eps="0" p1="4" p2="5" q="0" sig="1"/>
+				<Exception eps="0" p1="6" p2="7" q="0" sig="1"/>
+				<Exception eps="0" p1="6" p2="8" q="0" sig="1"/>
+				<Exception eps="0" p1="7" p2="8" q="0" sig="1"/>
+				<Exception eps="0" p1="9" p2="10" q="0" sig="1"/>
+				<Exception eps="0" p1="9" p2="11" q="0" sig="1"/>
+				<Exception eps="0" p1="10" p2="11" q="0" sig="1"/>
+				<Exception eps="0" p1="12" p2="13" q="0" sig="1"/>
+				<Exception eps="0" p1="12" p2="14" q="0" sig="1"/>
+				<Exception eps="0" p1="13" p2="14" q="0" sig="1"/>
+				<Exception eps="0" p1="15" p2="16" q="0" sig="1"/>
+				<Exception eps="0" p1="15" p2="17" q="0" sig="1"/>
+				<Exception eps="0" p1="16" p2="17" q="0" sig="1"/>
+				<Exception eps="0" p1="18" p2="19" q="0" sig="1"/>
+				<Exception eps="0" p1="18" p2="20" q="0" sig="1"/>
+				<Exception eps="0" p1="19" p2="20" q="0" sig="1"/>
+				<Exception eps="0" p1="21" p2="22" q="0" sig="1"/>
+				<Exception eps="0" p1="21" p2="23" q="0" sig="1"/>
+				<Exception eps="0" p1="22" p2="23" q="0" sig="1"/>
+				<Exception eps="0" p1="24" p2="25" q="0" sig="1"/>
+				<Exception eps="0" p1="24" p2="26" q="0" sig="1"/>
+				<Exception eps="0" p1="25" p2="26" q="0" sig="1"/>
+				<Exception eps="0" p1="27" p2="28" q="0" sig="1"/>
+				<Exception eps="0" p1="27" p2="29" q="0" sig="1"/>
+				<Exception eps="0" p1="28" p2="29" q="0" sig="1"/>
+				<Exception eps="0" p1="30" p2="31" q="0" sig="1"/>
+				<Exception eps="0" p1="30" p2="32" q="0" sig="1"/>
+				<Exception eps="0" p1="31" p2="32" q="0" sig="1"/>
+				<Exception eps="0" p1="33" p2="34" q="0" sig="1"/>
+				<Exception eps="0" p1="33" p2="35" q="0" sig="1"/>
+				<Exception eps="0" p1="34" p2="35" q="0" sig="1"/>
+				<Exception eps="0" p1="36" p2="37" q="0" sig="1"/>
+				<Exception eps="0" p1="36" p2="38" q="0" sig="1"/>
+				<Exception eps="0" p1="37" p2="38" q="0" sig="1"/>
+				<Exception eps="0" p1="39" p2="40" q="0" sig="1"/>
+				<Exception eps="0" p1="39" p2="41" q="0" sig="1"/>
+				<Exception eps="0" p1="40" p2="41" q="0" sig="1"/>
+				<Exception eps="0" p1="42" p2="43" q="0" sig="1"/>
+				<Exception eps="0" p1="42" p2="44" q="0" sig="1"/>
+				<Exception eps="0" p1="43" p2="44" q="0" sig="1"/>
+				<Exception eps="0" p1="45" p2="46" q="0" sig="1"/>
+				<Exception eps="0" p1="45" p2="47" q="0" sig="1"/>
+				<Exception eps="0" p1="46" p2="47" q="0" sig="1"/>
+				<Exception eps="0" p1="48" p2="49" q="0" sig="1"/>
+				<Exception eps="0" p1="48" p2="50" q="0" sig="1"/>
+				<Exception eps="0" p1="49" p2="50" q="0" sig="1"/>
+				<Exception eps="0" p1="51" p2="52" q="0" sig="1"/>
+				<Exception eps="0" p1="51" p2="53" q="0" sig="1"/>
+				<Exception eps="0" p1="52" p2="53" q="0" sig="1"/>
+				<Exception eps="0" p1="54" p2="55" q="0" sig="1"/>
+				<Exception eps="0" p1="54" p2="56" q="0" sig="1"/>
+				<Exception eps="0" p1="55" p2="56" q="0" sig="1"/>
+				<Exception eps="0" p1="57" p2="58" q="0" sig="1"/>
+				<Exception eps="0" p1="57" p2="59" q="0" sig="1"/>
+				<Exception eps="0" p1="58" p2="59" q="0" sig="1"/>
+				<Exception eps="0" p1="60" p2="61" q="0" sig="1"/>
+				<Exception eps="0" p1="60" p2="62" q="0" sig="1"/>
+				<Exception eps="0" p1="61" p2="62" q="0" sig="1"/>
+				<Exception eps="0" p1="63" p2="64" q="0" sig="1"/>
+				<Exception eps="0" p1="63" p2="65" q="0" sig="1"/>
+				<Exception eps="0" p1="64" p2="65" q="0" sig="1"/>
+				<Exception eps="0" p1="66" p2="67" q="0" sig="1"/>
+				<Exception eps="0" p1="66" p2="68" q="0" sig="1"/>
+				<Exception eps="0" p1="67" p2="68" q="0" sig="1"/>
+				<Exception eps="0" p1="69" p2="70" q="0" sig="1"/>
+				<Exception eps="0" p1="69" p2="71" q="0" sig="1"/>
+				<Exception eps="0" p1="70" p2="71" q="0" sig="1"/>
+				<Exception eps="0" p1="72" p2="73" q="0" sig="1"/>
+				<Exception eps="0" p1="72" p2="74" q="0" sig="1"/>
+				<Exception eps="0" p1="73" p2="74" q="0" sig="1"/>
+				<Exception eps="0" p1="75" p2="76" q="0" sig="1"/>
+				<Exception eps="0" p1="75" p2="77" q="0" sig="1"/>
+				<Exception eps="0" p1="76" p2="77" q="0" sig="1"/>
+				<Exception eps="0" p1="78" p2="79" q="0" sig="1"/>
+				<Exception eps="0" p1="78" p2="80" q="0" sig="1"/>
+				<Exception eps="0" p1="79" p2="80" q="0" sig="1"/>
+				<Exception eps="0" p1="81" p2="82" q="0" sig="1"/>
+				<Exception eps="0" p1="81" p2="83" q="0" sig="1"/>
+				<Exception eps="0" p1="82" p2="83" q="0" sig="1"/>
+				<Exception eps="0" p1="84" p2="85" q="0" sig="1"/>
+				<Exception eps="0" p1="84" p2="86" q="0" sig="1"/>
+				<Exception eps="0" p1="85" p2="86" q="0" sig="1"/>
+				<Exception eps="0" p1="87" p2="88" q="0" sig="1"/>
+				<Exception eps="0" p1="87" p2="89" q="0" sig="1"/>
+				<Exception eps="0" p1="88" p2="89" q="0" sig="1"/>
+				<Exception eps="0" p1="90" p2="91" q="0" sig="1"/>
+				<Exception eps="0" p1="90" p2="92" q="0" sig="1"/>
+				<Exception eps="0" p1="91" p2="92" q="0" sig="1"/>
+				<Exception eps="0" p1="93" p2="94" q="0" sig="1"/>
+				<Exception eps="0" p1="93" p2="95" q="0" sig="1"/>
+				<Exception eps="0" p1="94" p2="95" q="0" sig="1"/>
+				<Exception eps="0" p1="96" p2="97" q="0" sig="1"/>
+				<Exception eps="0" p1="96" p2="98" q="0" sig="1"/>
+				<Exception eps="0" p1="97" p2="98" q="0" sig="1"/>
+				<Exception eps="0" p1="99" p2="100" q="0" sig="1"/>
+				<Exception eps="0" p1="99" p2="101" q="0" sig="1"/>
+				<Exception eps="0" p1="100" p2="101" q="0" sig="1"/>
+				<Exception eps="0" p1="102" p2="103" q="0" sig="1"/>
+				<Exception eps="0" p1="102" p2="104" q="0" sig="1"/>
+				<Exception eps="0" p1="103" p2="104" q="0" sig="1"/>
+				<Exception eps="0" p1="105" p2="106" q="0" sig="1"/>
+				<Exception eps="0" p1="105" p2="107" q="0" sig="1"/>
+				<Exception eps="0" p1="106" p2="107" q="0" sig="1"/>
+				<Exception eps="0" p1="108" p2="109" q="0" sig="1"/>
+				<Exception eps="0" p1="108" p2="110" q="0" sig="1"/>
+				<Exception eps="0" p1="109" p2="110" q="0" sig="1"/>
+				<Exception eps="0" p1="111" p2="112" q="0" sig="1"/>
+				<Exception eps="0" p1="111" p2="113" q="0" sig="1"/>
+				<Exception eps="0" p1="112" p2="113" q="0" sig="1"/>
+				<Exception eps="0" p1="114" p2="115" q="0" sig="1"/>
+				<Exception eps="0" p1="114" p2="116" q="0" sig="1"/>
+				<Exception eps="0" p1="115" p2="116" q="0" sig="1"/>
+				<Exception eps="0" p1="117" p2="118" q="0" sig="1"/>
+				<Exception eps="0" p1="117" p2="119" q="0" sig="1"/>
+				<Exception eps="0" p1="118" p2="119" q="0" sig="1"/>
+				<Exception eps="0" p1="120" p2="121" q="0" sig="1"/>
+				<Exception eps="0" p1="120" p2="122" q="0" sig="1"/>
+				<Exception eps="0" p1="121" p2="122" q="0" sig="1"/>
+				<Exception eps="0" p1="123" p2="124" q="0" sig="1"/>
+				<Exception eps="0" p1="123" p2="125" q="0" sig="1"/>
+				<Exception eps="0" p1="124" p2="125" q="0" sig="1"/>
+				<Exception eps="0" p1="126" p2="127" q="0" sig="1"/>
+				<Exception eps="0" p1="126" p2="128" q="0" sig="1"/>
+				<Exception eps="0" p1="127" p2="128" q="0" sig="1"/>
+				<Exception eps="0" p1="129" p2="130" q="0" sig="1"/>
+				<Exception eps="0" p1="129" p2="131" q="0" sig="1"/>
+				<Exception eps="0" p1="130" p2="131" q="0" sig="1"/>
+				<Exception eps="0" p1="132" p2="133" q="0" sig="1"/>
+				<Exception eps="0" p1="132" p2="134" q="0" sig="1"/>
+				<Exception eps="0" p1="133" p2="134" q="0" sig="1"/>
+				<Exception eps="0" p1="135" p2="136" q="0" sig="1"/>
+				<Exception eps="0" p1="135" p2="137" q="0" sig="1"/>
+				<Exception eps="0" p1="136" p2="137" q="0" sig="1"/>
+				<Exception eps="0" p1="138" p2="139" q="0" sig="1"/>
+				<Exception eps="0" p1="138" p2="140" q="0" sig="1"/>
+				<Exception eps="0" p1="139" p2="140" q="0" sig="1"/>
+				<Exception eps="0" p1="141" p2="142" q="0" sig="1"/>
+				<Exception eps="0" p1="141" p2="143" q="0" sig="1"/>
+				<Exception eps="0" p1="142" p2="143" q="0" sig="1"/>
+				<Exception eps="0" p1="144" p2="145" q="0" sig="1"/>
+				<Exception eps="0" p1="144" p2="146" q="0" sig="1"/>
+				<Exception eps="0" p1="145" p2="146" q="0" sig="1"/>
+				<Exception eps="0" p1="147" p2="148" q="0" sig="1"/>
+				<Exception eps="0" p1="147" p2="149" q="0" sig="1"/>
+				<Exception eps="0" p1="148" p2="149" q="0" sig="1"/>
+				<Exception eps="0" p1="150" p2="151" q="0" sig="1"/>
+				<Exception eps="0" p1="150" p2="152" q="0" sig="1"/>
+				<Exception eps="0" p1="151" p2="152" q="0" sig="1"/>
+				<Exception eps="0" p1="153" p2="154" q="0" sig="1"/>
+				<Exception eps="0" p1="153" p2="155" q="0" sig="1"/>
+				<Exception eps="0" p1="154" p2="155" q="0" sig="1"/>
+				<Exception eps="0" p1="156" p2="157" q="0" sig="1"/>
+				<Exception eps="0" p1="156" p2="158" q="0" sig="1"/>
+				<Exception eps="0" p1="157" p2="158" q="0" sig="1"/>
+				<Exception eps="0" p1="159" p2="160" q="0" sig="1"/>
+				<Exception eps="0" p1="159" p2="161" q="0" sig="1"/>
+				<Exception eps="0" p1="160" p2="161" q="0" sig="1"/>
+				<Exception eps="0" p1="162" p2="163" q="0" sig="1"/>
+				<Exception eps="0" p1="162" p2="164" q="0" sig="1"/>
+				<Exception eps="0" p1="163" p2="164" q="0" sig="1"/>
+				<Exception eps="0" p1="165" p2="166" q="0" sig="1"/>
+				<Exception eps="0" p1="165" p2="167" q="0" sig="1"/>
+				<Exception eps="0" p1="166" p2="167" q="0" sig="1"/>
+				<Exception eps="0" p1="168" p2="169" q="0" sig="1"/>
+				<Exception eps="0" p1="168" p2="170" q="0" sig="1"/>
+				<Exception eps="0" p1="169" p2="170" q="0" sig="1"/>
+				<Exception eps="0" p1="171" p2="172" q="0" sig="1"/>
+				<Exception eps="0" p1="171" p2="173" q="0" sig="1"/>
+				<Exception eps="0" p1="172" p2="173" q="0" sig="1"/>
+				<Exception eps="0" p1="174" p2="175" q="0" sig="1"/>
+				<Exception eps="0" p1="174" p2="176" q="0" sig="1"/>
+				<Exception eps="0" p1="175" p2="176" q="0" sig="1"/>
+				<Exception eps="0" p1="177" p2="178" q="0" sig="1"/>
+				<Exception eps="0" p1="177" p2="179" q="0" sig="1"/>
+				<Exception eps="0" p1="178" p2="179" q="0" sig="1"/>
+				<Exception eps="0" p1="180" p2="181" q="0" sig="1"/>
+				<Exception eps="0" p1="180" p2="182" q="0" sig="1"/>
+				<Exception eps="0" p1="181" p2="182" q="0" sig="1"/>
+				<Exception eps="0" p1="183" p2="184" q="0" sig="1"/>
+				<Exception eps="0" p1="183" p2="185" q="0" sig="1"/>
+				<Exception eps="0" p1="184" p2="185" q="0" sig="1"/>
+				<Exception eps="0" p1="186" p2="187" q="0" sig="1"/>
+				<Exception eps="0" p1="186" p2="188" q="0" sig="1"/>
+				<Exception eps="0" p1="187" p2="188" q="0" sig="1"/>
+				<Exception eps="0" p1="189" p2="190" q="0" sig="1"/>
+				<Exception eps="0" p1="189" p2="191" q="0" sig="1"/>
+				<Exception eps="0" p1="190" p2="191" q="0" sig="1"/>
+				<Exception eps="0" p1="192" p2="193" q="0" sig="1"/>
+				<Exception eps="0" p1="192" p2="194" q="0" sig="1"/>
+				<Exception eps="0" p1="193" p2="194" q="0" sig="1"/>
+				<Exception eps="0" p1="195" p2="196" q="0" sig="1"/>
+				<Exception eps="0" p1="195" p2="197" q="0" sig="1"/>
+				<Exception eps="0" p1="196" p2="197" q="0" sig="1"/>
+				<Exception eps="0" p1="198" p2="199" q="0" sig="1"/>
+				<Exception eps="0" p1="198" p2="200" q="0" sig="1"/>
+				<Exception eps="0" p1="199" p2="200" q="0" sig="1"/>
+				<Exception eps="0" p1="201" p2="202" q="0" sig="1"/>
+				<Exception eps="0" p1="201" p2="203" q="0" sig="1"/>
+				<Exception eps="0" p1="202" p2="203" q="0" sig="1"/>
+				<Exception eps="0" p1="204" p2="205" q="0" sig="1"/>
+				<Exception eps="0" p1="204" p2="206" q="0" sig="1"/>
+				<Exception eps="0" p1="205" p2="206" q="0" sig="1"/>
+				<Exception eps="0" p1="207" p2="208" q="0" sig="1"/>
+				<Exception eps="0" p1="207" p2="209" q="0" sig="1"/>
+				<Exception eps="0" p1="208" p2="209" q="0" sig="1"/>
+				<Exception eps="0" p1="210" p2="211" q="0" sig="1"/>
+				<Exception eps="0" p1="210" p2="212" q="0" sig="1"/>
+				<Exception eps="0" p1="211" p2="212" q="0" sig="1"/>
+				<Exception eps="0" p1="213" p2="214" q="0" sig="1"/>
+				<Exception eps="0" p1="213" p2="215" q="0" sig="1"/>
+				<Exception eps="0" p1="214" p2="215" q="0" sig="1"/>
+				<Exception eps="0" p1="216" p2="217" q="0" sig="1"/>
+				<Exception eps="0" p1="216" p2="218" q="0" sig="1"/>
+				<Exception eps="0" p1="217" p2="218" q="0" sig="1"/>
+				<Exception eps="0" p1="219" p2="220" q="0" sig="1"/>
+				<Exception eps="0" p1="219" p2="221" q="0" sig="1"/>
+				<Exception eps="0" p1="220" p2="221" q="0" sig="1"/>
+				<Exception eps="0" p1="222" p2="223" q="0" sig="1"/>
+				<Exception eps="0" p1="222" p2="224" q="0" sig="1"/>
+				<Exception eps="0" p1="223" p2="224" q="0" sig="1"/>
+				<Exception eps="0" p1="225" p2="226" q="0" sig="1"/>
+				<Exception eps="0" p1="225" p2="227" q="0" sig="1"/>
+				<Exception eps="0" p1="226" p2="227" q="0" sig="1"/>
+				<Exception eps="0" p1="228" p2="229" q="0" sig="1"/>
+				<Exception eps="0" p1="228" p2="230" q="0" sig="1"/>
+				<Exception eps="0" p1="229" p2="230" q="0" sig="1"/>
+				<Exception eps="0" p1="231" p2="232" q="0" sig="1"/>
+				<Exception eps="0" p1="231" p2="233" q="0" sig="1"/>
+				<Exception eps="0" p1="232" p2="233" q="0" sig="1"/>
+				<Exception eps="0" p1="234" p2="235" q="0" sig="1"/>
+				<Exception eps="0" p1="234" p2="236" q="0" sig="1"/>
+				<Exception eps="0" p1="235" p2="236" q="0" sig="1"/>
+				<Exception eps="0" p1="237" p2="238" q="0" sig="1"/>
+				<Exception eps="0" p1="237" p2="239" q="0" sig="1"/>
+				<Exception eps="0" p1="238" p2="239" q="0" sig="1"/>
+				<Exception eps="0" p1="240" p2="241" q="0" sig="1"/>
+				<Exception eps="0" p1="240" p2="242" q="0" sig="1"/>
+				<Exception eps="0" p1="241" p2="242" q="0" sig="1"/>
+				<Exception eps="0" p1="243" p2="244" q="0" sig="1"/>
+				<Exception eps="0" p1="243" p2="245" q="0" sig="1"/>
+				<Exception eps="0" p1="244" p2="245" q="0" sig="1"/>
+				<Exception eps="0" p1="246" p2="247" q="0" sig="1"/>
+				<Exception eps="0" p1="246" p2="248" q="0" sig="1"/>
+				<Exception eps="0" p1="247" p2="248" q="0" sig="1"/>
+				<Exception eps="0" p1="249" p2="250" q="0" sig="1"/>
+				<Exception eps="0" p1="249" p2="251" q="0" sig="1"/>
+				<Exception eps="0" p1="250" p2="251" q="0" sig="1"/>
+				<Exception eps="0" p1="252" p2="253" q="0" sig="1"/>
+				<Exception eps="0" p1="252" p2="254" q="0" sig="1"/>
+				<Exception eps="0" p1="253" p2="254" q="0" sig="1"/>
+				<Exception eps="0" p1="255" p2="256" q="0" sig="1"/>
+				<Exception eps="0" p1="255" p2="257" q="0" sig="1"/>
+				<Exception eps="0" p1="256" p2="257" q="0" sig="1"/>
+				<Exception eps="0" p1="258" p2="259" q="0" sig="1"/>
+				<Exception eps="0" p1="258" p2="260" q="0" sig="1"/>
+				<Exception eps="0" p1="259" p2="260" q="0" sig="1"/>
+				<Exception eps="0" p1="261" p2="262" q="0" sig="1"/>
+				<Exception eps="0" p1="261" p2="263" q="0" sig="1"/>
+				<Exception eps="0" p1="262" p2="263" q="0" sig="1"/>
+				<Exception eps="0" p1="264" p2="265" q="0" sig="1"/>
+				<Exception eps="0" p1="264" p2="266" q="0" sig="1"/>
+				<Exception eps="0" p1="265" p2="266" q="0" sig="1"/>
+				<Exception eps="0" p1="267" p2="268" q="0" sig="1"/>
+				<Exception eps="0" p1="267" p2="269" q="0" sig="1"/>
+				<Exception eps="0" p1="268" p2="269" q="0" sig="1"/>
+				<Exception eps="0" p1="270" p2="271" q="0" sig="1"/>
+				<Exception eps="0" p1="270" p2="272" q="0" sig="1"/>
+				<Exception eps="0" p1="271" p2="272" q="0" sig="1"/>
+				<Exception eps="0" p1="273" p2="274" q="0" sig="1"/>
+				<Exception eps="0" p1="273" p2="275" q="0" sig="1"/>
+				<Exception eps="0" p1="274" p2="275" q="0" sig="1"/>
+				<Exception eps="0" p1="276" p2="277" q="0" sig="1"/>
+				<Exception eps="0" p1="276" p2="278" q="0" sig="1"/>
+				<Exception eps="0" p1="277" p2="278" q="0" sig="1"/>
+				<Exception eps="0" p1="279" p2="280" q="0" sig="1"/>
+				<Exception eps="0" p1="279" p2="281" q="0" sig="1"/>
+				<Exception eps="0" p1="280" p2="281" q="0" sig="1"/>
+				<Exception eps="0" p1="282" p2="283" q="0" sig="1"/>
+				<Exception eps="0" p1="282" p2="284" q="0" sig="1"/>
+				<Exception eps="0" p1="283" p2="284" q="0" sig="1"/>
+				<Exception eps="0" p1="285" p2="286" q="0" sig="1"/>
+				<Exception eps="0" p1="285" p2="287" q="0" sig="1"/>
+				<Exception eps="0" p1="286" p2="287" q="0" sig="1"/>
+				<Exception eps="0" p1="288" p2="289" q="0" sig="1"/>
+				<Exception eps="0" p1="288" p2="290" q="0" sig="1"/>
+				<Exception eps="0" p1="289" p2="290" q="0" sig="1"/>
+				<Exception eps="0" p1="291" p2="292" q="0" sig="1"/>
+				<Exception eps="0" p1="291" p2="293" q="0" sig="1"/>
+				<Exception eps="0" p1="292" p2="293" q="0" sig="1"/>
+				<Exception eps="0" p1="294" p2="295" q="0" sig="1"/>
+				<Exception eps="0" p1="294" p2="296" q="0" sig="1"/>
+				<Exception eps="0" p1="295" p2="296" q="0" sig="1"/>
+				<Exception eps="0" p1="297" p2="298" q="0" sig="1"/>
+				<Exception eps="0" p1="297" p2="299" q="0" sig="1"/>
+				<Exception eps="0" p1="298" p2="299" q="0" sig="1"/>
+				<Exception eps="0" p1="300" p2="301" q="0" sig="1"/>
+				<Exception eps="0" p1="300" p2="302" q="0" sig="1"/>
+				<Exception eps="0" p1="301" p2="302" q="0" sig="1"/>
+				<Exception eps="0" p1="303" p2="304" q="0" sig="1"/>
+				<Exception eps="0" p1="303" p2="305" q="0" sig="1"/>
+				<Exception eps="0" p1="304" p2="305" q="0" sig="1"/>
+				<Exception eps="0" p1="306" p2="307" q="0" sig="1"/>
+				<Exception eps="0" p1="306" p2="308" q="0" sig="1"/>
+				<Exception eps="0" p1="307" p2="308" q="0" sig="1"/>
+				<Exception eps="0" p1="309" p2="310" q="0" sig="1"/>
+				<Exception eps="0" p1="309" p2="311" q="0" sig="1"/>
+				<Exception eps="0" p1="310" p2="311" q="0" sig="1"/>
+				<Exception eps="0" p1="312" p2="313" q="0" sig="1"/>
+				<Exception eps="0" p1="312" p2="314" q="0" sig="1"/>
+				<Exception eps="0" p1="313" p2="314" q="0" sig="1"/>
+				<Exception eps="0" p1="315" p2="316" q="0" sig="1"/>
+				<Exception eps="0" p1="315" p2="317" q="0" sig="1"/>
+				<Exception eps="0" p1="316" p2="317" q="0" sig="1"/>
+				<Exception eps="0" p1="318" p2="319" q="0" sig="1"/>
+				<Exception eps="0" p1="318" p2="320" q="0" sig="1"/>
+				<Exception eps="0" p1="319" p2="320" q="0" sig="1"/>
+				<Exception eps="0" p1="321" p2="322" q="0" sig="1"/>
+				<Exception eps="0" p1="321" p2="323" q="0" sig="1"/>
+				<Exception eps="0" p1="322" p2="323" q="0" sig="1"/>
+				<Exception eps="0" p1="324" p2="325" q="0" sig="1"/>
+				<Exception eps="0" p1="324" p2="326" q="0" sig="1"/>
+				<Exception eps="0" p1="325" p2="326" q="0" sig="1"/>
+				<Exception eps="0" p1="327" p2="328" q="0" sig="1"/>
+				<Exception eps="0" p1="327" p2="329" q="0" sig="1"/>
+				<Exception eps="0" p1="328" p2="329" q="0" sig="1"/>
+				<Exception eps="0" p1="330" p2="331" q="0" sig="1"/>
+				<Exception eps="0" p1="330" p2="332" q="0" sig="1"/>
+				<Exception eps="0" p1="331" p2="332" q="0" sig="1"/>
+				<Exception eps="0" p1="333" p2="334" q="0" sig="1"/>
+				<Exception eps="0" p1="333" p2="335" q="0" sig="1"/>
+				<Exception eps="0" p1="334" p2="335" q="0" sig="1"/>
+				<Exception eps="0" p1="336" p2="337" q="0" sig="1"/>
+				<Exception eps="0" p1="336" p2="338" q="0" sig="1"/>
+				<Exception eps="0" p1="337" p2="338" q="0" sig="1"/>
+				<Exception eps="0" p1="339" p2="340" q="0" sig="1"/>
+				<Exception eps="0" p1="339" p2="341" q="0" sig="1"/>
+				<Exception eps="0" p1="340" p2="341" q="0" sig="1"/>
+				<Exception eps="0" p1="342" p2="343" q="0" sig="1"/>
+				<Exception eps="0" p1="342" p2="344" q="0" sig="1"/>
+				<Exception eps="0" p1="343" p2="344" q="0" sig="1"/>
+				<Exception eps="0" p1="345" p2="346" q="0" sig="1"/>
+				<Exception eps="0" p1="345" p2="347" q="0" sig="1"/>
+				<Exception eps="0" p1="346" p2="347" q="0" sig="1"/>
+				<Exception eps="0" p1="348" p2="349" q="0" sig="1"/>
+				<Exception eps="0" p1="348" p2="350" q="0" sig="1"/>
+				<Exception eps="0" p1="349" p2="350" q="0" sig="1"/>
+				<Exception eps="0" p1="351" p2="352" q="0" sig="1"/>
+				<Exception eps="0" p1="351" p2="353" q="0" sig="1"/>
+				<Exception eps="0" p1="352" p2="353" q="0" sig="1"/>
+				<Exception eps="0" p1="354" p2="355" q="0" sig="1"/>
+				<Exception eps="0" p1="354" p2="356" q="0" sig="1"/>
+				<Exception eps="0" p1="355" p2="356" q="0" sig="1"/>
+				<Exception eps="0" p1="357" p2="358" q="0" sig="1"/>
+				<Exception eps="0" p1="357" p2="359" q="0" sig="1"/>
+				<Exception eps="0" p1="358" p2="359" q="0" sig="1"/>
+				<Exception eps="0" p1="360" p2="361" q="0" sig="1"/>
+				<Exception eps="0" p1="360" p2="362" q="0" sig="1"/>
+				<Exception eps="0" p1="361" p2="362" q="0" sig="1"/>
+				<Exception eps="0" p1="363" p2="364" q="0" sig="1"/>
+				<Exception eps="0" p1="363" p2="365" q="0" sig="1"/>
+				<Exception eps="0" p1="364" p2="365" q="0" sig="1"/>
+				<Exception eps="0" p1="366" p2="367" q="0" sig="1"/>
+				<Exception eps="0" p1="366" p2="368" q="0" sig="1"/>
+				<Exception eps="0" p1="367" p2="368" q="0" sig="1"/>
+			</Exceptions>
+		</Force>
+		<Force forceGroup="0" name="PeriodicTorsionForce" type="PeriodicTorsionForce" usesPeriodic="0" version="2">
+			<Torsions/>
+		</Force>
+		<Force forceGroup="0" frequency="1" name="CMMotionRemover" type="CMMotionRemover" version="1"/>
+		<Force forceGroup="0" name="HarmonicAngleForce" type="HarmonicAngleForce" usesPeriodic="0" version="2">
+			<Angles>
+				<Angle a="1.8911395297826343" k="307.7469055351179" p1="2" p2="1" p3="3"/>
+				<Angle a="1.8911395297826343" k="307.7469055351179" p1="2" p2="1" p3="4"/>
+				<Angle a="1.9187809938653142" k="558.6168716678696" p1="2" p2="1" p3="5"/>
+				<Angle a="1.8911395297826343" k="307.7469055351179" p1="3" p2="1" p3="4"/>
+				<Angle a="1.9187809938653142" k="558.6168716678696" p1="3" p2="1" p3="5"/>
+				<Angle a="1.9187809938653142" k="558.6168716678696" p1="4" p2="1" p3="5"/>
+			</Angles>
+		</Force>
+	</Forces>
+</System>

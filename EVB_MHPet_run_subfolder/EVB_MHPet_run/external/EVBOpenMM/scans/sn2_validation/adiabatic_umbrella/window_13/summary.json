@@ -1,0 +1,38 @@
+{
+  "config": {
+    "coord_interval_steps": null,
+    "coupling_amplitude_kj_mol": 83.68,
+    "coupling_width_per_kj2_mol2": 0.0,
+    "diabatic_offset_kj_mol": 0.0,
+    "equilibration_steps": 2000,
+    "friction_per_ps": 5.0,
+    "integrator": "langevin_middle",
+    "minimisation_state": "reactant",
+    "minimise_first": true,
+    "minimise_max_iterations": 200,
+    "platform": "CUDA",
+    "production_steps": 40000,
+    "random_seed": 20260439,
+    "report_interval_steps": 20,
+    "temperature_kelvin": 300.0,
+    "timestep_fs": 0.5,
+    "umbrella_dv_center_kj_mol": 313.8,
+    "umbrella_force_constant_per_kj_mol": 0.004780114722753346
+  },
+  "n_trace_rows": 2000,
+  "summary": {
+    "first_time_ps": 1.01,
+    "last_time_ps": 21.0,
+    "mean_E_minus_kj_mol": 70.2631687418401,
+    "mean_H12_kj_mol": 83.67999999999586,
+    "mean_c1sq": 0.9577814642090503,
+    "mean_c2sq": 0.04221853579055494,
+    "mean_dV_kj_mol": 382.66930873074983,
+    "n_samples": 2000,
+    "std_E_minus_kj_mol": 9.623891920658279,
+    "std_H12_kj_mol": 4.150607358417506e-12,
+    "std_c1sq": 0.004401034628675184,
+    "std_c2sq": 0.004401034628072367,
+    "std_dV_kj_mol": 22.476419893914297
+  }
+}

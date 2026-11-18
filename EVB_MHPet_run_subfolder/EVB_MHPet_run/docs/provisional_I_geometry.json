@@ -1,0 +1,38 @@
+{
+ "microstate": "option B (HIE486 + ASH450)",
+ "start_R_frame": {
+  "C(acyl)-O(H) new": 1.874,
+  "C-O(Ser ester)": 1.749,
+  "C-O(oxyanion)": 1.225,
+  "His NE2-HE2": 1.011,
+  "Asp OD2-HD2": 0.98,
+  "Asp OD2...His ND1": 2.732
+ },
+ "after_bounded_relax": {
+  "C(acyl)-O(H) new": 1.399,
+  "C-O(Ser ester)": 1.444,
+  "C-O(oxyanion)": 1.348,
+  "His NE2-HE2": 1.034,
+  "Asp OD2-HD2": 0.97,
+  "Asp OD2...His ND1": 2.674
+ },
+ "pinto_TI2_umbrella_A": {
+  "new C-O": [
+   1.47,
+   0.04
+  ],
+  "C-O(Ser)": [
+   1.54,
+   0.07
+  ],
+  "C=O": [
+   1.31,
+   0.03
+  ]
+ },
+ "pinto_TI2_ONIOM_A": {
+  "new C-O": 1.47,
+  "C-O(Ser)": 1.48,
+  "C=O": 1.33
+ }
+}

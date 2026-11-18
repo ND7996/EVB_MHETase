@@ -1,0 +1,59 @@
+{
+  "scans": {
+    "relaxed": {
+      "qm_native_units": {
+        "de_kcal_mol": 101.1543359023929,
+        "alpha_per_angstrom": 1.4075863955914003,
+        "r0_angstrom": 1.8191951404194617
+      },
+      "evb_units": {
+        "de_kj_mol": 423.2297414156119,
+        "alpha_per_nm": 14.075863955914002,
+        "r0_nm": 0.18191951404194617
+      },
+      "fit_diagnostics": {
+        "rms_residual_kcal_mol": 1.098181651961574,
+        "n_points": 23,
+        "covariance": [
+          [
+            1.511087415689476,
+            -0.020486440727212285,
+            0.0030122104881822923
+          ],
+          [
+            -0.020486440727212285,
+            0.000327064433695562,
+            -4.8091361683434895e-05
+          ],
+          [
+            0.0030122104881822923,
+            -4.8091361683434895e-05,
+            1.1622350559834806e-05
+          ]
+        ]
+      },
+      "provenance": {
+        "qm_method": "B3LYP",
+        "qm_basis": "def2-TZVP",
+        "scan_mode": "relaxed",
+        "source_directory": "morse_ccl"
+      }
+    }
+  },
+  "recommended": {
+    "label": "relaxed",
+    "evb_morse_bond_parameter": {
+      "r0_nm": 0.18191951404194617,
+      "de_kj_mol": 423.2297414156119,
+      "alpha_per_nm": 14.075863955914002
+    },
+    "qm_native": {
+      "de_kcal_mol": 101.1543359023929,
+      "alpha_per_angstrom": 1.4075863955914003,
+      "r0_angstrom": 1.8191951404194617
+    },
+    "rms_residual_kcal_mol": 1.098181651961574,
+    "qm_method": "B3LYP",
+    "qm_basis": "def2-TZVP"
+  }
+}

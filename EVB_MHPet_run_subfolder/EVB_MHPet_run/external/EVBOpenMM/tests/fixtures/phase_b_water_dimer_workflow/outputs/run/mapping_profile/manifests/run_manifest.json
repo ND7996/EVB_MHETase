@@ -1,0 +1,74 @@
+{
+  "manifest_type": "run",
+  "project": {
+    "description": "Canonical Phase B benchmark fixture for prepare-run-analyze regression coverage.",
+    "manifest_version": "evb_workflow_v1",
+    "output_root": "outputs",
+    "project_root": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow",
+    "tags": [
+      "phase-b",
+      "benchmark",
+      "water-dimer"
+    ],
+    "workflow_name": "phase-b-water-dimer-benchmark"
+  },
+  "result": {
+    "coordinate_files": [],
+    "manifest_path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/run/mapping_profile/manifests/run_manifest.json",
+    "sample_record_files": [
+      {
+        "label": "mapping_fep_evb_profile_window_records_json",
+        "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/run/mapping_profile/artifacts/records/mapping_fep_evb_profile_window_records.json"
+      }
+    ],
+    "summary_files": [
+      {
+        "label": "mapping_fep_evb_profile_summary_json",
+        "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/run/mapping_profile/artifacts/summaries/mapping_fep_evb_profile_summary.json"
+      }
+    ]
+  },
+  "spec": {
+    "coordinate_csv_interval_steps": null,
+    "coordinate_report_interval_ps": null,
+    "equilibration_steps": 0,
+    "fail_on_instability": true,
+    "friction_per_ps": 1.5,
+    "initialize_velocities": "first",
+    "integrator_name": null,
+    "lambda_schedule": [
+      {
+        "label": null,
+        "state_lambdas": {
+          "product": 0.0,
+          "reactant": 1.0
+        },
+        "steps": null,
+        "temperature_kelvin": null,
+        "timestep_fs": null
+      },
+      {
+        "label": null,
+        "state_lambdas": {
+          "product": 1.0,
+          "reactant": 0.0
+        },
+        "steps": null,
+        "temperature_kelvin": null,
+        "timestep_fs": null
+      }
+    ],
+    "output_directory": "run/mapping_profile",
+    "platform_name": null,
+    "platform_properties": {},
+    "prepared_manifest_path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/manifests/prepare_manifest.json",
+    "pressure_bar": null,
+    "production_steps": 2,
+    "random_seed": 11,
+    "sample_interval": 1,
+    "states": [],
+    "temperature_kelvin": 75.0,
+    "timestep_fs": 0.25,
+    "workflow_kind": "mapping_fep_evb_profile"
+  }
+}

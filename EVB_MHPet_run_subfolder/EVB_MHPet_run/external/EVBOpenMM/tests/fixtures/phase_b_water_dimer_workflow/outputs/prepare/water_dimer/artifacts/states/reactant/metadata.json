@@ -1,0 +1,11 @@
+{
+  "n_atoms": 9,
+  "prepared_pdb_path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/artifacts/states/reactant/prepared.pdb",
+  "residue_names": [
+    "HOH"
+  ],
+  "source_pdb_path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/inputs/reactant.pdb",
+  "state_name": "reactant",
+  "system_xml_path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/artifacts/states/reactant/state_system.xml",
+  "topology_signature_sha256": "921c12df0ae02f1732153367e592555118a3e251278aaee81a5452b49a59d436"
+}

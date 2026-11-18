@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14171a" media="(prefers-color-scheme: dark)">
+  <title>bscm_evb_protocol</title>
+  <style type="text/css">
+:root {
+--maxw: 46rem; 
+--fg: #1a1a1a; --bg: #ffffff; --muted: #5a5a5a;
+--accent: #1f5fa8; --accent2: #2e7d32;
+--border: #e2e2e2; --code-bg: #f5f6f8; --row: #fafafa;
+--val: #1b7a3d; --test: #b8860b; --prop: #7a5cb8;
+}
+@media (prefers-color-scheme: dark) {
+:root {
+--fg: #e6e6e6; --bg: #14171a; --muted: #9aa3ab;
+--accent: #6fb0ff; --accent2: #7fd089;
+--border: #2a2f35; --code-bg: #1b2026; --row: #181c20;
+--val: #5fd083; --test: #e0b84a; --prop: #b79be6;
+}
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+margin: 0;
+padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+max(3rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+color: var(--fg); background: var(--bg);
+}
+main { max-width: var(--maxw); margin: 0 auto; }
+h1, h2, h3, h4 { line-height: 1.25; font-weight: 650; margin: 1.8em 0 0.5em; }
+h1 { font-size: 1.7rem; margin-top: 0.4em; }
+h2 { font-size: 1.32rem; border-bottom: 1px solid var(--border); padding-bottom: 0.25em; }
+h3 { font-size: 1.12rem; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+p, li { overflow-wrap: anywhere; }
+strong { font-weight: 680; }
+code { background: var(--code-bg); padding: 0.12em 0.36em; border-radius: 4px;
+font: 0.86em/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+padding: 0.9em 1em; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+pre code { background: none; padding: 0; }
+blockquote { margin: 1em 0; padding: 0.2em 1em; border-left: 4px solid var(--accent);
+color: var(--muted); }
+hr { border: none; border-top: 1px solid var(--border); margin: 2em 0; }
+
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.94rem;
+display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+th, td { border: 1px solid var(--border); padding: 0.5em 0.7em; text-align: left;
+vertical-align: top; min-width: 6ch; }
+thead th { background: var(--code-bg); position: sticky; top: 0; }
+tbody tr:nth-child(even) { background: var(--row); }
+
+strong:where(:not(:empty)) {  }
+
+details#toc { margin: 1.2em 0; border: 1px solid var(--border); border-radius: 8px;
+background: var(--row); padding: 0.3em 0.9em; }
+details#toc > summary { cursor: pointer; font-weight: 650; padding: 0.5em 0;
+list-style: none; }
+details#toc > summary::-webkit-details-marker { display: none; }
+details#toc > summary::before { content: "▸ "; color: var(--accent); }
+details#toc[open] > summary::before { content: "▾ "; }
+details#toc nav ul { margin: 0.2em 0 0.6em; padding-left: 1.1em; }
+details#toc nav a { color: var(--fg); }
+
+li > a { display: inline-block; padding: 0.1em 0; }
+.meta { color: var(--muted); font-size: 0.9rem; margin: 0.2em 0 1.4em; }
+</style>
+</head>
+<body>
+<main>
+  <details id="toc" open>
+    <summary>Contents</summary>
+<ul>
+<li><a href="#bscm-chorismateprephenate--evb-catalysis-protocol-scaas-droplet-gs-seeded" id="toc-bscm-chorismateprephenate--evb-catalysis-protocol-scaas-droplet-gs-seeded">BsCM
+chorismate→prephenate — EVB catalysis protocol (SCAAS droplet,
+GS-seeded)</a>
+<ul>
+<li><a href="#0-status-as-of-2026-08-08" id="toc-0-status-as-of-2026-08-08">0. Status (as of 2026-08-08)</a></li>
+<li><a href="#1-method-principles" id="toc-1-method-principles">1.
+Method principles</a></li>
+<li><a href="#2-stage--aqueous-opls-calibration-validated" id="toc-2-stage--aqueous-opls-calibration-validated">2. Stage — aqueous
+OPLS calibration [VALIDATED]</a></li>
+<li><a href="#3-stage--ground-state-pbc-sampling--carve--droplets-validated" id="toc-3-stage--ground-state-pbc-sampling--carve--droplets-validated">3.
+Stage — ground-state PBC sampling + carve → droplets
+[VALIDATED]</a></li>
+<li><a href="#4-stage--enzyme-droplet-mapping-fep-validated-antiunder-converged" id="toc-4-stage--enzyme-droplet-mapping-fep-validated-antiunder-converged">4.
+Stage — enzyme droplet mapping-FEP [VALIDATED
+(anti)/under-converged]</a></li>
+<li><a href="#5-stage--protein-ff-isolation--converged-verdict-testingproposed" id="toc-5-stage--protein-ff-isolation--converged-verdict-testingproposed">5.
+Stage — protein-FF isolation &amp; converged verdict
+[TESTING/PROPOSED]</a></li>
+<li><a href="#validation-checklist" id="toc-validation-checklist">Validation checklist</a></li>
+<li><a href="#known-approximations--limitations" id="toc-known-approximations--limitations">Known approximations /
+limitations</a></li>
+<li><a href="#provenance" id="toc-provenance">Provenance</a></li>
+</ul></li>
+</ul>
+  </details>
+<h1 id="bscm-chorismateprephenate--evb-catalysis-protocol-scaas-droplet-gs-seeded">BsCM
+chorismate→prephenate — EVB catalysis protocol (SCAAS droplet,
+GS-seeded)</h1>
+<p><strong>System / objective.</strong> Predict <em>Bacillus
+subtilis</em> chorismate mutase (BsCM) catalysis with EVBOpenMM: the
+intramolecular, <strong>charge-conserving</strong> Claisen rearrangement
+of the chorismate dianion. Calibrate (α, H₁₂) in an aqueous SCAAS
+droplet to the experimental aqueous barrier, transfer <strong>with no
+refit</strong> to the enzyme droplet, and report <strong>catalysis =
+ΔG‡(water) − ΔG‡(enzyme)</strong>. Targets: aqueous ΔG‡ ≈ 24.5, enzyme
+ΔG‡ ≈ 15.4, ΔG° ≈ −13.2 kcal/mol → catalysis ≈ +9.1.</p>
+<p><strong>This is a <em>difference</em> deliverable → the water and
+enzyme arms MUST be treated identically</strong> (guide rule #10). §1.5
+is the enforced matched-arms contract; violating it invalidates the
+number. This protocol supersedes the PBC-PME/2 fs era (that history
+lives in <code>EXPERIMENTS_LOG.md</code>).</p>
+<hr />
+<h2 id="0-status-as-of-2026-08-08">0. Status (as of 2026-08-08)</h2>
+<p>Each element is <strong>[VALIDATED]</strong> (evidence cited),
+<strong>[TESTING]</strong> (pending result), or
+<strong>[PROPOSED]</strong> (acceptance criterion). <em>not observed ≠
+ruled out.</em></p>
+<h3 id="scorecard">Scorecard</h3>
+<table>
+<thead>
+<tr>
+<th>quantity</th>
+<th>ours</th>
+<th>target</th>
+<th>source</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>aqueous ΔG‡ (OPLS, 3 nm/1 fs)</td>
+<td>24.8 ± 1.5</td>
+<td>24.5</td>
+<td>exp</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>aqueous ΔG°</td>
+<td>−13.3 ± 1.8</td>
+<td>−13.2</td>
+<td>exp</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>enzyme ΔG‡ (OPLS protein, comparable)</td>
+<td>41 ± 20</td>
+<td>15.4</td>
+<td>exp</td>
+<td>✗ anti + under-converged</td>
+</tr>
+<tr>
+<td>catalysis (water−enzyme, OPLS protein)</td>
+<td>−16</td>
+<td>+9.1</td>
+<td>exp</td>
+<td>✗ anti</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dashboard">Dashboard</h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Status</th>
+<th>Evidence (V) / pending (T) / acceptance (P)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Genuine full-OPLS-AA/M force field</td>
+<td><strong>VALIDATED</strong></td>
+<td>SUB carboxyl-C σ=0.375/ε=0.439 (OPLS ffld, not GAFF 0.340);
+FF/charge guard 0/0/0 vs the sampled bundle.
+<code>carve_gs_to_droplet.py::guard_reconstruction_matches_bundle</code></td>
+</tr>
+<tr>
+<td>SCAAS carve pipeline (PBC frame → droplet)</td>
+<td><strong>VALIDATED</strong></td>
+<td>build from bundle CIFs (not from_prepared_bundle) +
+<strong>SUB-anchored <code>image_molecules</code></strong> + serialize;
+solvation gate 96–99% deep-bulk. <code>carve_gs_to_droplet.py</code>,
+<code>verify_droplet_solvation.py</code></td>
+</tr>
+<tr>
+<td>Aqueous OPLS calibration (3 nm/1 fs) <strong>α=119 /
+H₁₂=74</strong></td>
+<td><strong>VALIDATED</strong></td>
+<td>job 44345033 (10 seeds, +COM); <code>aq3nm_agg.py</code> → ΔG‡
+24.8/ΔG° −13.3 (exp).
+<code>figures/opls_aqueous_reaction_curves_3nm.png</code></td>
+</tr>
+<tr>
+<td>1 fs enforcement in library</td>
+<td><strong>VALIDATED</strong></td>
+<td><code>set_state_lambdas</code> warns once if dt&gt;1 fs; tests
+<code>test_two_fs_timestep_warns</code>/<code>_one_fs…</code> PASS
+(uncommitted)</td>
+</tr>
+<tr>
+<td>Matched-arms comparability contract (§1.5)</td>
+<td><strong>VALIDATED (requirement)</strong></td>
+<td>audited enzyme vs water: only environment + COM may differ; all else
+identical</td>
+</tr>
+<tr>
+<td>Enzyme ΔG‡ (OPLS protein, comparable)</td>
+<td><strong>VALIDATED (anti) / under-converged</strong></td>
+<td>job 44367418 (3 nm/1 fs/no-HMR/no-COM/0.8+1.6) @ α=119/H₁₂=74:
+<strong>41.4 ± 19.5</strong> (fwd 42.4±17) → anti; per-droplet scatter
+17→68</td>
+</tr>
+<tr>
+<td>Pocket does NOT preorganize the NAC</td>
+<td><strong>VALIDATED</strong></td>
+<td>20 ns reactant GS from the 2.36 Å near-attack pose (job 44331995)
+relaxes C2–C6 → 5.7 Å in 2 ns, 0% near-attack. Both poses converge to
+the unreactive conformer</td>
+</tr>
+<tr>
+<td>Amber-protein &quot;catalytic&quot; run (16.9) is NOT comparable</td>
+<td><strong>VALIDATED (rejected)</strong></td>
+<td>its water ref used 2 nm solute cutoff, its enzyme raised the solute
+channel to 6 nm → asymmetric −2-dianion stabilization = likely artifact;
+also 2 fs+HMR, 0.2+0.4. jobs 43378478/43383357</td>
+</tr>
+<tr>
+<td>Protein-FF isolation: Amber vs OPLS at identical protocol</td>
+<td><strong>TESTING</strong></td>
+<td>job 44415724 (Amber protein + OPLS ligand, 3 nm/1
+fs/no-HMR/no-COM/0.8+1.6, no channel raise, shared water 24.8). Pending:
+catalytic or anti?</td>
+</tr>
+<tr>
+<td>Converged enzyme barrier (enough replicas)</td>
+<td><strong>PROPOSED</strong></td>
+<td>accept when per-seed SEM of ΔG‡ &lt; ~3 kcal (needs ≫6 GS-carved
+droplets; current ±20 over 6)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict gate.</strong> Do not attribute catalysis-vs-anti to
+the <strong>protein force field</strong> until the Amber-protein
+comparable run (44415724) is analysed at α=119/H₁₂=74 against the shared
+water 24.8. Do not report a converged enzyme ΔG‡ until per-seed scatter
+is controlled (currently ±20 over 6 droplets).</p>
+<hr />
+<h2 id="1-method-principles">1. Method principles</h2>
+<ol type="1">
+<li><strong>2-state EVB, mapping-FEP.</strong> α (gas shift → ΔG°), H₁₂
+(coupling → barrier); EVB ground = ½[(ε₁+ε₂+α) − √((ε₁−ε₂−α)²+4H₁₂²)].
+<strong>α and H₁₂ are analysis-time (post-hoc); the sampling is
+α/H₁₂-independent</strong> — so any α/H₁₂ may be passed at run time and
+the profile re-analysed at the calibrated values.</li>
+<li><strong>SCAAS spherical droplet</strong> (radius R = 30 Å) with a
+fixed/neutralized periphery; <code>enable_scaas</code> supplies the
+boundary. The reacting dianion sits at the sphere centre.</li>
+<li><strong>No-refit transfer:</strong> calibrate (α, H₁₂) in the
+aqueous droplet, apply unchanged to the enzyme. Because the aqueous arm
+has <strong>no protein</strong>, the <em>same</em> aqueous calibration
+is the correct reference for <strong>any</strong> enzyme force-field
+variant (OPLS-protein, Amber-protein) — only the enzyme arm
+changes.</li>
+<li><strong>Seed the enzyme FEP from ground-state PBC MD</strong> carved
+into droplets (§Stage 2–3); the aqueous arm uses its own self-contained
+heat-up. Seeding is the one method-legitimate asymmetry besides
+COM.</li>
+</ol>
+<h3 id="15-matched-arms-comparability-contract-enforce-before-every-enzymewater-comparison">1.5
+Matched-arms comparability contract (ENFORCE before every enzyme/water
+comparison)</h3>
+<p>The catalysis number is a <strong>difference</strong>, so these MUST
+be byte-identical between the water and enzyme runs. Verify each from
+the run <strong>logs</strong>, not from the launch script (guide rule
+#11):</p>
+<table>
+<thead>
+<tr>
+<th>knob</th>
+<th>required value</th>
+<th>how it broke before</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>force field + ligand charges + LJ</td>
+<td>genuine OPLS-AA/M, SUB σ=0.375</td>
+<td>Amber-vs-OPLS mixed protein FFs; &quot;fullopls&quot; was once GAFF-LJ</td>
+</tr>
+<tr>
+<td>reactive Morse (C4–O3, C2–C6)</td>
+<td>r0 0.1437/0.1565, De 212.9/293.7, α 24.07/18.57</td>
+<td>chain A (water) vs L (enzyme) label only — values identical</td>
+</tr>
+<tr>
+<td><strong>timestep</strong></td>
+<td><strong>1 fs — NEVER 2 fs</strong> (library warns)</td>
+<td>enzyme ran 2 fs, water 1 fs</td>
+</tr>
+<tr>
+<td><strong>HMR</strong></td>
+<td><strong>OFF (hmass 0) — ever</strong></td>
+<td>enzyme ran hmass 3.0</td>
+</tr>
+<tr>
+<td><strong>nonbonded cutoff</strong></td>
+<td><strong>3 nm (= sphere radius), uniform, both arms; NO
+<code>--solute-channel-cutoff-nm</code></strong></td>
+<td>water 6.2 nm vs enzyme 2 nm; Amber enzyme raised channel to 6 nm (−2
+dianion artifact)</td>
+</tr>
+<tr>
+<td>λ schedule</td>
+<td>21 windows, step ∓0.05</td>
+<td>matched</td>
+</tr>
+<tr>
+<td>per-window sampling</td>
+<td>0.8 ns eq + 1.6 ns prod</td>
+<td>enzyme once ran defaults 0.2+0.4 (mangled <code>$COMMON</code>)</td>
+</tr>
+<tr>
+<td>water model</td>
+<td>TIP3P</td>
+<td>matched</td>
+</tr>
+<tr>
+<td>droplet radius</td>
+<td>30 Å</td>
+<td>matched</td>
+</tr>
+<tr>
+<td>α / H₁₂ (analysis)</td>
+<td>the aqueous-fitted pair (currently 119/74)</td>
+<td>RESP-fit 100/69 was wrongly applied to OPLS</td>
+</tr>
+<tr>
+<td><strong>deliberate asymmetries (allowed)</strong></td>
+<td>water: <code>--solute-com-k 5.0</code> (holds solute in sphere).
+enzyme: <strong>no COM</strong> (pocket holds it). Seeding: enzyme from
+GS-carved droplets, water self-heat.</td>
+<td>COM entropy effect is small and gets its own experiment; note it,
+don&#39;t hide it</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-stage--aqueous-opls-calibration-validated">2. Stage — aqueous
+OPLS calibration [VALIDATED]</h2>
+<p>Build the aqueous OPLS droplet
+(<code>bundle_droplet_30A_fullopls</code>, genuine ffld LJ + OPLS
+charges). Run <code>run_droplet_fep.py</code> — 10 seeds, forward λ:1→0,
+<strong><code>--solute-cutoff-nm 3.0 --window-eq-ns 0.8 --window-prod-ns 1.6 --timestep-fs 1.0 --hmass 0.0 --solute-com-k 5.0</code></strong>.
+Aggregate (<code>aq3nm_agg.py</code>): Åqvist single-(α,H₁₂) fit on the
+10-replica averaged profile to exp 24.5/−13.2 → <strong>α=119,
+H₁₂=74</strong>. <em>Re-run whenever the cutoff/timestep/FF changes —
+the calibration is protocol-specific.</em></p>
+<h2 id="3-stage--ground-state-pbc-sampling--carve--droplets-validated">3.
+Stage — ground-state PBC sampling + carve → droplets [VALIDATED]</h2>
+<p>GS: <code>run_gs_endpoint_pbc.py</code> (periodic OPLS enzyme bundle,
+<code>restrict_integration_to_endpoint(regular_ff=True)</code>,
+<strong>1 fs</strong> production with checkpoint-restart net, graded
+restrained equilibration). 3 reactant + 3 product seeds × 200 ns. Carve
+decorrelated frames with <code>carve_gs_to_droplet.py</code> (§VALIDATED
+pipeline above); <strong>each droplet must pass
+<code>verify_droplet_solvation.py</code> (≥95% deep-bulk)</strong>
+before use. Do <strong>[VALIDATED]</strong> FF/charge guard on the
+carve. <em>Caveat: on the reactant diabat the forming C2–C6 relaxes to
+~5 Å; the modelled pocket does not hold the near-attack conformation
+(see dashboard).</em></p>
+<h2 id="4-stage--enzyme-droplet-mapping-fep-validated-antiunder-converged">4.
+Stage — enzyme droplet mapping-FEP [VALIDATED
+(anti)/under-converged]</h2>
+<p><code>run_enzyme_droplet_fep.py</code> per droplet: forward (reactant
+droplets, λ:1→0) + reverse (product droplets, λ:0→1). <strong>Settings
+from §1.5, verbatim.</strong> Edit each droplet&#39;s
+<code>scaas_metadata.json</code> <code>nonbonded_cutoff_nm</code>→3.0
+(the runner reads the cutoff from metadata; it has no CLI override).
+Analyse at the aqueous α/H₁₂. Current: ΔG‡ 41 ± 20 (anti), badly
+under-converged.</p>
+<h2 id="5-stage--protein-ff-isolation--converged-verdict-testingproposed">5.
+Stage — protein-FF isolation &amp; converged verdict
+[TESTING/PROPOSED]</h2>
+<p>Run each enzyme FF variant at the identical §1.5 protocol against the
+<strong>shared</strong> aqueous 24.8; the only difference is the protein
+FF (+ the noted seeding). Accept a protein-FF claim only when both
+variants are comparable. Accept a converged ΔG‡ only when the per-seed
+SEM &lt; ~3 kcal (⇒ many more carved droplets).</p>
+<h2 id="validation-checklist">Validation checklist</h2>
+<ul>
+<li>[VALIDATED] genuine OPLS FF (guard 0/0/0); aqueous reproduces exp
+(α=119/H₁₂=74, ΔG‡ 24.8).</li>
+<li>[VALIDATED] every droplet passes the ≥95% deep-bulk solvation
+gate.</li>
+<li>[VALIDATED] §1.5 matched-arms contract audited (only environment +
+COM differ).</li>
+<li>[VALIDATED] library refuses/ warns EVB &gt; 1 fs.</li>
+<li>[TESTING] Amber-vs-OPLS protein FF at identical protocol
+(44415724).</li>
+<li>[PROPOSED] converged enzyme ΔG‡ (per-seed SEM &lt; 3 kcal).</li>
+</ul>
+<h2 id="known-approximations--limitations">Known approximations /
+limitations</h2>
+<ul>
+<li>2-state EVB, fixed diabatic charges — no electronic polarization; a
+charge-conserving pericyclic reaction gives the environment little
+electrostatic handle.</li>
+<li>SCAAS finite droplet + neutralized periphery is not PBC-PME; the 3
+nm cutoff truncates the −2 dianion at the sphere boundary (deliberate —
+a 6 nm/no-cutoff sum on a net −2 solute oscillates ±100 with
+cutoff).</li>
+<li>The modelled reactant complex does not preorganize the near-attack
+conformation (relaxes to ~5 Å); BsCM catalysis is <em>attributed</em> to
+NAC preorganization, so this is a standing model gap, <strong>not
+observed to be corrected by any pose/FF tried</strong> (not the same as
+ruled in/out).</li>
+<li>Enzyme ΔG‡ is under-converged (±20 over 6 GS-carved droplets); the
+barrier is soft, the anti <em>sign</em> is (so far) robust.</li>
+</ul>
+<h2 id="provenance">Provenance</h2>
+<ul>
+<li><strong>Library:</strong> <code>evbopenmm</code>, MN5 editable
+install
+<code>/gpfs/projects/bsc72/mfloor/EVBOpenMM_oplsaam_enz/src</code> (use
+the SAME lib for water and enzyme). 1 fs warning in
+<code>system.py::set_state_lambdas</code> (local, uncommitted).</li>
+<li><strong>Runners:</strong> <code>run_droplet_fep.py</code> (water;
+<code>--solute-cutoff-nm</code> overrides cutoff),
+<code>run_enzyme_droplet_fep.py</code> (enzyme; cutoff comes from
+<code>scaas_metadata.json</code>, no CLI override — edit the metadata),
+<code>run_gs_endpoint_pbc.py</code> (GS),
+<code>carve_gs_to_droplet.py</code> (carve, FF-guarded).</li>
+<li><strong>Bundles (MN5):</strong> aqueous
+<code>opls_fullff_v2/bundle_droplet_30A_fullopls</code>; periodic enzyme
+<code>opls_pbc_gs/bundle_periodic_opls_enz</code> (extended pose) &amp;
+<code>…_nac</code> (2.36 Å NAC pose); Amber-protein enzyme droplet
+<code>enzyme/opls_fullff/bundle_enzyme_droplet_30A_fullopls</code>.</li>
+<li><strong>Run dirs (MN5):</strong> water
+<code>opls_fullff_v2/runs_aq_3nm</code>; enzyme
+<code>enz_fep_gsseed/probe3nm_out</code>; Amber test
+<code>enz_fep_gsseed/amber3nm_out</code>.</li>
+<li><strong>Env:</strong>
+<code>/gpfs/projects/bsc72/conda_envs/openmm_cuda/bin/python</code>;
+<code>EVBOPENMM_SCAAS_EXPERIMENTAL_DEVICE_UPDATE=1</code>.</li>
+</ul>
+<h3 id="reproducibility-gotchas-cost-real-time--do-exactly-this">Reproducibility
+gotchas (cost real time — do exactly this)</h3>
+<ul>
+<li><strong>NEVER build SLURM via nested heredoc through ssh</strong> —
+the quoting mangles <code>$COMMON</code>/<code>$DIR</code> and the run
+silently uses argparse <strong>defaults</strong> (0.2+0.4, α112/42).
+Write the script <strong>locally</strong>, <code>rsync</code> it, then
+<code>sbatch</code>.</li>
+<li><strong>Always confirm the <em>logged</em> protocol after
+launch</strong>
+(<code>grep &#39;ns/window\|HMR\|cutoff\|alpha=&#39; …out</code>) — the launch
+script is not proof; the log is.</li>
+<li><strong>Carve imaging must anchor <code>image_molecules</code> on
+SUB</strong>, not a protein chain — SUB is at a subunit interface, so a
+chain anchor leaves it off-centre and the sphere comes out
+under-solvated (35% bulk).</li>
+<li><strong>Enzyme cutoff is set via
+<code>scaas_metadata.json</code></strong>, not a CLI flag; do
+<strong>not</strong> use <code>--solute-channel-cutoff-nm</code> (it
+re-introduces the reacting-dianion cutoff asymmetry).</li>
+<li><strong>Verify what you were handed:</strong> a &quot;fullopls&quot; bundle
+may be OPLS-charges-on-GAFF-LJ — check SUB σ (0.375 OPLS vs 0.340 GAFF)
+before trusting it as a force-field result.</li>
+<li>System-dependent throughput (~50 ns/replica ≈ 5 h at 1 fs on H100)
+lives in <code>EXPERIMENTS_LOG.md</code>.</li>
+</ul>
+</main>
+</body>
+</html>

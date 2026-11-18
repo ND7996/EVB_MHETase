@@ -1,0 +1,117 @@
+{
+  "active_substage": null,
+  "attempt": 1,
+  "detail": "Prepare workflow completed successfully.",
+  "error_message": null,
+  "generated_files": [
+    {
+      "label": "prepare_manifest_json",
+      "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/manifests/prepare_manifest.json"
+    },
+    {
+      "label": "prepare_summary",
+      "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/artifacts/shared/prepare_summary.json"
+    },
+    {
+      "label": "parameter_bundle",
+      "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/artifacts/shared/parameter_bundle.json"
+    },
+    {
+      "label": "reactant_prepared_pdb",
+      "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/artifacts/states/reactant/prepared.pdb"
+    },
+    {
+      "label": "reactant_metadata_json",
+      "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/artifacts/states/reactant/metadata.json"
+    },
+    {
+      "label": "reactant_system_xml",
+      "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/artifacts/states/reactant/state_system.xml"
+    },
+    {
+      "label": "product_prepared_pdb",
+      "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/artifacts/states/product/prepared.pdb"
+    },
+    {
+      "label": "product_metadata_json",
+      "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/artifacts/states/product/metadata.json"
+    },
+    {
+      "label": "product_system_xml",
+      "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/artifacts/states/product/state_system.xml"
+    }
+  ],
+  "record_type": "stage_resume_state",
+  "restart_metadata_file": null,
+  "stage_manifest_path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/manifests/prepare_manifest.json",
+  "stage_name": "prepare",
+  "stage_root": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer",
+  "status": "completed",
+  "substages": [
+    {
+      "detail": null,
+      "generated_files": [],
+      "name": "build_evb_system",
+      "restart_metadata_file": null,
+      "status": "completed"
+    },
+    {
+      "detail": null,
+      "generated_files": [],
+      "name": "solvate_states",
+      "restart_metadata_file": null,
+      "status": "completed"
+    },
+    {
+      "detail": null,
+      "generated_files": [],
+      "name": "enable_scaas",
+      "restart_metadata_file": null,
+      "status": "completed"
+    },
+    {
+      "detail": null,
+      "generated_files": [
+        {
+          "label": "prepare_manifest_json",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/manifests/prepare_manifest.json"
+        },
+        {
+          "label": "prepare_summary",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/artifacts/shared/prepare_summary.json"
+        },
+        {
+          "label": "parameter_bundle",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/artifacts/shared/parameter_bundle.json"
+        },
+        {
+          "label": "reactant_prepared_pdb",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/artifacts/states/reactant/prepared.pdb"
+        },
+        {
+          "label": "reactant_metadata_json",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/artifacts/states/reactant/metadata.json"
+        },
+        {
+          "label": "reactant_system_xml",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/artifacts/states/reactant/state_system.xml"
+        },
+        {
+          "label": "product_prepared_pdb",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/artifacts/states/product/prepared.pdb"
+        },
+        {
+          "label": "product_metadata_json",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/artifacts/states/product/metadata.json"
+        },
+        {
+          "label": "product_system_xml",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/prepare/water_dimer/artifacts/states/product/state_system.xml"
+        }
+      ],
+      "name": "write_prepare_outputs",
+      "restart_metadata_file": null,
+      "status": "completed"
+    }
+  ]
+}

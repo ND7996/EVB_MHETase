@@ -1,0 +1,10 @@
+{
+ "protonated_asp_oxygen": "OD2",
+ "hd1_to_oxygen_distances_A": {
+  "OD1": 2.479,
+  "OD2": 1.622
+ },
+ "new_asp_O-H_A": 0.98,
+ "atoms": 8091,
+ "moved_nucleus": "His486 HD1 -> Asp450 HD2"
+}

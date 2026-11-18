@@ -1,0 +1,14 @@
+EVB replica thermochemistry summary
+==================================
+states: reactant, product
+replicas: 2
+minimum replicas per profile bin: 1
+
+dG‡ (kcal/mol): mean=, std=, sem=
+dG0 (kcal/mol): mean=, std=, sem=
+
+Warnings:
+- Not enough populated bins for robust RS/TS/PS detection.
+- No transition-state maximum detected in dGg profile.
+- Not enough populated bins for robust RS/TS/PS detection.
+- No transition-state maximum detected in dGg profile.
