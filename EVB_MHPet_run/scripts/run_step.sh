@@ -12,11 +12,11 @@
 #             fit     per-replica alpha/H12 fit to the Pinto enzyme targets (acknowledges that this is a target match, not a prediction)
 #             plot    figures for this step: runs/classical/plots/legN.png (window overlap, mean gap, neighbour overlap and, if the fit exists, the fitted EVB profile)
 #             all     setup, equil, sample
-#   PLATFORM  CUDA (default) | OpenCL | CPU        REPLICAS  default 3 (the fitter needs >= 3)
+#   PLATFORM  CUDA (default) | OpenCL | CPU        REPLICAS  default 2 (env NREP). The normal fit needs >= 3: with fewer, the fit runs with --diagnostic (labelled, not production)
 # Extra sampler arguments can be passed through SAMPLE_ARGS, e.g. SAMPLE_ARGS="--equil-steps 40000 --prod-steps 400000".
 set -euo pipefail
 cd "$(dirname "$0")/.."
-STEP="${1:?step 1 or 2}"; STAGE="${2:?stage}"; PLAT="${3:-CUDA}"; NREP="${4:-3}"
+STEP="${1:?step 1 or 2}"; STAGE="${2:?stage}"; PLAT="${3:-CUDA}"; NREP="${4:-${NREP:-2}}"
 case "$STEP" in
   1) STATE=R; LEGDIR=leg1_R_I_fep; EQ0=10;  FEP0=100;;
   2) STATE=I; LEGDIR=leg2_I_P_fep; EQ0=20;  FEP0=200;;
@@ -47,7 +47,8 @@ case "$STAGE" in
     python scripts/analyze_mapping_sampling.py "${dirs[@]}" --out "$RUN/leg${STEP}_sampling_diagnostics.json";;
   fit)
     dirs=(); for r in $(reps); do dirs+=("$RUN/$LEGDIR/replica$r"); done
-    python scripts/fit_leg_alpha_h12.py --leg "$STEP" --acknowledge-enzyme-target-fit "${dirs[@]}";;
+    diag=(); if [ "$NREP" -lt 3 ]; then diag=(--diagnostic); echo "NOTE: $NREP replicas -> fit runs in --diagnostic mode (relaxes the replica-count, coverage and duration gates; result is labelled diagnostic, not production)."; fi
+    python scripts/fit_leg_alpha_h12.py --leg "$STEP" --acknowledge-enzyme-target-fit "${diag[@]}" "${dirs[@]}";;
   plot)
     dirs=(); for r in $(reps); do dirs+=("$RUN/$LEGDIR/replica$r"); done
     fitargs=(); [ -f "$RUN/leg${STEP}_fit.json" ] && fitargs=(--fit "$RUN/leg${STEP}_fit.json")
