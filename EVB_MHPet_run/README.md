@@ -1,92 +1,182 @@
-# MHETase: two-step deacylation with EVBOpenMM
+# MHETase two-step EVBOpenMM workflow
 
-This folder contains the lab Amber inputs and a **provisional two-event EVB workflow**: AEI (R) → tetrahedral intermediate TI2 (I) → products (P). The intermediate builder and both mapping-FEP drivers are implemented. **There is no calibrated or converged MHETase EVB result yet.**
+This folder contains inputs and scripts for MHETase **deacylation**:
 
-Recorded software checks: 45 tests pass (one real-PDF check is skipped), both CPU mapping smoke tests complete, and both scaffolds rebuild. See [the review](docs/REVIEW_2026-11-17.md), [protocol](PROTOCOL.md), [proposal](proposal/PROPOSAL.md), and [GPU commands](RUN_ON_GPU.md). Supplied historical reports remain under `docs/`; newly run checks are distinguished in `docs/review_2026-11-17/`.
+**R (acyl-enzyme, AEI) → I (tetrahedral intermediate, TI2) → P (products).**
 
-## Start here: the active run folder
+Step 1 samples water attack and intermediate formation; step 2 samples intermediate collapse and product formation. These are two events within deacylation. The workflow can build, equilibrate, sample, analyse and fit each leg. **There is no validated, converged two-step EVB result yet.**
 
-All commands in this README, [RUN_STEPS.md](RUN_STEPS.md) and [RUN_ON_GPU.md](RUN_ON_GPU.md) run from:
+## 1. Working directory and installation
 
-```bash
-cd /home/hp/nayanika/github/EVB_MHETase/EVB_MHPet_run
-```
-
-Keep your terminal in this folder when running the commands. It contains `scripts/`, `configs/`, `structures/`, `external/` and `environment.yml`.
-
-### Where calculations are saved
-
-`runs/` is the local calculation folder **inside `EVB_MHPet_run/`**. The scripts create it as needed. It is ignored by Git because it contains generated calculation files and results, so it normally does not appear on GitHub and is not included in `git pull`.
-
-```text
-EVB_MHPet_run/                 ← run commands here
-├── scripts/                   Python scripts and shell runners
-├── configs/                   calculation settings
-├── structures/                prepared input structures supplied with GitHub
-├── external/                  bundled EVBOpenMM
-└── runs/classical/            local calculation files and results
-    ├── solvated/              restored R, I and P states
-    ├── eq/                    equilibrated starting states
-    ├── leg1_R_I_fep/           step 1 sampling, separated by replica
-    ├── leg2_I_P_fep/           step 2 sampling, separated by replica
-    └── plots/                 generated figures
-```
-
-On your laptop, the calculation folder is therefore:
-`/home/hp/nayanika/github/EVB_MHETase/EVB_MHPet_run/runs/classical/`.
-
-**Do not change directory into `runs/` to execute the documented commands.** For example, `python scripts/check_environment.py` is run from `EVB_MHPet_run/`, and the runners write their outputs under `runs/classical/`. Back up `runs/` separately: pushing source changes to GitHub does not back up these calculations.
-
-For an already installed environment:
-
-```bash
-conda activate mhpet-two-step
-python scripts/check_environment.py --platform CUDA
-```
-
-For the two reaction steps, continue with **[RUN_STEPS.md](RUN_STEPS.md)**. For preflight details, prepared-state restoration, equilibration and sampling settings, use **[RUN_ON_GPU.md](RUN_ON_GPU.md)**. On another machine, replace only the initial `cd` path with that machine's checkout location; the script/config paths stay relative.
-
-## Included software and structures
-
-- **EVBOpenMM** (pinned revision `dedf301`) is vendored in `external/EVBOpenMM/` with a checksum manifest; every script finds it through `scripts/evbopenmm_locator.py` (`$EVBOPENMM_SRC`, then `external/EVBOpenMM/src`, then `../EVBOpenMM/src`). `python scripts/check_environment.py` verifies it. See [RUN_ON_GPU.md](RUN_ON_GPU.md).
-- **Prepared structures**: R (AEI), I (TI2), P for both steps are in [`structures/`](structures/README.md) with hashes; restore with `scripts/restore_prepared_structures.py` or rebuild with `scripts/prepare_all.sh`.
-- [Our R and I against Pinto's reported geometries](docs/PINTO_STRUCTURE_CHECK.md): R matches Pinto's AEI within about 2 SD; the classical I has shorter C-O single bonds than Pinto's TI2. Pinto publishes no coordinates.
-- Later assessment, calibration-route options and a draft author data request: `docs/calibration_evidence/`. Reviewed runtime code and the default (literature) parameter record are unchanged.
-
-## What is available
-
-- Classical R/I/P builders, shared solvent and ten Na+ ions: **84,829 particles per state**, neutral to rounding, with bijective maps and equal mapped masses.
-- A provisional TI2 microstate: **HIE486 + ASH450**. His HD1 moves to Asp HD2; the other transferred proton moves from water H2 to His HE2 and finally Ser HG. The intermediate is constructed from a transformed path snapshot, not a validated QM/MM TI2 geometry.
-- Two EVBOpenMM scaffolds, each with five reactive pairs, Amber Lorentz–Berthelot mixing and periodic PME. The carbonyl/bond-order and transferred reactive terms still need physical validation.
-- Literature-derived Morse/soft-pair candidates; several are analogues from an OPLS epoxide-hydrolase model, not validated Amber MHETase parameters. Literature transfer does **not** establish that further QM/reference validation is unnecessary.
-- Preparation, bounded relaxation, NVT/NPT equilibration, mapping sampling and per-replica target fitting scripts, with checks for atom order, finite data, run identity and replica duplication.
-
-Pinto et al. (2021) describe deacylation as water attack to a transient tetrahedral intermediate, followed by collapse and TPA release. The proposal uses their event-specific profile: the reported rate-limiting barrier is 19.35 ± 0.15 kcal/mol; the roughly 1.86 ± 0.08 kcal/mol collapse barrier is a reading from the plotted profile. The corresponding event reaction energies and overall reaction energy are also figure-derived and remain provisional; see [the target record](reference/pinto2021_targets.json). Platero-Rochart et al. (2023) instead used steered DFTB3/MM dynamics with coupled water-attack and Ser–acyl-cleavage distances and reported a single overall barrier of 18.22 kcal/mol. They did not report separate barriers for the two events and did not identify a tetrahedral intermediate along their global path. We use Pinto for the two event-specific references; the Platero-Rochart value is an overall comparison only. Neither value sets EVB coupling or Morse parameters.
-
-## Install and prepare
-
-After pulling the repository, enter `/home/hp/nayanika/github/EVB_MHETase/EVB_MHPet_run`. For a new environment and the prepared-state route:
+Run all commands from the directory containing this README and `scripts/`. On the current laptop:
 
 ```bash
 cd /home/hp/nayanika/github/EVB_MHETase/EVB_MHPet_run
+```
+
+For a new environment:
+
+```bash
 conda env create -f environment.yml
 conda activate mhpet-two-step
-python scripts/check_environment.py --platform CUDA
-python scripts/restore_prepared_structures.py
 ```
 
-If the environment already exists, skip its creation and activate it. Run the restoration command only for a fresh calculation layout. If `runs/classical/solvated/` already exists, the restoration script stops to preserve it; continue with the next unfinished stage in [RUN_STEPS.md](RUN_STEPS.md). Do not delete existing calculations to repeat setup. For rebuilding from lab inputs instead of restoring the committed states, use `bash scripts/prepare_all.sh CUDA` in a fresh run layout. Bounded relaxation is 200 steps × 0.25 fs = **0.05 ps**, not equilibration.
+If the environment already exists, update it instead:
 
-For EVBOpenMM installation, GPU preflight, both-event smoke checks, equilibration, sampling and fitting, follow **[RUN_ON_GPU.md](RUN_ON_GPU.md)**. Start with smoke tests on your GPU; this review had only CPU/Reference platforms. Durations and window counts are diagnostic starting choices, not validated production settings.
+```bash
+conda env update -f environment.yml
+conda activate mhpet-two-step
+```
 
-## What is still needed
+EVBOpenMM is included in `external/EVBOpenMM/` at pinned revision `dedf301`. No private GitHub login or separate installation is needed. The environment supplies OpenMM, NumPy, SciPy, ParmEd, NetworkX, Biopython, PyMBAR and Matplotlib.
 
-1. Verify the target transcriptions from the article PDF and review TI2 geometry/protonation and transferred reactive parameters. TS3/TS4 Cartesian references are absent; they are useful for path validation, though EVB window sampling does not itself require a TS PDB.
-2. Run GPU preflight and both-event stability checks, then meaningful equilibration with density/energy/site-geometry monitoring.
-3. Sample at least three independently equilibrated replicas per event, establish window overlap, decorrelation, forward/reverse consistency and adequate effective sample sizes.
-4. Fit α/H12 with a documented reference route. Enzyme-profile fitting reproduces chosen enzyme targets and is not an independent prediction. An aqueous-reference route requires a separate aqueous model and appropriate reference data.
-5. Validate the fitted profiles and align their shared-I energy origin before assembling the overall profile. Conditional level bookkeeping is implemented; physical joint-profile validation and long-run/restart support remain pending.
+Check the NVIDIA driver and OpenMM platform before starting:
 
-`two_step_protocol.py --mode fep` remains the **validated-production readiness gate** and intentionally refuses. The provisional diagnostic sampler is `run_leg_mapping_fep.py`; changing a readiness flag does not validate the model.
+```bash
+nvidia-smi
+python scripts/check_environment.py --platform CUDA
+```
 
-Calcium remains excluded by the chosen model scope. The one-step lane elsewhere is untouched. Generated Systems, trajectories, checkpoints and records stay under ignored `runs/`; only inputs, code and small audit reports are committed.
+Continue only when the CUDA check passes. If `nvidia-smi` works but OpenMM only lists CPU/Reference, inspect the CUDA plugin errors:
+
+```bash
+python -c "import openmm; print(openmm.Platform.getPluginLoadFailures())"
+```
+
+For the current laptop's driver reporting CUDA 13.2, avoid a newer CUDA 13.5 runtime. A compatible Conda selection to try is:
+
+```bash
+conda install -c conda-forge "openmm=8.4.*" "cuda-version=12.8"
+python scripts/check_environment.py --platform CUDA
+```
+
+The reported driver CUDA version is a compatibility limit, not proof that the Conda runtime or OpenMM plugin works. On a cluster, use a GPU allocation with a compatible driver. CPU/Reference checks are useful for troubleshooting; they do not verify CUDA or provide practical full-system sampling speed.
+
+## 2. Inputs and local calculation folders
+
+| Folder | Purpose |
+|---|---|
+| `scripts/` | Preparation, equilibration, sampling, fitting and plotting |
+| `configs/` | Reactive parameter records and other settings |
+| `structures/` | Prepared R/I/P inputs and maps, with checksum manifest |
+| `external/EVBOpenMM/` | Bundled EVBOpenMM source |
+| `runs/classical/` | Active local calculation files and results |
+| `proposal/` | Current project proposal and remaining work |
+
+The newly uploaded top-level `solvated/` and `evb_inputs/` folders are additional supplied files. **The documented runners use `runs/classical/solvated/` and `runs/classical/evb_inputs/`, not those top-level folders.** Use the restoration command below to populate the expected layout from the checksummed prepared inputs.
+
+`runs/` is ignored by Git. It is created locally and normally does not appear on GitHub. `git pull` updates source files; it does not download your local calculations. Back up `runs/` separately. Stay in `EVB_MHPet_run/` when executing commands; do not change directory into `runs/`.
+
+For a fresh calculation layout:
+
+```bash
+python scripts/restore_prepared_structures.py
+python scripts/build_two_leg_scaffolds.py --leg 1
+python scripts/build_two_leg_scaffolds.py --leg 2
+```
+
+Restoration refuses to overwrite an existing `runs/classical/solvated/`. If it is already present, keep it and continue from the next unfinished stage. Existing scaffold/output directories may also be preserved or rejected by individual scripts; read the message rather than deleting results. To rebuild from lab inputs instead, use `bash scripts/prepare_all.sh CUDA` in a separate fresh checkout/layout; see [GPU guide](RUN_ON_GPU.md).
+
+## 3. Test both steps on the GPU
+
+```bash
+bash scripts/run_step.sh 1 smoke CUDA
+bash scripts/run_step.sh 2 smoke CUDA
+```
+
+These tiny runs check execution and finite energies. They are not usable for fitting and do not establish stability. Inspect the geometry and energies, then increase stress-test duration progressively before committing to long sampling. Smoke output directories must be fresh.
+
+## 4. Step 1: R → I
+
+Run each command after inspecting the preceding stage:
+
+```bash
+bash scripts/run_step.sh 1 equil CUDA 3
+bash scripts/run_step.sh 1 sample CUDA 3
+bash scripts/run_step.sh 1 analyze CUDA 3
+bash scripts/run_step.sh 1 plot CUDA 3
+```
+
+This equilibrates three R starts and samples three mapping replicas. Review temperature, density, reactive-site distances, energy stability and sampling diagnostics. The plot can show sampling diagnostics before a fit exists.
+
+Only after reviewing those checks and the reference targets:
+
+```bash
+bash scripts/run_step.sh 1 fit CUDA 3
+bash scripts/run_step.sh 1 plot CUDA 3
+```
+
+## 5. Step 2: I → P
+
+```bash
+bash scripts/run_step.sh 2 equil CUDA 3
+bash scripts/run_step.sh 2 sample CUDA 3
+bash scripts/run_step.sh 2 analyze CUDA 3
+bash scripts/run_step.sh 2 plot CUDA 3
+```
+
+This equilibrates three I starts. After reviewing the diagnostics and reference targets:
+
+```bash
+bash scripts/run_step.sh 2 fit CUDA 3
+bash scripts/run_step.sh 2 plot CUDA 3
+```
+
+Replicas run sequentially in each wrapper command. Always specify `3` for the normal fitting route: the wrapper otherwise defaults to two replicas and selects diagnostic fitting. Three replicas are a minimum gate, not proof of convergence. The fit matches enzyme reference targets; it is not an independent prediction of those barriers.
+
+## 6. Simulation length and longer runs
+
+Defaults are defined by command-line arguments in `scripts/equilibrate_state.py` and `scripts/run_leg_mapping_fep.py`:
+
+| Setting | Default |
+|---|---|
+| Temperature | 303.15 K |
+| Timestep | 0.25 fs |
+| Endpoint equilibration | Five 20 ps heating stages, then 500 ps NPT per replica |
+| Mapping windows | 51, from λ = 1 to 0 |
+| Equilibration per window | 10,000 steps = 2.5 ps |
+| Production per window | 80,000 steps = 20 ps |
+| Energy-gap sample interval | 10 steps |
+
+To increase mapping equilibration to 10 ps and production to 100 ps per window, use these commands **instead of the default sample commands**, with fresh output directories:
+
+```bash
+SAMPLE_ARGS="--equil-steps 40000 --prod-steps 400000" bash scripts/run_step.sh 1 sample CUDA 3
+SAMPLE_ARGS="--equil-steps 40000 --prod-steps 400000" bash scripts/run_step.sh 2 sample CUDA 3
+```
+
+`SAMPLE_ARGS` also accepts `--lambda-points` or `--lambda-schedule`. Add windows where measured overlap is poor. For longer endpoint equilibration, use the explicit `equilibrate_state.py` commands and `--heat-steps`/`--npt-steps` described in [RUN_ON_GPU.md](RUN_ON_GPU.md); `SAMPLE_ARGS` affects sampling only. Time in ps = steps × timestep in fs / 1000. Wall time depends on the GPU; no overnight completion is guaranteed.
+
+Changing settings does not resume an existing calculation. Automatic interrupted-run recovery of unsaved mapping records is not implemented. Preserve old runs and use a separate checkout/layout or the explicit `--run-dir`/`--out` options for a new experiment.
+
+## 7. Results and trajectories
+
+| Output | Location under `runs/classical/` |
+|---|---|
+| Equilibrated starts | `eq/R_rep1/`, `eq/I_rep1/`, etc. |
+| Step 1 replicas | `leg1_R_I_fep/replica1/`, `replica2/`, `replica3/` |
+| Step 2 replicas | `leg2_I_P_fep/replica1/`, `replica2/`, `replica3/` |
+| Sampling diagnostics | `leg1_sampling_diagnostics.json`, `leg2_sampling_diagnostics.json` |
+| Fits | `leg1_fit.json`, `leg2_fit.json` |
+| Figures | `plots/leg1.png`, `plots/leg1.svg`, and corresponding `leg2` files |
+
+Each sampled replica writes `records.pkl`, `run_summary.json`, `sampling_diagnostics.json`, `energies.csv`, `trajectory.dcd` and `checkpoint.chk`. DCD reporting is every 1,000 steps; checkpoints are every 10,000 steps and at completion. Very short smoke runs may finish before reporter intervals. Mapping records are saved after all windows, so a checkpoint alone does not recover unsaved energy records. These are OpenMM outputs, not Q `.en` files.
+
+Use `runs/classical/evb_inputs/R.cif` as the step-1 trajectory topology and `I.cif` for step 2. DCD inspection helps check geometry; it does not by itself demonstrate a reaction free-energy barrier. Load only your own trusted pickle records for analysis.
+
+## 8. Scientific status and remaining work
+
+Prepared R/I/P states contain 84,829 particles each, shared solvent and ten Na+ ions; atom maps are bijective and charges are conserved to rounding. The provisional I uses HIE486/ASH450. Both scaffolds have five reactive pairs and periodic PME. These construction checks do not validate the reaction model.
+
+The [Pinto target record](reference/pinto2021_targets.json) records a step-1 barrier of 19.35 ± 0.15 kcal/mol, a step-2 barrier of 1.86 ± 0.08 kcal/mol relative to TI2, and an overall reaction free energy of −10.46 ± 0.04 kcal/mol. The TI2 level (about +11.36 kcal/mol) is figure-derived; step 2's reaction energy is derived from it. These are supplied literature transcriptions with source/reading qualifications, not measured outputs of this workflow. See [sources](reference/SOURCES.md) and the [proposal](proposal/PROPOSAL.md).
+
+Before a physical two-step result can be claimed:
+
+- Validate TI2 geometry/protonation and transferred reactive parameters; several Morse/soft-pair terms are chemical analogues. TS3/TS4 coordinate references are absent.
+- Establish GPU stability, adequate equilibration, window overlap, decorrelation and independent-replica agreement.
+- Review reference data and calibrate α (state energy shift) and H12 (coupling), with the calibration route documented. Enzyme-target fitting reproduces chosen targets; an aqueous-reference model is not supplied.
+- Resolve the shared-intermediate Hamiltonian mismatch before combining the two legs. An endpoint energy offset is not a sampled free-energy correction.
+
+The level-assembly tool is conditional bookkeeping, not a validated combined profile; no production assembly command is recommended here. `two_step_protocol.py --mode fep` remains a separate readiness gate and intentionally refuses an unvalidated model. The provisional sampling route above uses `run_leg_mapping_fep.py`. Calcium is excluded from this model's chosen scope.
+
+[Detailed GPU workflow](RUN_ON_GPU.md) · [Mechanism/protocol](PROTOCOL.md) · [Structure comparison](docs/PINTO_STRUCTURE_CHECK.md) · [Proposal](proposal/PROPOSAL.md)

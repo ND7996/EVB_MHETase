@@ -17,8 +17,8 @@
       "sha256": "edabc0ceb0ad9aa231d70330942e19408287fcaf97e3c06f67698f9bede2655f"
     },
     "README.md": {
-      "bytes": 8940,
-      "sha256": "40600ad2550d4ece64c9151f649ea947d54cada667a515e8bec762c67d146652"
+      "bytes": 10483,
+      "sha256": "016fb334d60d594d66ac26954de94288deb8e42465bb0420d5b4a3577d7dcf92"
     },
     "RUN_ON_GPU.md": {
       "bytes": 10598,
@@ -505,8 +505,8 @@
       "sha256": "1fdecca3d58f6cb4579b6b8f1ddfdb386075364f56ffe36e2a341981d3cf8d6e"
     },
     "environment.yml": {
-      "bytes": 219,
-      "sha256": "0039db7b3b06953048cbc9cf309799d3b59ef5630468146ad84254f5e492acc9"
+      "bytes": 234,
+      "sha256": "4397d2ac3244de73080a2490bd0f8c71426420ff56db68564c8ea18cf776d0b7"
     },
     "proposal/MHETase_project_proposal_two_step_deacylation.docx": {
       "bytes": 302862,
@@ -749,6 +749,6 @@
     "date": "2026-11-19",
     "active_folder": "EVB_MHPet_run",
     "laptop_directory": "/home/hp/nayanika/github/EVB_MHETase/EVB_MHPet_run",
-    "scope": "Remove assistant revision commentary and historical handoff files; retain scientific evidence under descriptive folder names. No runtime code or parameters changed."
+    "scope": "Consolidated README checked against current runners, paths and defaults; added Matplotlib required by plotting. No simulation code or scientific parameters changed."
   }
 }
