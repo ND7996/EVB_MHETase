@@ -4,13 +4,47 @@ This folder contains the lab Amber inputs and a **provisional two-event EVB work
 
 The uploaded Claude handoff has been merged and reviewed: 45 tests pass (one real-PDF check is skipped), both CPU mapping smoke tests complete, and both scaffolds rebuild. See [the review](docs/REVIEW_2026-11-17.md), [protocol](PROTOCOL.md), [proposal](proposal/PROPOSAL.md), and [GPU commands](RUN_ON_GPU.md). Supplied historical reports remain under `docs/`; newly run checks are distinguished in `docs/review_2026-11-17/`.
 
-## Second handoff update
+## Start here: the active run folder
 
-Additional sampling-quality analysis and conditional two-event level assembly tools are now available. The shared-I offset arithmetic was corrected; a physical joint profile still requires resolving the intermediate Hamiltonian mismatch. New source-verification/geometry reports are labelled as supplied evidence. See [the second review](docs/REVIEW_CLAUDE_REVISION2_2026-11-17.md). The older reviewed runners, canonical targets and MHETase-only proposal were preserved.
+All commands in this README, [RUN_STEPS.md](RUN_STEPS.md) and [RUN_ON_GPU.md](RUN_ON_GPU.md) run from:
 
-## Where to run (step 1 and step 2)
+```bash
+cd /home/hp/nayanika/github/EVB_MHETase/EVB_MHPet_run
+```
 
-See **[RUN_STEPS.md](RUN_STEPS.md)**. This folder is a self-contained copy of `EVB_MHPet/` plus the additions below; the original `EVB_MHPet/` is unchanged.
+Keep your terminal in this folder when running the commands. It contains `scripts/`, `configs/`, `structures/`, `external/` and `environment.yml`.
+
+### Where calculations are saved
+
+`runs/` is the local calculation folder **inside `EVB_MHPet_run/`**. The scripts create it as needed. It is ignored by Git because it contains generated calculation files and results, so it normally does not appear on GitHub and is not included in `git pull`.
+
+```text
+EVB_MHPet_run/                 ← run commands here
+├── scripts/                   Python scripts and shell runners
+├── configs/                   calculation settings
+├── structures/                prepared input structures supplied with GitHub
+├── external/                  bundled EVBOpenMM
+└── runs/classical/            local calculation files and results
+    ├── solvated/              restored R, I and P states
+    ├── eq/                    equilibrated starting states
+    ├── leg1_R_I_fep/           step 1 sampling, separated by replica
+    ├── leg2_I_P_fep/           step 2 sampling, separated by replica
+    └── plots/                 generated figures
+```
+
+On your laptop, the calculation folder is therefore:
+`/home/hp/nayanika/github/EVB_MHETase/EVB_MHPet_run/runs/classical/`.
+
+**Do not change directory into `runs/` to execute the documented commands.** For example, `python scripts/check_environment.py` is run from `EVB_MHPet_run/`, and the runners write their outputs under `runs/classical/`. Back up `runs/` separately: pushing source changes to GitHub does not back up these calculations.
+
+For an already installed environment:
+
+```bash
+conda activate mhpet-two-step
+python scripts/check_environment.py --platform CUDA
+```
+
+For the two reaction steps, continue with **[RUN_STEPS.md](RUN_STEPS.md)**. For preflight details, prepared-state restoration, equilibration and sampling settings, use **[RUN_ON_GPU.md](RUN_ON_GPU.md)**. On another machine, replace only the initial `cd` path with that machine's checkout location; the script/config paths stay relative.
 
 ## Fourth update: EVBOpenMM integrated, structures committed
 
@@ -31,21 +65,17 @@ Pinto et al. (2021) describe deacylation as water attack to a transient tetrahed
 
 ## Install and prepare
 
-Run from this folder after pulling the repository:
+After pulling the repository, enter `/home/hp/nayanika/github/EVB_MHETase/EVB_MHPet_run`. For a new environment and the prepared-state route:
 
 ```bash
+cd /home/hp/nayanika/github/EVB_MHETase/EVB_MHPet_run
 conda env create -f environment.yml
 conda activate mhpet-two-step
-python scripts/two_step_protocol.py --mode audit
-python -m unittest discover -s tests -v
-python scripts/two_step_protocol.py --mode prepare --run
-python scripts/relax_state.py --state R --platform CPU
-python scripts/relax_state.py --state P --platform CPU
-python scripts/build_provisional_I.py
-python scripts/relax_state.py --state I --platform CPU
+python scripts/check_environment.py --platform CUDA
+python scripts/restore_prepared_structures.py
 ```
 
-Preparation preserves existing `runs/classical` directories. Use a fresh checkout/worktree for a clean rebuild; do not delete previous results just to rerun these commands. The intermediate builder currently uses this default directory. Bounded relaxation is 200 steps × 0.25 fs = **0.05 ps**, not equilibration.
+If the environment already exists, skip its creation and activate it. Run the restoration command only for a fresh calculation layout. If `runs/classical/solvated/` already exists, the restoration script stops to preserve it; continue with the next unfinished stage in [RUN_STEPS.md](RUN_STEPS.md). Do not delete existing calculations to repeat setup. For rebuilding from lab inputs instead of restoring the committed states, use `bash scripts/prepare_all.sh CUDA` in a fresh run layout. Bounded relaxation is 200 steps × 0.25 fs = **0.05 ps**, not equilibration.
 
 For EVBOpenMM installation, GPU preflight, both-event smoke checks, equilibration, sampling and fitting, follow **[RUN_ON_GPU.md](RUN_ON_GPU.md)**. Start with smoke tests on your GPU; this review had only CPU/Reference platforms. Durations and window counts are diagnostic starting choices, not validated production settings.
 

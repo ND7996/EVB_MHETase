@@ -1,13 +1,15 @@
 # GPU diagnostic workflow
 
-Run from `EVB_MHPet` after the preparation commands in [README.md](README.md). These commands develop and test the model; they do not constitute a validated production protocol. Preserve each output directory and use a new name for another attempt.
+Run from `/home/hp/nayanika/github/EVB_MHETase/EVB_MHPet_run` after the setup commands in [README.md](README.md). These commands develop and test the model; they do not constitute a validated production protocol. Preserve each output directory and use a new name for another attempt.
 
 ## EVBOpenMM (vendored, found automatically)
 
 The pinned EVBOpenMM source (revision `dedf301eb9b0021a4be200327cea53f5b7f034c6`) is included in `external/EVBOpenMM/`, with a checksum manifest. Every script locates it itself (`scripts/evbopenmm_locator.py`): `$EVBOPENMM_SRC` if set, otherwise `external/EVBOpenMM/src`, otherwise `../EVBOpenMM/src`. No `git clone` or `pip install` of EVBOpenMM is needed; it needs only `openmm` and `numpy` from the conda environment.
 
 ```bash
-conda env create -f environment.yml && conda activate mhpet-two-step
+cd /home/hp/nayanika/github/EVB_MHETase/EVB_MHPet_run
+conda env create -f environment.yml
+conda activate mhpet-two-step
 python scripts/check_environment.py --platform CUDA     # verifies imports, vendored EVBOpenMM checksums, CUDA vs Reference energies
 ```
 
