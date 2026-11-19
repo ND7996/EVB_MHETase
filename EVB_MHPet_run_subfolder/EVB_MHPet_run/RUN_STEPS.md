@@ -25,6 +25,7 @@ bash scripts/run_step.sh 1 equil  CUDA 3    # 3 independent equilibrations of R 
 bash scripts/run_step.sh 1 sample CUDA 3    # mapping-FEP, 3 replicas (seeds 101-103)
 bash scripts/run_step.sh 1 analyze CUDA 3   # MBAR/BAR + overlap diagnostics; read the flags
 bash scripts/run_step.sh 1 fit     CUDA 3   # alpha/H12 per replica vs Pinto targets
+bash scripts/run_step.sh 1 plot    CUDA 3   # figures -> runs/classical/plots/leg1.png / .svg
 ```
 
 ## Step 2 (same commands, step number 2)
@@ -34,8 +35,19 @@ bash scripts/run_step.sh 2 equil  CUDA 3    # 3 independent equilibrations of I 
 bash scripts/run_step.sh 2 sample CUDA 3    # seeds 201-203
 bash scripts/run_step.sh 2 analyze CUDA 3
 bash scripts/run_step.sh 2 fit     CUDA 3
+bash scripts/run_step.sh 2 plot    CUDA 3   # -> runs/classical/plots/leg2.png / .svg
 ```
 Steps 1 and 2 are independent of each other until the final assembly, so they can run on two GPUs at the same time. `bash scripts/run_step.sh N all CUDA 3` does setup, equilibration and sampling in one go.
+
+## Where the plots are
+There was no plotting step before; `scripts/plot_results.py` adds it. All figures land in `runs/classical/plots/` (PNG and SVG).
+- **Per step** (`run_step.sh N plot`, needs the sampled replicas; the fitted EVB profile panel appears once `N fit` has produced `runs/classical/legN_fit.json`): gap histograms per window, mean gap vs lambda, neighbour-window overlap with the 0.03 heuristic gate, and the fitted EVB ground-state profile per replica with Pinto's barrier and reaction energy marked.
+- **Both steps together** (after both fits; this needs your review of the shared-intermediate caveat in `RUN_ON_GPU.md` first):
+```bash
+python scripts/assemble_two_leg_profile.py runs/classical/leg1_fit.json runs/classical/leg2_fit.json --acknowledge-shared-intermediate-consistency --out runs/classical/two_step_profile.json
+python scripts/plot_results.py levels runs/classical/two_step_profile.json --out runs/classical/plots/two_step_levels
+```
+The script was tested on synthetic records and a synthetic fit file only; it has not yet seen real EVBOpenMM fit output, so if the profile panel says "no profile found in the fit file", send me the fit JSON.
 
 ## What you will get, and what it is not
 - Defaults: 51 windows, 2.5 ps equilibration and 20 ps production per window at 0.25 fs. For a longer run: `SAMPLE_ARGS="--equil-steps 40000 --prod-steps 400000" bash scripts/run_step.sh 1 sample CUDA 3`.

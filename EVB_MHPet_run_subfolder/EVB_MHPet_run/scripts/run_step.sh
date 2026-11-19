@@ -10,6 +10,7 @@
 #             sample  mapping-FEP, one run per replica (51 windows, 20 ps/window by default)
 #             analyze sampling diagnostics (MBAR/BAR, overlap) over the replicas
 #             fit     per-replica alpha/H12 fit to the Pinto enzyme targets (acknowledges that this is a target match, not a prediction)
+#             plot    figures for this step: runs/classical/plots/legN.png (window overlap, mean gap, neighbour overlap and, if the fit exists, the fitted EVB profile)
 #             all     setup, equil, sample
 #   PLATFORM  CUDA (default) | OpenCL | CPU        REPLICAS  default 3 (the fitter needs >= 3)
 # Extra sampler arguments can be passed through SAMPLE_ARGS, e.g. SAMPLE_ARGS="--equil-steps 40000 --prod-steps 400000".
@@ -47,6 +48,10 @@ case "$STAGE" in
   fit)
     dirs=(); for r in $(reps); do dirs+=("$RUN/$LEGDIR/replica$r"); done
     python scripts/fit_leg_alpha_h12.py --leg "$STEP" --acknowledge-enzyme-target-fit "${dirs[@]}";;
+  plot)
+    dirs=(); for r in $(reps); do dirs+=("$RUN/$LEGDIR/replica$r"); done
+    fitargs=(); [ -f "$RUN/leg${STEP}_fit.json" ] && fitargs=(--fit "$RUN/leg${STEP}_fit.json")
+    python scripts/plot_results.py leg --leg "$STEP" "${dirs[@]}" "${fitargs[@]}" --out "$RUN/plots/leg$STEP";;
   all) setup; "$0" "$STEP" equil "$PLAT" "$NREP"; "$0" "$STEP" sample "$PLAT" "$NREP";;
   *) echo "unknown stage: $STAGE" >&2; exit 2;;
 esac
