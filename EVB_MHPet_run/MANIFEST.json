@@ -25,8 +25,8 @@
       "sha256": "082e097f0ab3830f73cdcc0e7225d2013ffea20fd9b6faee88a92a0ba5955a77"
     },
     "README.md": {
-      "bytes": 8430,
-      "sha256": "044d6ccdd1fce36ea6e5ada069f7cfc64924831657b9bda0890fe4f0c5bad222"
+      "bytes": 9393,
+      "sha256": "e9d7a4a25ea2a84d243aace5ec2d75debe4c008a052dfdc8e339d5341bde073a"
     },
     "RUN_ON_GPU.md": {
       "bytes": 10661,
@@ -773,14 +773,14 @@
       "sha256": "9778ea015c520c63a65f04f5f035bb6b91993dcc293eb60b9aa9261e26730a35"
     },
     "RUN_STEPS.md": {
-      "bytes": 4581,
-      "sha256": "14fc933371e704443465794e0a081c3fc42ff11abd532c750979b730a6749b93"
+      "bytes": 4567,
+      "sha256": "685cc26f9504db8b0dcee7d08b428eb7ffbb492e71d350529de042494db03278"
     }
   },
   "documentation_update": {
     "date": "2026-11-19",
     "active_folder": "EVB_MHPet_run",
     "laptop_directory": "/home/hp/nayanika/github/EVB_MHETase/EVB_MHPet_run",
-    "scope": "README and run-guide working directories only; no simulation code or parameters changed."
+    "scope": "Clarify active working directory, local ignored runs/ layout and prepared-state restoration; no simulation code or parameters changed."
   }
 }

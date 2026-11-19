@@ -4,10 +4,6 @@ This folder contains the lab Amber inputs and a **provisional two-event EVB work
 
 The uploaded Claude handoff has been merged and reviewed: 45 tests pass (one real-PDF check is skipped), both CPU mapping smoke tests complete, and both scaffolds rebuild. See [the review](docs/REVIEW_2026-11-17.md), [protocol](PROTOCOL.md), [proposal](proposal/PROPOSAL.md), and [GPU commands](RUN_ON_GPU.md). Supplied historical reports remain under `docs/`; newly run checks are distinguished in `docs/review_2026-11-17/`.
 
-## Second handoff update
-
-Additional sampling-quality analysis and conditional two-event level assembly tools are now available. The shared-I offset arithmetic was corrected; a physical joint profile still requires resolving the intermediate Hamiltonian mismatch. New source-verification/geometry reports are labelled as supplied evidence. See [the second review](docs/REVIEW_CLAUDE_REVISION2_2026-11-17.md). The older reviewed runners, canonical targets and MHETase-only proposal were preserved.
-
 ## Start here: the active run folder
 
 All commands in this README, [RUN_STEPS.md](RUN_STEPS.md) and [RUN_ON_GPU.md](RUN_ON_GPU.md) run from:
@@ -16,7 +12,30 @@ All commands in this README, [RUN_STEPS.md](RUN_STEPS.md) and [RUN_ON_GPU.md](RU
 cd /home/hp/nayanika/github/EVB_MHETase/EVB_MHPet_run
 ```
 
-This is the folder containing `scripts/`, `configs/`, `structures/`, `external/` and `environment.yml`. Paths such as `scripts/check_environment.py` and `runs/classical/` are relative to this folder. The older `EVB_MHPet_discard/` directory is not the active run directory. Do not add the former `EVB_MHPet_run_subfolder/EVB_MHPet_run` nesting.
+Keep your terminal in this folder when running the commands. It contains `scripts/`, `configs/`, `structures/`, `external/` and `environment.yml`.
+
+### Where calculations are saved
+
+`runs/` is the local calculation folder **inside `EVB_MHPet_run/`**. The scripts create it as needed. It is ignored by Git because it contains generated calculation files and results, so it normally does not appear on GitHub and is not included in `git pull`.
+
+```text
+EVB_MHPet_run/                 ← run commands here
+├── scripts/                   Python scripts and shell runners
+├── configs/                   calculation settings
+├── structures/                prepared input structures supplied with GitHub
+├── external/                  bundled EVBOpenMM
+└── runs/classical/            local calculation files and results
+    ├── solvated/              restored R, I and P states
+    ├── eq/                    equilibrated starting states
+    ├── leg1_R_I_fep/           step 1 sampling, separated by replica
+    ├── leg2_I_P_fep/           step 2 sampling, separated by replica
+    └── plots/                 generated figures
+```
+
+On your laptop, the calculation folder is therefore:
+`/home/hp/nayanika/github/EVB_MHETase/EVB_MHPet_run/runs/classical/`.
+
+**Do not change directory into `runs/` to execute the documented commands.** For example, `python scripts/check_environment.py` is run from `EVB_MHPet_run/`, and the runners write their outputs under `runs/classical/`. Back up `runs/` separately: pushing source changes to GitHub does not back up these calculations.
 
 For an already installed environment:
 
@@ -56,7 +75,7 @@ python scripts/check_environment.py --platform CUDA
 python scripts/restore_prepared_structures.py
 ```
 
-If the environment already exists, skip its creation and activate it. Restoration and preparation preserve existing results: do not delete `runs/classical` to repeat setup. For rebuilding from lab inputs instead of restoring the committed states, use `bash scripts/prepare_all.sh CUDA` in a fresh run layout. Bounded relaxation is 200 steps × 0.25 fs = **0.05 ps**, not equilibration.
+If the environment already exists, skip its creation and activate it. Run the restoration command only for a fresh calculation layout. If `runs/classical/solvated/` already exists, the restoration script stops to preserve it; continue with the next unfinished stage in [RUN_STEPS.md](RUN_STEPS.md). Do not delete existing calculations to repeat setup. For rebuilding from lab inputs instead of restoring the committed states, use `bash scripts/prepare_all.sh CUDA` in a fresh run layout. Bounded relaxation is 200 steps × 0.25 fs = **0.05 ps**, not equilibration.
 
 For EVBOpenMM installation, GPU preflight, both-event smoke checks, equilibration, sampling and fitting, follow **[RUN_ON_GPU.md](RUN_ON_GPU.md)**. Start with smoke tests on your GPU; this review had only CPU/Reference platforms. Durations and window counts are diagnostic starting choices, not validated production settings.
 

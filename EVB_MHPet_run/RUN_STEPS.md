@@ -1,6 +1,6 @@
 # Where to run step 1 and step 2
 
-**Run everything from `/home/hp/nayanika/github/EVB_MHETase/EVB_MHPet_run`.** This is the active directory containing `scripts/` and `environment.yml`; `EVB_MHPet_discard/` is the older archive. Runs are written to `EVB_MHPet_run/runs/classical/` (git-ignored). EVBOpenMM is already inside (`external/EVBOpenMM`, pinned `dedf301`); you do not install it.
+**Run everything from `/home/hp/nayanika/github/EVB_MHETase/EVB_MHPet_run`.** This is the active directory containing `scripts/` and `environment.yml`; `old/` is the older archive. Runs are written to `EVB_MHPet_run/runs/classical/` (git-ignored). EVBOpenMM is already inside (`external/EVBOpenMM`, pinned `dedf301`); you do not install it.
 
 | | Step 1 | Step 2 |
 |---|---|---|
