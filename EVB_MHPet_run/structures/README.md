@@ -13,6 +13,6 @@ Restore into the layout the scripts use (verifies SHA-256 first): `python script
 ## Provenance and limits (read before interpreting energies)
 - **R** and **P**: lab Amber endpoint candidates derived from the 6QZ4 crystal structure plus the Pedro-group path snapshot (`classical/inputs/`). Not QM/MM optimised here.
 - **I (TI2)**: constructed here from the path snapshot with the Pinto-matched microstate **HIE486 + ASH450** (SI Table S3). It is a classical, provisional structure, not a QM-optimised TI2, and no TS3/TS4 structure is included (not needed to start sampling).
-- No coordinates for Pinto's QM/MM structures are published in the paper or SI (distances and figures only). To obtain them, see `docs/claude_revision4/author_data_request_draft.md`.
+- No coordinates for Pinto's QM/MM structures are published in the paper or SI (distances and figures only). To obtain them, see `docs/calibration_evidence/author_data_request_draft.md`.
 - Calcium is excluded by scope.
 - Checksums: `MANIFEST.json`. Geometry check against Pinto's reported distances: `docs/PINTO_STRUCTURE_CHECK.md`.

@@ -1,4 +1,4 @@
-# Upstream references for Claude
+# Upstream references
 
 The original lab inputs and current preparation scripts are included in this ZIP. Paper PDFs and third-party engine source are linked below rather than duplicated in the public archive.
 
@@ -10,4 +10,4 @@ The original lab inputs and current preparation scripts are included in this ZIP
 - EVBOpenMM source, pinned revision: https://github.com/Martin-Floor/EVBOpenMM/tree/dedf301eb9b0021a4be200327cea53f5b7f034c6
 - EVBOpenMM main System/API source: https://github.com/Martin-Floor/EVBOpenMM/blob/dedf301eb9b0021a4be200327cea53f5b7f034c6/src/evbopenmm/system.py
 
-If Claude cannot retrieve external files, attach the linked SI/manuscript and your EVBOpenMM source separately. Do not let it infer missing numerical parameters without reference data. Current classical audit/preparation does not require EVBOpenMM; the future reactive adapter does.
+If external files cannot be retrieved, attach the linked SI/manuscript and your EVBOpenMM source separately. Do not let it infer missing numerical parameters without reference data. Current classical audit/preparation does not require EVBOpenMM; the future reactive adapter does.

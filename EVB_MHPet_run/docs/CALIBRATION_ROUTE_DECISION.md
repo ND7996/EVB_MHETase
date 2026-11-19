@@ -1,6 +1,6 @@
 # Calibrating alpha and H12: the decision, and what each route can and cannot show
 
-**Supplied Claude discussion, reviewed with qualifications below. No calibration route has been selected.**
+**Supplied calibration discussion, reviewed with qualifications below. No calibration route has been selected.**
 
 | | Route A: fit to the enzyme profile (Pinto) | Route B: aqueous reference reaction |
 |---|---|---|

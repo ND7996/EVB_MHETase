@@ -121,13 +121,13 @@ This schedule is conditional on resolving the chemical-state and model-consisten
 
 ## Evidence and reproducibility records
 
-System construction, atom mapping and CPU diagnostic evidence are recorded in docs/review_2026-11-17/. The subsequent analysis tests and supplied-evidence classifications are in docs/claude_revision2/ and docs/claude_revision3/, with source selection documented in docs/REVIEW_CLAUDE_REVISION3_MERGE.md. These records distinguish independently executed software checks from supplied geometry/source claims; they do not represent production trajectories or a calibrated profile.
+System construction, atom mapping and CPU diagnostic evidence are recorded in docs/review_2026-11-17/. The subsequent analysis tests and supplied-evidence classifications are in docs/sampling_evidence/ and docs/parameter_evidence/. These records distinguish independently executed software checks from supplied geometry/source claims; they do not represent production trajectories or a calibrated profile.
 
 ## Current computational capability and validation limits
 
 The current implementation includes PDF provenance tools, an optional ESI table parser and an experimental opt-in native-matched Morse parameter record. The default sampling/fitting model and prior runtime fixes remain unchanged. The current suite runs 46 tests: 45 pass and the real-source-PDF integration check is skipped because those PDFs are not provided. Synthetic parser checks accept matching values and reject deliberately altered values; this does not verify the original source tables.
 
-The native-matched parameters constrain the bond potential near equilibrium only. The reported −0.172 mean and 0.089 kcal/mol SD come from 16 random local perturbations, not equilibrated sampling or a thermodynamic correction. They do not resolve the shared-I mismatch. The experimental record is limited to explicitly selected scaffold construction; no new native-variant MD, calibrated alpha/H12 or physical enzyme barrier is claimed. The reviewed NVT barostat handling, conservative timesteps, replica/data-provenance checks and fit serialization remain in place. The experimental variant does not change the default model, and no unsupported endpoint-offset correction is applied. See docs/REVIEW_CLAUDE_REVISION3_MERGE.md and docs/claude_revision3/ for the merge selection, source provenance and test evidence.
+The native-matched parameters constrain the bond potential near equilibrium only. The reported −0.172 mean and 0.089 kcal/mol SD come from 16 random local perturbations, not equilibrated sampling or a thermodynamic correction. They do not resolve the shared-I mismatch. The experimental record is limited to explicitly selected scaffold construction; no new native-variant MD, calibrated alpha/H12 or physical enzyme barrier is claimed. The reviewed NVT barostat handling, conservative timesteps, replica/data-provenance checks and fit serialization remain in place. The experimental variant does not change the default model, and no unsupported endpoint-offset correction is applied. See docs/parameter_evidence/ for source provenance and test evidence.
 
 ## Selected references
 

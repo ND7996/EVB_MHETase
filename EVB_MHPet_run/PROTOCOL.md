@@ -4,7 +4,7 @@
 
 **AEI (R) → TS3 → TI2 (I) → TS4 → products (P).**
 
-These are two events within deacylation, not acylation followed by deacylation. Local Ser183/His486/Asp450 correspond to paper Ser225/His528/Asp492. The new intermediate implements the handoff's HIE486/ASH450 assignment, pending physical/source validation.
+These are two events within deacylation, not acylation followed by deacylation. Local Ser183/His486/Asp450 correspond to paper Ser225/His528/Asp492. The new intermediate uses the provisional HIE486/ASH450 assignment, pending physical/source validation.
 
 ## States and atom identities
 

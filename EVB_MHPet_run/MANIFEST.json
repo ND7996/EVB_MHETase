@@ -12,29 +12,21 @@
       "bytes": 41,
       "sha256": "e538f52cd0eadd525c8ff5929ab353d50b913443bec9d279211223b8a3caa7f5"
     },
-    "ASK_CLAUDE.md": {
-      "bytes": 4237,
-      "sha256": "91a4b89e1e20a8be569eeb8ed05eb30be5a2d7e53a171c07f2c055208c62eb13"
-    },
-    "CLAUDE_STATUS.md": {
-      "bytes": 1828,
-      "sha256": "fa7b27d01bca68a0dc103e290985aa21d3aae383703a10dddc9759d328b3162d"
-    },
     "PROTOCOL.md": {
-      "bytes": 3762,
-      "sha256": "082e097f0ab3830f73cdcc0e7225d2013ffea20fd9b6faee88a92a0ba5955a77"
+      "bytes": 3758,
+      "sha256": "edabc0ceb0ad9aa231d70330942e19408287fcaf97e3c06f67698f9bede2655f"
     },
     "README.md": {
-      "bytes": 9393,
-      "sha256": "e9d7a4a25ea2a84d243aace5ec2d75debe4c008a052dfdc8e339d5341bde073a"
+      "bytes": 8940,
+      "sha256": "40600ad2550d4ece64c9151f649ea947d54cada667a515e8bec762c67d146652"
     },
     "RUN_ON_GPU.md": {
-      "bytes": 10661,
-      "sha256": "941adf9dab1c77179f79c1f4025b3965df527fd05005219e8fea7a3c67128515"
+      "bytes": 10598,
+      "sha256": "8f3bb468cf5f5477fd7993f487e9d5eb516196fd8e31253d5d491920593c2c63"
     },
     "UPSTREAM_REFERENCES.md": {
-      "bytes": 1296,
-      "sha256": "8aac1c5c513cdd0050af504b2eb3137249981ace30ce44f4d8e22e547deffeb1"
+      "bytes": 1282,
+      "sha256": "c5e1cec108d8a848624026b17c263f749cba5d7e5eb2c18768436d8b1d5b1d29"
     },
     "classical/01_STPA.charges.inp": {
       "bytes": 3027,
@@ -201,12 +193,8 @@
       "sha256": "44581d71bb348ddea1422509326aa67f262a1f06728688b7abe1e95bec563c62"
     },
     "docs/CALIBRATION_ROUTE_DECISION.md": {
-      "bytes": 3505,
-      "sha256": "82ea65b03c7d1a57efaff04b1d752f01a0b9a87bd95ae171184b9d56b268cc74"
-    },
-    "docs/CLAUDE_ASSESSMENT_2026-11-16.md": {
-      "bytes": 36331,
-      "sha256": "ab0861eb4286f45af443b095f7de162d236aa36f32c4135a22f85a560e922716"
+      "bytes": 3510,
+      "sha256": "40051bbe70a0792c17cdde89d3a4164b05379437134cd53afe76cb9534675790"
     },
     "docs/EXECUTION_AUDIT.json": {
       "bytes": 5877,
@@ -217,16 +205,8 @@
       "sha256": "0c5aca66804c8766f6a071241470c0d2f595e47522a0a67302768c1b26325592"
     },
     "docs/REVIEW_2026-11-17.md": {
-      "bytes": 8740,
-      "sha256": "a9979b4f688afb923b6acc39e15bd970c0f70fc07335f241be854ba7d622877e"
-    },
-    "docs/REVIEW_CLAUDE_REVISION2_2026-11-17.md": {
-      "bytes": 6480,
-      "sha256": "fd2aec935e2e1ef3784451349e79edfa856254a8b4926b35bd4b9e8938976063"
-    },
-    "docs/REVIEW_CLAUDE_REVISION3_MERGE.md": {
-      "bytes": 3135,
-      "sha256": "86dcff1ff3f01dc69b23eaff294b85c65f7210ce73b876c61f034e0f55698a5d"
+      "bytes": 8714,
+      "sha256": "6bf7a5cf08c16b64c511480c2efb6eda697972cffecbf098e143d3de036e19de"
     },
     "docs/author_data_request_draft.md": {
       "bytes": 1495,
@@ -284,35 +264,31 @@
       "bytes": 2363,
       "sha256": "cd4c11b57b2573ef5c5624c460c6e5c2df776b1eb029dd2910a310863833cdee"
     },
-    "docs/claude_revision2/CLAUDE_ASSESSMENT_supplied.md": {
-      "bytes": 44246,
-      "sha256": "dcf3bba05fe3ce7d322f9bfdccc92116a15c4fbec1605963c88d673128721d77"
-    },
-    "docs/claude_revision2/pinto2021_targets_supplied.json": {
+    "docs/sampling_evidence/pinto2021_targets_supplied.json": {
       "bytes": 6110,
       "sha256": "e34185ff2822961613383f02cc52945907fe79fdec344c04d74b0fabc5e56687"
     },
-    "docs/claude_revision2/review_provenance.json": {
+    "docs/sampling_evidence/review_provenance.json": {
       "bytes": 644,
       "sha256": "e79a4d879830654c8205f75f008c23e1c8010d5f7e10074c8cb17852b7539aca"
     },
-    "docs/claude_revision2/tests.log": {
+    "docs/sampling_evidence/tests.log": {
       "bytes": 6052,
       "sha256": "2142fab21145c0e58d484c24cbb77db8bb40e8857c1af7603489b1888a4eb5c1"
     },
-    "docs/claude_revision3/merge_provenance.json": {
+    "docs/parameter_evidence/merge_provenance.json": {
       "bytes": 663,
       "sha256": "74739fc9943d8d140a3c908028425f39abb94e2fdc771287f4b865fc77fbe807"
     },
-    "docs/claude_revision3/native_shared_I_probe_supplied.json": {
+    "docs/parameter_evidence/native_shared_I_probe_supplied.json": {
       "bytes": 916,
       "sha256": "b4ba2e5a0bfd558b51a36d82fc12a043cf40190b17e6b8e59608f40f94930f56"
     },
-    "docs/claude_revision3/paper_verification_supplied.json": {
+    "docs/parameter_evidence/paper_verification_supplied.json": {
       "bytes": 2423,
       "sha256": "18c124159946f0afd52fb12b6e569c51d0f052e6d103b328ad5041200ce0772c"
     },
-    "docs/claude_revision3/tests.log": {
+    "docs/parameter_evidence/tests.log": {
       "bytes": 6727,
       "sha256": "7bc4181e6b5185e8a076acdf3895500c304ca23a7cdc3ca482f6dda23f75a29d"
     },
@@ -532,29 +508,21 @@
       "bytes": 219,
       "sha256": "0039db7b3b06953048cbc9cf309799d3b59ef5630468146ad84254f5e492acc9"
     },
-    "handoff/MHETase_two_step_EVB_Claude_handoff.zip": {
-      "bytes": 4983871,
-      "sha256": "9b4c4e5b8ea86b3b24fe2b556efd8c53f66a99e0e923dc433fceaaba6e15a9c4"
-    },
-    "handoff/README.md": {
-      "bytes": 887,
-      "sha256": "354f27e1065df6e87e21bc330c1585ce3486ba67b5de87732031e2ea21fd4f57"
-    },
     "proposal/MHETase_project_proposal_two_step_deacylation.docx": {
       "bytes": 302862,
       "sha256": "7df307648f71942f42ce1e8088ef17583b40756211c173d0b4f2b23ab0452021"
     },
     "proposal/PROPOSAL.md": {
-      "bytes": 22202,
-      "sha256": "d313b17887e81ebc914283379398138a4bc504c01b7aba055df65b02a2eb5afd"
+      "bytes": 22069,
+      "sha256": "2bad73267b6b3bfac4170e462bca5817dcbcaded3d8bc6b0a6048dd3b1f7d7a2"
     },
     "proposal/build_provenance.json": {
       "bytes": 708,
       "sha256": "bbcc3916768d04a1c9ac82648761bbb4c86effc3fcfef20e77dc9b454aea6b93"
     },
     "reference/SOURCES.md": {
-      "bytes": 4129,
-      "sha256": "f31230752899e74a347e256bd3238bd46f4f548c6a51e4a9b6ba5050c50be566"
+      "bytes": 4133,
+      "sha256": "85385a55fef57338c08e4046cea26ed76e54c900accbe83c550eb3351bd0975e"
     },
     "reference/gaussian_fragments/PS_TPA_fragment.xyz": {
       "bytes": 705,
@@ -613,8 +581,8 @@
       "sha256": "64e6fa1329b24ef341b4b117292be452c11370ee4e74b4732581c3797574ed79"
     },
     "scripts/analyze_mapping_sampling.py": {
-      "bytes": 7966,
-      "sha256": "d11e9022ba7c564d2482c212b1f4e76aeed46961126f97101d868a006cf157bb"
+      "bytes": 8015,
+      "sha256": "0b1beaf140eeec11b5028c454c4f55020eaf2727b4558cf84097ab5ad36a4459"
     },
     "scripts/assemble_two_leg_profile.py": {
       "bytes": 5135,
@@ -637,8 +605,8 @@
       "sha256": "956566f0e7fb296409dafd903f973483371a9822036b78019cd45dbffdeb7d02"
     },
     "scripts/check_environment.py": {
-      "bytes": 4521,
-      "sha256": "d36d4acf8722d32c1d77d2a213cc51cb9a15283ce7d83e4d8edda7669ee26863"
+      "bytes": 4919,
+      "sha256": "594525cb96c7bbd52efe6173e0148bfd618544b3baf7801c1f0580f019f9ffe8"
     },
     "scripts/check_reactive_parameter_compatibility.py": {
       "bytes": 4633,
@@ -669,8 +637,8 @@
       "sha256": "a14ae4eee6bbf7163b2f67afb1d956a2ba567f7b6202bbd4f21634cae4895f09"
     },
     "scripts/evb_leg_common.py": {
-      "bytes": 9705,
-      "sha256": "5645a3159f68ef69c5d9cf4dee7de716fce02f47906e8a9e02e1f7d5618c0aff"
+      "bytes": 9903,
+      "sha256": "dd2f305d67340a6a50c0d628196a8d0baaa1a3f523a7bd658a4ed13422423030"
     },
     "scripts/extract_pinto_si_curves.py": {
       "bytes": 5510,
@@ -769,8 +737,8 @@
       "sha256": "02a5b2503d13b463aa461b2736b2092f93c10dbe074cae73236b53a0bd1bea66"
     },
     "tests/test_two_leg_tools.py": {
-      "bytes": 7948,
-      "sha256": "9778ea015c520c63a65f04f5f035bb6b91993dcc293eb60b9aa9261e26730a35"
+      "bytes": 8030,
+      "sha256": "b7b1e1ff5c1eb34d3d939ba9ad638d0c7388448cf3da25e39fef703996ed4f95"
     },
     "RUN_STEPS.md": {
       "bytes": 4567,
@@ -781,6 +749,6 @@
     "date": "2026-11-19",
     "active_folder": "EVB_MHPet_run",
     "laptop_directory": "/home/hp/nayanika/github/EVB_MHETase/EVB_MHPet_run",
-    "scope": "Clarify active working directory, local ignored runs/ layout and prepared-state restoration; no simulation code or parameters changed."
+    "scope": "Remove assistant revision commentary and historical handoff files; retain scientific evidence under descriptive folder names. No runtime code or parameters changed."
   }
 }

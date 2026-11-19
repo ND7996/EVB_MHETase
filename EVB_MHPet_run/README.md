@@ -2,7 +2,7 @@
 
 This folder contains the lab Amber inputs and a **provisional two-event EVB workflow**: AEI (R) → tetrahedral intermediate TI2 (I) → products (P). The intermediate builder and both mapping-FEP drivers are implemented. **There is no calibrated or converged MHETase EVB result yet.**
 
-The uploaded Claude handoff has been merged and reviewed: 45 tests pass (one real-PDF check is skipped), both CPU mapping smoke tests complete, and both scaffolds rebuild. See [the review](docs/REVIEW_2026-11-17.md), [protocol](PROTOCOL.md), [proposal](proposal/PROPOSAL.md), and [GPU commands](RUN_ON_GPU.md). Supplied historical reports remain under `docs/`; newly run checks are distinguished in `docs/review_2026-11-17/`.
+Recorded software checks: 45 tests pass (one real-PDF check is skipped), both CPU mapping smoke tests complete, and both scaffolds rebuild. See [the review](docs/REVIEW_2026-11-17.md), [protocol](PROTOCOL.md), [proposal](proposal/PROPOSAL.md), and [GPU commands](RUN_ON_GPU.md). Supplied historical reports remain under `docs/`; newly run checks are distinguished in `docs/review_2026-11-17/`.
 
 ## Start here: the active run folder
 
@@ -46,12 +46,12 @@ python scripts/check_environment.py --platform CUDA
 
 For the two reaction steps, continue with **[RUN_STEPS.md](RUN_STEPS.md)**. For preflight details, prepared-state restoration, equilibration and sampling settings, use **[RUN_ON_GPU.md](RUN_ON_GPU.md)**. On another machine, replace only the initial `cd` path with that machine's checkout location; the script/config paths stay relative.
 
-## Fourth update: EVBOpenMM integrated, structures committed
+## Included software and structures
 
 - **EVBOpenMM** (pinned revision `dedf301`) is vendored in `external/EVBOpenMM/` with a checksum manifest; every script finds it through `scripts/evbopenmm_locator.py` (`$EVBOPENMM_SRC`, then `external/EVBOpenMM/src`, then `../EVBOpenMM/src`). `python scripts/check_environment.py` verifies it. See [RUN_ON_GPU.md](RUN_ON_GPU.md).
 - **Prepared structures**: R (AEI), I (TI2), P for both steps are in [`structures/`](structures/README.md) with hashes; restore with `scripts/restore_prepared_structures.py` or rebuild with `scripts/prepare_all.sh`.
 - [Our R and I against Pinto's reported geometries](docs/PINTO_STRUCTURE_CHECK.md): R matches Pinto's AEI within about 2 SD; the classical I has shorter C-O single bonds than Pinto's TI2. Pinto publishes no coordinates.
-- Later assessment, calibration-route options and a draft author data request: `docs/claude_revision4/`. Reviewed runtime code and the default (literature) parameter record are unchanged.
+- Later assessment, calibration-route options and a draft author data request: `docs/calibration_evidence/`. Reviewed runtime code and the default (literature) parameter record are unchanged.
 
 ## What is available
 
@@ -90,5 +90,3 @@ For EVBOpenMM installation, GPU preflight, both-event smoke checks, equilibratio
 `two_step_protocol.py --mode fep` remains the **validated-production readiness gate** and intentionally refuses. The provisional diagnostic sampler is `run_leg_mapping_fep.py`; changing a readiness flag does not validate the model.
 
 Calcium remains excluded by the chosen model scope. The one-step lane elsewhere is untouched. Generated Systems, trajectories, checkpoints and records stay under ignored `runs/`; only inputs, code and small audit reports are committed.
-
-The third Claude handoff was selectively integrated: source-PDF provenance/table parsing and an experimental opt-in scaffold parameter variant were retained. Reviewed runtime fixes and default sampling parameters remain in place; no unsupported offset correction was adopted. See [the merge review](docs/REVIEW_CLAUDE_REVISION3_MERGE.md) and the optional sections in [RUN_ON_GPU.md](RUN_ON_GPU.md).
