@@ -1,6 +1,6 @@
 # Where to run step 1 and step 2
 
-**Run everything from this folder: `EVB_MHPet_run/`** (it sits next to your original `EVB_MHPet/`, which is untouched). Runs are written to `EVB_MHPet_run/runs/classical/` (git-ignored). EVBOpenMM is already inside (`external/EVBOpenMM`, pinned `dedf301`); you do not install it.
+**Run everything from `/home/hp/nayanika/github/EVB_MHETase/EVB_MHPet_run`.** This is the active directory containing `scripts/` and `environment.yml`; `EVB_MHPet_discard/` is the older archive. Runs are written to `EVB_MHPet_run/runs/classical/` (git-ignored). EVBOpenMM is already inside (`external/EVBOpenMM`, pinned `dedf301`); you do not install it.
 
 | | Step 1 | Step 2 |
 |---|---|---|
@@ -12,11 +12,14 @@
 
 ## One-time setup on the GPU machine
 ```bash
-cd EVB_MHPet_run
-conda env create -f environment.yml && conda activate mhpet-two-step
+cd /home/hp/nayanika/github/EVB_MHETase/EVB_MHPet_run
+conda env create -f environment.yml
+conda activate mhpet-two-step
 python scripts/check_environment.py --platform CUDA     # must end with ALL CHECKS PASSED
 python scripts/restore_prepared_structures.py           # R, I, P structures + maps from structures/ (hash-checked)
 ```
+
+If `mhpet-two-step` already exists, skip environment creation. If states have already been restored, continue with the relevant next step without overwriting existing outputs.
 
 ## Step 1
 ```bash
