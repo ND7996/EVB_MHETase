@@ -1,0 +1,35 @@
+nohup: ignoring input
+equilibrating R replica 1 ...
+{"stage": "minimise kr=1000", "PE_kJ_mol": -1403574.502248723, "unaligned_heavy_displacement_rms_nm": 0.01792169618775064, "density_g_cm3": 0.9721, "box_nm": 9.613}
+{"stage": "minimise kr=100", "PE_kJ_mol": -1404203.4908900708, "unaligned_heavy_displacement_rms_nm": 0.018008634833926184, "density_g_cm3": 0.9721, "box_nm": 9.613}
+{"stage": "minimise kr=0", "PE_kJ_mol": -1404270.8176708072, "unaligned_heavy_displacement_rms_nm": 0.018008634833926184, "density_g_cm3": 0.9721, "box_nm": 9.613}
+{"stage": "NVT 50 K kr=1000", "PE_kJ_mol": -1381025.393940946, "unaligned_heavy_displacement_rms_nm": 0.020838520685217198, "density_g_cm3": 0.9721, "box_nm": 9.613}
+{"stage": "NVT 100 K kr=700", "PE_kJ_mol": -1337853.1914576162, "unaligned_heavy_displacement_rms_nm": 0.025738519420733595, "density_g_cm3": 0.9721, "box_nm": 9.613}
+{"stage": "NVT 150 K kr=500", "PE_kJ_mol": -1289489.8770289505, "unaligned_heavy_displacement_rms_nm": 0.03123184591285717, "density_g_cm3": 0.9721, "box_nm": 9.613}
+{"stage": "NVT 200 K kr=300", "PE_kJ_mol": -1228047.3925916292, "unaligned_heavy_displacement_rms_nm": 0.039844605831891734, "density_g_cm3": 0.9721, "box_nm": 9.613}
+{"stage": "NVT 303.15 K kr=100", "PE_kJ_mol": -1028688.9254563078, "unaligned_heavy_displacement_rms_nm": 0.05639448502102083, "density_g_cm3": 0.9721, "box_nm": 9.613}
+{"stage": "NPT kr=100", "PE_kJ_mol": -1045535.3841323163, "unaligned_heavy_displacement_rms_nm": 0.057067988675285425, "density_g_cm3": 1.0366, "box_nm": 9.4092}
+{"stage": "NPT kr=50", "PE_kJ_mol": -1044497.2748964205, "unaligned_heavy_displacement_rms_nm": 0.06621349470851827, "density_g_cm3": 1.037, "box_nm": 9.4081}
+{"stage": "NPT kr=10", "PE_kJ_mol": -1047218.0131905125, "unaligned_heavy_displacement_rms_nm": 0.08740203365489717, "density_g_cm3": 1.0387, "box_nm": 9.4028}
+{"stage": "NPT kr=0", "PE_kJ_mol": -1045932.64833776, "unaligned_heavy_displacement_rms_nm": 0.18942350390870275, "density_g_cm3": 1.0382, "box_nm": 9.4044}
+wrote runs/classical/eq/R_rep1
+starting sampling, replica 1  (log: sample_rep1.log)
+equilibrating R replica 2 ...
+{"stage": "minimise kr=1000", "PE_kJ_mol": -1401866.2108628498, "unaligned_heavy_displacement_rms_nm": 0.0180096834527848, "density_g_cm3": 0.9721, "box_nm": 9.613}
+{"stage": "minimise kr=100", "PE_kJ_mol": -1402528.6376707684, "unaligned_heavy_displacement_rms_nm": 0.018170018256713057, "density_g_cm3": 0.9721, "box_nm": 9.613}
+{"stage": "minimise kr=0", "PE_kJ_mol": -1402597.1766426777, "unaligned_heavy_displacement_rms_nm": 0.018170018256713057, "density_g_cm3": 0.9721, "box_nm": 9.613}
+{"stage": "NVT 50 K kr=1000", "PE_kJ_mol": -1381882.1591896126, "unaligned_heavy_displacement_rms_nm": 0.020419509814630366, "density_g_cm3": 0.9721, "box_nm": 9.613}
+{"stage": "NVT 100 K kr=700", "PE_kJ_mol": -1338290.4916682309, "unaligned_heavy_displacement_rms_nm": 0.02574994014897852, "density_g_cm3": 0.9721, "box_nm": 9.613}
+{"stage": "NVT 150 K kr=500", "PE_kJ_mol": -1289996.306638564, "unaligned_heavy_displacement_rms_nm": 0.030639649199902603, "density_g_cm3": 0.9721, "box_nm": 9.613}
+{"stage": "NVT 200 K kr=300", "PE_kJ_mol": -1229341.9183767084, "unaligned_heavy_displacement_rms_nm": 0.039675990001831536, "density_g_cm3": 0.9721, "box_nm": 9.613}
+{"stage": "NVT 303.15 K kr=100", "PE_kJ_mol": -1030075.4250296447, "unaligned_heavy_displacement_rms_nm": 0.05899458825155705, "density_g_cm3": 0.9721, "box_nm": 9.613}
+{"stage": "NPT kr=100", "PE_kJ_mol": -1044020.6592163304, "unaligned_heavy_displacement_rms_nm": 0.05440998677461768, "density_g_cm3": 1.0337, "box_nm": 9.4179}
+{"stage": "NPT kr=50", "PE_kJ_mol": -1046000.428465928, "unaligned_heavy_displacement_rms_nm": 0.06463228142555758, "density_g_cm3": 1.0366, "box_nm": 9.4092}
+{"stage": "NPT kr=10", "PE_kJ_mol": -1047340.4101494951, "unaligned_heavy_displacement_rms_nm": 0.08780177875327289, "density_g_cm3": 1.0364, "box_nm": 9.4098}
+{"stage": "NPT kr=0", "PE_kJ_mol": -1045191.2090822281, "unaligned_heavy_displacement_rms_nm": 0.17091656118906756, "density_g_cm3": 1.0346, "box_nm": 9.4155}
+wrote runs/classical/eq/R_rep2
+starting sampling, replica 2  (log: sample_rep2.log)
+
+All launched (41 windows, 5000 + 40000 steps per window = 1845000 steps per replica). Monitor:
+  tail -qn1 runs/classical/leg1_R_I_fep/replica*/energies.csv
+  ls runs/classical/leg1_R_I_fep/replica*/run_summary.json     # one file per replica = finished

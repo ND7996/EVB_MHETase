@@ -1,15 +1,4 @@
-nohup: ignoring input
-Traceback (most recent call last):
-  File "/home/hp/nayanika/github/EVB_MHETase/EVB_MHPet_run_subfolder/EVB_MHPet_run/scripts/run_leg_mapping_fep.py", line 37, in <module>
-    eq_report = validate_equilibration(a.start_geometry, {'1':'R','2':'I'}[a.leg], a.temperature, a.run_dir/'solvated'/({'1':'R','2':'I'}[a.leg])/'system.xml.gz')
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/hp/nayanika/github/EVB_MHETase/EVB_MHPet_run_subfolder/EVB_MHPet_run/scripts/protocol_checks.py", line 47, in validate_equilibration
-    report=json.loads((geometry.parent/'equilibration_summary.json').read_text())
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/hp/miniconda3/envs/mhpet-two-step/lib/python3.12/pathlib.py", line 1027, in read_text
-    with self.open(mode='r', encoding=encoding, errors=errors) as f:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/hp/miniconda3/envs/mhpet-two-step/lib/python3.12/pathlib.py", line 1013, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'runs/classical/eq/R_rep2/equilibration_summary.json'
+R particles 84829
+I particles 84829
+QM atoms 38
+detected reactive pairs: 5 expected: 5

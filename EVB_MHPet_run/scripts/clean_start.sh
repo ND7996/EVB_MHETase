@@ -8,7 +8,7 @@
 #   NOLAUNCH=1 ... stop and tidy only, do not start anything
 # Only processes of the named step AND the named replicas are stopped (exact match on step, replica and seed).
 # The other step, and replicas you did not name, are never stopped or moved.
-# Old replica folders are renamed replicaN_old_<time>, never deleted. Half-finished equilibrations (no equilibrated.cif) are removed so they can be redone.
+# Old replica folders are renamed replicaN_old_<time>, never deleted. Half-finished equilibrations (no equilibrated.cif) of THIS step's state are renamed <state>_repN_unfinished_<time>, never deleted. Nothing in the project deletes data.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 STEP="${1:?usage: bash scripts/clean_start.sh STEP(1|2) [replica numbers]}"; shift || true
@@ -69,7 +69,7 @@ echo "3. checking equilibrations"
 for r in "${REPS[@]}"; do
   d="$RUN/eq/${STATE}_rep$r"
   if [ -f "$d/equilibrated.cif" ]; then echo "   ${STATE}_rep$r: finished, kept"
-  elif [ -d "$d" ]; then echo "   ${STATE}_rep$r: unfinished, removing so it can be redone"; act rm -rf "$d"
+  elif [ -d "$d" ]; then echo "   ${STATE}_rep$r: unfinished, moved aside (not deleted) so it can be redone"; act mv "$d" "${d}_unfinished_$(date +%m%d_%H%M%S)"
   else echo "   ${STATE}_rep$r: not done yet, will be equilibrated"; fi
 done
 if [ "${NOLAUNCH:-0}" = 1 ]; then echo "4. NOLAUNCH=1: nothing started"; exit 0; fi
