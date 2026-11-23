@@ -1,0 +1,31 @@
+{
+  "leg": "1",
+  "replica_dir": "runs/classical/leg1_R_I_fep/replica1",
+  "targets": {
+    "barrier": 19.35,
+    "reaction": 11.36
+  },
+  "best": {
+    "alpha": 113.0,
+    "H12": 293.0,
+    "barrier": 19.37499581290615,
+    "reaction": 11.397112892717885,
+    "residual": 0.0020021574687284745
+  },
+  "n_acceptable_pairs": 93,
+  "tolerance_kcal_mol": 0.5,
+  "acceptable_alpha_range": [
+    104.0,
+    113.0
+  ],
+  "acceptable_H12_range": [
+    285.0,
+    294.5
+  ],
+  "best_profile_issues": [
+    "Internal unresolved fitted-profile bins."
+  ],
+  "h12_at_scan_edge": false,
+  "alpha_at_scan_edge": false,
+  "note": "Enzyme-target match, not a prediction. Diagnostic: single replica."
+}
