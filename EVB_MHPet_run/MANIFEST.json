@@ -509,16 +509,16 @@
       "sha256": "4397d2ac3244de73080a2490bd0f8c71426420ff56db68564c8ea18cf776d0b7"
     },
     "proposal/MHETase_project_proposal_two_step_deacylation.docx": {
-      "bytes": 581888,
-      "sha256": "3d34bca952097ce26bffc33786fe594e58d682601ce3192b1a5098454275411a"
+      "bytes": 667460,
+      "sha256": "d3b6e6ecd5dbb8c7f6d875973b50611b8af0d72016425cb9208e906640acab67"
     },
     "proposal/PROPOSAL.md": {
-      "bytes": 32270,
-      "sha256": "e63f4542017aaae3d34aa6d544194801f0ac0ff45aff2c3cdafad250f38d9d19"
+      "bytes": 35911,
+      "sha256": "3aa4fe34458f5531466b7bbf1e672679c30aba83683de9c65ee583a5a8a9f806"
     },
     "proposal/build_provenance.json": {
-      "bytes": 813,
-      "sha256": "aa69565c2b62f440612367ebe82e97cb72b552ef8d9cdfa9ff60024a748fdd51"
+      "bytes": 934,
+      "sha256": "3a99e8aaa9a5ff1c27112409833ac524c82c7a3d18d60f378dd247a7ddcaaf38"
     },
     "reference/SOURCES.md": {
       "bytes": 4133,
@@ -593,8 +593,8 @@
       "sha256": "88d6eae3de7bddbab68a9ec20ee5269f531fce12261cefb2ab2092af2f806fc4"
     },
     "scripts/build_proposal.py": {
-      "bytes": 10280,
-      "sha256": "6be0e311b6f1c9b1fa2af98fb8a500de378cd97fa837bff1f78798f5c9d1f0e2"
+      "bytes": 10413,
+      "sha256": "01706bf842f88d77e4bd9104f1b7fba8f226dc9ba1e5e16316604199345f0c55"
     },
     "scripts/build_provisional_I.py": {
       "bytes": 3193,
@@ -755,12 +755,24 @@
     "docs/paper_mechanisms/sources.json": {
       "bytes": 866,
       "sha256": "503221ebacf7ef8cade50b0f0418a948c9e8a2cd6f0b086ff643a603c695a0f8"
+    },
+    "proposal/figures/extraction_provenance.json": {
+      "bytes": 865,
+      "sha256": "0234ddcc8fa0961c28a7c89bfb1e7aa3b4bec68804e1350e118b0c95cfa02973"
+    },
+    "proposal/figures/step1_preliminary_profile.png": {
+      "bytes": 44673,
+      "sha256": "860bebc6efbce892f3d2ad1b61b1c26acf8e0bd40e2e8868e6c50d601d47c66f"
+    },
+    "proposal/figures/step2_preliminary_profile.png": {
+      "bytes": 47336,
+      "sha256": "e66d156202830496debc7f66c2800d6943504fd8a6758d7c1e060c364eea42ec"
     }
   },
   "documentation_update": {
     "date": "2026-11-23",
     "active_folder": "EVB_MHPet_run",
-    "scope": "Check supplied Pinto and Pedro main articles; embed cited published mechanism excerpts in Markdown/Word; clarify source methods and remaining SI/model validation.",
+    "scope": "Add exact free-energy-panel crops and preliminary single-replica scan interpretation; use step 1/step 2 terminology. No simulation or numerical profile data altered.",
     "evidence_commit": "ee79e94"
   }
 }

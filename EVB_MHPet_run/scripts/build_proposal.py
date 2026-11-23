@@ -196,8 +196,8 @@ def build():
         assert z.testzip() is None
         xml = b' '.join(z.read(n) for n in z.namelist() if n.endswith('.xml')).decode()
         assert 'Kemp' not in xml and 'Water EVB' not in xml
-        assert len([n for n in z.namelist() if n.startswith('word/media/')]) == 3
-    assert len(verified.inline_shapes) == 3
+        assert len([n for n in z.namelist() if n.startswith('word/media/')]) == 5
+    assert len(verified.inline_shapes) == 5
     provenance = {
         'scope': 'Standalone MHETase-only proposal; no historical proposal imported.',
         'source': 'proposal/PROPOSAL.md',
@@ -211,6 +211,8 @@ def build():
         'contains_atom_map_table': True,
         'published_mechanism_sources': 'docs/paper_mechanisms/sources.json',
         'embedded_mechanism_images': 3,
+        'embedded_preliminary_profile_panels': 2,
+        'profile_panel_provenance': 'proposal/figures/extraction_provenance.json',
         'note': 'The proposal focuses on the two-step MHETase deacylation path; the reaction water is part of that enzyme mechanism.'
     }
     (PROJECT / 'proposal/build_provenance.json').write_text(json.dumps(provenance, indent=2)+'\n', encoding='utf-8')
