@@ -12,12 +12,12 @@ Updated 23 November 2026 against GitHub main at ee79e94. The present deliverable
 |---|---|---|
 | R/I/P systems and atom maps | Built; TI2 provisional | 84,829 particles/state, ten Na+; charges and mapped masses checked; TI2 geometry and protonation need review |
 | Two EVB legs and reactive terms | Scaffolds rebuild | Five reactive pairs per leg; transferred terms and shared-I energy convention remain provisional |
-| Source verification tools | Available; original PDFs needed | File hashes, selected text/figure checks and optional ESI table parsing; synthetic parser tests pass |
+| Source verification | Supplied Pinto and Pedro main articles checked | Mechanism figures, Pinto main-text energies and Pedro methods checked directly; SI/parameter-table and file-level validation remain separate |
 | Experimental Morse variant | Opt-in scaffold construction only | Native bond lengths and curvature; not validated as a common TI2 potential or as a sampling model |
 | Software checks | Passed for tested paths | 45 tests passed, one real-PDF test skipped; CPU mapping smoke checks and synthetic analysis tests; none establishes a physical barrier |
 | CUDA execution and endpoint equilibration | New run logs available | Both legs report a completed first CUDA mapping replica; R and I equilibration logs write replica-1 and replica-2 outputs. Full trajectories, density/temperature series and geometry stability still need review |
 | Independent FEP sampling | First replica completed for each leg in supplied logs | 41 windows, 10 ps production/window; second-replica logs show startup only. At least three acceptable independent replicas per leg and sampling-quality checks remain required |
-| Reference and parameter fitting | Incomplete | Verify literature transcriptions; select reference route and fit α/H12 only to acceptable sampled records |
+| Reference and parameter fitting | Incomplete | Review remaining SI/figure-derived targets; select reference route and fit α/H12 only to acceptable sampled records |
 | Combined two-step profile | Not validated | Resolve common TI2 Hamiltonian; validate profile assembly and uncertainty |
 
 ## Mechanism and parameter sources used in this project
@@ -67,6 +67,20 @@ Wild type is the starting point for this three-week project. S131G, E226T and F4
 We follow Pinto et al., “Reaction Mechanism of MHETase, a PET Degrading Enzyme,” ACS Catalysis 2021, DOI https://doi.org/10.1021/acscatal.1c02444. Supporting information: https://ndownloader.figshare.com/files/29066110. Published inputs: https://ndownloader.figshare.com/files/29066113. The separate Pedro/Platero-Rochart study is https://doi.org/10.1021/acs.jcim.3c00772; its overall DFTB3/MM result is not a second elementary-step target from Pinto.
 
 The modeled sequence is AEI (R) → TS3 → TI2 (I) → TS4 → products (P), entirely within deacylation. Local Ser183/His486/Asp450 correspond to paper Ser225/His528/Asp492. In leg 1, the attacking water oxygen forms a bond to the acyl carbon. One water proton (Hw2 in the current map) moves to His NE2, while the His ND1 proton (HD1) moves to Asp OD2. The provisional TI2 microstate is HIE486/ASH450. In leg 2, the acyl–Ser O1 bond breaks; Hw2 moves from His NE2 to Ser O1, and HD1 returns from Asp OD2 to His ND1. TI2 is a provisional model state that needs structural and energetic validation; the literature does not establish that it is a long-lived basin in every proposed pathway.
+
+## Mechanisms in the supplied original articles
+
+![Pinto et al. Figure 3: proposed MHETase catalytic mechanism](../docs/paper_mechanisms/pinto2021_figure3.png)
+
+Published mechanism: Pinto et al., ACS Catalysis 2021, Figure 3, p. 10418, DOI https://doi.org/10.1021/acscatal.1c02444. Rendered from the supplied article; the figure includes the full catalytic cycle. This EVB project selects the deacylation branch starting at AEI, through TI2, to P. The preceding acylation/TI1 branch is shown for chemical context and is outside the current calculations.
+
+![Platero-Rochart et al. Scheme 1: MHETase deacylation](../docs/paper_mechanisms/platero2023_scheme1.png)
+
+Published comparison mechanism: Platero-Rochart et al., Journal of Chemical Information and Modeling 2023, Scheme 1, p. 4625, DOI https://doi.org/10.1021/acs.jcim.3c00772. Rendered from the supplied article. Its depiction of deacylation does not supply separate Pinto TS3/TI2/TS4 free-energy targets. The current two-leg EVB model follows Pinto's resolved pathway.
+
+The supplied Pinto main text directly confirms the 19.35 ± 0.15 kcal/mol deacylation barrier (p. 10422), TI2 depth of 1.86 ± 0.08 kcal/mol relative to TS4 (p. 10422), and overall −10.46 ± 0.04 kcal/mol deacylation free energy (p. 10423). It also states that His528 Nδ is deprotonated by Asp492 in TI2. These main-text checks support the stated relay, but do not independently validate the constructed intermediate coordinates or every SI assignment. The approximately +11.36 kcal/mol TI2 level remains a figure-derived value with reading uncertainty.
+
+Pedro/Platero-Rochart's methods (p. 4624) specify ff19SB for protein residues, GAFF/AMBER types for Ser225(TPA), and RESP charges at RHF/6-31G** using Gaussian/Antechamber. These published settings document the source approach; identity of every supplied laboratory charge/parameter value still requires the file-level provenance and audit. Their 39-atom, net −2 QM region and DFTB3/MM steered dynamics differ from this EVB model. RC1 shortens Ow–C1 and RC2 lengthens the Ser O–C1 bond. They generated 1,500 pulling trajectories and reported 18.22 kcal/mol using Jarzynski-based analysis (p. 4627); this is a distinct reference calculation, not a measured output or calibration of the current EVB simulations.
 
 ## Step 1: water activation and attack, AEI → TS3 → TI2
 
@@ -164,7 +178,7 @@ System construction, atom mapping and CPU diagnostic evidence are recorded in do
 
 ## Current computational capability and validation limits
 
-The current implementation includes PDF provenance tools, an optional ESI table parser and an experimental opt-in native-matched Morse parameter record. The default sampling/fitting model and prior runtime fixes remain unchanged. The recorded software review ran 46 tests: 45 passed and the real-source-PDF integration check is skipped because those PDFs are not provided. Synthetic parser checks accept matching values and reject deliberately altered values; this does not verify the original source tables.
+The current implementation includes PDF provenance tools, an optional ESI table parser and an experimental opt-in native-matched Morse parameter record. The default sampling/fitting model and prior runtime fixes remain unchanged. The recorded software review ran 46 tests: 45 passed and the real-source-PDF integration check was skipped in that historical run. The two main article PDFs were subsequently supplied and inspected for this update; the original parameter-source ESI and automated integration check have not been newly validated. Synthetic parser checks accept matching values and reject deliberately altered values; this does not verify the original source tables.
 
 The native-matched parameters constrain the bond potential near equilibrium only. The reported −0.172 mean and 0.089 kcal/mol SD come from 16 random local perturbations, not equilibrated sampling or a thermodynamic correction. They do not resolve the shared-I mismatch. The experimental record is limited to explicitly selected scaffold construction; no new native-variant MD, calibrated alpha/H12 or physical enzyme barrier is claimed. The reviewed NVT barostat handling, conservative timesteps, replica/data-provenance checks and fit serialization remain in place. The experimental variant does not change the default model, and no unsupported endpoint-offset correction is applied. See docs/parameter_evidence/ for source provenance and test evidence.
 

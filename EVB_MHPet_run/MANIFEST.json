@@ -509,16 +509,16 @@
       "sha256": "4397d2ac3244de73080a2490bd0f8c71426420ff56db68564c8ea18cf776d0b7"
     },
     "proposal/MHETase_project_proposal_two_step_deacylation.docx": {
-      "bytes": 305771,
-      "sha256": "ccb6be750cf2312d821bdaa5ac7485c67382196c91500c21ce77f980c3c75219"
+      "bytes": 581888,
+      "sha256": "3d34bca952097ce26bffc33786fe594e58d682601ce3192b1a5098454275411a"
     },
     "proposal/PROPOSAL.md": {
-      "bytes": 29739,
-      "sha256": "17c466a3cc8e06822cdf86d99dd003350ce5a26f8b6344a5fdcb23ab4c238197"
+      "bytes": 32270,
+      "sha256": "e63f4542017aaae3d34aa6d544194801f0ac0ff45aff2c3cdafad250f38d9d19"
     },
     "proposal/build_provenance.json": {
-      "bytes": 708,
-      "sha256": "baf029bd0b19dcca24f2d09ceb45b95bf09290c2f8219b0f2242a7244cd5b814"
+      "bytes": 813,
+      "sha256": "aa69565c2b62f440612367ebe82e97cb72b552ef8d9cdfa9ff60024a748fdd51"
     },
     "reference/SOURCES.md": {
       "bytes": 4133,
@@ -593,8 +593,8 @@
       "sha256": "88d6eae3de7bddbab68a9ec20ee5269f531fce12261cefb2ab2092af2f806fc4"
     },
     "scripts/build_proposal.py": {
-      "bytes": 10293,
-      "sha256": "e97836f68cc05644e7b778af679d9286d5290a9402c94923dc77199ec0c99bc5"
+      "bytes": 10280,
+      "sha256": "6be0e311b6f1c9b1fa2af98fb8a500de378cd97fa837bff1f78798f5c9d1f0e2"
     },
     "scripts/build_provisional_I.py": {
       "bytes": 3193,
@@ -743,12 +743,24 @@
     "RUN_STEPS.md": {
       "bytes": 4567,
       "sha256": "685cc26f9504db8b0dcee7d08b428eb7ffbb492e71d350529de042494db03278"
+    },
+    "docs/paper_mechanisms/pinto2021_figure3.png": {
+      "bytes": 210931,
+      "sha256": "2446deee9f0191fa1c2aeb08deffb9898fb7f94dc7083f8a6b38c2b777d407a0"
+    },
+    "docs/paper_mechanisms/platero2023_scheme1.png": {
+      "bytes": 68011,
+      "sha256": "38720c1452d946b02f89677279a574c015bcf60b0d8cfdc90c2235f70a52717e"
+    },
+    "docs/paper_mechanisms/sources.json": {
+      "bytes": 866,
+      "sha256": "503221ebacf7ef8cade50b0f0418a948c9e8a2cd6f0b086ff643a603c695a0f8"
     }
   },
   "documentation_update": {
     "date": "2026-11-23",
     "active_folder": "EVB_MHPet_run",
-    "scope": "Expand both Pinto-based deacylation mechanisms and distinguish Pedro/laboratory classical charges and parameters from additional EVB terms; rebuild Word proposal with mechanism schematic and editable pathway.",
+    "scope": "Check supplied Pinto and Pedro main articles; embed cited published mechanism excerpts in Markdown/Word; clarify source methods and remaining SI/model validation.",
     "evidence_commit": "ee79e94"
   }
 }

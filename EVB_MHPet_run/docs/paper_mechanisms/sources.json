@@ -1,0 +1,32 @@
+[
+  {
+    "image": "pinto2021_figure3.png",
+    "source_filename": "cs1c02444.pdf",
+    "source_sha256": "67d45f828992fb45313be1db8556ecc02e6845ebd62818c93564b8c4857a0d30",
+    "doi": "10.1021/acscatal.1c02444",
+    "location": "Figure 3, p. 10418",
+    "pdf_page": 3,
+    "clip_points": [
+      55,
+      65,
+      570,
+      506
+    ],
+    "note": "Rendered excerpt of user-provided article, not a new mechanism calculation."
+  },
+  {
+    "image": "platero2023_scheme1.png",
+    "source_filename": "ci3c00772.pdf",
+    "source_sha256": "015041d2e02b59659d9484b2a551c30a98f4bcb12c928e3c537839058cab699b",
+    "doi": "10.1021/acs.jcim.3c00772",
+    "location": "Scheme 1, p. 4625",
+    "pdf_page": 3,
+    "clip_points": [
+      48,
+      58,
+      559,
+      207
+    ],
+    "note": "Rendered excerpt of user-provided article, not a new mechanism calculation."
+  }
+]
