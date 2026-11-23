@@ -4,7 +4,7 @@ MHETase completes one stage of PET breakdown by hydrolysing MHET to terephthalic
 
 The reactant, intermediate and product systems, two EVB scaffolds, atom maps and analysis tools have been prepared. The TI2 structure, transferred reactive parameters, shared-intermediate energy convention, GPU stability and sampling still need validation before a physical profile can be reported.
 
-Updated 17 November 2026. The present deliverable is a reproducible wild-type MHETase diagnostic workflow. No calibrated activation barrier or converged two-step free-energy profile has been obtained.
+Updated 23 November 2026 against GitHub main at ee79e94. The present deliverable is a reproducible wild-type MHETase diagnostic workflow. No calibrated activation barrier or converged two-step free-energy profile has been obtained.
 
 ## Progress at a glance
 
@@ -12,13 +12,38 @@ Updated 17 November 2026. The present deliverable is a reproducible wild-type MH
 |---|---|---|
 | R/I/P systems and atom maps | Built; TI2 provisional | 84,829 particles/state, ten Na+; charges and mapped masses checked; TI2 geometry and protonation need review |
 | Two EVB legs and reactive terms | Scaffolds rebuild | Five reactive pairs per leg; transferred terms and shared-I energy convention remain provisional |
-| Source verification tools | Available; original PDFs needed | File hashes, selected text/figure checks and optional ESI table parsing; synthetic parser tests pass |
+| Source verification | Supplied Pinto and Pedro main articles checked | Mechanism figures, Pinto main-text energies and Pedro methods checked directly; SI/parameter-table and file-level validation remain separate |
 | Experimental Morse variant | Opt-in scaffold construction only | Native bond lengths and curvature; not validated as a common TI2 potential or as a sampling model |
 | Software checks | Passed for tested paths | 45 tests passed, one real-PDF test skipped; CPU mapping smoke checks and synthetic analysis tests; none establishes a physical barrier |
-| GPU stability and equilibration | Not established | Run GPU preflight, longer stability tests and justified equilibration |
-| Independent FEP sampling | Not completed | At least three replicas per leg; establish overlap, effective sampling and forward/reverse agreement |
-| Reference and parameter fitting | Incomplete | Verify literature transcriptions; select reference route and fit α/H12 only to acceptable sampled records |
+| CUDA execution and endpoint equilibration | New run logs available | Both legs report a completed first CUDA mapping replica; R and I equilibration logs write replica-1 and replica-2 outputs. Full trajectories, density/temperature series and geometry stability still need review |
+| Independent FEP sampling | First replica completed for each leg in supplied logs | 41 windows, 10 ps production/window; second-replica logs show startup only. At least three acceptable independent replicas per leg and sampling-quality checks remain required |
+| Reference and parameter fitting | Incomplete | Review remaining SI/figure-derived targets; select reference route and fit α/H12 only to acceptable sampled records |
 | Combined two-step profile | Not validated | Resolve common TI2 Hamiltonian; validate profile assembly and uncertainty |
+
+## Mechanism and parameter sources used in this project
+
+The reaction mechanism follows Pinto et al. (2021): AEI → TS3 → TI2 → TS4 → products. The present calculations cover the two deacylation events, starting from the acyl-enzyme; they do not resimulate the preceding acylation or release of ethylene glycol. Pinto supplies the mechanistic reference and the two event-specific QM/MM comparison targets.
+
+The starting charges and classical parameterization are the inputs supplied by Pedro/the laboratory. Their stored files include classical/STP.lib, STM.lib and TPA.lib, the corresponding .frcmod files, and the Gaussian geometry/charge calculation inputs and compressed logs. Amber libraries contain atom types, partial charges and connectivity; .frcmod files supply supplementary force-field terms. The copy/checksum trail is in docs/input_provenance.json. This attribution follows the supplied laboratory provenance; it does not assert that every stored value is tabulated in Pedro's published article or has been independently rederived here.
+
+The two-step EVB model is therefore built using Pinto's reaction pathway and Pedro's supplied classical charges/parameterization. Additional TI2 construction, reactive Morse/soft-pair terms and α/H12 calibration are separate modeling work. The transferred reactive terms currently cite Bauer et al. (2016) and remain provisional for MHETase; they must not be attributed to Pedro's charge calculations. Pedro/Platero-Rochart's distinct overall DFTB3/MM barrier is a contextual comparison, not the pair of Pinto deacylation targets.
+
+## Latest execution progress and evidence
+
+The latest repository contains execution logs in EVB_MHPet_run/. This update reports what those committed logs show; the calculations were not rerun during this document update. The ignored runs/ directory and its raw records/trajectories are not available through GitHub, so completion statements below are log evidence rather than an independent audit of the underlying data.
+
+- s1.log records staged minimization, heating and NPT stages for R replicas 1 and 2, then writes runs/classical/eq/R_rep1 and R_rep2. The final reported densities are 1.0382 and 1.0346 g/cm³. s2.log similarly records I equilibration and writes I_rep1 and I_rep2. These stage summaries do not establish equilibration or geometry stability by themselves.
+- sample_rep1.log reports leg 1, replica 1 complete, with CUDA, seed 101 and equilibration seed 11. sample2_rep1.log reports leg 2, replica 1 complete, also using CUDA. Both report 41 windows, 5,000 equilibration and 40,000 production steps per window at 0.25 fs, 303.15 K and sampling every 10 steps: 1.25 ps equilibration and 10 ps production per window, or 410 ps production per leg for the completed replica. Each summary contains 41 window records; this is not a count of individual saved frames.
+- The reported sampling wall times are 206,869.1 s for leg 1 and 206,086.4 s for leg 2 (about 57.5 and 57.2 hours). These are elapsed times for the logged jobs, not a general throughput prediction; hardware contention and other conditions were not established.
+- sample_rep2.log and sample2_rep2.log currently contain initialization messages without a completion summary. Their absence does not prove that the jobs stopped; it means their completion cannot be confirmed from the committed logs. No third completed replica, accepted overlap/decorrelation analysis, fitted α/H12 result or validated combined profile is demonstrated by these files.
+
+The README and run guides now document installation, bundled EVBOpenMM, CUDA checks, both reaction legs, longer-run arguments, DCD/energy output locations and the remaining scientific gates. Matplotlib has been added to environment.yml for plotting. The actual logged 41-window runs are shorter than the documented default of 51 windows with 2.5/20 ps equilibration/production per window; neither schedule guarantees convergence.
+
+## Project location and reproducibility
+
+The active project is EVB_MHPet_run/ in ND7996/EVB_MHETase. The proposal source is EVB_MHPet_run/proposal/PROPOSAL.md and the Word document is EVB_MHPet_run/proposal/MHETase_project_proposal_two_step_deacylation.docx. On Windows these are under D:\MHETase\EVB_MHPet_run\proposal\; on the laptop they are under /home/hp/nayanika/github/EVB_MHETase/EVB_MHPet_run/proposal/. The old/ directory is an archive.
+
+Run commands from EVB_MHPet_run/, not from runs/. Scripts use runs/classical/ for local calculations; top-level solvated/ and evb_inputs/ uploads are not their default runtime paths. Restore checksummed inputs from structures/ into the expected layout for a fresh calculation. Keep existing calculation folders and back up runs/ separately, because Git ignores it. The run instructions are in README.md and RUN_ON_GPU.md.
 
 ## The two chemical changes
 
@@ -43,6 +68,34 @@ We follow Pinto et al., “Reaction Mechanism of MHETase, a PET Degrading Enzyme
 
 The modeled sequence is AEI (R) → TS3 → TI2 (I) → TS4 → products (P), entirely within deacylation. Local Ser183/His486/Asp450 correspond to paper Ser225/His528/Asp492. In leg 1, the attacking water oxygen forms a bond to the acyl carbon. One water proton (Hw2 in the current map) moves to His NE2, while the His ND1 proton (HD1) moves to Asp OD2. The provisional TI2 microstate is HIE486/ASH450. In leg 2, the acyl–Ser O1 bond breaks; Hw2 moves from His NE2 to Ser O1, and HD1 returns from Asp OD2 to His ND1. TI2 is a provisional model state that needs structural and energetic validation; the literature does not establish that it is a long-lived basin in every proposed pathway.
 
+## Mechanisms in the supplied original articles
+
+![Pinto et al. Figure 3: proposed MHETase catalytic mechanism](../docs/paper_mechanisms/pinto2021_figure3.png)
+
+Published mechanism: Pinto et al., ACS Catalysis 2021, Figure 3, p. 10418, DOI https://doi.org/10.1021/acscatal.1c02444. Rendered from the supplied article; the figure includes the full catalytic cycle. This EVB project selects the deacylation branch starting at AEI, through TI2, to P. The preceding acylation/TI1 branch is shown for chemical context and is outside the current calculations.
+
+![Platero-Rochart et al. Scheme 1: MHETase deacylation](../docs/paper_mechanisms/platero2023_scheme1.png)
+
+Published comparison mechanism: Platero-Rochart et al., Journal of Chemical Information and Modeling 2023, Scheme 1, p. 4625, DOI https://doi.org/10.1021/acs.jcim.3c00772. Rendered from the supplied article. Its depiction of deacylation does not supply separate Pinto TS3/TI2/TS4 free-energy targets. The current two-leg EVB model follows Pinto's resolved pathway.
+
+The supplied Pinto main text directly confirms the 19.35 ± 0.15 kcal/mol deacylation barrier (p. 10422), TI2 depth of 1.86 ± 0.08 kcal/mol relative to TS4 (p. 10422), and overall −10.46 ± 0.04 kcal/mol deacylation free energy (p. 10423). It also states that His528 Nδ is deprotonated by Asp492 in TI2. These main-text checks support the stated relay, but do not independently validate the constructed intermediate coordinates or every SI assignment. The approximately +11.36 kcal/mol TI2 level remains a figure-derived value with reading uncertainty.
+
+Pedro/Platero-Rochart's methods (p. 4624) specify ff19SB for protein residues, GAFF/AMBER types for Ser225(TPA), and RESP charges at RHF/6-31G** using Gaussian/Antechamber. These published settings document the source approach; identity of every supplied laboratory charge/parameter value still requires the file-level provenance and audit. Their 39-atom, net −2 QM region and DFTB3/MM steered dynamics differ from this EVB model. RC1 shortens Ow–C1 and RC2 lengthens the Ser O–C1 bond. They generated 1,500 pulling trajectories and reported 18.22 kcal/mol using Jarzynski-based analysis (p. 4627); this is a distinct reference calculation, not a measured output or calibration of the current EVB simulations.
+
+## Step 1: water activation and attack, AEI → TS3 → TI2
+
+At the start, the MHET-derived acyl carbon C1 is covalently attached to catalytic Ser183 Oγ (O1; Ser225 in Pinto). The attacking water supplies oxygen Ow and the tracked proton Hw2. His486 and Asp450 correspond to Pinto's His528 and Asp492.
+
+Along the modeled first event, Ow approaches C1 and forms the C1–Ow bond. The carbonyl region becomes tetrahedral, with an oxyanion-like response at O2. Hw2 moves from water Ow to histidine NE2. In the represented proton relay, His ND1 loses HD1 to Asp OD2. The resulting model intermediate uses HIE486 and ASH450: histidine bears its NE2 proton, and Asp is protonated. The Ser O1–C1 bond remains intact. These descriptions specify endpoint bond/proton bookkeeping; the current data do not resolve the precise timing of each transfer along the sampled path.
+
+TS3 denotes the first transition-state region in Pinto's numbering, not a separately supplied TS structure. Pinto's reported first local barrier is 19.35 ± 0.15 kcal/mol from AEI. The provisional TI2 structure and protonation assignment require validation against the reference chemistry and enzyme environment.
+
+## Step 2: intermediate collapse, TI2 → TS4 → products
+
+The tetrahedral intermediate collapses and the C1–O1 bond to serine breaks. Carbonyl character is restored in the product carboxyl group. Ow remains part of the TPA-derived product, while Hw2 moves from His NE2 to Ser O1, restoring the serine hydroxyl. The tracked HD1 proton returns from Asp OD2 to His ND1, restoring the modeled His/Asp protonation pattern. Product TPA is no longer covalently bound to serine; the endpoint description alone does not demonstrate its diffusion out of the active site.
+
+TS4 is the second transition-state region. The reported 1.86 ± 0.08 kcal/mol barrier is local to TI2, not measured from AEI. In the supplied reference transcription, TI2 lies about +11.36 kcal/mol above AEI (figure reading), so TS4 lies about +13.22 kcal/mol on that common reference. This energy-level arithmetic is a literature comparison, not an assembled result of the current EVB simulations. Neither a TS3 nor a TS4 coordinate set is currently supplied.
+
 ## Reactive atom map
 
 The table gives the reactive atom identities used by the current two-leg scaffold. O2 is included because its carbonyl/oxyanion response is part of the chemistry, although it is not one of the five explicit Morse pairs listed for either leg. Confirm these labels against the coordinate map before fitting.
@@ -60,7 +113,7 @@ The table gives the reactive atom identities used by the current two-leg scaffol
 
 ![Two-step MHETase deacylation scheme](../docs/two_step_mechanism.png)
 
-Figure 2. The two modeled deacylation legs and provisional TI2 state. This is a mechanism schematic, not a calculated free-energy profile.
+Figure 2. Pinto-based two-step deacylation: AEI → TS3 → TI2 → TS4 → products. Starting classical charges and parameters are supplied by Pedro/the laboratory; the constructed TI2 and added EVB terms remain subject to validation. This is a project mechanism schematic, not a reproduced paper figure or a calculated free-energy profile.
 
 
 ## Systems prepared and work completed
@@ -113,7 +166,7 @@ The supplied dispersion comparison finds small relative corrections in the parti
 
 **Week 1 — Confirm the chemistry and references.** Check the Pinto article and SI values against the original pages, verify the TI2 geometry, protonation and atom identities, and review the force-field and transferred reactive-term conventions. Resolve the shared-I Hamiltonian and dispersion treatment before committing to production. The deliverable is a documented, internally consistent two-leg model and reference record. If the proton relay or TI2 state cannot be represented with the current state definitions, revise the model before fitting.
 
-**Week 2 — Test stability and prepare sampling.** Run GPU preflight and progressively longer tests for both legs. After stable energies, forces, density and active-site geometry are demonstrated, complete justified equilibration and begin independent mapping replicas. The deliverable is stable starting ensembles and diagnostic records. The current CPU checks do not establish GPU or long-run stability.
+**Week 2 — Test stability and prepare sampling.** Run GPU preflight and progressively longer tests for both legs. After stable energies, forces, density and active-site geometry are demonstrated, complete justified equilibration and begin independent mapping replicas. The deliverable is stable starting ensembles and diagnostic records. The recorded CUDA completions establish execution of the logged mapping jobs, but energy, geometry, density and effective-sampling checks remain needed to assess their stability and quality.
 
 **Week 3 — Sample, analyse and report what the data support.** Aim for at least three independent mapping replicas per leg. Extend or refine windows based on measured energy-gap overlap and effective sampling; check forward/reverse agreement, uncertainty and path geometries. Fit α and H12 only against a stated reference route and acceptable sampled records. Assemble the two legs only after the shared TI2 Hamiltonian is consistent or an ensemble correction is validated. The deliverable is either a checked preliminary two-step profile with uncertainty or a clear work-in-progress report identifying the unresolved checks. Do not call an incomplete profile a converged barrier.
 
@@ -125,7 +178,7 @@ System construction, atom mapping and CPU diagnostic evidence are recorded in do
 
 ## Current computational capability and validation limits
 
-The current implementation includes PDF provenance tools, an optional ESI table parser and an experimental opt-in native-matched Morse parameter record. The default sampling/fitting model and prior runtime fixes remain unchanged. The current suite runs 46 tests: 45 pass and the real-source-PDF integration check is skipped because those PDFs are not provided. Synthetic parser checks accept matching values and reject deliberately altered values; this does not verify the original source tables.
+The current implementation includes PDF provenance tools, an optional ESI table parser and an experimental opt-in native-matched Morse parameter record. The default sampling/fitting model and prior runtime fixes remain unchanged. The recorded software review ran 46 tests: 45 passed and the real-source-PDF integration check was skipped in that historical run. The two main article PDFs were subsequently supplied and inspected for this update; the original parameter-source ESI and automated integration check have not been newly validated. Synthetic parser checks accept matching values and reject deliberately altered values; this does not verify the original source tables.
 
 The native-matched parameters constrain the bond potential near equilibrium only. The reported −0.172 mean and 0.089 kcal/mol SD come from 16 random local perturbations, not equilibrated sampling or a thermodynamic correction. They do not resolve the shared-I mismatch. The experimental record is limited to explicitly selected scaffold construction; no new native-variant MD, calibrated alpha/H12 or physical enzyme barrier is claimed. The reviewed NVT barostat handling, conservative timesteps, replica/data-provenance checks and fit serialization remain in place. The experimental variant does not change the default model, and no unsupported endpoint-offset correction is applied. See docs/parameter_evidence/ for source provenance and test evidence.
 

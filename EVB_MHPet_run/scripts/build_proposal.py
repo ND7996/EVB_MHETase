@@ -113,7 +113,7 @@ def build():
                 if not image_path.is_file():
                     raise FileNotFoundError(f'Proposal figure not found: {image_path}')
                 picture = doc.add_picture(str(image_path), width=Inches(6.35))
-                picture._inline.docPr.set('descr', 'Schematic of the two MHETase deacylation events, reactant, provisional tetrahedral intermediate, products, and outstanding validation; not a calculated energy profile.')
+                picture._inline.docPr.set('descr', line.split('![', 1)[1].split(']', 1)[0])
         elif line.startswith('- '):
             doc.add_paragraph(line[2:], style='List Bullet')
         else:
@@ -196,8 +196,8 @@ def build():
         assert z.testzip() is None
         xml = b' '.join(z.read(n) for n in z.namelist() if n.endswith('.xml')).decode()
         assert 'Kemp' not in xml and 'Water EVB' not in xml
-        assert len([n for n in z.namelist() if n.startswith('word/media/')]) == 1
-    assert len(verified.inline_shapes) == 1
+        assert len([n for n in z.namelist() if n.startswith('word/media/')]) == 3
+    assert len(verified.inline_shapes) == 3
     provenance = {
         'scope': 'Standalone MHETase-only proposal; no historical proposal imported.',
         'source': 'proposal/PROPOSAL.md',
@@ -209,6 +209,8 @@ def build():
         'historical_document_parts_imported': False,
         'contains_progress_table': True,
         'contains_atom_map_table': True,
+        'published_mechanism_sources': 'docs/paper_mechanisms/sources.json',
+        'embedded_mechanism_images': 3,
         'note': 'The proposal focuses on the two-step MHETase deacylation path; the reaction water is part of that enzyme mechanism.'
     }
     (PROJECT / 'proposal/build_provenance.json').write_text(json.dumps(provenance, indent=2)+'\n', encoding='utf-8')
