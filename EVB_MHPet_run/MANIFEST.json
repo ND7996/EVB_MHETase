@@ -509,16 +509,16 @@
       "sha256": "4397d2ac3244de73080a2490bd0f8c71426420ff56db68564c8ea18cf776d0b7"
     },
     "proposal/MHETase_project_proposal_two_step_deacylation.docx": {
-      "bytes": 302862,
-      "sha256": "7df307648f71942f42ce1e8088ef17583b40756211c173d0b4f2b23ab0452021"
+      "bytes": 304426,
+      "sha256": "7deda70ad0bc47d98072f14d26e99e75c8bc6bfd504ce7a909878537eeb320e5"
     },
     "proposal/PROPOSAL.md": {
-      "bytes": 22069,
-      "sha256": "2bad73267b6b3bfac4170e462bca5817dcbcaded3d8bc6b0a6048dd3b1f7d7a2"
+      "bytes": 25735,
+      "sha256": "5ba1986bb0746e568dee400cd0b67fd23a292ecf8f707b71d6f7c098b05c1fc6"
     },
     "proposal/build_provenance.json": {
       "bytes": 708,
-      "sha256": "bbcc3916768d04a1c9ac82648761bbb4c86effc3fcfef20e77dc9b454aea6b93"
+      "sha256": "0e9993997415aabd5c55a52af4bdc60ccdd9e36f507df698786980d6647fdbee"
     },
     "reference/SOURCES.md": {
       "bytes": 4133,
@@ -746,9 +746,9 @@
     }
   },
   "documentation_update": {
-    "date": "2026-11-19",
+    "date": "2026-11-23",
     "active_folder": "EVB_MHPet_run",
-    "laptop_directory": "/home/hp/nayanika/github/EVB_MHETase/EVB_MHPet_run",
-    "scope": "Consolidated README checked against current runners, paths and defaults; added Matplotlib required by plotting. No simulation code or scientific parameters changed."
+    "scope": "Update Markdown and Word proposal from committed equilibration and CUDA mapping logs; no rerun or validation of ignored raw sampling records.",
+    "evidence_commit": "ee79e94"
   }
 }

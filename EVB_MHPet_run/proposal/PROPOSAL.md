@@ -4,7 +4,7 @@ MHETase completes one stage of PET breakdown by hydrolysing MHET to terephthalic
 
 The reactant, intermediate and product systems, two EVB scaffolds, atom maps and analysis tools have been prepared. The TI2 structure, transferred reactive parameters, shared-intermediate energy convention, GPU stability and sampling still need validation before a physical profile can be reported.
 
-Updated 17 November 2026. The present deliverable is a reproducible wild-type MHETase diagnostic workflow. No calibrated activation barrier or converged two-step free-energy profile has been obtained.
+Updated 23 November 2026 against GitHub main at ee79e94. The present deliverable is a reproducible wild-type MHETase diagnostic workflow. No calibrated activation barrier or converged two-step free-energy profile has been obtained.
 
 ## Progress at a glance
 
@@ -15,10 +15,27 @@ Updated 17 November 2026. The present deliverable is a reproducible wild-type MH
 | Source verification tools | Available; original PDFs needed | File hashes, selected text/figure checks and optional ESI table parsing; synthetic parser tests pass |
 | Experimental Morse variant | Opt-in scaffold construction only | Native bond lengths and curvature; not validated as a common TI2 potential or as a sampling model |
 | Software checks | Passed for tested paths | 45 tests passed, one real-PDF test skipped; CPU mapping smoke checks and synthetic analysis tests; none establishes a physical barrier |
-| GPU stability and equilibration | Not established | Run GPU preflight, longer stability tests and justified equilibration |
-| Independent FEP sampling | Not completed | At least three replicas per leg; establish overlap, effective sampling and forward/reverse agreement |
+| CUDA execution and endpoint equilibration | New run logs available | Both legs report a completed first CUDA mapping replica; R and I equilibration logs write replica-1 and replica-2 outputs. Full trajectories, density/temperature series and geometry stability still need review |
+| Independent FEP sampling | First replica completed for each leg in supplied logs | 41 windows, 10 ps production/window; second-replica logs show startup only. At least three acceptable independent replicas per leg and sampling-quality checks remain required |
 | Reference and parameter fitting | Incomplete | Verify literature transcriptions; select reference route and fit α/H12 only to acceptable sampled records |
 | Combined two-step profile | Not validated | Resolve common TI2 Hamiltonian; validate profile assembly and uncertainty |
+
+## Latest execution progress and evidence
+
+The latest repository contains execution logs in EVB_MHPet_run/. This update reports what those committed logs show; the calculations were not rerun during this document update. The ignored runs/ directory and its raw records/trajectories are not available through GitHub, so completion statements below are log evidence rather than an independent audit of the underlying data.
+
+- s1.log records staged minimization, heating and NPT stages for R replicas 1 and 2, then writes runs/classical/eq/R_rep1 and R_rep2. The final reported densities are 1.0382 and 1.0346 g/cm³. s2.log similarly records I equilibration and writes I_rep1 and I_rep2. These stage summaries do not establish equilibration or geometry stability by themselves.
+- sample_rep1.log reports leg 1, replica 1 complete, with CUDA, seed 101 and equilibration seed 11. sample2_rep1.log reports leg 2, replica 1 complete, also using CUDA. Both report 41 windows, 5,000 equilibration and 40,000 production steps per window at 0.25 fs, 303.15 K and sampling every 10 steps: 1.25 ps equilibration and 10 ps production per window, or 410 ps production per leg for the completed replica. Each summary contains 41 window records; this is not a count of individual saved frames.
+- The reported sampling wall times are 206,869.1 s for leg 1 and 206,086.4 s for leg 2 (about 57.5 and 57.2 hours). These are elapsed times for the logged jobs, not a general throughput prediction; hardware contention and other conditions were not established.
+- sample_rep2.log and sample2_rep2.log currently contain initialization messages without a completion summary. Their absence does not prove that the jobs stopped; it means their completion cannot be confirmed from the committed logs. No third completed replica, accepted overlap/decorrelation analysis, fitted α/H12 result or validated combined profile is demonstrated by these files.
+
+The README and run guides now document installation, bundled EVBOpenMM, CUDA checks, both reaction legs, longer-run arguments, DCD/energy output locations and the remaining scientific gates. Matplotlib has been added to environment.yml for plotting. The actual logged 41-window runs are shorter than the documented default of 51 windows with 2.5/20 ps equilibration/production per window; neither schedule guarantees convergence.
+
+## Project location and reproducibility
+
+The active project is EVB_MHPet_run/ in ND7996/EVB_MHETase. The proposal source is EVB_MHPet_run/proposal/PROPOSAL.md and the Word document is EVB_MHPet_run/proposal/MHETase_project_proposal_two_step_deacylation.docx. On Windows these are under D:\MHETase\EVB_MHPet_run\proposal\; on the laptop they are under /home/hp/nayanika/github/EVB_MHETase/EVB_MHPet_run/proposal/. The old/ directory is an archive.
+
+Run commands from EVB_MHPet_run/, not from runs/. Scripts use runs/classical/ for local calculations; top-level solvated/ and evb_inputs/ uploads are not their default runtime paths. Restore checksummed inputs from structures/ into the expected layout for a fresh calculation. Keep existing calculation folders and back up runs/ separately, because Git ignores it. The run instructions are in README.md and RUN_ON_GPU.md.
 
 ## The two chemical changes
 
@@ -113,7 +130,7 @@ The supplied dispersion comparison finds small relative corrections in the parti
 
 **Week 1 — Confirm the chemistry and references.** Check the Pinto article and SI values against the original pages, verify the TI2 geometry, protonation and atom identities, and review the force-field and transferred reactive-term conventions. Resolve the shared-I Hamiltonian and dispersion treatment before committing to production. The deliverable is a documented, internally consistent two-leg model and reference record. If the proton relay or TI2 state cannot be represented with the current state definitions, revise the model before fitting.
 
-**Week 2 — Test stability and prepare sampling.** Run GPU preflight and progressively longer tests for both legs. After stable energies, forces, density and active-site geometry are demonstrated, complete justified equilibration and begin independent mapping replicas. The deliverable is stable starting ensembles and diagnostic records. The current CPU checks do not establish GPU or long-run stability.
+**Week 2 — Test stability and prepare sampling.** Run GPU preflight and progressively longer tests for both legs. After stable energies, forces, density and active-site geometry are demonstrated, complete justified equilibration and begin independent mapping replicas. The deliverable is stable starting ensembles and diagnostic records. The recorded CUDA completions establish execution of the logged mapping jobs, but energy, geometry, density and effective-sampling checks remain needed to assess their stability and quality.
 
 **Week 3 — Sample, analyse and report what the data support.** Aim for at least three independent mapping replicas per leg. Extend or refine windows based on measured energy-gap overlap and effective sampling; check forward/reverse agreement, uncertainty and path geometries. Fit α and H12 only against a stated reference route and acceptable sampled records. Assemble the two legs only after the shared TI2 Hamiltonian is consistent or an ensemble correction is validated. The deliverable is either a checked preliminary two-step profile with uncertainty or a clear work-in-progress report identifying the unresolved checks. Do not call an incomplete profile a converged barrier.
 
@@ -125,7 +142,7 @@ System construction, atom mapping and CPU diagnostic evidence are recorded in do
 
 ## Current computational capability and validation limits
 
-The current implementation includes PDF provenance tools, an optional ESI table parser and an experimental opt-in native-matched Morse parameter record. The default sampling/fitting model and prior runtime fixes remain unchanged. The current suite runs 46 tests: 45 pass and the real-source-PDF integration check is skipped because those PDFs are not provided. Synthetic parser checks accept matching values and reject deliberately altered values; this does not verify the original source tables.
+The current implementation includes PDF provenance tools, an optional ESI table parser and an experimental opt-in native-matched Morse parameter record. The default sampling/fitting model and prior runtime fixes remain unchanged. The recorded software review ran 46 tests: 45 passed and the real-source-PDF integration check is skipped because those PDFs are not provided. Synthetic parser checks accept matching values and reject deliberately altered values; this does not verify the original source tables.
 
 The native-matched parameters constrain the bond potential near equilibrium only. The reported −0.172 mean and 0.089 kcal/mol SD come from 16 random local perturbations, not equilibrated sampling or a thermodynamic correction. They do not resolve the shared-I mismatch. The experimental record is limited to explicitly selected scaffold construction; no new native-variant MD, calibrated alpha/H12 or physical enzyme barrier is claimed. The reviewed NVT barostat handling, conservative timesteps, replica/data-provenance checks and fit serialization remain in place. The experimental variant does not change the default model, and no unsupported endpoint-offset correction is applied. See docs/parameter_evidence/ for source provenance and test evidence.
 
