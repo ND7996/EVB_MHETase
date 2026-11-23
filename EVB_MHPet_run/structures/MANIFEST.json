@@ -1,0 +1,138 @@
+{
+ "schema": "mhetase_prepared_structures_v1",
+ "states": {},
+ "files": {
+  "R/start.cif.gz": {
+   "sha256_file": "4ce4ab3abefc252cdf68e411c1c0505e0182c94da84e39c67dff396255b4918d",
+   "sha256_content": "16f0927486f5a06d2f930a13346fd813dc4dad1c595d7c8d12ee0d89e6c5a532",
+   "content_name": "start.cif",
+   "restore_to": "solvated/R/start.cif"
+  },
+  "R/start.pdb.gz": {
+   "sha256_file": "21d02f205936c73e1672cafabf1b5210f582d20ddeff6819ca47864a0fca69ca",
+   "sha256_content": "e97f79cc3151a22b1cf189ddff09589aeceb486d212ffb5aafe67f1395f3d669",
+   "content_name": "start.pdb",
+   "restore_to": "solvated/R/start.pdb"
+  },
+  "R/relaxed_bounded.pdb.gz": {
+   "sha256_file": "f4038c3f6619a69987b48375481c89197465371d896730c587a4f0700dd1a1ed",
+   "sha256_content": "2fc782f1e1de4d05b732998f03aa104eec69046b89cb076864edcec7b2650e1e",
+   "content_name": "final.pdb",
+   "restore_to": "solvated/R/short_run/final.pdb"
+  },
+  "R/system.xml.gz": {
+   "sha256_file": "1299ba517147f39d52478db83c8a2ef4abba41bb793e350cd7cc13e41b9b1d36",
+   "sha256_content": "1299ba517147f39d52478db83c8a2ef4abba41bb793e350cd7cc13e41b9b1d36",
+   "content_name": "system.xml.gz",
+   "restore_to": "solvated/R/system.xml.gz"
+  },
+  "I/start.cif.gz": {
+   "sha256_file": "99dd9647616eef1286554a9693a84b904079e75ed8b161344693b2da70ffd3fa",
+   "sha256_content": "db1b60bd6cece6a7741564d523b12c27992d9085bccf90a26df254942746e303",
+   "content_name": "start.cif",
+   "restore_to": "solvated/I/start.cif"
+  },
+  "I/start.pdb.gz": {
+   "sha256_file": "2e846f8ebb4ea93207efdec06411225c7a5de2ebdab6832df5ed56a2521ed4b5",
+   "sha256_content": "bf30c7ef173ea310b2ced81f574cf21d25af83ee8ad74c16271a561b70ed5ed6",
+   "content_name": "start.pdb",
+   "restore_to": "solvated/I/start.pdb"
+  },
+  "I/relaxed_bounded.pdb.gz": {
+   "sha256_file": "9360f727fa3a2286fd175d0863a286107a5850df0f918d795e5cdfeacbc73003",
+   "sha256_content": "3e5bb9682b167df70fb45e9ef6c9e27b979a466e9f6def43ed2b513d895c2914",
+   "content_name": "final.pdb",
+   "restore_to": "solvated/I/short_run/final.pdb"
+  },
+  "I/system.xml.gz": {
+   "sha256_file": "2c92bd25a6542a519df5d418fd163e07d5b3e43238ea1ba5b0415b6a7bf56400",
+   "sha256_content": "2c92bd25a6542a519df5d418fd163e07d5b3e43238ea1ba5b0415b6a7bf56400",
+   "content_name": "system.xml.gz",
+   "restore_to": "solvated/I/system.xml.gz"
+  },
+  "P/start.cif.gz": {
+   "sha256_file": "fca43e9d841e5c063eb745120923fc50dc8651a3b7c8ebeaeac6e659ec99a60b",
+   "sha256_content": "fb784fb179c73d932f64ce254d8babebc2ead3312d02326c231e8d415feb77d3",
+   "content_name": "start.cif",
+   "restore_to": "solvated/P/start.cif"
+  },
+  "P/start.pdb.gz": {
+   "sha256_file": "73cb13af7b94fab583191406bda901982f2e900af026a46191c4417935c29a4f",
+   "sha256_content": "6042d6402e3ea97bf8b09f52387391bf606d7ffe7a509c21ef328277a544bebf",
+   "content_name": "start.pdb",
+   "restore_to": "solvated/P/start.pdb"
+  },
+  "P/relaxed_bounded.pdb.gz": {
+   "sha256_file": "feb6de0ccb3ddb75c46fc44ecdba5437bbc4807d02f53da3bdea27e752d6786a",
+   "sha256_content": "cfe7e93742b4032ef98acf8f205c89f25ee60bfcc0658b17735c027708690765",
+   "content_name": "final.pdb",
+   "restore_to": "solvated/P/short_run/final.pdb"
+  },
+  "P/system.xml.gz": {
+   "sha256_file": "945d614ecce47f9ed3eac4baecd6d35be2405c4aa2225a18fb9c024976b11414",
+   "sha256_content": "945d614ecce47f9ed3eac4baecd6d35be2405c4aa2225a18fb9c024976b11414",
+   "content_name": "system.xml.gz",
+   "restore_to": "solvated/P/system.xml.gz"
+  },
+  "maps/R_to_I_indices.json.gz": {
+   "sha256_file": "b92dced57ab23e574b2af44f4dbbffb7f76ee7f43a249b13a06aa22523a2f6c1",
+   "sha256_content": "b92dced57ab23e574b2af44f4dbbffb7f76ee7f43a249b13a06aa22523a2f6c1",
+   "content_name": "R_to_I_indices.json.gz",
+   "restore_to": "solvated/R_to_I_indices.json.gz"
+  },
+  "maps/I_to_P_indices.json.gz": {
+   "sha256_file": "b88773902aa1dbde5816da1bea699a9dd8dfc1772c040fdf863d60ed267de8b5",
+   "sha256_content": "b88773902aa1dbde5816da1bea699a9dd8dfc1772c040fdf863d60ed267de8b5",
+   "content_name": "I_to_P_indices.json.gz",
+   "restore_to": "solvated/I_to_P_indices.json.gz"
+  },
+  "maps/R_to_P_indices.json.gz": {
+   "sha256_file": "ef508263cb46b43d351a6421bbac31468cc665ff771508523988f45177593c88",
+   "sha256_content": "ef508263cb46b43d351a6421bbac31468cc665ff771508523988f45177593c88",
+   "content_name": "R_to_P_indices.json.gz",
+   "restore_to": "solvated/R_to_P_indices.json.gz"
+  },
+  "audits/solvation_audit.json": {
+   "sha256_file": "cd4c11b57b2573ef5c5624c460c6e5c2df776b1eb029dd2910a310863833cdee",
+   "sha256_content": "cd4c11b57b2573ef5c5624c460c6e5c2df776b1eb029dd2910a310863833cdee",
+   "content_name": "solvation_audit.json",
+   "restore_to": "solvated/solvation_audit.json"
+  },
+  "audits/I_provisional_audit.json": {
+   "sha256_file": "a60b0fef7b7a722c5c7bba1419c4231ad1bdd76ea81984353392ae62308c98f8",
+   "sha256_content": "a60b0fef7b7a722c5c7bba1419c4231ad1bdd76ea81984353392ae62308c98f8",
+   "content_name": "I_provisional_audit.json",
+   "restore_to": "solvated/I_provisional_audit.json"
+  },
+  "I_input/optionB_report.json": {
+   "sha256_file": "5a0396629bfc5b1010e9278b67a8c4bac325d7fe25f04d38825947a0704194d8",
+   "sha256_content": "5a0396629bfc5b1010e9278b67a8c4bac325d7fe25f04d38825947a0704194d8",
+   "content_name": "optionB_report.json",
+   "restore_to": "I_input/optionB_report.json"
+  },
+  "I_input/path_to_I_indices.json": {
+   "sha256_file": "803bc06861ff5780c7fc13f98e5c04ac4b161c789b6f75729eca2f399ece9fdf",
+   "sha256_content": "803bc06861ff5780c7fc13f98e5c04ac4b161c789b6f75729eca2f399ece9fdf",
+   "content_name": "path_to_I_indices.json",
+   "restore_to": "I_input/path_to_I_indices.json"
+  },
+  "I_input/relay_path_R_frame.pdb.gz": {
+   "sha256_file": "291463b8cbd32b534374b6c20514eb82911e560eb85c808963f9b75e54774b55",
+   "sha256_content": "fc546259ec36ef26b2fef20d3e092d1ad1572d92b64c9a1b91ecb2d0f9a77267",
+   "content_name": "relay_path_R_frame.pdb",
+   "restore_to": "I_input/relay_path_R_frame.pdb"
+  },
+  "I_input/relay_path_R_frame_optionB.pdb.gz": {
+   "sha256_file": "c9c084d72c4e6d03e308bf6450b9d7b4bf2390ab42af6095f4f77ca569ab6663",
+   "sha256_content": "d1ae31b5340b7895ddecf1d9592f078bfc78923a3e7842b2113e3d1a98bb6841",
+   "content_name": "relay_path_R_frame_optionB.pdb",
+   "restore_to": "I_input/relay_path_R_frame_optionB.pdb"
+  },
+  "I_input/relay_path_R_frame_report.json": {
+   "sha256_file": "4dff69a5c9c5f22dc13237bb6a66244cf85e110c592f279e20526cf5b8123baa",
+   "sha256_content": "4dff69a5c9c5f22dc13237bb6a66244cf85e110c592f279e20526cf5b8123baa",
+   "content_name": "relay_path_R_frame_report.json",
+   "restore_to": "I_input/relay_path_R_frame_report.json"
+  }
+ }
+}

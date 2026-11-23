@@ -1,0 +1,95 @@
+{
+  "schema": "mhetase_lab_amber_shared_solvent_v1",
+  "source": "New lab Gaussian/Amber units + OpenMM Amber14SB/TIP3P",
+  "states": {
+    "R": {
+      "particles": 84829,
+      "charge_e": 1.0000000237096827e-06,
+      "local_terms": {
+        "zeroed_preliminary_internal_terms": {
+          "HarmonicBondForce": 1,
+          "PeriodicTorsionForce": 11
+        },
+        "copied_exact_lab_terms": {
+          "HarmonicBondForce": 25,
+          "PeriodicTorsionForce": 54,
+          "HarmonicAngleForce": 39
+        }
+      },
+      "nonbonded_method": "PME",
+      "cutoff_nm": 1.0,
+      "constraints": 0,
+      "water": "flexible TIP3P; start with conservative timestep",
+      "ions": [
+        "NA",
+        "NA",
+        "NA",
+        "NA",
+        "NA",
+        "NA",
+        "NA",
+        "NA",
+        "NA",
+        "NA"
+      ]
+    },
+    "P": {
+      "particles": 84829,
+      "charge_e": -1.9999999761129063e-06,
+      "local_terms": {
+        "zeroed_preliminary_internal_terms": {},
+        "copied_exact_lab_terms": {
+          "HarmonicBondForce": 17,
+          "PeriodicTorsionForce": 43,
+          "HarmonicAngleForce": 25
+        }
+      },
+      "nonbonded_method": "PME",
+      "cutoff_nm": 1.0,
+      "constraints": 0,
+      "water": "flexible TIP3P; start with conservative timestep",
+      "ions": [
+        "NA",
+        "NA",
+        "NA",
+        "NA",
+        "NA",
+        "NA",
+        "NA",
+        "NA",
+        "NA",
+        "NA"
+      ]
+    }
+  },
+  "dry_particles": 8091,
+  "mapped_pairs": 84829,
+  "shared_solvent_coordinates": true,
+  "mass_rounding_alignment_to_R": [
+    {
+      "R_index": 8088,
+      "P_index": 8089,
+      "original_R_mass_da": 15.99943,
+      "original_P_mass_da": 16.0
+    },
+    {
+      "R_index": 8089,
+      "P_index": 8090,
+      "original_R_mass_da": 1.007947,
+      "original_P_mass_da": 1.008
+    },
+    {
+      "R_index": 8090,
+      "P_index": 2593,
+      "original_R_mass_da": 1.007947,
+      "original_P_mass_da": 1.008
+    }
+  ],
+  "seed": 7001,
+  "physical_EVB_ready": false,
+  "limitations": [
+    "Classical endpoint candidates; no calibrated reactive EVB coupling or validated His-relay path.",
+    "Backbone interface uses explicit Amber14SB aliases; internal lab bonded/nonbonded terms retained.",
+    "No minimization/dynamics has been performed by this preparation script."
+  ]
+}

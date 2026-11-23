@@ -1,0 +1,44 @@
+{
+  "scans": {
+    "relaxed": {
+      "qm_native_units": {
+        "de_kcal_mol": 105.34728190384837,
+        "alpha_per_angstrom": 1.3254799475753352,
+        "r0_angstrom": 1.8214510616877628
+      },
+      "evb_units": {
+        "de_kj_mol": 440.7730274857016,
+        "alpha_per_nm": 13.254799475753352,
+        "r0_nm": 0.1821451061687763
+      },
+      "fit_diagnostics": {
+        "rms_residual_kcal_mol": 0.9649092154071885,
+        "n_points": 25
+      }
+    },
+    "constrained": {
+      "qm_native_units": {
+        "de_kcal_mol": 120.919540364736,
+        "alpha_per_angstrom": 1.3646632232564142,
+        "r0_angstrom": 1.8058399435316361
+      },
+      "evb_units": {
+        "de_kj_mol": 505.9273568860554,
+        "alpha_per_nm": 13.646632232564142,
+        "r0_nm": 0.18058399435316363
+      },
+      "fit_diagnostics": {
+        "rms_residual_kcal_mol": 0.6974408604815985,
+        "n_points": 25
+      }
+    }
+  },
+  "qm_method": "B3LYP",
+  "qm_basis": "def2-TZVP",
+  "recommended_label": "constrained",
+  "recommended_evb_morse_bond_parameter": {
+    "de_kj_mol": 505.9273568860554,
+    "alpha_per_nm": 13.646632232564142,
+    "r0_nm": 0.18058399435316363
+  }
+}

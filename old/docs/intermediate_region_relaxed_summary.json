@@ -1,0 +1,17 @@
+{
+  "state": "I",
+  "free_atoms": 187,
+  "iterations_limit": 1500,
+  "E_before": -1184281.7076545232,
+  "E_after": -1282506.2542908778,
+  "max_force_free_atoms_kj_mol_nm": 47.615335864191934,
+  "geometry": {
+    "C6-O3 (new hydroxyl) A": 1.4,
+    "C6-O4 (Ser ester) A": 1.429,
+    "C6-O5 (oxyanion) A": 1.31,
+    "O3-C6-O4 deg": 103.7,
+    "O3-C6-O5 deg": 109.3,
+    "O4-C6-O5 deg": 115.6
+  },
+  "review_status": "Supplied Claude revision-2 evidence; not independently rerun/source-verified in this review. See docs/REVIEW_CLAUDE_REVISION2_2026-11-17.md."
+}

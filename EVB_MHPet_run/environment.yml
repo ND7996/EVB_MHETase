@@ -1,0 +1,17 @@
+name: mhpet-two-step
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - openmm=8.4.*
+  - numpy
+  - parmed
+  - networkx
+  - scipy
+  - pymbar=4.*
+  - matplotlib
+  - biopython
+  - pip
+  - setuptools>=61
+  - wheel

@@ -1,0 +1,29 @@
+{
+ "leg": "1",
+ "states": [
+  "R",
+  "I"
+ ],
+ "replica": 1,
+ "seed": 1,
+ "windows": [
+  1.0,
+  0.0
+ ],
+ "n_records": 2,
+ "equil_steps": 2,
+ "prod_steps": 6,
+ "sample_interval": 2,
+ "temperature_K": 303.15,
+ "platform": "CPU",
+ "start_geometry": "/home/claude/h/EVB_MHPet/runs/classical/solvated/R/short_run/final.pdb",
+ "equilibrated_start_declared": false,
+ "smoke_only": true,
+ "wall_seconds": 62.2,
+ "record_type": "FEPWindowRecord",
+ "record_fields": [
+  "index",
+  "lambda_values",
+  "samples"
+ ]
+}

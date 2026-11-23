@@ -1,9 +1,0 @@
-name: mhetase-wt-short
-channels:
-  - conda-forge
-  - nodefaults
-dependencies:
-  - python=3.12
-  - openmm=8.6.1
-  - numpy
-  - pip

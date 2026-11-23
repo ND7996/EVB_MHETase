@@ -1,0 +1,10 @@
+{
+  "reference_state": "reactant",
+  "solvent_molecule_count": 121,
+  "sphere_center_nm": [
+    -0.07721666666666667,
+    -0.15706666666666666,
+    0.04404999999999999
+  ],
+  "sphere_radius_angstrom": 10.0
+}

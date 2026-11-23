@@ -1,0 +1,130 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{hyperref}
+
+\title{Derivacio matematica del fit Buckingham $\rightarrow$ Lennard-Jones}
+\author{EVBOpenMM tools}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Objectiu}
+El fitxer \texttt{tools/matlab/fit\_buckingham\_to\_lj.m} busca un potencial de Buckingham
+\begin{equation}
+U_B(r)=A e^{-Br}-\frac{C}{r^6},
+\end{equation}
+que aproximi un potencial Lennard-Jones
+\begin{equation}
+U_{LJ}(r)=4\epsilon\left[\left(\frac{\sigma}{r}\right)^{12}-\left(\frac{\sigma}{r}\right)^6\right],
+\end{equation}
+imposant explicitament que tots dos tinguin el mateix minim:
+\begin{itemize}
+\item mateixa posicio del minim,
+\item mateixa energia al minim.
+\end{itemize}
+
+\section{Minim del potencial Lennard-Jones}
+Per Lennard-Jones:
+\begin{equation}
+\frac{dU_{LJ}}{dr}=0 \quad \Rightarrow \quad r_0=2^{1/6}\sigma,
+\end{equation}
+i en aquest punt
+\begin{equation}
+U_{LJ}(r_0)=-\epsilon.
+\end{equation}
+
+Aquestes dues magnituds ($r_0$ i $-\epsilon$) son les que s'imposen al potencial de Buckingham.
+
+\section{Restriccions imposades al Buckingham}
+Per al Buckingham, la derivada es
+\begin{equation}
+\frac{dU_B}{dr}=-ABe^{-Br}+\frac{6C}{r^7}.
+\end{equation}
+
+El codi imposa:
+\begin{align}
+U_B(r_0) &= -\epsilon, \label{eq:energy_constraint}\\
+\left.\frac{dU_B}{dr}\right|_{r_0} &= 0. \label{eq:force_constraint}
+\end{align}
+
+Definim
+\begin{equation}
+x = Br_0.
+\end{equation}
+Llavors, de \eqref{eq:force_constraint}:
+\begin{equation}
+ABe^{-Br_0}=\frac{6C}{r_0^7}
+\quad\Rightarrow\quad
+A e^{-x}=\frac{6C}{x\,r_0^6}.
+\end{equation}
+
+Substituint a \eqref{eq:energy_constraint}:
+\begin{equation}
+\frac{6C}{x\,r_0^6}-\frac{C}{r_0^6}=-\epsilon
+\quad\Rightarrow\quad
+\frac{C}{r_0^6}\left(\frac{6-x}{x}\right)=-\epsilon.
+\end{equation}
+Per tant:
+\begin{equation}
+C=\frac{\epsilon\,x\,r_0^6}{x-6},
+\end{equation}
+i usant de nou la relacio de derivada:
+\begin{equation}
+A=\frac{6\epsilon e^x}{x-6}.
+\end{equation}
+Finalment:
+\begin{equation}
+B=\frac{x}{r_0}.
+\end{equation}
+
+\section{Reparametritzacio per garantir positivitat}
+Per tenir un potencial fisic amb $A,B,C>0$, cal $x>6$. El script usa:
+\begin{equation}
+x=6+e^\theta, \qquad \theta\in\mathbb{R},
+\end{equation}
+de manera que automaticament $x>6$ i, en consequencia, $A,B,C>0$.
+
+Aixi, en lloc d'optimitzar tres parametres $(A,B,C)$, s'optimitza nomes \textbf{un} parametre lliure $\theta$.
+
+\section{Funcio objectiu del fit}
+Es construeix una malla de distancies $\{r_i\}_{i=1}^N$ i pesos
+\begin{equation}
+w_i = 0.4 + 0.6\exp\!\left[-\left(\frac{r_i-r_0}{0.35\sigma}\right)^2\right],
+\end{equation}
+per donar mes importancia a la zona prop del minim.
+
+La funcio objectiu minimitzada amb \texttt{fminsearch} es el RMSE ponderat:
+\begin{equation}
+\Phi(\theta)=
+\sqrt{\frac{1}{N}\sum_{i=1}^N
+\left[
+w_i\left(
+U_B\bigl(r_i;A(\theta),B(\theta),C(\theta)\bigr)-U_{LJ}(r_i)
+\right)
+\right]^2 }.
+\end{equation}
+
+\section{Comprovacions finals}
+Amb el valor optim de $\theta$, el codi calcula:
+\begin{itemize}
+\item errors globals (RMSE, MAE i error absolut maxim),
+\item comprovacio de restriccions:
+\begin{equation}
+U_B(r_0)\approx U_{LJ}(r_0)=-\epsilon,\qquad
+\left.\frac{dU_B}{dr}\right|_{r_0}\approx 0.
+\end{equation}
+\end{itemize}
+
+\section{Interpretacio}
+El metode separa clarament:
+\begin{enumerate}
+\item \textbf{condicions estructurals} (mateix minim en posicio i energia),
+\item \textbf{ajust de forma} (una sola variable lliure $\theta$).
+\end{enumerate}
+Aquest plantejament redueix l'espai de cerca i fa el fit mes robust, mantenint una interpretacio fisica directa dels parametres.
+
+\end{document}

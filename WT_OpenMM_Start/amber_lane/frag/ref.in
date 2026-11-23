@@ -1,4 +1,0 @@
-source leaprc.protein.ff14SB
-x = sequence { ACE SER NME }
-saveMol2 x frag/ref_ACE_SER_NME.mol2 0
-quit

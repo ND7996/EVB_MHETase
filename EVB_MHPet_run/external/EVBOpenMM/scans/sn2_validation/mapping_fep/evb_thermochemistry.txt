@@ -1,0 +1,20 @@
+N-state EVB profile summary
+===========================
+states: reactant, product
+diabatic offsets (kcal/mol): reactant=0.000000, product=0.000000
+coupling matrix (kcal/mol):
+  [0.000000, 20.000000]
+  [20.000000, 0.000000]
+reaction coordinate: E[reactant] - E[product]
+
+Reactant: bin=0, gap=-260.034636, G=-14.466617
+Product: bin=39, gap=259.622326, G=-14.409811
+Transition states:
+  bin=20, gap=6.456114, G=36.325770
+
+dG‡ (kcal/mol): 50.792387
+dG0 (kcal/mol): 0.056806
+
+Warnings:
+- Reactant minimum could not be located robustly; using first profile point.
+- Product minimum could not be located robustly; using last profile point.

@@ -1,0 +1,22 @@
+Cl-
+                    3D
+ Schrodinger Suite 2022-1.
+  1  0  0  0  1  0            999 V2000
+    2.5446   -0.2009    0.0000 Cl  0  0  0  0  0  0
+M  END
+> <s_m_entry_id>
+2
+
+> <s_m_entry_name>
+Cl-.1
+
+> <s_m_Source_Path>
+mol_files
+
+> <s_m_Source_File>
+Cl-.mol
+
+> <i_m_Source_File_Index>
+1
+
+$$$$

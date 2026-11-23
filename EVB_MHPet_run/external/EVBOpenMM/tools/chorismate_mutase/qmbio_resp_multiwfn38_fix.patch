@@ -1,0 +1,23 @@
+diff --git a/qmbio/parameterization/resp.py b/qmbio/parameterization/resp.py
+index d0bde5b..53ce584 100644
+--- a/qmbio/parameterization/resp.py
++++ b/qmbio/parameterization/resp.py
+@@ -86,10 +86,14 @@ from ..programs.ORCA.output.hessian import _normalize_element_token
+ MULTIWFN_BIN_ENV_VAR = "MULTIWFN_BIN"
+ _DEFAULT_MULTIWFN_NAME = "Multiwfn"
+ 
+-# Default stdin sequence to drive single-stage RESP fitting. Caller-
+-# supplied ``extra_input_lines`` are inserted between the "start
+-# fitting" action and the navigate-back tail.
+-_PREFIX_INPUT: tuple[str, ...] = ("7", "18", "1")
++# Default stdin sequence to drive two-stage RESP fitting in Multiwfn.
++# 7 = population-analysis menu, 18 = RESP, 1 = "standard two-stage RESP",
++# y = confirm export of the charges to ``<stem>.chg``. (Multiwfn 3.8 prompts
++# "If outputting ... to <stem>.chg? (y/n)" after the fit completes; older
++# versions auto-exported, so the missing ``y`` desynced stdin and raised a
++# Fortran list-directed I/O error.) Caller-supplied ``extra_input_lines`` are
++# inserted between the start-fitting action and the navigate-back tail.
++_PREFIX_INPUT: tuple[str, ...] = ("7", "18", "1", "y")
+ _SUFFIX_INPUT: tuple[str, ...] = ("0", "0", "q")
+ 
+ 

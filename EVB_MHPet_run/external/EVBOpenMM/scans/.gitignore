@@ -1,0 +1,19 @@
+# ORCA scan outputs — keep only the relaxscanact.dat summary, scan inputs,
+# and the morse_results.json. Everything else (gbw, per-point xyz, tmp,
+# trajectory files) is reproducible from system.inp via ORCA.
+*.gbw
+*.gbw.tmp
+*.tmp
+*.densities
+*.densitiesinfo
+*.bibtex
+*.property.txt
+*.allxyz
+*_trj.xyz
+*.[0-9][0-9][0-9].xyz
+*.[0-9][0-9][0-9].gbw
+*.opt
+*.bas[0-9]
+*.hostnames
+*.xyz
+!system.inp

@@ -1,0 +1,91 @@
+name: SCAAS C++ Plugin Smoke
+
+on:
+  push:
+    paths:
+      - ".github/workflows/scaas-plugin-smoke.yml"
+      - "plugins/scaas/**"
+      - "src/evbopenmm/_scaas_cpp.py"
+      - "src/evbopenmm/scaas_contract.py"
+      - "src/evbopenmm/scaas.py"
+      - "src/evbopenmm/system.py"
+      - "tests/test_scaas_backend_phase1.py"
+      - "tests/test_scaas_cpp_helper_phase2.py"
+      - "tests/test_scaas_cpp_reference_parity.py"
+      - "tests/test_scaas_tolerance_contract.py"
+      - "tests/test_scaas_scale_gate_env.py"
+      - "tests/test_scaas_shared_trajectory_compare.py"
+      - "tests/test_scaas_validate_q6_parity.py"
+      - "tests/test_scaas_lockstep_divergence.py"
+      - "tools/scaas/**"
+      - "pyproject.toml"
+  pull_request:
+    paths:
+      - ".github/workflows/scaas-plugin-smoke.yml"
+      - "plugins/scaas/**"
+      - "src/evbopenmm/_scaas_cpp.py"
+      - "src/evbopenmm/scaas_contract.py"
+      - "src/evbopenmm/scaas.py"
+      - "src/evbopenmm/system.py"
+      - "tests/test_scaas_backend_phase1.py"
+      - "tests/test_scaas_cpp_helper_phase2.py"
+      - "tests/test_scaas_cpp_reference_parity.py"
+      - "tests/test_scaas_tolerance_contract.py"
+      - "tests/test_scaas_scale_gate_env.py"
+      - "tests/test_scaas_shared_trajectory_compare.py"
+      - "tests/test_scaas_validate_q6_parity.py"
+      - "tests/test_scaas_lockstep_divergence.py"
+      - "tools/scaas/**"
+      - "pyproject.toml"
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: mamba-org/setup-micromamba@v1
+        with:
+          environment-name: scaas-ci
+          create-args: >-
+            python=3.11
+            cmake
+            ninja
+            pytest
+            numpy
+            openmm
+          condarc: |
+            channels:
+              - conda-forge
+            channel_priority: strict
+          cache-environment: true
+
+      - name: Install EVBOpenMM package
+        run: python -m pip install -e .
+
+      - name: Configure and build SCAAS C++ plugin
+        run: |
+          # Skip the CUDA kernel source — the GitHub Actions runner has no
+          # CUDA toolkit installed, and this workflow is a build smoke test
+          # for the Reference/CPU code paths.
+          cmake -S plugins/scaas -B build/scaas-plugin -G Ninja -DSCAAS_ENABLE_CUDA=OFF
+          cmake --build build/scaas-plugin
+
+      - name: Run focused SCAAS plugin/runtime smoke tests
+        env:
+          PYTHONPATH: src
+          EVBOPENMM_SCAAS_PLUGIN_DIR: ${{ github.workspace }}/build/scaas-plugin
+        run: |
+          python -m pytest -q \
+            tests/test_scaas_backend_phase1.py \
+            tests/test_scaas_cpp_helper_phase2.py \
+            tests/test_scaas_cpp_reference_parity.py \
+            tests/test_scaas_tolerance_contract.py \
+            tests/test_scaas_scale_gate_env.py \
+            tests/test_scaas_shared_trajectory_compare.py \
+            tests/test_scaas_validate_q6_parity.py \
+            tests/test_scaas_lockstep_divergence.py

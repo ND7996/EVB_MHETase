@@ -1,0 +1,43 @@
+{
+  "achieved_thermochemistry_kcal_mol": {
+    "dg0": 1.4137944789576533,
+    "dg_dagger": 51.19553788284701,
+    "objective_kcal2_mol2": 1392.955960799608,
+    "optimizer_success": true,
+    "warnings": []
+  },
+  "fit": {
+    "alpha_kcal_mol": 0.0,
+    "alpha_kj_mol": 0.0,
+    "h12_kcal_mol": -19.997355721545926,
+    "h12_kj_mol": -83.66893633894816
+  },
+  "fixture": "tests/fixtures/sn2/gas",
+  "sampling": {
+    "equilibration_steps": 2000,
+    "fit_seconds": 140.77777814865112,
+    "friction_per_ps": 5.0,
+    "lambda_end": 0.05,
+    "lambda_start": 0.95,
+    "lambda_step": -0.02,
+    "n_heavy_atoms_restrained": 3,
+    "n_windows": 46,
+    "platform": "CUDA",
+    "pre_equilibration_steps": 5000,
+    "production_restraint_k_kcal_mol_a2": 1.0,
+    "production_steps": 20000,
+    "random_seed": 20260425,
+    "restraint_k_end_kcal_mol_a2": 0.0,
+    "restraint_k_start_kcal_mol_a2": 2.0,
+    "sample_interval": 10,
+    "sampling_seconds": 59.50788116455078,
+    "temperature_kelvin": 300.0,
+    "timestep_fs": 1.0
+  },
+  "system": "SN2 gas-phase (Cl\u207b + CH\u2083Cl + Cl\u207b)",
+  "targets_kcal_mol": {
+    "dg0": 0.0,
+    "dg_dagger": 13.9,
+    "source": "Chandrasekhar, Smith & Jorgensen, JACS 1985 (gas-phase identity SN2)"
+  }
+}

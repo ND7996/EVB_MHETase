@@ -1,0 +1,5206 @@
+{
+  "artifacts": {
+    "parameterization_directory": "/home/martin/repos/EVBOpenMM-adiabatic/tests/fixtures/sn2/aqueous/openff_cache",
+    "prepared_states": [
+      {
+        "metadata_path": "/home/martin/repos/EVBOpenMM-adiabatic/tests/fixtures/sn2/aqueous/states/reactant/metadata.json",
+        "positions_path": null,
+        "state_name": "reactant",
+        "system_xml_path": "/home/martin/repos/EVBOpenMM-adiabatic/tests/fixtures/sn2/aqueous/states/reactant/state_system.xml",
+        "topology_path": "/home/martin/repos/EVBOpenMM-adiabatic/tests/fixtures/sn2/aqueous/states/reactant/prepared.pdb"
+      },
+      {
+        "metadata_path": "/home/martin/repos/EVBOpenMM-adiabatic/tests/fixtures/sn2/aqueous/states/product/metadata.json",
+        "positions_path": null,
+        "state_name": "product",
+        "system_xml_path": "/home/martin/repos/EVBOpenMM-adiabatic/tests/fixtures/sn2/aqueous/states/product/state_system.xml",
+        "topology_path": "/home/martin/repos/EVBOpenMM-adiabatic/tests/fixtures/sn2/aqueous/states/product/prepared.pdb"
+      }
+    ]
+  },
+  "bundle_type": "evb_parameter_bundle",
+  "bundle_version": "evb_parameter_bundle_v1",
+  "evb": {
+    "atom_mapping": [
+      {
+        "source": {
+          "atom_name": "C1",
+          "chain_id": "A",
+          "residue_id": 1,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "C1",
+          "chain_id": "B",
+          "residue_id": 2,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "A",
+          "residue_id": 1,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "B",
+          "residue_id": 2,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "A",
+          "residue_id": 1,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "B",
+          "residue_id": 2,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H3",
+          "chain_id": "A",
+          "residue_id": 1,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H3",
+          "chain_id": "B",
+          "residue_id": 2,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "CL1",
+          "chain_id": "A",
+          "residue_id": 1,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "CL1",
+          "chain_id": "A",
+          "residue_id": 1,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "CL1",
+          "chain_id": "B",
+          "residue_id": 2,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "CL1",
+          "chain_id": "B",
+          "residue_id": 2,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 3,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 3,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 3,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 3,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 3,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 3,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 7,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 7,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 7,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 7,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 7,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 7,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 8,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 8,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 8,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 8,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 8,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 8,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 10,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 10,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 10,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 10,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 10,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 10,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 11,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 11,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 11,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 11,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 11,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 11,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 12,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 12,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 12,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 12,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 12,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 12,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 13,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 13,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 13,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 13,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 13,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 13,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 15,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 15,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 15,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 15,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 15,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 15,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 17,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 17,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 17,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 17,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 17,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 17,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 19,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 19,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 19,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 19,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 19,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 19,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 28,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 28,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 28,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 28,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 28,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 28,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 30,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 30,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 30,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 30,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 30,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 30,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 34,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 34,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 34,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 34,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 34,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 34,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 36,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 36,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 36,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 36,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 36,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 36,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 37,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 37,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 37,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 37,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 37,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 37,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 39,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 39,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 39,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 39,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 39,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 39,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 40,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 40,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 40,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 40,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 40,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 40,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 41,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 41,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 41,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 41,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 41,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 41,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 42,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 42,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 42,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 42,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 42,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 42,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 45,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 45,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 45,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 45,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 45,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 45,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 46,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 46,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 46,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 46,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 46,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 46,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 47,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 47,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 47,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 47,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 47,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 47,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 52,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 52,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 52,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 52,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 52,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 52,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 54,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 54,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 54,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 54,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 54,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 54,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 57,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 57,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 57,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 57,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 57,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 57,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 59,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 59,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 59,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 59,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 59,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 59,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 60,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 60,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 60,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 60,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 60,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 60,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 62,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 62,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 62,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 62,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 62,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 62,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 65,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 65,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 65,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 65,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 65,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 65,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 66,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 66,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 66,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 66,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 66,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 66,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 70,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 70,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 70,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 70,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 70,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 70,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 71,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 71,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 71,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 71,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 71,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 71,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 72,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 72,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 72,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 72,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 72,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 72,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 76,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 76,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 76,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 76,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 76,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 76,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 77,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 77,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 77,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 77,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 77,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 77,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 82,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 82,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 82,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 82,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 82,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 82,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 85,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 85,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 85,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 85,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 85,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 85,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 86,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 86,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 86,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 86,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 86,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 86,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 87,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 87,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 87,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 87,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 87,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 87,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 88,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 88,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 88,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 88,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 88,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 88,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 90,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 90,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 90,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 90,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 90,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 90,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 91,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 91,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 91,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 91,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 91,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 91,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 92,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 92,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 92,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 92,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 92,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 92,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 93,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 93,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 93,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 93,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 93,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 93,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 97,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 97,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 97,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 97,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 97,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 97,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 99,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 99,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 99,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 99,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 99,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 99,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 100,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 100,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 100,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 100,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 100,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 100,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 104,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 104,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 104,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 104,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 104,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 104,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 107,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 107,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 107,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 107,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 107,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 107,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 108,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 108,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 108,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 108,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 108,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 108,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 109,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 109,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 109,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 109,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 109,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 109,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 110,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 110,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 110,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 110,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 110,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 110,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 116,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 116,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 116,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 116,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 116,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 116,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 119,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 119,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 119,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 119,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 119,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 119,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 120,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 120,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 120,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 120,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 120,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 120,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 124,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 124,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 124,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 124,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 124,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 124,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 125,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 125,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 125,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 125,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 125,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 125,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 126,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 126,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 126,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 126,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 126,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 126,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 130,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 130,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 130,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 130,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 130,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 130,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 131,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 131,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 131,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 131,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 131,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 131,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 132,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 132,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 132,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 132,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 132,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 132,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 133,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 133,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 133,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 133,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 133,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 133,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 135,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 135,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 135,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 135,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 135,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 135,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 136,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 136,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 136,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 136,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 136,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 136,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 138,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 138,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 138,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 138,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 138,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 138,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 141,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 141,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 141,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 141,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 141,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 141,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 143,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 143,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 143,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 143,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 143,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 143,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 151,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 151,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 151,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 151,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 151,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 151,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 154,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 154,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 154,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 154,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 154,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 154,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 156,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 156,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 156,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 156,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 156,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 156,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 157,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 157,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 157,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 157,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 157,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 157,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 167,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 167,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 167,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 167,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 167,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 167,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 168,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 168,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 168,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 168,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 168,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 168,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 171,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 171,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 171,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 171,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 171,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 171,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 172,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 172,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 172,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 172,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 172,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 172,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 175,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 175,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 175,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 175,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 175,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 175,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 176,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 176,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 176,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 176,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 176,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 176,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 178,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 178,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 178,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 178,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 178,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 178,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 182,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 182,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 182,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 182,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 182,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 182,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 184,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 184,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 184,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 184,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 184,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 184,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 187,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 187,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 187,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 187,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 187,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 187,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 191,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 191,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 191,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 191,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 191,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 191,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 193,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 193,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 193,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 193,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 193,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 193,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 197,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 197,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 197,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 197,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 197,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 197,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 202,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 202,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 202,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 202,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 202,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 202,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 206,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 206,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 206,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 206,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 206,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 206,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 209,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 209,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 209,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 209,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 209,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 209,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 218,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 218,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 218,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 218,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 218,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 218,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 222,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 222,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 222,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 222,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 222,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 222,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 227,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 227,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 227,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 227,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 227,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 227,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 249,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 249,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 249,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 249,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 249,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 249,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 250,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 250,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 250,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 250,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 250,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 250,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 251,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 251,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 251,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 251,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 251,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 251,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 252,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 252,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 252,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 252,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 252,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 252,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 261,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 261,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 261,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 261,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 261,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 261,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 268,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 268,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 268,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 268,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 268,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 268,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 281,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 281,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 281,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 281,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 281,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 281,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 283,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 283,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 283,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 283,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 283,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 283,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 284,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 284,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 284,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 284,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 284,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 284,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 285,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 285,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 285,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 285,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 285,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 285,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 290,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 290,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 290,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 290,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 290,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 290,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 293,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 293,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 293,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 293,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 293,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 293,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 298,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 298,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 298,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 298,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 298,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 298,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 299,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 299,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 299,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 299,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 299,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 299,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 309,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 309,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 309,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 309,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 309,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 309,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 325,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 325,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 325,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 325,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 325,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 325,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 330,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 330,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 330,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 330,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 330,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 330,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 334,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 334,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 334,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 334,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 334,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 334,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 335,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 335,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 335,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 335,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 335,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 335,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 338,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 338,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 338,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 338,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 338,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 338,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 344,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 344,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 344,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 344,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 344,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 344,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 347,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 347,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 347,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 347,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 347,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 347,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 350,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 350,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 350,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 350,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 350,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 350,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 367,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 367,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 367,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 367,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 367,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 367,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 368,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 368,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 368,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 368,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 368,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 368,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 372,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 372,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 372,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 372,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 372,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 372,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 381,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 381,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 381,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 381,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 381,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 381,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 393,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 393,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 393,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 393,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 393,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 393,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 406,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 406,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 406,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 406,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 406,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 406,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 407,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 407,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 407,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 407,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 407,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 407,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 412,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "O",
+          "chain_id": "3",
+          "residue_id": 412,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 412,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H1",
+          "chain_id": "3",
+          "residue_id": 412,
+          "state_name": "product"
+        }
+      },
+      {
+        "source": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 412,
+          "state_name": "reactant"
+        },
+        "target": {
+          "atom_name": "H2",
+          "chain_id": "3",
+          "residue_id": 412,
+          "state_name": "product"
+        }
+      }
+    ],
+    "auto_build_forces": true,
+    "evb_initial_state": null,
+    "reference_state": null
+  },
+  "force_field": {
+    "name": "amber14"
+  },
+  "project": {
+    "project_root": "/home/martin/repos/EVBOpenMM-adiabatic/tests/fixtures/sn2/aqueous"
+  },
+  "state_names": [
+    "reactant",
+    "product"
+  ]
+}

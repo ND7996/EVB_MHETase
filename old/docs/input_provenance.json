@@ -1,0 +1,236 @@
+{
+  "schema": "mhpet_input_provenance_v1",
+  "source_repository_commit": "6ac6cbb",
+  "copies": [
+    {
+      "source": "WT_OpenMM_Start/STP.lib",
+      "destination": "classical/STP.lib",
+      "source_sha256": "3ca4d31781b25dc5f05a7d17a3a7febdbd9e7177683a95d9bc7e594c97569cb0",
+      "stored_sha256": "3ca4d31781b25dc5f05a7d17a3a7febdbd9e7177683a95d9bc7e594c97569cb0",
+      "gzip_compressed": false
+    },
+    {
+      "source": "WT_OpenMM_Start/STP.frcmod",
+      "destination": "classical/STP.frcmod",
+      "source_sha256": "88eaa965b8ea7729b7be0009c4b08e262715017519e1fd5f57e36eb41e49f85c",
+      "stored_sha256": "88eaa965b8ea7729b7be0009c4b08e262715017519e1fd5f57e36eb41e49f85c",
+      "gzip_compressed": false
+    },
+    {
+      "source": "WT_OpenMM_Start/STM.lib",
+      "destination": "classical/STM.lib",
+      "source_sha256": "937c646724fc27771be619827caad83b0bc1dd0137c72da33ab222144e16d51a",
+      "stored_sha256": "937c646724fc27771be619827caad83b0bc1dd0137c72da33ab222144e16d51a",
+      "gzip_compressed": false
+    },
+    {
+      "source": "WT_OpenMM_Start/STM.frcmod",
+      "destination": "classical/STM.frcmod",
+      "source_sha256": "3c564dae6c23638c5ad9cf81778f6dc073052ea14d68d39449f79afc3db9804c",
+      "stored_sha256": "3c564dae6c23638c5ad9cf81778f6dc073052ea14d68d39449f79afc3db9804c",
+      "gzip_compressed": false
+    },
+    {
+      "source": "WT_OpenMM_Start/TPA.lib",
+      "destination": "classical/TPA.lib",
+      "source_sha256": "45083bb2dcbc1cf6f88bfddd0995aba90ac7c71937a7adb1d95daff46915864d",
+      "stored_sha256": "45083bb2dcbc1cf6f88bfddd0995aba90ac7c71937a7adb1d95daff46915864d",
+      "gzip_compressed": false
+    },
+    {
+      "source": "WT_OpenMM_Start/TPA.frcmod",
+      "destination": "classical/TPA.frcmod",
+      "source_sha256": "2750dd476b774fa41aec024b610170b6a4856c1f8bb883502798b94a9fc41330",
+      "stored_sha256": "2750dd476b774fa41aec024b610170b6a4856c1f8bb883502798b94a9fc41330",
+      "gzip_compressed": false
+    },
+    {
+      "source": "WT_OpenMM_Start/01_STPA.log",
+      "destination": "classical/01_STPA.log.gz",
+      "source_sha256": "ce5c165d1b524da36df9f315ce4f6a6a213c64d24190248683518af425fdc9bc",
+      "stored_sha256": "ff322017d11591c4197cca2edb9a10c431d3304ebbf6737ce74e78406577d514",
+      "gzip_compressed": true
+    },
+    {
+      "source": "WT_OpenMM_Start/01_STPA.charges.log",
+      "destination": "classical/01_STPA.charges.log.gz",
+      "source_sha256": "4472d9868973ec6cc9334c9e9fa697fd597839c040c5dae7e6562d938a9d0443",
+      "stored_sha256": "168ed98d0c8a0aeadd824dc7caef38baa8916895b1e862cbcf08ffa24ad7f16c",
+      "gzip_compressed": true
+    },
+    {
+      "source": "WT_OpenMM_Start/01_STPA.inp",
+      "destination": "classical/01_STPA.inp",
+      "source_sha256": "e9154997deba2edca524a4f7ca011d03797ade714da30dc26856bb5d186d08a4",
+      "stored_sha256": "e9154997deba2edca524a4f7ca011d03797ade714da30dc26856bb5d186d08a4",
+      "gzip_compressed": false
+    },
+    {
+      "source": "WT_OpenMM_Start/01_STPA.charges.inp",
+      "destination": "classical/01_STPA.charges.inp",
+      "source_sha256": "09ea3bf85db7062f0e75138ff370dd5df1194f9f258a251c6abb9a94fb9af593",
+      "stored_sha256": "09ea3bf85db7062f0e75138ff370dd5df1194f9f258a251c6abb9a94fb9af593",
+      "gzip_compressed": false
+    },
+    {
+      "source": "WT_OpenMM_Start/01_STPA.opt.xyz",
+      "destination": "classical/01_STPA.opt.xyz",
+      "source_sha256": "af6ba9642dc17b24e6be0b5e5faae23b7b2b7219b11e522471c0b2f72bb34f43",
+      "stored_sha256": "af6ba9642dc17b24e6be0b5e5faae23b7b2b7219b11e522471c0b2f72bb34f43",
+      "gzip_compressed": false
+    },
+    {
+      "source": "WT_OpenMM_Start/02_STM.log",
+      "destination": "classical/02_STM.log.gz",
+      "source_sha256": "64a7b33350e4951b4d2bccdcd2b18ea39ebb8d6837d37a51540ab145355796e3",
+      "stored_sha256": "900dc43c5f5c7bdf329b419c1b5b9c6076867f89a269e6fc2ecbb706edef1483",
+      "gzip_compressed": true
+    },
+    {
+      "source": "WT_OpenMM_Start/02_STM.charges.log",
+      "destination": "classical/02_STM.charges.log.gz",
+      "source_sha256": "a3a071c75f32f6d01e7fbaade09d66449d5fcaf92dc404b023bce072c58f6fc4",
+      "stored_sha256": "8a4e06e033f0bdfef666dbb3cb337964058d624d315738af8110a4581efac403",
+      "gzip_compressed": true
+    },
+    {
+      "source": "WT_OpenMM_Start/02_STM.inp",
+      "destination": "classical/02_STM.inp",
+      "source_sha256": "2c4f83a91c62fb0b6147759daaaf9093b2c26a63213ebd08e25e375602709c49",
+      "stored_sha256": "2c4f83a91c62fb0b6147759daaaf9093b2c26a63213ebd08e25e375602709c49",
+      "gzip_compressed": false
+    },
+    {
+      "source": "WT_OpenMM_Start/02_STM.charges.inp",
+      "destination": "classical/02_STM.charges.inp",
+      "source_sha256": "dd16ea06e9f67df415e9842dfb439a3243acf29f9255f7de0f718e598bcdaa49",
+      "stored_sha256": "dd16ea06e9f67df415e9842dfb439a3243acf29f9255f7de0f718e598bcdaa49",
+      "gzip_compressed": false
+    },
+    {
+      "source": "WT_OpenMM_Start/02_STM.opt.xyz",
+      "destination": "classical/02_STM.opt.xyz",
+      "source_sha256": "068bf25b2a24d5cbaec7ca39539a15676a574c52b8dbddfb78c163359d1ce38c",
+      "stored_sha256": "068bf25b2a24d5cbaec7ca39539a15676a574c52b8dbddfb78c163359d1ce38c",
+      "gzip_compressed": false
+    },
+    {
+      "source": "WT_OpenMM_Start/03_TPA.log",
+      "destination": "classical/03_TPA.log.gz",
+      "source_sha256": "d56a416a2f95422eaf7e8a16f42a22fcbeffc0777a3b02175cd8aca8f3fdb32a",
+      "stored_sha256": "714187932f4e10ae662db07c0e61bfe7d07c5ae4591cc554898d41db96eafc08",
+      "gzip_compressed": true
+    },
+    {
+      "source": "WT_OpenMM_Start/03_TPA.charges.log",
+      "destination": "classical/03_TPA.charges.log.gz",
+      "source_sha256": "a16efef57fd511378e9dc397db9312e80d608f5515a9a3b60c900f7e357c4c59",
+      "stored_sha256": "e71ac7520c0208a7a4f4a12ff24b3dbe163737206bf8dc4be052af5efe369917",
+      "gzip_compressed": true
+    },
+    {
+      "source": "WT_OpenMM_Start/03_TPA.inp",
+      "destination": "classical/03_TPA.inp",
+      "source_sha256": "dbecc77a8da243db5b84f8f3a2a742c78fa3b71497a0efeb05bc84c3a0504e42",
+      "stored_sha256": "dbecc77a8da243db5b84f8f3a2a742c78fa3b71497a0efeb05bc84c3a0504e42",
+      "gzip_compressed": false
+    },
+    {
+      "source": "WT_OpenMM_Start/03_TPA.charges.inp",
+      "destination": "classical/03_TPA.charges.inp",
+      "source_sha256": "25a8b26b08e78a7581c2268355a1d6751daf40d3d2a0ce8ecdbe9f00904832bd",
+      "stored_sha256": "25a8b26b08e78a7581c2268355a1d6751daf40d3d2a0ce8ecdbe9f00904832bd",
+      "gzip_compressed": false
+    },
+    {
+      "source": "WT_OpenMM_Start/03_TPA.opt.xyz",
+      "destination": "classical/03_TPA.opt.xyz",
+      "source_sha256": "7845c1c8ca412695c051aa6ed3073478a59f024d4be6771034312ec736d9a9a8",
+      "stored_sha256": "7845c1c8ca412695c051aa6ed3073478a59f024d4be6771034312ec736d9a9a8",
+      "gzip_compressed": false
+    },
+    {
+      "source": "WT_OpenMM_Start/inputs/coordinates/mhetase_P3_reactant_endpoint.pdb",
+      "destination": "classical/inputs/coordinates/mhetase_P3_reactant_endpoint.pdb",
+      "source_sha256": "11bb88649b84612d3e1695ef5dd71d9e8376b87cd80a9b0d9bceb618f105ea83",
+      "stored_sha256": "11bb88649b84612d3e1695ef5dd71d9e8376b87cd80a9b0d9bceb618f105ea83",
+      "gzip_compressed": false
+    },
+    {
+      "source": "WT_OpenMM_Start/inputs/coordinates/mhetase_P3_product_endpoint_candidate.pdb",
+      "destination": "classical/inputs/coordinates/mhetase_P3_product_endpoint_candidate.pdb",
+      "source_sha256": "36f5b9e94a43a428e2be1b8fe48307f6e2cf867ce259b625f0130f6461ee915f",
+      "stored_sha256": "36f5b9e94a43a428e2be1b8fe48307f6e2cf867ce259b625f0130f6461ee915f",
+      "gzip_compressed": false
+    },
+    {
+      "source": "WT_OpenMM_Start/inputs/coordinates/mhetase_P3_R_to_P_mapping.json.gz",
+      "destination": "classical/inputs/coordinates/mhetase_P3_R_to_P_mapping.json.gz",
+      "source_sha256": "8614269361f78653711ea4bda2ea83dc79fbb0f948b73278abb2e626b7bf4197",
+      "stored_sha256": "8614269361f78653711ea4bda2ea83dc79fbb0f948b73278abb2e626b7bf4197",
+      "gzip_compressed": false
+    },
+    {
+      "source": "WT_OpenMM_Start/inputs/coordinates/6QZ4_reference.pdb",
+      "destination": "classical/inputs/coordinates/6QZ4_reference.pdb",
+      "source_sha256": "4f89953c7b86190b734e1a631c57fba5cffbf876475b684fddd2bb1d14309738",
+      "stored_sha256": "4f89953c7b86190b734e1a631c57fba5cffbf876475b684fddd2bb1d14309738",
+      "gzip_compressed": false
+    },
+    {
+      "source": "ND7996/MHETase:MHETase/P3_MHETase/intermedia_structure.pdb",
+      "destination": "classical/inputs/coordinates/relay_path_candidate.pdb",
+      "source_sha256": "40fb9a8d29f305755527b09c3c7ea3708dd9a391921086ee5684f5e100e77b8b",
+      "stored_sha256": "40fb9a8d29f305755527b09c3c7ea3708dd9a391921086ee5684f5e100e77b8b",
+      "gzip_compressed": false,
+      "source_url": "https://github.com/ND7996/MHETase/blob/main/MHETase/P3_MHETase/intermedia_structure.pdb",
+      "status": "path candidate, not validated TI2 or TS"
+    },
+    {
+      "source": "WT_OpenMM_Start/scripts/lab_gaussian_setup.py",
+      "destination": "classical/scripts/lab_gaussian_setup.py",
+      "source_sha256": "a12a7cf4f69ea76003ad2d52e4b2d7935d728ad43d88c1a096324f7345a11eb1",
+      "stored_sha256": "032901d1ad3dc5ca783a8d6acefb54346b52a2822d2dde82490764c165e9466c",
+      "gzip_compressed": false,
+      "adapted": true,
+      "adaptation": "Compressed-log reading and scoped proton-microstate note, or recorded-box input instead of a full older solvated PDB; no force-field coefficient edits."
+    },
+    {
+      "source": "WT_OpenMM_Start/scripts/build_lab_amber_candidate.py",
+      "destination": "classical/scripts/build_lab_amber_candidate.py",
+      "source_sha256": "544d309e87d3ded074b441ccc9356c5a44bf98ff44fb1ee8f0f8c148a33f87eb",
+      "stored_sha256": "544d309e87d3ded074b441ccc9356c5a44bf98ff44fb1ee8f0f8c148a33f87eb",
+      "gzip_compressed": false
+    },
+    {
+      "source": "WT_OpenMM_Start/scripts/solvate_lab_candidates.py",
+      "destination": "classical/scripts/solvate_lab_candidates.py",
+      "source_sha256": "177650498d5d18b5817b5ea494d2128b216b1967307534f5ae3fb4f4786b29f0",
+      "stored_sha256": "ff8ea050054ceec40497cf799a3200bfb756ebee4018404e764cf11e16761477",
+      "gzip_compressed": false,
+      "adapted": true,
+      "adaptation": "Compressed-log reading and scoped proton-microstate note, or recorded-box input instead of a full older solvated PDB; no force-field coefficient edits."
+    },
+    {
+      "source": "WT_OpenMM_Start/scripts/check_lab_solvated.py",
+      "destination": "classical/scripts/check_lab_solvated.py",
+      "source_sha256": "15499dfc53a6bb20b5301980f3a3767b13a37d80fa7283656b2f1460d4ac1a46",
+      "stored_sha256": "15499dfc53a6bb20b5301980f3a3767b13a37d80fa7283656b2f1460d4ac1a46",
+      "gzip_compressed": false
+    },
+    {
+      "source": "WT_OpenMM_Start/scripts/audit_lab_structures.py",
+      "destination": "classical/scripts/audit_lab_structures.py",
+      "source_sha256": "d25ce3049bb0da06148e98f28148b205da8b4eaa741d8b84fe230e322cfbf135",
+      "stored_sha256": "d25ce3049bb0da06148e98f28148b205da8b4eaa741d8b84fe230e322cfbf135",
+      "gzip_compressed": false
+    },
+    {
+      "source": "WT_OpenMM_Start/templates/lab_amber_short.json",
+      "destination": "classical/templates/lab_amber_short.json",
+      "source_sha256": "549c75b3d4edb8b8ddf85adc5f6c3e3ce540d1c0ebe74402a8fb27bd0af7a174",
+      "stored_sha256": "549c75b3d4edb8b8ddf85adc5f6c3e3ce540d1c0ebe74402a8fb27bd0af7a174",
+      "gzip_compressed": false
+    }
+  ]
+}

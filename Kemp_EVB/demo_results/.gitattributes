@@ -1,3 +1,0 @@
-# Preserve native QFEP formatting and parsed CSV bytes.
-native_q6_*/qfep* -text whitespace=-blank-at-eol,-blank-at-eof
-native_q6_*/profile.csv -text whitespace=cr-at-eol

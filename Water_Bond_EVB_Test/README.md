@@ -33,4 +33,4 @@ python scripts/water_protocol.py --mode fit --run
 
 The first reference fit builds pinned native tools; subsequent fits reuse the cache. Configs and native caches survive result cleanup.
 
-[Method and validation](docs/VOTH_REFERENCE_CALIBRATION.md) · [Workshop](../workshop/evb_lab/README.md) · [Proposal](../WT_OpenMM_Start/project_docs/MHETase_project_proposal_updated.docx)
+[Method and validation](docs/VOTH_REFERENCE_CALIBRATION.md) · [Archived water model and profiles](old_water/README.md) · [MHETase proposal](../EVB_MHPet/proposal/PROPOSAL.md)

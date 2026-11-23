@@ -1,0 +1,71 @@
+{
+  "active_substage": null,
+  "attempt": 1,
+  "detail": "Run workflow completed successfully.",
+  "error_message": null,
+  "generated_files": [
+    {
+      "label": "run_manifest_json",
+      "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/run/mapping_profile/manifests/run_manifest.json"
+    },
+    {
+      "label": "mapping_fep_evb_profile_window_records_json",
+      "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/run/mapping_profile/artifacts/records/mapping_fep_evb_profile_window_records.json"
+    },
+    {
+      "label": "mapping_fep_evb_profile_summary_json",
+      "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/run/mapping_profile/artifacts/summaries/mapping_fep_evb_profile_summary.json"
+    }
+  ],
+  "record_type": "stage_resume_state",
+  "restart_metadata_file": null,
+  "stage_manifest_path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/run/mapping_profile/manifests/run_manifest.json",
+  "stage_name": "run",
+  "stage_root": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/run/mapping_profile",
+  "status": "completed",
+  "substages": [
+    {
+      "detail": null,
+      "generated_files": [],
+      "name": "build_evb_system",
+      "restart_metadata_file": null,
+      "status": "completed"
+    },
+    {
+      "detail": null,
+      "generated_files": [
+        {
+          "label": "mapping_fep_evb_profile_window_records_json",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/run/mapping_profile/artifacts/records/mapping_fep_evb_profile_window_records.json"
+        },
+        {
+          "label": "mapping_fep_evb_profile_summary_json",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/run/mapping_profile/artifacts/summaries/mapping_fep_evb_profile_summary.json"
+        }
+      ],
+      "name": "mapping_fep_evb_profile",
+      "restart_metadata_file": null,
+      "status": "completed"
+    },
+    {
+      "detail": null,
+      "generated_files": [
+        {
+          "label": "run_manifest_json",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/run/mapping_profile/manifests/run_manifest.json"
+        },
+        {
+          "label": "mapping_fep_evb_profile_window_records_json",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/run/mapping_profile/artifacts/records/mapping_fep_evb_profile_window_records.json"
+        },
+        {
+          "label": "mapping_fep_evb_profile_summary_json",
+          "path": "/home/martin/repos/EVBOpenMM/tests/fixtures/phase_b_water_dimer_workflow/outputs/run/mapping_profile/artifacts/summaries/mapping_fep_evb_profile_summary.json"
+        }
+      ],
+      "name": "write_run_outputs",
+      "restart_metadata_file": null,
+      "status": "completed"
+    }
+  ]
+}
