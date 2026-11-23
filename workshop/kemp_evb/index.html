@@ -27,29 +27,18 @@
   <nav aria-label="Workshop sections">
     <a href="#evb">What is EVB?</a>
     <a href="#kemp">What has Kemp shown?</a>
+    <a href="#results">Q6 vs OpenMM</a>
     <a href="#parameter-demo">Change α and H₁₂</a>
   </nav>
 
   <main>
 
     <section id="evb">
-      <div class="tag">Before we start</div>
-      <h2>What is EVB?</h2>
-      <div class="three">
-        <article class="card"><h3>Molecular dynamics (MD)</h3><p>MD follows atoms as they move. In ordinary classical MD, the bond pattern is fixed, so bonds cannot break or form during the simulation.</p></article>
-        <article class="card"><h3>QM/MM molecular dynamics</h3><p>QM/MM treats the reacting atoms with quantum mechanics and the surrounding protein and solvent with a classical model. It can describe bond changes, but the quantum calculation costs more at every step.</p></article>
-        <article class="card"><h3>Empirical valence bond (EVB)</h3><p>EVB describes the same atoms with separate classical energy models for different bonding patterns, such as reactant and product. It couples those models so the system can move between them. The model is calibrated against suitable reference data.</p></article>
-      </div>
-      <div class="tag">How the two-state model works</div>
-      <h2>Two energy descriptions are mixed</h2>
-      <p class="plain">At one arrangement of atoms, EVB evaluates the energy in the reactant bonding pattern and in the product bonding pattern. The diagonal entries in the small table below are those two energies. The off-diagonal entries are the coupling, which lets the descriptions mix. The lower mixed energy is used for that arrangement.</p>
-      <div class="two">
-        <article class="card"><h3>What α changes</h3><p><strong>α</strong> shifts the product energy up or down. This changes where the reactant and product descriptions become similar in energy.</p></article>
-        <article class="card"><h3>What H₁₂ changes</h3><p><strong>H₁₂</strong> controls how strongly the two descriptions mix. It smooths the change between them, especially where their energies are close. Neither setting is itself the reaction barrier.</p></article>
-      </div>
-      <article class="card"><h3>The two-state energy table</h3><div class="table-wrap"><table><thead><tr><th></th><th>Reactant description</th><th>Product description</th></tr></thead><tbody><tr><th>Reactant description</th><td>Reactant energy</td><td>Coupling H₁₂</td></tr><tr><th>Product description</th><td>Coupling H₁₂</td><td>Product energy, shifted by α</td></tr></tbody></table></div><p class="small">This is a compact way to show how the two descriptions are combined. The table alone is not a reaction profile: a free-energy barrier needs molecular sampling and analysis.</p></article>
-      <article id="parameter-demo" class="card" style="margin-top:16px"><h3>Try changing the EVB settings</h3><p>Move <strong>H₁₂</strong> and <strong>α</strong> below. Watch how the lower EVB energy curve changes along the same fixed teaching path. The readout gives the curve’s highest energy relative to its starting point. This is a potential-energy illustration, not a sampled free-energy barrier.</p><p><a class="plain-link" href="viewers/evb_core.html" target="_blank" rel="noopener">Open the larger interactive plot</a></p><iframe title="Interactive EVB parameter demonstration" src="viewers/evb_core.html" loading="lazy" style="width:100%;height:670px;border:1px solid var(--line);border-radius:6px;background:white"></iframe></article>
-      <p class="small">Background: <a href="https://doi.org/10.1021/cr00023a010">Åqvist and Warshel (1993)</a>; <a href="https://doi.org/10.1039/B907354J">Kamerlin and Warshel (2010)</a>.</p>
+      <div class="tag">Before we start</div><h2>What is EVB?</h2>
+      <p class="plain">Empirical valence bond (EVB) uses two classical energy descriptions for the same atoms: one with the reactant bonds and one with the product bonds. At each arrangement of the atoms, it evaluates both descriptions and couples them, so the lower energy surface changes smoothly from reactant-like to product-like structures. Sampling many arrangements gives a free-energy profile.</p>
+      <div class="two"><article class="card"><h3>α shifts the product description</h3><p>It changes the product-state energy relative to the reactant and can affect both the profile barrier and the product-versus-reactant free energy.</p></article><article class="card"><h3>H₁₂ couples the descriptions</h3><p>It controls how strongly the reactant and product energy descriptions mix where their energies approach one another. The barrier comes from the sampled profile; neither setting is itself the barrier.</p></article></div>
+      <h3>A spherical boundary</h3><p class="plain">In a spherical setup, the modeled enzyme and nearby water are included inside a chosen-radius sphere centered near the active site. This sets the size of the explicitly modeled environment; it is not a reaction step or an extra EVB state. Special treatment at the sphere’s edge helps account for surroundings left outside and keeps boundary water from behaving like an isolated droplet. Q6 can use a sphere or a periodic box. The boundary and electrostatic treatment need to be consistent between reactant and product descriptions.</p>
+      <p class="small">Background: <a href="https://doi.org/10.1021/cr00023a010">Åqvist and Warshel (1993)</a>; <a href="https://doi.org/10.1039/B907354J">Kamerlin and Warshel (2010)</a>; <a href="https://github.com/qusers/Q6/blob/master/documentation/manuals/qman.tex">Q6 manual</a>.</p>
     </section>
 
     <section id="kemp">
@@ -73,9 +62,12 @@
       <p class="small">This workshop treats proton transfer and ring opening as linked changes between the reactant and product descriptions. The exercise does not add a separately simulated intermediate.</p>
     </section>
 
-    <section id="results"><div class="eyebrow">Paper and workshop examples</div><h2>What the paper reports and what this example shows</h2>
+    <section id="results"><div class="eyebrow">Q6 vs OpenMM</div><h2>How the paper calculation and workshop example differ</h2>
 <div class="two"><article class="card"><h3>EVB results in the paper</h3><p>The paper reports an activation free-energy barrier for the Kemp reaction. The Q6 estimate highlighted here is 13.2 ± 0.6 kcal/mol (the spread is the standard deviation across replicas). This is a barrier estimate, not a complete free-energy curve.</p><a class="plain-link" href="https://doi.org/10.1038/s41586-025-09136-2">Read the paper and supporting information</a></article>
-<article class="card"><h3>The saved OpenMM profile</h3><p>This is a short, 21-window OpenMM example. Its plotted peak is about 9.6 kcal/mol. The curve is included to show how a sampled EVB profile is displayed.</p><a class="plain-link" href="viewers/source_profile.html">Open the saved profile</a></article></div></section>
+<article class="card"><h3>The saved OpenMM profile</h3><p>This is a short, 21-window OpenMM example. Its plotted peak is about 9.6 kcal/mol. The curve is included to show how a sampled EVB profile is displayed.</p><a class="plain-link" href="viewers/source_profile.html">Open the saved profile</a></article></div>
+<h3 style="margin-top:24px">Inputs and outputs</h3><div class="two"><article class="card"><h3>Q6 workflow</h3><p><strong>Inputs:</strong> starting coordinates (<code>.pdb.gz</code>), molecular topology and force-field terms (<code>.top.gz</code>), and the two-state reaction definition with atom mapping and changing terms (<code>.fep</code>). To run the dynamics and free-energy analysis, Qdyn also needs stage/window control files (<code>.inp</code>); QFEP needs its analysis control file.</p><p><strong>Outputs:</strong> Qdyn writes trajectory/restart data and state energies for each mapping window, commonly files such as <code>fep_100.en</code>. QFEP reads the window energy files and analysis settings, then writes <code>qfep.out</code> and the free-energy profile. The browser workshop includes the coordinate, topology and reaction-definition source files; it does not provide a complete production Q6 run.</p></article><article class="card"><h3>Short OpenMM example</h3><p><strong>Inputs:</strong> the bundled Q6 coordinate, topology and FEP files are checked for a consistent atom map. The reduced calculation uses five mapped atom positions and selected reactive terms from the FEP definition, plus <code>--coupling</code> and <code>--offset</code> settings. The scripts are <code>run_short_evb_demo.py</code>, <code>kemp_inputs.py</code> and <code>evb_teaching.py</code>; <code>environment.yml</code> lists the dependencies.</p><p><strong>Outputs:</strong> a new run folder containing <code>teaching_evb.html</code> (interactive potential-energy illustration) and <code>teaching_summary.json</code>. This short, fixed-path example does not create Qdyn trajectories, QFEP <code>.en</code> files or a sampled free-energy profile. The α/H₁₂ scan above uses saved energies and starts no new run.</p></article></div></section>
+
+    <section id="parameter-demo"><div class="tag">Try the settings</div><h2>Compare many α and H₁₂ examples</h2><p class="plain">The scan shows 25 parameter combinations, including the archived baseline, plus five examples chosen to give a barrier near the value reported in the paper. Compare their profiles and reaction free energies: similar barriers can come with very different product energies, so one barrier alone does not determine both parameters.</p><p class="plain">The scan reuses saved OpenMM energy samples while changing α and H₁₂. It does not run a new simulation for every choice.</p><p><a class="button" href="viewers/parameter_scan.html">Open the parameter examples →</a></p></section>
 
     <section id="profile">
       <div class="tag">Saved OpenMM example</div>
@@ -94,7 +86,7 @@ conda activate kemp-short
 python kemp_evb/calculation/scripts/run_short_evb_demo.py --check
 python kemp_evb/calculation/scripts/run_short_evb_demo.py</pre>
 <p>The run uses a CPU and saves a browser plot plus JSON summary under kemp_evb/calculation/runs/. Open the HTML file in a browser.</p>
-<p class="small">This five-atom example follows a prescribed geometry path. It checks the OpenMM/EVBOpenMM software connection; it is not MD or a free-energy calculation. Its settings are for teaching, not fitted parameters.</p></section>
+<p class="small">This optional Linux calculation is separate from the browser parameter scan. The scan uses saved energies; this command runs the calculation described in the Linux guide.</p></section>
 
     <section id="workflow">
       <div class="tag">For a full Kemp calculation</div>
@@ -105,30 +97,14 @@ python kemp_evb/calculation/scripts/run_short_evb_demo.py</pre>
         <article class="card"><div class="number">2 · Relax</div><h3>Settle the starting state</h3><p>Minimize the reactant mapping state, then heat and equilibrate it. Check the geometry, energy and temperature before starting the window calculations. In this OpenMM workflow, relaxation and heating are performed at the reactant endpoint.</p></article>
         <article class="card"><div class="number">3 · FEP/profile</div><h3>Sample across lambda windows</h3><p>Map between the R and P energy descriptions through lambda windows. Sample every window, check overlap and convergence, and compare independent replicas. Analyze the energies to estimate the profile, activation barrier, and reaction free energy.</p></article>
       </div>
-      <p class="small">The files in this workshop include a saved short Kemp dataset for learning the analysis. They do not include the complete live R/P preparation, endpoint-relaxation, and FEP run scripts. The viewers therefore do not launch those three simulation stages.</p>
-    <p class="note"><strong>General recipe versus this implementation:</strong> independent endpoint relaxation is a useful general preparation route. The current full-enzyme OpenMM driver specifically relaxes λR=1, heats/equilibrates there, then traverses mapping windows. It must not be described as having independently relaxed both endpoints.</p><details><summary>How the published setup and this OpenMM example are put together</summary>
-<h3>What the published files provide</h3><p>The deposited starting structures were minimized with Amber22 before preparation for Q6. The archive supplies prepared coordinates, topology and a Q reaction definition. The OpenMM adaptation imports those supplied files; it does not repeat the full original Amber preparation.</p>
-<h3>How the OpenMM adaptation proceeds</h3><div class="table-wrap"><table><thead><tr><th>Stage</th><th>Published Q6 setup</th><th>OpenMM adaptation</th></tr></thead><tbody>
-<tr><th>1 · Prepare states</th><td>Coordinates, topology, OPLS-AA/TIP3P parameters and a Q FEP definition describe the enzyme, solvent and reactant/product chemistry.</td><td>Read the supplied topology, coordinates and FEP changes. Keep atom order consistent, build matching reactant and product systems, map the reactive atoms, convert units and Lennard-Jones conventions, and check charges and reactive bond changes.</td></tr>
-<tr><th>2 · Define the EVB/FEP model</th><td>The FEP definition lists state-dependent charges, bonds, angles, torsions, impropers and exclusions. It defines the model; it is not a trajectory.</td><td>Apply the state changes to the OpenMM systems, register the reactive terms and atom mapping with EVBOpenMM, and check that the listed forming and breaking bonds agree with the source.</td></tr>
-<tr><th>3 · Relax</th><td>The supplied preparation includes Amber minimization and Q relaxation inputs. Some archived templates are incomplete, so the archive is not a single ready-to-run sequence.</td><td>Hold the reactant state, minimize with bounded force descent and optional L-BFGS, then record energy and force diagnostics. The short configuration allows up to 200 iterations for each minimization stage and a 0.0005 nm maximum descent displacement.</td></tr>
-<tr><th>4 · Heat and equilibrate</th><td>The paper reports 30 ns equilibration per replica before production mapping runs.</td><td>The short example heats through 50, 150 and 300 K for 200 steps at each temperature, then runs 1,000 steps at 300 K. It uses Langevin dynamics, a 0.25 fs step and 1 ps⁻¹ friction.</td></tr>
-<tr><th>5 · Sample mapping windows</th><td>The published Qdyn protocol uses 51 windows of 200 ps and 30 independent replicas per case. The energy files are analyzed with QFEP.</td><td>The short example uses one seed and 21 windows from reactant to product. Each window has 200 equilibration steps and 1,000 production steps; both state energies are saved every 20 steps (50 samples per window), along with trajectories and restart data.</td></tr>
-<tr><th>6 · Build the profile</th><td>QFEP combines window energies with coupling and offset parameters, binning and reweighting.</td><td>The OpenMM analysis connects windows using forward/reverse free-energy checks, mixes the EVB energies per frame, and inspects overlap and empty bins before constructing the profile.</td></tr>
-</tbody></table></div>
-<p class="small">The short OpenMM settings are an engineering-scale example, not the paper’s 30 ns equilibration and multi-replica production. The current full-enzyme driver relaxes the reactant mapping state (λ<sub>R</sub>=1), heats and equilibrates there, then traverses the mapping windows; it does not independently relax both endpoints.</p>
-<details><summary>Where to change the run length</summary><p>In the full-enzyme configuration, the main settings are endpoint equilibration steps, per-window equilibration and production steps, the λ schedule, sampling interval and random seed. Use a new output directory for a changed run. More steps alone do not guarantee convergence.</p></details></details></section>
+      <p class="small">The files in this workshop include a saved short Kemp dataset for learning the analysis. They do not include the complete live R/P preparation, endpoint-relaxation, and FEP run scripts. The viewers therefore do not launch those three simulation stages.</p></section>
 
     <section id="sources">
       <div class="tag">For later reading</div>
       <h2>Workshop materials and source</h2>
-      <p><a class="plain-link" href="calculation/README.md">Linux setup for live calculations</a></p>
       <p class="small">Paper: Listov et al., “Complete computational design of high-efficiency Kemp elimination enzymes,” <em>Nature</em> (2025). <a href="https://doi.org/10.1038/s41586-025-09136-2" target="_blank" rel="noopener">Open the paper</a> · <a href="https://doi.org/10.5281/zenodo.14563437" target="_blank" rel="noopener">Deposited simulation inputs</a>.</p>
     </section>
   </main>
   <footer>Kemp EVB workshop · Saved browser activities and a reduced live calculation are included. The optional live example runs locally on Linux.</footer>
-<script>
-(()=>{const ids=['r','p','alpha','h'],el=Object.fromEntries(ids.map(k=>[k,document.getElementById('matrix-'+k)]));function update(){const [r,p,a,h]=ids.map(k=>Number(el[k].value)),out=document.getElementById('matrix-result');if(![r,p,a,h].every(Number.isFinite)||ids.some(k=>el[k].value.trim()==='')||h<0){out.textContent='Enter finite energies and nonnegative coupling.';return;}const d=r-p-a,split=Math.hypot(d,2*h),mid=(r+p+a)/2;out.textContent=`H = [[${r.toFixed(3)}, ${h.toFixed(3)}], [${h.toFixed(3)}, ${(p+a).toFixed(3)}]] kcal/mol. E− = ${(mid-split/2).toFixed(3)}; E+ = ${(mid+split/2).toFixed(3)}; splitting = ${split.toFixed(3)} kcal/mol. `+(split?`Ground-state R weight = ${(0.5*(1-d/split)).toFixed(3)}, P weight = ${(0.5*(1+d/split)).toFixed(3)}.`:'Degenerate uncoupled states: mixing weights are not unique.');}ids.forEach(k=>el[k].addEventListener('input',update));update();})();
-</script>
 </body>
 </html>

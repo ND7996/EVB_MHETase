@@ -1,9 +1,9 @@
 # Workshop materials
 
-| Workshop | Topic |
+| Workshop | Start here |
 | --- | --- |
-| [Kemp](kemp_evb/README.md) | EVB basics, the Kemp paper example, browser exercises and an optional short Linux calculation. |
-| [Water](evb_lab/README.md) | Water-model examples and the OpenMM workflow. |
-| [MHETase](mhetase_wt/README.md) | Enzyme structures and short classical endpoint runs. |
+| Kemp EVB | [Current workshop page](kemp_evb/index.html) |
+| Water | [Water workshop](evb_lab/README.md) |
+| MHETase | [MHETase workshop](mhetase_wt/README.md) |
 
-The public Kemp workshop is also available in the [Kemp-EVB-Workshop repository](https://github.com/ND7996/Kemp-EVB-Workshop). Its website moves from the EVB idea to the Kemp study, then to the hands-on exercises. The optional Linux calculation is explained in [its setup guide](kemp_evb/calculation/README.md).
+The public Kemp workshop is also available at [Kemp-EVB-Workshop](https://nd7996.github.io/Kemp-EVB-Workshop/).
