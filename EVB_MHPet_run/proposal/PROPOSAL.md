@@ -4,7 +4,7 @@ MHETase completes one stage of PET breakdown by hydrolysing MHET to terephthalic
 
 The reactant, intermediate and product systems, two EVB scaffolds, atom maps and analysis tools have been prepared. The TI2 structure, transferred reactive parameters, shared-intermediate energy convention, GPU stability and sampling still need validation before a physical profile can be reported.
 
-Updated 23 November 2026 against GitHub main at a8d6dc0. The present deliverable is a reproducible wild-type MHETase diagnostic workflow. Preliminary single-replica enzyme-target scans are available; no validated activation barrier or converged two-step free-energy profile has been obtained.
+Updated 23 November 2026 against GitHub main at a8d6dc0, with the running state and results reported from the local session on the same day. The present deliverable is a reproducible wild-type MHETase diagnostic workflow. Preliminary single-replica enzyme-target scans are available; no validated activation barrier or converged two-step free-energy profile has been obtained.
 
 ## Progress at a glance
 
@@ -36,6 +36,8 @@ The latest repository contains execution logs in EVB_MHPet_run/. This update rep
 - sample_rep1.log reports step 1, replica 1 complete, with CUDA, seed 101 and equilibration seed 11. sample2_rep1.log reports step 2, replica 1 complete, also using CUDA. Both report 41 windows, 5,000 equilibration and 40,000 production steps per window at 0.25 fs, 303.15 K and sampling every 10 steps: 1.25 ps equilibration and 10 ps production per window, or 410 ps production per step for the completed replica. Each summary contains 41 window records; this is not a count of individual saved frames.
 - The reported sampling wall times are 206,869.1 s for step 1 and 206,086.4 s for step 2 (about 57.5 and 57.2 hours). These are elapsed times for the logged jobs, not a general throughput prediction; hardware contention and other conditions were not established.
 - sample_rep2.log and sample2_rep2.log currently contain initialization messages without a completion summary. Their absence does not prove that the jobs stopped; it means their completion cannot be confirmed from the committed logs. No third completed replica, accepted overlap/decorrelation analysis or validated combined profile is demonstrated by these logs. The separately committed single-replica α/H12 scans are reported in the initial-results section.
+- Running state on 23 November 2026, reported by the operator and not visible in committed logs: step 1 replica 2 and step 2 replica 2 were paused, not stopped, so that the GPU could serve a new step 1 replica 3 alone. Replica 3 uses 41 windows with nine extra windows between λ = 0.725 and 0.70 (0.7225 to 0.7025 in steps of 0.0025), 2,000 equilibration and 40,000 production steps per window (1,722,000 steps in total), seed 301, starting from the equilibrated R replica 1 structure. It is expected to finish at about 23:00 on 23 November. The committed sample_rep3.log contains only the initialization lines.
+- Measured throughput on the one GPU: 50 steps/s for a single replica alone, 25 steps/s each with two jobs sharing it (about 50 in total) and about 9 steps/s each with four jobs (about 36 in total). Concurrent replicas therefore add no throughput, which is consistent with the long logged wall times of the first replicas.
 
 The README and run guides now document installation, bundled EVBOpenMM, CUDA checks, both reaction steps, longer-run arguments, DCD/energy output locations and the remaining scientific gates. Matplotlib has been added to environment.yml for plotting. The actual logged 41-window runs are shorter than the documented default of 51 windows with 2.5/20 ps equilibration/production per window; neither schedule guarantees convergence.
 
@@ -134,7 +136,9 @@ Pinto's step-2 barrier is measured above TI2, whereas its overall activation bar
 
 Source locations: Pinto, pp. 10422–10423 and Figure 8 (DOI https://doi.org/10.1021/acscatal.1c02444); Platero-Rochart, p. 4627 (DOI https://doi.org/10.1021/acs.jcim.3c00772). OpenMM values: plots/leg1_scan.json and plots/leg2_scan.json, best candidate from replica 1 of each step.
 
-The committed plots/leg1_scan.json and plots/leg2_scan.json describe scans of α and H12 using replica 1 from each step. The original composite plots combine parameter heat maps with an EVB free-energy panel. Only that bottom-right profile panel is reproduced below, cropped directly from the saved image. Its energy origin, raw energy-gap axis, curve and missing-bin gaps are unchanged. The vertical axis is not automatically referenced to the reactant minimum; a local barrier is the difference between the relevant reactant minimum and intervening maximum, not the plotted absolute height.
+The committed plots/leg1_scan.json and plots/leg2_scan.json describe scans of α and H12 using replica 1 from each step. The original composite plots combine parameter heat maps with an EVB free-energy panel. Only that bottom-right profile panel is reproduced below, cropped directly from the saved image. Its energy origin, raw energy-gap axis, curve and missing-bin gaps are unchanged. The vertical axis of these two saved crops is not referenced to the reactant minimum; a local barrier is the difference between the relevant reactant minimum and intervening maximum, not the plotted absolute height.
+
+Plotting convention adopted from 23 November 2026: every free-energy profile is shown relative to the reactant minimum (AEI for step 1, TI2 for step 2), which is set to zero, so the barrier is the positive height of the transition state above it and a downhill product lies below zero, as in Pinto et al. Free energy has no absolute zero, so negative values on an unreferenced axis are not a physical barrier. This is a constant shift only; it changes neither the fit nor the barrier. scripts/profile_plotting.py takes the reactant basin identified by the analysis, does not interpolate missing bins, and labels a profile with unresolved bins as not validated. scripts/scan_alpha_h12.py now writes plots/leg1_scan_profile.png and plots/leg2_scan_profile.png (with SVG, CSV and JSON copies); scripts/plot_results.py shifts the fitted-profile panel in the same way. The two crops below were made before this change. They remain here as the saved evidence and are to be replaced by the referenced versions once the scans are re-run on the machine that holds the sampling records.
 
 ![Step 1: preliminary fitted EVB free-energy panel with unresolved internal bins](figures/step1_preliminary_profile.png)
 
@@ -146,9 +150,38 @@ Figure 4. Step 2 (TI2 → P), preliminary single-replica target scan. The saved 
 
 What is now done: both steps have logged first-replica CUDA sampling and saved α/H12 scans, and step 2 has a continuous preliminary profile. The completed scan is a single-replica enzyme-target match. It is distinct from acceptance by the normal multi-replica fitter. Multiple parameter pairs meet the scan tolerance (93 for step 1 and 16 for step 2); numerical agreement does not uniquely determine or physically validate the parameters, particularly the large step-1 coupling.
 
-What remains: identify the poorly covered step-1 gap region from raw per-window records, add or refine windows there, extend equilibration and production, then repeat diagnostics. Additional parameter combinations alone cannot fill a sampling gap. For both steps, assess window overlap, autocorrelation/effective sample sizes, forward/reverse consistency and sensitivity to binning; obtain at least three independent equilibrated replicas and quantify replica variation. No physical barrier SEM is inferred from these single-replica scans. Validate parameter transfer and the shared TI2 Hamiltonian before combining step profiles. Step 2 may also require longer sampling after these checks, even though its current curve is continuous.
+What remains: the poorly covered step-1 gap region has been identified from the raw per-window records (see the diagnostic figure below) and a replica with extra windows there is running; then repeat diagnostics on it, and extend equilibration and production as needed. Additional parameter combinations alone cannot fill a sampling gap. For both steps, assess window overlap, autocorrelation/effective sample sizes, forward/reverse consistency and sensitivity to binning; obtain at least three independent equilibrated replicas and quantify replica variation. No physical barrier SEM is inferred from these single-replica scans. Validate parameter transfer and the shared TI2 Hamiltonian before combining step profiles. Step 2 may also require longer sampling after these checks, even though its current curve is continuous.
 
-The extracted panels are traceable through proposal/figures/extraction_provenance.json to the original plots. The full scan grids and JSON summaries remain in plots/ for inspecting parameter sensitivity.
+### Step 1 sampling gap
+
+The raw per-window records of step 1 replica 1 show why its profile is disconnected. The mean gap V2−V1 falls from about +410 kcal/mol to about +10 kcal/mol over λ = 0.72 to 0.67, and the gap histograms form two groups with no samples between roughly +100 and +350 kcal/mol. The path switches between two basins in a first-order-like jump instead of moving continuously, probably through hysteresis or trapping within 10 ps windows. The neighbour-overlap panel, computed on 40 raw bins, stays above its 0.03 gate across this region, so that gate alone does not expose the problem. A new pre-check, scripts/check_windows.py, tests every replica for jumps in the mean gap, unsampled gap ranges, low neighbour overlap and drift within a window, and with --suggest prints a denser λ schedule. Step 2 shows no such jump.
+
+![Step 1 replica 1 sampling diagnostics: gap histograms, mean gap, neighbour overlap and fitted profile](figures/step1_sampling_diagnostics.png)
+
+Figure 5. Step 1 (AEI → TI2), replica 1, 41 windows. Top left: gap histograms per window, showing the unsampled range. Top right: mean gap against λ with its jump. Bottom left: neighbour-window overlap. Bottom right: an earlier fit (α = −5.1, H12 = 150.0), whose profile is disconnected. The colour bar of the top-left panel is labelled by window index, so the purple end is λ = 1.
+
+![Step 1 α/H12 scan, replica 1](figures/step1_scan_composite.png)
+
+Figure 6. Step 1 α/H12 scan, replica 1 (diagnostic). The acceptable region (93 pairs within ±0.5 kcal/mol of both targets) is a narrow ridge at α about 104 to 113 and H12 about 285 to 295 kcal/mol, close to the upper edge of the scanned H12 range of 300. The profile in the last panel has a gap between about −350 and −80 kcal/mol, so the barrier cannot be read from it. The scan used the figure-derived reaction target +11.36 kcal/mol.
+
+![Step 2 α/H12 scan, replica 1](figures/step2_scan_composite.png)
+
+Figure 7. Step 2 α/H12 scan, replica 1 (diagnostic). The acceptable region (16 pairs) is a narrow ridge at α about −78 to −76.5 and H12 about 101 to 104 kcal/mol. The profile is continuous, with a reactant well, a small barrier and a deeper product well. The scan used the figure-derived reaction target −21.82 kcal/mol; against the other reading of the supporting-information figure (−22.04) the reaction energy of −21.88 differs by about 0.16 kcal/mol. The vertical axis in Figures 5 to 7 is the unreferenced one.
+
+The larger gap span of step 1 (about 1,190 kcal/mol, with a spread of about 30 kcal/mol per window) implies a reorganisation energy of roughly 600 kcal/mol and a diabatic crossing about 150 kcal/mol above the reactant. Matching the targets then needs H12 of about 200 to 300 kcal/mol, which is a formal fitting parameter and not a physical coupling.
+
+The extracted panels are traceable through proposal/figures/extraction_provenance.json to the original plots. Figures 5 to 7 are copies of plots/leg1.png, plots/leg1_scan.png and plots/leg2_scan.png. The full scan grids and JSON summaries remain in plots/ for inspecting parameter sensitivity.
+
+## Next steps
+
+- When step 1 replica 3 finishes (about 23:00 on 23 November), run scripts/check_windows.py on it. It must report no jump, no unsampled gap range and neighbour overlap above 0.03. If it reports a warning, add the suggested windows and rerun.
+- Run scripts/scan_alpha_h12.py on replica 3 and check that the saved _profile.png is continuous, is referenced to AEI = 0, and has its barrier top inside the sampled gap range. The earlier pair (α 113, H12 293) is not accepted until this holds.
+- Resume the paused replica 2 of both steps, run the pre-check on each, and repeat the scans. Run a sensitivity check of the step 2 fit with 80 gap bins in place of 40.
+- Re-run both scans on the machine that holds the sampling records, so that plots/leg1_scan_profile.png and plots/leg2_scan_profile.png replace the unreferenced crops in Figures 3 and 4.
+- If the step 1 jump persists with dense windows, examine the state definitions and the charges assigned to the reactive atoms in the two states (the log reports 38 QM atoms), and consider longer windows.
+- Fit α and H12 on wild type only, from replicas that pass the checks, and report the accepted ridge region and the replica mean and SD. The current fits are two-replica diagnostics, below the three-replica gate.
+- For later mutants hold α and H12 at the wild-type values and evaluate them with scripts/eval_fixed_params.py, so that the mutant sampling alone sets the barrier shift. Refitting per mutant would re-match the same targets and remove the effect. Mutants stay outside the three-week scope.
+- Assemble the two-step profile only after the shared TI2 Hamiltonian and the missing dispersion correction are resolved. Push scripts, plots and documents to the repository; runs/ stays out because of file size.
 
 ## Systems prepared and work completed
 

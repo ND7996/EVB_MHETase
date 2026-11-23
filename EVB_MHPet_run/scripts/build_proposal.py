@@ -99,6 +99,8 @@ def build():
             title_border = title_ppr.find(qn('w:pBdr'))
             if title_border is not None:
                 title_ppr.remove(title_border)
+        elif line.startswith('### '):
+            doc.add_heading(line[4:], 2)
         elif line.startswith('## '):
             in_references = line[3:] == 'Selected references'
             if line[3:] in ('The two chemical changes', 'Reactive atom map'):
@@ -196,8 +198,8 @@ def build():
         assert z.testzip() is None
         xml = b' '.join(z.read(n) for n in z.namelist() if n.endswith('.xml')).decode()
         assert 'Kemp' not in xml and 'Water EVB' not in xml
-        assert len([n for n in z.namelist() if n.startswith('word/media/')]) == 5
-    assert len(verified.inline_shapes) == 5
+        assert len([n for n in z.namelist() if n.startswith('word/media/')]) == 8
+    assert len(verified.inline_shapes) == 8
     provenance = {
         'scope': 'Standalone MHETase-only proposal; no historical proposal imported.',
         'source': 'proposal/PROPOSAL.md',
@@ -212,6 +214,8 @@ def build():
         'published_mechanism_sources': 'docs/paper_mechanisms/sources.json',
         'embedded_mechanism_images': 3,
         'embedded_preliminary_profile_panels': 2,
+        'embedded_diagnostic_figures': 3,
+        'diagnostic_figure_sources': ['plots/leg1.png', 'plots/leg1_scan.png', 'plots/leg2_scan.png'],
         'profile_panel_provenance': 'proposal/figures/extraction_provenance.json',
         'note': 'The proposal focuses on the two-step MHETase deacylation path; the reaction water is part of that enzyme mechanism.'
     }

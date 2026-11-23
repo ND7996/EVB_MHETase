@@ -1,17 +1,23 @@
 {
   "scope": "Standalone MHETase-only proposal; no historical proposal imported.",
   "source": "proposal/PROPOSAL.md",
-  "source_sha256": "4ddbee7d1bd47268f3f17bf6db2d5b95794b9e06afbe161c63859f418c1bab16",
+  "source_sha256": "5390fff29841bc0d52fb49e17b39f59e985df5e4b6120e2a949a3f18af40e8db",
   "mechanism_image_source": "docs/two_step_mechanism.svg",
   "progress_flowchart_source": "docs/two_step_project_flowchart.svg",
   "contains_progress_flowchart": true,
-  "output_sha256": "2d931babfaeeb12b1b38c61dee08ae9ce496c51c8051f60bb0f0dc18c1e0a97f",
+  "output_sha256": "619f994bba1ead7f73eaa9cb879d0e1c0290f38c8c8f193eb058b129e9729638",
   "historical_document_parts_imported": false,
   "contains_progress_table": true,
   "contains_atom_map_table": true,
   "published_mechanism_sources": "docs/paper_mechanisms/sources.json",
   "embedded_mechanism_images": 3,
   "embedded_preliminary_profile_panels": 2,
+  "embedded_diagnostic_figures": 3,
+  "diagnostic_figure_sources": [
+    "plots/leg1.png",
+    "plots/leg1_scan.png",
+    "plots/leg2_scan.png"
+  ],
   "profile_panel_provenance": "proposal/figures/extraction_provenance.json",
   "note": "The proposal focuses on the two-step MHETase deacylation path; the reaction water is part of that enzyme mechanism."
 }

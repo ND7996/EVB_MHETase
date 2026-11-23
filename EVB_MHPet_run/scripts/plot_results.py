@@ -54,6 +54,15 @@ def load_records(d):
     return summ, np.array(lam), gaps, e1, e2
 
 
+def reactant_zero(x, y):
+    """Shift a gap-coordinate profile so the reactant minimum is 0 (the paper's convention).
+    Reactant basin = lowest point on the low-gap side of the highest maximum (EVBOpenMM raw-gap convention)."""
+    ok = np.isfinite(y)
+    if ok.sum() < 3: return y
+    xs, ys = x[ok], y[ok]; i_ts = int(np.argmax(ys[1:-1])) + 1
+    return y - float(np.min(ys[:i_ts + 1]))
+
+
 def find_profile(obj):
     """Depth-first search of a (JSON-loaded) fit record for the dict that holds the gap-coordinate profile."""
     if isinstance(obj, dict):
@@ -119,13 +128,14 @@ def plot_leg(a):
             curves = prof['state_free_energies_kcal_mol']
             key = 'evb_ground' if 'evb_ground' in curves else list(curves)[-1]
             y = np.array([np.nan if v is None else v for v in curves[key]], dtype=float)
+            y = reactant_zero(x, y)
             ax.plot(x, y, color=PALETTE[i % 6], lw=1.6, label=f'replica {i + 1}: alpha {fr["alpha_kcal_mol"]:.1f}, H12 {fr["H12_kcal_mol"]:.1f}')
             drawn += 1
         if drawn:
             if targets:
                 ax.axhline(targets['barrier'], color='k', ls=':', lw=1); ax.text(0.01, targets['barrier'], f'Pinto barrier {targets["barrier"]:.2f}', transform=ax.get_yaxis_transform(), va='bottom', fontsize=8)
                 ax.axhline(targets['reaction'], color='k', ls='-.', lw=1); ax.text(0.01, targets['reaction'], f'Pinto reaction {targets["reaction"]:+.2f}', transform=ax.get_yaxis_transform(), va='bottom', fontsize=8)
-            ax.set_xlabel('gap coordinate (kcal/mol)'); ax.set_ylabel('free energy (kcal/mol)'); ax.set_title(f'Fitted EVB ground-state profile, {LEG_STATES[leg][0]} to {LEG_STATES[leg][1]}')
+            ax.set_xlabel('gap coordinate (kcal/mol)'); ax.set_ylabel('free energy relative to reactant (kcal/mol)'); ax.set_title(f'Fitted EVB ground-state profile, {LEG_STATES[leg][0]} to {LEG_STATES[leg][1]}')
             ax.legend(frameon=False, fontsize=7)
         else:
             ax.text(0.5, 0.5, 'no profile found in the fit file', ha='center', transform=ax.transAxes)
