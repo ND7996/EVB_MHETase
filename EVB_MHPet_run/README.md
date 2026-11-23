@@ -180,3 +180,14 @@ Before a physical two-step result can be claimed:
 The level-assembly tool is conditional bookkeeping, not a validated combined profile; no production assembly command is recommended here. `two_step_protocol.py --mode fep` remains a separate readiness gate and intentionally refuses an unvalidated model. The provisional sampling route above uses `run_leg_mapping_fep.py`. Calcium is excluded from this model's chosen scope.
 
 [Detailed GPU workflow](RUN_ON_GPU.md) · [Mechanism/protocol](PROTOCOL.md) · [Structure comparison](docs/PINTO_STRUCTURE_CHECK.md) · [Proposal](proposal/PROPOSAL.md)
+
+## Plot the activation barrier with the reactant set to zero
+
+For an existing completed replica, rerun its parameter scan (no new dynamics):
+
+```bash
+python scripts/scan_alpha_h12.py --leg 1 runs/classical/leg1_R_I_fep/replica1 --out plots/leg1_scan
+python scripts/scan_alpha_h12.py --leg 2 runs/classical/leg2_I_P_fep/replica1 --out plots/leg2_scan
+```
+
+The scan now also saves `plots/leg1_scan_profile.png` and `plots/leg2_scan_profile.png`, with SVG, CSV and JSON copies. The reactant minimum is zero: AEI for step 1 and TI2 for step 2. The transition-state height above it is the positive activation barrier. Products may have negative relative free energy. This is a constant reference shift; it does not change the calculated barrier or fit. Step 1's unresolved bins remain gaps and its barrier is labelled unvalidated. These commands require the local sampling records and prepared runtime inputs; the old composite PNG alone cannot supply exact numerical profile values. They overwrite the named scan figures/reports, so use a different `--out` prefix to retain an earlier scan.

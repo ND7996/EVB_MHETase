@@ -107,9 +107,10 @@ def main():
     im = ax[1, 0].imshow(Res, origin='lower', aspect='auto', extent=ext, cmap='magma_r', vmin=0, vmax=min(40, np.nanpercentile(Res, 90))); fig.colorbar(im, ax=ax[1, 0])
     ax[1, 0].plot([x['H12'] for x in acc], [x['alpha'] for x in acc], 'c.', ms=3); ax[1, 0].plot(best['H12'], best['alpha'], 'g*', ms=14)
     ax[1, 0].set_xlabel('H12 (kcal/mol)'); ax[1, 0].set_ylabel('alpha (kcal/mol)'); ax[1, 0].set_title(f'Distance from both targets (kcal/mol); cyan = within tol ({len(acc)})', fontsize=9)
-    x = np.array(raw['gap_centers_kcal_mol'], float); y = np.array([np.nan if v is None else v for v in g['evb_ground_kcal_mol']], float); ax[1, 1].plot(x, y, 'o-', ms=3, color='#2a6fbb')
-    ax[1, 1].set_xlabel('raw gap coordinate (kcal/mol)'); ax[1, 1].set_ylabel('free energy (kcal/mol)'); ax[1, 1].set_title(f"EVB ground state at alpha={best['alpha']:.1f}, H12={best['H12']:.1f}")
-    fig.suptitle(f'Leg {a.leg}: (alpha, H12) scan, single replica (diagnostic). Barrier {best["barrier"]:.2f}, reaction {best["reaction"]:.2f}', fontsize=11); fig.tight_layout()
+    from profile_plotting import plot_referenced_profile, save_referenced_profile
+    plot_referenced_profile(ax[1, 1], raw['gap_centers_kcal_mol'], g, a.leg, issues)
+    save_referenced_profile(out, raw['gap_centers_kcal_mol'], g, a.leg, issues)
+    fig.suptitle(f'Step {a.leg}: (alpha, H12) scan, single replica (diagnostic). Barrier {best["barrier"]:.2f}, reaction {best["reaction"]:.2f}', fontsize=11); fig.tight_layout()
     fig.savefig(out.with_suffix('.png'), dpi=140); print('wrote', out.with_suffix('.png'), 'and', out.with_name(out.name + '.json'), 'and', out.with_name(out.name + '_grid.csv'))
 
 if __name__ == '__main__': main()

@@ -17,8 +17,8 @@
       "sha256": "edabc0ceb0ad9aa231d70330942e19408287fcaf97e3c06f67698f9bede2655f"
     },
     "README.md": {
-      "bytes": 10483,
-      "sha256": "016fb334d60d594d66ac26954de94288deb8e42465bb0420d5b4a3577d7dcf92"
+      "bytes": 11571,
+      "sha256": "86d4b83fd7031c8689fd4989b7f3318d3a2b791cc9891e996b17a27fe25cfd42"
     },
     "RUN_ON_GPU.md": {
       "bytes": 10598,
@@ -767,12 +767,20 @@
     "proposal/figures/step2_preliminary_profile.png": {
       "bytes": 47336,
       "sha256": "e66d156202830496debc7f66c2800d6943504fd8a6758d7c1e060c364eea42ec"
+    },
+    "scripts/profile_plotting.py": {
+      "bytes": 3807,
+      "sha256": "2e07a0fa15227e6e3d8285f733840c218ef4835e8339c9599b3e0a5c70512ea1"
+    },
+    "scripts/scan_alpha_h12.py": {
+      "bytes": 10646,
+      "sha256": "612137d759807b4f2219f3a18710c799a4ca47a68a67d273fd179e0ee41884e5"
     }
   },
   "documentation_update": {
     "date": "2026-11-23",
     "active_folder": "EVB_MHPet_run",
-    "scope": "Add step-wise and overall barrier comparison for preliminary OpenMM scans, Pinto B3LYP/MM and Pedro DFTB3/MM, with energy references and sampling/target-fitting limitations.",
+    "scope": "Add reactant-referenced scan plotting and separate profile exports; positive activation-barrier labels and explicit unresolved-profile status. Existing sampled energies and barriers unchanged.",
     "evidence_commit": "ee79e94"
   }
 }
