@@ -47,7 +47,7 @@ def main():
         res=evb.fit_evb_parameters(r,coupling_pattern=[(S1,S2)],diabatic_offset_pattern=[S2],target_dg_dagger_kcal_mol=dg_dag,target_dg0_kcal_mol=dg0,
               initial_couplings_kcal_mol={(S1,S2):a.h12_0},initial_offsets_kcal_mol={S2:a.alpha0},coupling_bounds_kcal_mol=tuple(a.h12_bounds),offset_bounds_kcal_mol=tuple(a.alpha_bounds),
               temperature=a.temperature,n_gap_bins=a.n_gap_bins,min_points_per_bin=a.min_points_per_bin,input_energy_unit='kJ/mol')
-        alpha=float(res['best_offsets_kcal_mol'][S2]);h=float(res['best_couplings_kcal_mol'][(S1,S2)])
+        pair=tuple(sorted((S1,S2)));alpha=float(res['best_offsets_kcal_mol'][S2]);h=float(res['best_couplings_kcal_mol'][pair])   # EVBOpenMM stores couplings under the alphabetically sorted pair, e.g. ('I','R')
         alphas.append(alpha);couplings.append(h)
         if not res['optimizer']['success']: failures.append(f'{d}: optimizer did not converge')
         for key,target in [('best_dg_dagger_kcal_mol',dg_dag),('best_dg0_kcal_mol',dg0)]:
