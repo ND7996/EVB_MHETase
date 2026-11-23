@@ -118,6 +118,22 @@ Figure 2. Pinto-based two-step deacylation: AEI → TS3 → TI2 → TS4 → prod
 
 ## Initial EVB results: step 1 and step 2
 
+### Barrier comparison: preliminary OpenMM results and literature
+
+All energies below are in kcal/mol. The OpenMM/EVBOpenMM numbers are single-replica enzyme-target scan outputs, not independently predicted or converged barriers. Their close agreement with Pinto is partly imposed by scanning α/H12 against those same targets.
+
+| Quantity and energy reference | Current OpenMM/EVBOpenMM | Pinto et al. (2021), B3LYP/MM | Pedro/Platero-Rochart et al. (2023), DFTB3/MM |
+|---|---|---|---|
+| Step 1: AEI → TS3, barrier relative to AEI | 19.375 (about 19.37); disconnected profile, unresolved internal bins; unreliable for physical interpretation | 19.35 ± 0.15 | No separate step-1 barrier reported |
+| Step 2: TI2 → TS4, local barrier relative to TI2 | 1.985 (about 1.99); continuous displayed profile, single replica; convergence unverified | 1.86 ± 0.08 | No separate step-2 barrier reported |
+| Overall deacylation activation barrier from AEI | Not established; the two preliminary scans cannot yet be assembled as a validated profile | 19.35 ± 0.15; TS3 is rate-limiting on the reported deacylation profile | 18.22; one overall deacylation barrier from steered DFTB3/MM/Jarzynski-based analysis |
+
+The numerical differences from the chosen Pinto targets are about +0.025 for step 1 and +0.125 for step 2. These small differences are fitting residuals, not estimates of predictive accuracy. There is no replica-derived SEM for either present OpenMM value. Pinto's quoted uncertainties belong to its QM/MM calculation and must not be assigned to our EVB results. Pedro's 18.22 value cannot be split into two local barriers or applied to both steps.
+
+Pinto's step-2 barrier is measured above TI2, whereas its overall activation barrier is measured from AEI. The local barriers must not be added: 19.35 + 1.86 is not the overall barrier. Using the figure-derived TI2 level of about +11.36 gives TS4 about +13.22 relative to AEI, below TS3. The current OpenMM model still needs consistent shared-TI2 Hamiltonians and adequate sampling before analogous overall levels can be interpreted. Activation barriers are distinct from the overall reaction free energy of −10.46 ± 0.04 reported by Pinto.
+
+Source locations: Pinto, pp. 10422–10423 and Figure 8 (DOI https://doi.org/10.1021/acscatal.1c02444); Platero-Rochart, p. 4627 (DOI https://doi.org/10.1021/acs.jcim.3c00772). OpenMM values: plots/leg1_scan.json and plots/leg2_scan.json, best candidate from replica 1 of each step.
+
 The committed plots/leg1_scan.json and plots/leg2_scan.json describe scans of α and H12 using replica 1 from each step. The original composite plots combine parameter heat maps with an EVB free-energy panel. Only that bottom-right profile panel is reproduced below, cropped directly from the saved image. Its energy origin, raw energy-gap axis, curve and missing-bin gaps are unchanged. The vertical axis is not automatically referenced to the reactant minimum; a local barrier is the difference between the relevant reactant minimum and intervening maximum, not the plotted absolute height.
 
 ![Step 1: preliminary fitted EVB free-energy panel with unresolved internal bins](figures/step1_preliminary_profile.png)

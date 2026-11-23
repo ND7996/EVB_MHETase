@@ -128,7 +128,7 @@ def build():
     doc.core_properties.subject = 'MHETase EVB implementation, evidence and next milestones'
     doc.core_properties.comments = 'Proposal generated from proposal/PROPOSAL.md; supervisor-resolved background and atom mapping integrated into the two-step mechanism.'
 
-    widths = {(0, 3): (1.55, 1.35, 3.45), (1, 3): (2.08, 2.08, 2.08), (2, 4): (0.82, 1.38, 2.08, 2.07)}
+    widths = {(0, 3): (1.55, 1.35, 3.45), (1, 3): (2.08, 2.08, 2.08), (2, 4): (0.82, 1.38, 2.08, 2.07), (3, 4): (1.45, 1.8, 1.5, 1.6)}
     for tbl_index, tbl in enumerate(doc.tables):
         tbl.autofit = False
         tbl.alignment = 0
@@ -188,7 +188,7 @@ def build():
     doc.save(out)
     verified = Document(out)
     assert 'MHETase' in verified.paragraphs[0].text
-    assert len(verified.tables) == 3
+    assert len(verified.tables) == 4
     assert len(verified.tables[0].columns) == 3
     assert len(verified.tables[1].columns) == 3
     assert len(verified.tables[2].columns) == 4

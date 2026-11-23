@@ -1,11 +1,11 @@
 {
   "scope": "Standalone MHETase-only proposal; no historical proposal imported.",
   "source": "proposal/PROPOSAL.md",
-  "source_sha256": "3aa4fe34458f5531466b7bbf1e672679c30aba83683de9c65ee583a5a8a9f806",
+  "source_sha256": "4ddbee7d1bd47268f3f17bf6db2d5b95794b9e06afbe161c63859f418c1bab16",
   "mechanism_image_source": "docs/two_step_mechanism.svg",
   "progress_flowchart_source": "docs/two_step_project_flowchart.svg",
   "contains_progress_flowchart": true,
-  "output_sha256": "d3b6e6ecd5dbb8c7f6d875973b50611b8af0d72016425cb9208e906640acab67",
+  "output_sha256": "2d931babfaeeb12b1b38c61dee08ae9ce496c51c8051f60bb0f0dc18c1e0a97f",
   "historical_document_parts_imported": false,
   "contains_progress_table": true,
   "contains_atom_map_table": true,

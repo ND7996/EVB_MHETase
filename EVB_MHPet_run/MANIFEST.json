@@ -509,16 +509,16 @@
       "sha256": "4397d2ac3244de73080a2490bd0f8c71426420ff56db68564c8ea18cf776d0b7"
     },
     "proposal/MHETase_project_proposal_two_step_deacylation.docx": {
-      "bytes": 667460,
-      "sha256": "d3b6e6ecd5dbb8c7f6d875973b50611b8af0d72016425cb9208e906640acab67"
+      "bytes": 668498,
+      "sha256": "2d931babfaeeb12b1b38c61dee08ae9ce496c51c8051f60bb0f0dc18c1e0a97f"
     },
     "proposal/PROPOSAL.md": {
-      "bytes": 35911,
-      "sha256": "3aa4fe34458f5531466b7bbf1e672679c30aba83683de9c65ee583a5a8a9f806"
+      "bytes": 38398,
+      "sha256": "4ddbee7d1bd47268f3f17bf6db2d5b95794b9e06afbe161c63859f418c1bab16"
     },
     "proposal/build_provenance.json": {
       "bytes": 934,
-      "sha256": "3a99e8aaa9a5ff1c27112409833ac524c82c7a3d18d60f378dd247a7ddcaaf38"
+      "sha256": "927d0a08898a382d5ee42852dbabf3f64e573359195e83e4b88513cdea700c31"
     },
     "reference/SOURCES.md": {
       "bytes": 4133,
@@ -593,8 +593,8 @@
       "sha256": "88d6eae3de7bddbab68a9ec20ee5269f531fce12261cefb2ab2092af2f806fc4"
     },
     "scripts/build_proposal.py": {
-      "bytes": 10413,
-      "sha256": "01706bf842f88d77e4bd9104f1b7fba8f226dc9ba1e5e16316604199345f0c55"
+      "bytes": 10444,
+      "sha256": "dad96fa2f0923447e658929c19e61e95bc0d30284d1b1a0045f843c02476deca"
     },
     "scripts/build_provisional_I.py": {
       "bytes": 3193,
@@ -772,7 +772,7 @@
   "documentation_update": {
     "date": "2026-11-23",
     "active_folder": "EVB_MHPet_run",
-    "scope": "Add exact free-energy-panel crops and preliminary single-replica scan interpretation; use step 1/step 2 terminology. No simulation or numerical profile data altered.",
+    "scope": "Add step-wise and overall barrier comparison for preliminary OpenMM scans, Pinto B3LYP/MM and Pedro DFTB3/MM, with energy references and sampling/target-fitting limitations.",
     "evidence_commit": "ee79e94"
   }
 }
