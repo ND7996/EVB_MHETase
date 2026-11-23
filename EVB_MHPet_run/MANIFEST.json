@@ -509,16 +509,16 @@
       "sha256": "4397d2ac3244de73080a2490bd0f8c71426420ff56db68564c8ea18cf776d0b7"
     },
     "proposal/MHETase_project_proposal_two_step_deacylation.docx": {
-      "bytes": 304426,
-      "sha256": "7deda70ad0bc47d98072f14d26e99e75c8bc6bfd504ce7a909878537eeb320e5"
+      "bytes": 305771,
+      "sha256": "ccb6be750cf2312d821bdaa5ac7485c67382196c91500c21ce77f980c3c75219"
     },
     "proposal/PROPOSAL.md": {
-      "bytes": 25735,
-      "sha256": "5ba1986bb0746e568dee400cd0b67fd23a292ecf8f707b71d6f7c098b05c1fc6"
+      "bytes": 29739,
+      "sha256": "17c466a3cc8e06822cdf86d99dd003350ce5a26f8b6344a5fdcb23ab4c238197"
     },
     "proposal/build_provenance.json": {
       "bytes": 708,
-      "sha256": "0e9993997415aabd5c55a52af4bdc60ccdd9e36f507df698786980d6647fdbee"
+      "sha256": "baf029bd0b19dcca24f2d09ceb45b95bf09290c2f8219b0f2242a7244cd5b814"
     },
     "reference/SOURCES.md": {
       "bytes": 4133,
@@ -748,7 +748,7 @@
   "documentation_update": {
     "date": "2026-11-23",
     "active_folder": "EVB_MHPet_run",
-    "scope": "Update Markdown and Word proposal from committed equilibration and CUDA mapping logs; no rerun or validation of ignored raw sampling records.",
+    "scope": "Expand both Pinto-based deacylation mechanisms and distinguish Pedro/laboratory classical charges and parameters from additional EVB terms; rebuild Word proposal with mechanism schematic and editable pathway.",
     "evidence_commit": "ee79e94"
   }
 }

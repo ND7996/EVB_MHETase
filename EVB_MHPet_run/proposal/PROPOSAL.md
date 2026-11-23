@@ -20,6 +20,14 @@ Updated 23 November 2026 against GitHub main at ee79e94. The present deliverable
 | Reference and parameter fitting | Incomplete | Verify literature transcriptions; select reference route and fit α/H12 only to acceptable sampled records |
 | Combined two-step profile | Not validated | Resolve common TI2 Hamiltonian; validate profile assembly and uncertainty |
 
+## Mechanism and parameter sources used in this project
+
+The reaction mechanism follows Pinto et al. (2021): AEI → TS3 → TI2 → TS4 → products. The present calculations cover the two deacylation events, starting from the acyl-enzyme; they do not resimulate the preceding acylation or release of ethylene glycol. Pinto supplies the mechanistic reference and the two event-specific QM/MM comparison targets.
+
+The starting charges and classical parameterization are the inputs supplied by Pedro/the laboratory. Their stored files include classical/STP.lib, STM.lib and TPA.lib, the corresponding .frcmod files, and the Gaussian geometry/charge calculation inputs and compressed logs. Amber libraries contain atom types, partial charges and connectivity; .frcmod files supply supplementary force-field terms. The copy/checksum trail is in docs/input_provenance.json. This attribution follows the supplied laboratory provenance; it does not assert that every stored value is tabulated in Pedro's published article or has been independently rederived here.
+
+The two-step EVB model is therefore built using Pinto's reaction pathway and Pedro's supplied classical charges/parameterization. Additional TI2 construction, reactive Morse/soft-pair terms and α/H12 calibration are separate modeling work. The transferred reactive terms currently cite Bauer et al. (2016) and remain provisional for MHETase; they must not be attributed to Pedro's charge calculations. Pedro/Platero-Rochart's distinct overall DFTB3/MM barrier is a contextual comparison, not the pair of Pinto deacylation targets.
+
 ## Latest execution progress and evidence
 
 The latest repository contains execution logs in EVB_MHPet_run/. This update reports what those committed logs show; the calculations were not rerun during this document update. The ignored runs/ directory and its raw records/trajectories are not available through GitHub, so completion statements below are log evidence rather than an independent audit of the underlying data.
@@ -60,6 +68,20 @@ We follow Pinto et al., “Reaction Mechanism of MHETase, a PET Degrading Enzyme
 
 The modeled sequence is AEI (R) → TS3 → TI2 (I) → TS4 → products (P), entirely within deacylation. Local Ser183/His486/Asp450 correspond to paper Ser225/His528/Asp492. In leg 1, the attacking water oxygen forms a bond to the acyl carbon. One water proton (Hw2 in the current map) moves to His NE2, while the His ND1 proton (HD1) moves to Asp OD2. The provisional TI2 microstate is HIE486/ASH450. In leg 2, the acyl–Ser O1 bond breaks; Hw2 moves from His NE2 to Ser O1, and HD1 returns from Asp OD2 to His ND1. TI2 is a provisional model state that needs structural and energetic validation; the literature does not establish that it is a long-lived basin in every proposed pathway.
 
+## Step 1: water activation and attack, AEI → TS3 → TI2
+
+At the start, the MHET-derived acyl carbon C1 is covalently attached to catalytic Ser183 Oγ (O1; Ser225 in Pinto). The attacking water supplies oxygen Ow and the tracked proton Hw2. His486 and Asp450 correspond to Pinto's His528 and Asp492.
+
+Along the modeled first event, Ow approaches C1 and forms the C1–Ow bond. The carbonyl region becomes tetrahedral, with an oxyanion-like response at O2. Hw2 moves from water Ow to histidine NE2. In the represented proton relay, His ND1 loses HD1 to Asp OD2. The resulting model intermediate uses HIE486 and ASH450: histidine bears its NE2 proton, and Asp is protonated. The Ser O1–C1 bond remains intact. These descriptions specify endpoint bond/proton bookkeeping; the current data do not resolve the precise timing of each transfer along the sampled path.
+
+TS3 denotes the first transition-state region in Pinto's numbering, not a separately supplied TS structure. Pinto's reported first local barrier is 19.35 ± 0.15 kcal/mol from AEI. The provisional TI2 structure and protonation assignment require validation against the reference chemistry and enzyme environment.
+
+## Step 2: intermediate collapse, TI2 → TS4 → products
+
+The tetrahedral intermediate collapses and the C1–O1 bond to serine breaks. Carbonyl character is restored in the product carboxyl group. Ow remains part of the TPA-derived product, while Hw2 moves from His NE2 to Ser O1, restoring the serine hydroxyl. The tracked HD1 proton returns from Asp OD2 to His ND1, restoring the modeled His/Asp protonation pattern. Product TPA is no longer covalently bound to serine; the endpoint description alone does not demonstrate its diffusion out of the active site.
+
+TS4 is the second transition-state region. The reported 1.86 ± 0.08 kcal/mol barrier is local to TI2, not measured from AEI. In the supplied reference transcription, TI2 lies about +11.36 kcal/mol above AEI (figure reading), so TS4 lies about +13.22 kcal/mol on that common reference. This energy-level arithmetic is a literature comparison, not an assembled result of the current EVB simulations. Neither a TS3 nor a TS4 coordinate set is currently supplied.
+
 ## Reactive atom map
 
 The table gives the reactive atom identities used by the current two-leg scaffold. O2 is included because its carbonyl/oxyanion response is part of the chemistry, although it is not one of the five explicit Morse pairs listed for either leg. Confirm these labels against the coordinate map before fitting.
@@ -77,7 +99,7 @@ The table gives the reactive atom identities used by the current two-leg scaffol
 
 ![Two-step MHETase deacylation scheme](../docs/two_step_mechanism.png)
 
-Figure 2. The two modeled deacylation legs and provisional TI2 state. This is a mechanism schematic, not a calculated free-energy profile.
+Figure 2. Pinto-based two-step deacylation: AEI → TS3 → TI2 → TS4 → products. Starting classical charges and parameters are supplied by Pedro/the laboratory; the constructed TI2 and added EVB terms remain subject to validation. This is a project mechanism schematic, not a reproduced paper figure or a calculated free-energy profile.
 
 
 ## Systems prepared and work completed
