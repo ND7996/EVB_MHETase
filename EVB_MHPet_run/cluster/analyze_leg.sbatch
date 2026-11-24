@@ -6,7 +6,7 @@
 #SBATCH --time=04:00:00
 #SBATCH --output=logs/%x_%j.out
 set -uo pipefail
-cd "${SLURM_SUBMIT_DIR:-$PWD}"; source "$(conda info --base)/etc/profile.d/conda.sh"; conda activate mhpet-two-step
+cd "${SLURM_SUBMIT_DIR:-$PWD}"; module load conda/miniconda3; source "$(conda info --base)/etc/profile.d/conda.sh"; conda activate mhpet-two-step
 LEG="${LEG:?set LEG=1 or 2}"; REPS="${REPS:-1 2 3}"; case "$LEG" in 1) D=leg1_R_I_fep;; 2) D=leg2_I_P_fep;; esac
 dirs=(); for r in $REPS; do dirs+=("runs/classical/$D/replica$r"); done
 mkdir -p plots

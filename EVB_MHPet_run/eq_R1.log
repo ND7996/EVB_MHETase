@@ -1,0 +1,7 @@
+nohup: ignoring input
+water restraint on C1-Ow: zero up to 4.0 A, force group 1
+{"stage": "minimise kr=1000", "PE_kJ_mol": -1399279.086490809, "unaligned_heavy_displacement_rms_nm": 0.018132850051751775, "density_g_cm3": 0.9721, "box_nm": 9.613, "C1_Ow_A": 3.39}
+{"stage": "minimise kr=100", "PE_kJ_mol": -1400049.7317828415, "unaligned_heavy_displacement_rms_nm": 0.01876929604033638, "density_g_cm3": 0.9721, "box_nm": 9.613, "C1_Ow_A": 3.39}
+{"stage": "minimise kr=0", "PE_kJ_mol": -1400122.866559687, "unaligned_heavy_displacement_rms_nm": 0.01876929604033638, "density_g_cm3": 0.9721, "box_nm": 9.613, "C1_Ow_A": 3.39}
+{"stage": "NVT 50 K kr=1000", "PE_kJ_mol": -1376730.1931937123, "unaligned_heavy_displacement_rms_nm": 0.020416387822931863, "density_g_cm3": 0.9721, "box_nm": 9.613, "C1_Ow_A": 4.09}
+{"stage": "NVT 100 K kr=700", "PE_kJ_mol": -1332026.8155141743, "unaligned_heavy_displacement_rms_nm": 0.02587688183252922, "density_g_cm3": 0.9721, "box_nm": 9.613, "C1_Ow_A": 3.49}

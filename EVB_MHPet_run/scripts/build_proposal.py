@@ -130,7 +130,7 @@ def build():
     doc.core_properties.subject = 'MHETase EVB implementation, evidence and next milestones'
     doc.core_properties.comments = 'Proposal generated from proposal/PROPOSAL.md; supervisor-resolved background and atom mapping integrated into the two-step mechanism.'
 
-    widths = {(0, 3): (1.55, 1.35, 3.45), (1, 3): (2.08, 2.08, 2.08), (2, 4): (0.82, 1.38, 2.08, 2.07), (3, 4): (1.45, 1.8, 1.5, 1.6)}
+    widths = {(0, 3): (1.55, 1.35, 3.45), (1, 3): (2.08, 2.08, 2.08), (2, 4): (0.82, 1.38, 2.08, 2.07), (3, 4): (1.45, 1.8, 1.5, 1.6), (4, 4): (0.9, 1.2, 1.0, 3.25), (5, 4): (0.9, 1.4, 1.4, 2.65)}
     for tbl_index, tbl in enumerate(doc.tables):
         tbl.autofit = False
         tbl.alignment = 0
@@ -190,7 +190,7 @@ def build():
     doc.save(out)
     verified = Document(out)
     assert 'MHETase' in verified.paragraphs[0].text
-    assert len(verified.tables) == 4
+    assert len(verified.tables) == 6
     assert len(verified.tables[0].columns) == 3
     assert len(verified.tables[1].columns) == 3
     assert len(verified.tables[2].columns) == 4
@@ -198,8 +198,8 @@ def build():
         assert z.testzip() is None
         xml = b' '.join(z.read(n) for n in z.namelist() if n.endswith('.xml')).decode()
         assert 'Kemp' not in xml and 'Water EVB' not in xml
-        assert len([n for n in z.namelist() if n.startswith('word/media/')]) == 8
-    assert len(verified.inline_shapes) == 8
+        assert len([n for n in z.namelist() if n.startswith('word/media/')]) == 9
+    assert len(verified.inline_shapes) == 9
     provenance = {
         'scope': 'Standalone MHETase-only proposal; no historical proposal imported.',
         'source': 'proposal/PROPOSAL.md',
@@ -214,8 +214,8 @@ def build():
         'published_mechanism_sources': 'docs/paper_mechanisms/sources.json',
         'embedded_mechanism_images': 3,
         'embedded_preliminary_profile_panels': 2,
-        'embedded_diagnostic_figures': 3,
-        'diagnostic_figure_sources': ['plots/leg1.png', 'plots/leg1_scan.png', 'plots/leg2_scan.png'],
+        'embedded_diagnostic_figures': 4,
+        'diagnostic_figure_sources': ['plots/leg1.png', 'plots/leg1_scan.png', 'plots/leg2_scan.png', 'plots/tune_-77.5_102.png'],
         'profile_panel_provenance': 'proposal/figures/extraction_provenance.json',
         'note': 'The proposal focuses on the two-step MHETase deacylation path; the reaction water is part of that enzyme mechanism.'
     }

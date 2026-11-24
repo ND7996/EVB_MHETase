@@ -1,0 +1,8 @@
+host compute02  step 1  replica 1  platform OpenCL  Tue Nov 24 05:14:32 PM CET 2026
+GPU 0: Tesla K20c (UUID: GPU-bfc91db9-6867-bb34-6770-c34cf4c01638)
+GPU 1: Quadro K5000 (UUID: GPU-504e7f76-22c2-61f4-64bf-f00fc7627466)
+CUDA_VISIBLE_DEVICES=0 GPU_DEVICE_ORDINAL=0
+water restraint on C1-Ow: zero up to 4.0 A, force group 1
+{"stage": "minimise kr=1000", "PE_kJ_mol": -1401812.9150882624, "unaligned_heavy_displacement_rms_nm": 0.018009475014630055, "density_g_cm3": 0.9721, "box_nm": 9.613, "C1_Ow_A": 3.38}
+{"stage": "minimise kr=100", "PE_kJ_mol": -1402548.1951342244, "unaligned_heavy_displacement_rms_nm": 0.018632760809554706, "density_g_cm3": 0.9721, "box_nm": 9.613, "C1_Ow_A": 3.38}
+{"stage": "minimise kr=0", "PE_kJ_mol": -1402620.2696321914, "unaligned_heavy_displacement_rms_nm": 0.018632760809554706, "density_g_cm3": 0.9721, "box_nm": 9.613, "C1_Ow_A": 3.38}

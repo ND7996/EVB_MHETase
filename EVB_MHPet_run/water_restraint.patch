@@ -1,0 +1,216 @@
+diff -ruN a/scripts/check_reactive_water.py b/scripts/check_reactive_water.py
+--- a/scripts/check_reactive_water.py
++++ b/scripts/check_reactive_water.py
+@@ -0,0 +1,23 @@
++#!/usr/bin/env python3
++"""Is the step 1 reacting water in the reactive pocket? Prints C1-Ow and Hw2-NE2 for equilibrated/start structures and says OK or FAR.
++Default: every runs/classical/eq/*/equilibrated.cif|pdb plus runs/classical/solvated/R/short_run/final.pdb. Or pass files.
++Usage (from EVB_MHPet_run): python scripts/check_reactive_water.py [--max-c1-ow 4.0] [file ...]
++Exit status 0 if all OK, 1 if any is FAR. The reference structure (dry reactant endpoint) has C1-Ow 3.3 A and Hw2-NE2 2.0 A."""
++import argparse, sys
++from pathlib import Path
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from water_restraint import distances_from_structure, ROOT
++
++ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
++ap.add_argument('files', nargs='*', type=Path); ap.add_argument('--max-c1-ow', type=float, default=4.0, help='A; default matches the restraint r0')
++a = ap.parse_args()
++files = a.files or sorted((ROOT / 'runs/classical/eq').glob('*/equilibrated.cif')) + sorted((ROOT / 'runs/classical/eq').glob('*/equilibrated.pdb')) + sorted((ROOT / 'runs/classical/solvated/R/short_run').glob('final.pdb'))
++if not files: sys.exit('no structure files found; pass them explicitly')
++bad = 0
++for f in files:
++    d = distances_from_structure(f)
++    ok = d['C1-Ow_A'] <= a.max_c1_ow
++    bad += (not ok)
++    print(f"{'OK  ' if ok else 'FAR '} C1-Ow {d['C1-Ow_A']:6.2f} A   Hw2-NE2 {d['Hw2-NE2_A']:6.2f} A   {f}")
++print('VERDICT:', 'OK' if not bad else f'{bad} structure(s) have the reacting water outside {a.max_c1_ow} A of C1: re-equilibrate R with --restrain-water')
++sys.exit(1 if bad else 0)
+diff -ruN a/scripts/equilibrate_state.py b/scripts/equilibrate_state.py
+--- a/scripts/equilibrate_state.py
++++ b/scripts/equilibrate_state.py
+@@ -7,6 +7,7 @@
+ Usage: python scripts/equilibrate_state.py --state R --seed 11 --platform CUDA --out runs/classical/eq/R_rep1"""
+ import argparse, gzip, json, time
+ from protocol_checks import sha256, validate_start
++from water_restraint import reactive_indices, add_water_restraint, min_image_distance
+ from pathlib import Path
+ import numpy as np, openmm as mm, openmm.app as app, openmm.unit as u
+ P = Path(__file__).resolve().parents[1]
+@@ -16,9 +17,12 @@
+ ap.add_argument('--heat-steps', type=int, default=80000, help='steps per heating stage at --timestep-fs (default 20 ps each)'); ap.add_argument('--npt-steps', type=int, default=2000000, help='steps at --timestep-fs (default 500 ps)')
+ ap.add_argument('--min-iters', type=int, default=2000); ap.add_argument('--smoke', action='store_true')
+ ap.add_argument('--timestep-fs', type=float, default=0.25)
++ap.add_argument('--restrain-water', action='store_true', help='state R only: flat-bottom restraint on C1-Ow (zero up to --water-r0-a, harmonic beyond) so the reacting water stays in the pocket (needed for step 1)')
++ap.add_argument('--water-r0-a', type=float, default=4.0, help='restraint distance in A')
+ a = ap.parse_args()
+ if not 0 < a.timestep_fs <= 0.5: raise SystemExit('Flexible-bond diagnostic timestep must be >0 and <=0.5 fs.')
+ if a.npt_steps%4: raise SystemExit('npt-steps must be divisible by four restraint stages.')
++if a.restrain_water and a.state != 'R': raise SystemExit('--restrain-water applies to state R (the nucleophilic water of step 1).')
+ if a.temperature <= 0 or a.seed <= 0: raise SystemExit('Temperature and seed must be positive.')
+ out = a.out or (a.run_dir / f'eq/{a.state}_seed{a.seed}')
+ if out.exists(): raise SystemExit(f'Preserving existing output: {out}')
+@@ -33,6 +37,9 @@
+ for p in ('x0', 'y0', 'z0'): rest.addPerParticleParameter(p)
+ for i in heavy: rest.addParticle(i, pos0[i])
+ sy.addForce(rest)
++wr = reactive_indices() if a.state == 'R' else None   # C1-Ow is reported for every R equilibration, restrained or not
++if a.restrain_water:
++    _f, _grp = add_water_restraint(sy, wr['C1'], wr['Ow'], r0_nm=a.water_r0_a / 10.0); print(f'water restraint on C1-Ow: zero up to {a.water_r0_a} A, force group {_grp}', flush=True)
+ barostat = mm.MonteCarloBarostat(1.0 * u.bar, a.temperature * u.kelvin, 0); barostat.setRandomNumberSeed(a.seed); barostat.setForceGroup(31); bidx = sy.addForce(barostat)
+ plat = mm.Platform.getPlatformByName(a.platform); props = {'Precision': 'mixed'} if a.platform in ('CUDA', 'OpenCL') else {}
+ integ = mm.LangevinMiddleIntegrator(50 * u.kelvin, 1 / u.picosecond, a.timestep_fs * u.femtoseconds); integ.setRandomNumberSeed(a.seed)
+@@ -43,14 +50,15 @@
+ sim.context.setVelocitiesToTemperature(50*u.kelvin, a.seed)
+ sim.reporters.append(app.CheckpointReporter(str(out/'checkpoint.chk'), 10000))
+ sim.reporters.append(app.StateDataReporter(str(out/'energies.csv'), 1000, step=True, potentialEnergy=True, kineticEnergy=True, temperature=True, volume=True))
+-log = {'state': a.state, 'seed': a.seed, 'smoke': a.smoke, 'platform': a.platform, 'stages': [], 'temperature_K': a.temperature, 'timestep_fs': a.timestep_fs, 'system_sha256': sha256(solv/'system.xml.gz'), 'complete': False, 'heat_ps_per_stage': a.heat_steps*a.timestep_fs/1000, 'npt_ps': a.npt_steps*a.timestep_fs/1000}; t0 = time.time()
++log = {'state': a.state, 'seed': a.seed, 'smoke': a.smoke, 'platform': a.platform, 'stages': [], 'temperature_K': a.temperature, 'timestep_fs': a.timestep_fs, 'system_sha256': sha256(solv/'system.xml.gz'), 'complete': False, 'heat_ps_per_stage': a.heat_steps*a.timestep_fs/1000, 'npt_ps': a.npt_steps*a.timestep_fs/1000, 'water_restraint_A': a.water_r0_a if a.restrain_water else None}; t0 = time.time()
+ def snap(tag):
+     st = sim.context.getState(getEnergy=True, getPositions=True); x = np.array(st.getPositions(asNumpy=True).value_in_unit(u.nanometer)); d = x[heavy] - pos0[heavy]
+     if not np.isfinite(x).all() or not np.isfinite(st.getPotentialEnergy().value_in_unit(u.kilojoule_per_mole)): raise ValueError('Non-finite equilibration state.')
+     bv = st.getPeriodicBoxVectors(); vol = bv[0][0] * bv[1][1] * bv[2][2]; mass = sum(sy.getParticleMass(i).value_in_unit(u.dalton) for i in range(sy.getNumParticles()))
+     dens = mass * 1.66054e-3 / (vol.value_in_unit(u.nanometer ** 3))   # Da/nm^3 -> g/cm^3
++    c1ow = None if wr is None else round(10 * min_image_distance(x[wr['C1']], x[wr['Ow']], [[c.value_in_unit(u.nanometer) for c in v] for v in bv]), 2)
+     log['stages'].append({'stage': tag, 'PE_kJ_mol': st.getPotentialEnergy().value_in_unit(u.kilojoule_per_mole), 'unaligned_heavy_displacement_rms_nm': float(np.sqrt((d ** 2).sum(1).mean())), 'density_g_cm3': round(float(dens), 4),
+-                          'box_nm': round(float(bv[0][0].value_in_unit(u.nanometer)), 4)}); print(json.dumps(log['stages'][-1]), flush=True)
++                          'box_nm': round(float(bv[0][0].value_in_unit(u.nanometer)), 4), **({'C1_Ow_A': c1ow} if c1ow is not None else {})}); print(json.dumps(log['stages'][-1]), flush=True)
+ for kr in (1000.0, 100.0, 0.0):
+     sim.context.setParameter('kr', kr); sim.minimizeEnergy(tolerance=10 * u.kilojoule_per_mole / u.nanometer, maxIterations=a.min_iters); snap(f'minimise kr={kr:g}')
+ for T, kr in zip((50, 100, 150, 200, 303.15), (1000, 700, 500, 300, 100)):
+diff -ruN a/scripts/run_leg_mapping_fep.py b/scripts/run_leg_mapping_fep.py
+--- a/scripts/run_leg_mapping_fep.py
++++ b/scripts/run_leg_mapping_fep.py
+@@ -10,6 +10,7 @@
+ from pathlib import Path
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
+ from evb_leg_common import build_leg, default_args, P
++from water_restraint import reactive_indices, add_water_restraint, distances_from_structure
+ import numpy as np, openmm as mm
+ from openmm import app, unit
+ 
+@@ -21,6 +22,7 @@
+ ap.add_argument('--start-geometry', type=Path, default=None, help='PDB of the FIRST state of the leg, in that state\'s atom order (leg 1: R; leg 2: I)'); ap.add_argument('--equilibrated-start', action='store_true')
+ ap.add_argument('--smoke', action='store_true', help='plumbing test only: disables the protocol gates; results are NOT usable'); ap.add_argument('--run-dir', type=Path, default=P / 'runs/classical'); ap.add_argument('--out', type=Path)
+ ap.add_argument('--timestep-fs', type=float, default=0.25)
++ap.add_argument('--no-water-restraint', action='store_true', help='leg 1 only: do NOT restrain the reacting water (not recommended: it leaves the pocket, see water_restraint.py)'); ap.add_argument('--water-r0-a', type=float, default=4.0, help='C1-Ow flat-bottom restraint distance in A (leg 1)')
+ a = ap.parse_args()
+ if a.lambda_schedule is None and a.lambda_points < 2: raise SystemExit('Need at least two lambda points.')
+ if not 0 < a.timestep_fs <= 0.5 or min(a.equil_steps,a.prod_steps,a.sample_interval,a.seed,a.replica,a.temperature,a.friction)<=0: raise SystemExit('Invalid positive simulation settings or timestep >0.5 fs.')
+@@ -33,12 +35,16 @@
+     if not a.equilibrated_start or a.start_geometry is None: problems.append('start from an equilibrated structure: pass --start-geometry <equilibrated PDB> and --equilibrated-start')
+     if len(sched) < 41: problems.append(f'need >= 41 windows (got {len(sched)}): the mean energy gap shifts ~40 kcal/mol per 0.05 in lambda (stress test), so coarser spacing is unlikely to overlap; verify overlap in the analysis')
+     if a.prod_steps*a.timestep_fs < 10000: problems.append('need >= 10 ps (steps x --timestep-fs >= 10,000 fs) production per window')
++    if a.leg == '1' and a.start_geometry is not None and a.start_geometry.exists():
++        _d = distances_from_structure(a.start_geometry)
++        if _d['C1-Ow_A'] > a.water_r0_a: problems.append(f"the reacting water is {_d['C1-Ow_A']:.1f} A from C1 in the start structure (limit {a.water_r0_a} A): re-equilibrate R with scripts/equilibrate_state.py --restrain-water")
+     if problems: sys.exit('Refusing to sample:\n- ' + '\n- '.join(problems))
+     eq_report = validate_equilibration(a.start_geometry, {'1':'R','2':'I'}[a.leg], a.temperature, a.run_dir/'solvated'/({'1':'R','2':'I'}[a.leg])/'system.xml.gz')
+ S1, S2 = {'1':('R','I'),'2':('I','P')}[a.leg]
+ out = a.out or (a.run_dir / f'leg{a.leg}_{S1}_{S2}_fep/replica{a.replica}')
+ if out.exists(): raise SystemExit(f'Preserving existing output: {out}')
+ b = build_leg(default_args(a.leg, a.run_dir, write=False)); evb, S1, S2, pdbs = b['evb'], b['S1'], b['S2'], b['pdbs']
++scaf_sys = evb.evb_scaffold
+ default_geom = {'R': 'solvated/R/short_run/final.pdb', 'I': 'solvated/I/short_run/final.pdb'}[S1]
+ geom = a.start_geometry or (a.run_dir / default_geom)
+ gpdb = app.PDBxFile(str(geom)) if geom.suffix=='.cif' else app.PDBFile(str(geom)); pos = gpdb.positions
+@@ -49,6 +55,10 @@
+ bx = gpdb.topology.getPeriodicBoxVectors()
+ if bx is not None:                                  # an NPT-equilibrated start carries its own box: the EVB scaffold must use it
+     evb.evb_scaffold.setDefaultPeriodicBoxVectors(*bx); assert 2 * evb._mm_nonbonded_cutoff_nm < bx[0][0].value_in_unit(unit.nanometer)
++water_info = None
++if a.leg == '1' and not a.no_water_restraint:
++    _ix = reactive_indices(); _f, _grp = add_water_restraint(scaf_sys, _ix['C1'], _ix['Ow'], r0_nm=a.water_r0_a / 10.0)
++    water_info = {'pair': 'C1-Ow', 'r0_A': a.water_r0_a, 'k_kJ_mol_nm2': 4184.0, 'force_group': _grp, 'in_state_energies': False}; print('water restraint on C1-Ow:', water_info, flush=True)
+ integ = mm.LangevinMiddleIntegrator(a.temperature * unit.kelvin, a.friction / unit.picosecond, a.timestep_fs * unit.femtoseconds); integ.setRandomNumberSeed(a.seed)
+ plat = mm.Platform.getPlatformByName(a.platform)
+ props = {'Precision':'mixed'} if a.platform in ('CUDA','OpenCL') else {}
+@@ -64,7 +74,7 @@
+ (out/'sampling_diagnostics.json').write_text(json.dumps(record_diagnostics(records), indent=2))
+ (out / 'records.pkl').write_bytes(pickle.dumps(records))
+ summ = {'complete': True, 'model_fingerprint': model_fingerprint(a.run_dir,P), 'start_geometry_sha256': sha256(geom), 'equilibration_seed': eq_report['seed'] if eq_report else None, 'timestep_fs':a.timestep_fs, 'production_ps_per_window':a.prod_steps*a.timestep_fs/1000, 'leg': a.leg, 'states': [S1, S2], 'replica': a.replica, 'seed': a.seed, 'windows': sched, 'n_records': len(records), 'equil_steps': a.equil_steps, 'prod_steps': a.prod_steps, 'sample_interval': a.sample_interval,
+-        'temperature_K': a.temperature, 'platform': a.platform, 'start_geometry': str(geom), 'equilibrated_start_declared': bool(a.equilibrated_start), 'smoke_only': bool(a.smoke), 'wall_seconds': round(time.time() - t0, 1),
++        'temperature_K': a.temperature, 'platform': a.platform, 'start_geometry': str(geom), 'equilibrated_start_declared': bool(a.equilibrated_start), 'smoke_only': bool(a.smoke), 'water_restraint': water_info, 'wall_seconds': round(time.time() - t0, 1),
+         'record_type': type(records[0]).__name__ if records else None, 'record_fields': [f for f in dir(records[0]) if not f.startswith('_')][:30] if records else None}
+ (out/'run_status.json').write_text(json.dumps({'complete':True,'smoke_only':bool(a.smoke)}))
+ (out / 'run_summary.json').write_text(json.dumps(summ, indent=1)); print(json.dumps(summ, indent=1))
+diff -ruN a/scripts/water_restraint.py b/scripts/water_restraint.py
+--- a/scripts/water_restraint.py
++++ b/scripts/water_restraint.py
+@@ -0,0 +1,77 @@
++#!/usr/bin/env python3
++"""Keep the reacting water of step 1 (R -> I) in the reactive pocket, and check that it is there.
++
++Why: in state R the nucleophilic water (residue 562) is an ordinary water with no force holding it near the substrate carbon C1.
++It diffuses away during equilibration and the early lambda windows (seen: C1-Ow 16-21 A at lambda >= 0.72, 3.3 A in the starting structure), so the
++reactant ensemble is wrong and the gap profile has a hole where the water travels back. The fix is a flat-bottom restraint on C1-Ow:
++E = 0 for r <= r0 and 0.5*k*(r - r0)^2 beyond, with r0 = 4.0 A by default. It is the SAME in every window and state.
++
++How it enters the energies: the force goes into an OpenMM force group that EVBOpenMM does not register. EVBOpenMM computes the diabatic state energies
++(and therefore the gap) from registered groups only, so the restraint changes the dynamics but not E_R, E_I or the gap. Because it is common to both states, the
++reweighting from the mapping ensemble to the diabatic ensembles is unaffected (the restraint cancels in the weights). It is inactive wherever C1-Ow < r0.
++
++Atoms are looked up as evb_leg_common.py does: chain '1', residue id and name in classical/inputs/coordinates/mhetase_P3_reactant_endpoint.pdb
++(dry atoms keep their index in every solvated state).
++"""
++from pathlib import Path
++import itertools
++import numpy as np
++
++ROOT = Path(__file__).resolve().parents[1]
++DRY_R_PDB = ROOT / 'classical/inputs/coordinates/mhetase_P3_reactant_endpoint.pdb'
++ATOMS = {'C1': ('1', '183', 'C1'), 'Ow': ('1', '562', 'O'), 'Hw2': ('1', '562', 'H2'), 'NE2': ('1', '486', 'NE2')}
++KCAL = 4.184
++R0_NM_DEFAULT = 0.40            # 4.0 A (the starting structure has 3.3 A)
++K_KJ_NM2_DEFAULT = 4184.0       # 10 kcal/mol/A^2
++
++
++def reactive_indices(pdb=DRY_R_PDB):
++    import openmm.app as app
++    top = app.PDBFile(str(pdb)).topology
++    idx = {(a.residue.chain.id, str(a.residue.id), a.name): a.index for a in top.atoms()}
++    missing = [k for k in ATOMS.values() if k not in idx]
++    if missing: raise KeyError(f'reactive atoms not found in {pdb}: {missing}')
++    return {name: idx[key] for name, key in ATOMS.items()}
++
++
++def min_image_distance(p, q, box_nm):
++    """Minimum-image distance (nm) for any periodic box (3x3 array of vectors in nm, rows = vectors); no box -> plain distance."""
++    d = np.asarray(p, float) - np.asarray(q, float)
++    if box_nm is None: return float(np.linalg.norm(d))
++    box = np.asarray(box_nm, float)
++    best = np.inf
++    for s in itertools.product((-1, 0, 1), repeat=3):
++        best = min(best, float(np.linalg.norm(d + np.dot(s, box))))
++    return best
++
++
++def distances_from_structure(path, indices=None):
++    """C1-Ow and Hw2-NE2 distances (A) in a PDB/CIF (box taken from the file)."""
++    import openmm.app as app, openmm.unit as u
++    path = Path(path)
++    f = app.PDBxFile(str(path)) if path.suffix.lower() in ('.cif', '.pdbx') else app.PDBFile(str(path))
++    x = np.array(f.positions.value_in_unit(u.nanometer))
++    bv = f.topology.getPeriodicBoxVectors()
++    box = None if bv is None else np.array([[c.value_in_unit(u.nanometer) for c in v] for v in bv])
++    ix = indices or reactive_indices()
++    return {'C1-Ow_A': 10 * min_image_distance(x[ix['C1']], x[ix['Ow']], box), 'Hw2-NE2_A': 10 * min_image_distance(x[ix['Hw2']], x[ix['NE2']], box), 'natoms': len(x)}
++
++
++def add_water_restraint(system, c1, ow, r0_nm=R0_NM_DEFAULT, k_kj_nm2=K_KJ_NM2_DEFAULT, group=None):
++    """Add the flat-bottom C1-Ow restraint to `system` in an UNREGISTERED force group (see module doc). Returns (force, group)."""
++    import openmm as mm
++    used = {f.getForceGroup() for f in system.getForces()}
++    if group is None:
++        free = [g for g in range(32) if g not in used]
++        if not free: raise RuntimeError('no free OpenMM force group for the water restraint')
++        group = free[0]
++    elif group in used:
++        raise RuntimeError(f'force group {group} is already used by another force')
++    f = mm.CustomBondForce('0.5*kw*step(r-r0)*(r-r0)^2')
++    f.addGlobalParameter('kw', float(k_kj_nm2)); f.addGlobalParameter('r0', float(r0_nm))
++    f.addBond(int(c1), int(ow), [])
++    f.setUsesPeriodicBoundaryConditions(True)
++    f.setName('ReactiveWaterFlatBottomRestraint')
++    f.setForceGroup(group)
++    system.addForce(f)
++    return f, group
