@@ -1,0 +1,40 @@
+{
+  "leg": "2",
+  "replica_dirs": [
+    "runs/classical/leg2_I_P_fep/replica1"
+  ],
+  "targets": {
+    "barrier": 1.86,
+    "reaction": -21.82
+  },
+  "valid_pair_found": true,
+  "best": {
+    "alpha": -77.5,
+    "H12": 102.0,
+    "barrier": 1.9851349143439982,
+    "reaction": -21.87866483854818,
+    "residual": 0.019100310069763628,
+    "barrier_per_replica": [
+      1.9851349143439982
+    ],
+    "reaction_per_replica": [
+      -21.87866483854818
+    ],
+    "n_valid_replicas": 1
+  },
+  "barrier_sd_over_replicas": null,
+  "reaction_sd_over_replicas": null,
+  "n_acceptable_pairs": 16,
+  "tolerance_kcal_mol": 0.5,
+  "acceptable_alpha_range": [
+    -78.0,
+    -76.5
+  ],
+  "acceptable_H12_range": [
+    101.0,
+    104.0
+  ],
+  "H12_at_scan_edge": false,
+  "alpha_at_scan_edge": false,
+  "note": "Enzyme-target match, not a prediction. A long ridge of acceptable pairs means the data do not fix alpha and H12 uniquely."
+}

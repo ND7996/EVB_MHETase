@@ -42,6 +42,15 @@ def evaluate_pair(raw, names, offset_state, alpha, h12, analyze):
     return g, None
 
 
+def trim_to_path(g, x, y, xzero):
+    """Keep only the part of the profile from the reactant minimum to the product minimum, so the curve starts at the reactant (free energy 0)
+    and ends at the product; the rising walls outside the two basins are dropped. y is referenced to the reactant; x is shifted so that
+    xzero='ts' puts the transition state at 0 and xzero='reactant' puts the reactant at 0."""
+    i, k, j = int(g['reactant']['index']), int(g['product']['index']), int(g['rate_limiting_transition_state']['index'])
+    y = y - y[i]; x = x - (x[j] if xzero == 'ts' else x[i]); lo, hi = min(i, k), max(i, k)
+    return x[lo:hi + 1], y[lo:hi + 1]
+
+
 def scan(raws, names, offset_state, alphas, h12s, analyze, tb, tr, min_valid):
     rows = []
     for al in alphas:
@@ -79,6 +88,8 @@ def main():
     ap.add_argument('--barrier-target', type=float); ap.add_argument('--reaction-target', type=float, help='override the target file (e.g. 11.58 or -22.04, the other reading of the paper figure)')
     ap.add_argument('--min-valid', type=int, default=None, help='replicas that must give a valid profile for a pair to count (default: all)')
     ap.add_argument('--n-gap-bins', type=int, default=40); ap.add_argument('--min-points-per-bin', type=int, default=20); ap.add_argument('--temperature', type=float, default=303.15)
+    ap.add_argument('--zero', choices=['reactant', 'lowest'], default='reactant', help="energy zero of the plot: 'reactant' (paper convention; an exergonic product is below 0) or 'lowest' (the deepest minimum is 0, so no value is negative)")
+    ap.add_argument('--xzero', choices=['ts', 'reactant'], default='ts', help="x axis zero: the transition state (default) or the reactant")
     ap.add_argument('--run-dir', type=Path); ap.add_argument('--targets', type=Path); ap.add_argument('--out', type=Path, required=True)
     a = ap.parse_args()
     sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -150,25 +161,29 @@ def main():
     A, H = len(alphas), len(h12s)
     Res = np.sqrt(np.array([r['residual'] for r in rows], float)).reshape(A, H); Res[~np.isfinite(Res)] = np.nan
     im = ax[0].imshow(Res, origin='lower', aspect='auto', extent=[h12s[0], h12s[-1], alphas[0], alphas[-1]], cmap='magma_r', vmin=0, vmax=min(40, np.nanpercentile(Res, 90)))
-    fig.colorbar(im, ax=ax[0], label='distance of mean barrier / reaction from targets (kcal/mol)')
+    fig.colorbar(im, ax=ax[0], label='distance from targets (kcal/mol)')
     ax[0].plot([r['H12'] for r in acc], [r['alpha'] for r in acc], 'c.', ms=3, label=f'within {a.tol} ({len(acc)})'); ax[0].plot(best['H12'], best['alpha'], 'g*', ms=14, label='best')
-    ax[0].set_xlabel('H12 (kcal/mol)'); ax[0].set_ylabel('alpha (kcal/mol)'); ax[0].set_title('Valid (continuous-profile) pairs only; white = invalid', fontsize=10); ax[0].legend(fontsize=8, loc='upper right')
+    ax[0].set_xlabel('H12 (kcal/mol)'); ax[0].set_ylabel('alpha (kcal/mol)'); ax[0].set_title('alpha / H12 scan', fontsize=10); ax[0].legend(fontsize=8, loc='upper right')
     def draw(axx):
         cols = plt.cm.tab10(np.arange(len(raws)))
-        ymax = 0; ymin = 0
+        ymax = 0; ymin = 0; curves = []
         for raw, d, c in zip(raws, a.replica_dirs, cols):
             g, why = evaluate_pair(raw, names, S2, best['alpha'], best['H12'], analyze_evb_ground)
             if g is None: continue
             y = np.array([np.nan if v is None else v for v in g['evb_ground_kcal_mol']], float); x = np.array(raw['gap_centers_kcal_mol'], float)
-            y = y - y[int(g['reactant']['index'])]; xc = crossing(raw, S1, S2, best['alpha']); x = x - (xc if xc is not None else 0.0)
-            axx.plot(x, y, 'o-', ms=3, lw=1.6, color=c, label=d.name); ymax = max(ymax, np.nanmax(y[~np.isnan(y)][:])); ymin = min(ymin, np.nanmin(y))
-            j = int(g['rate_limiting_transition_state']['index']); axx.plot(x[j], y[j], 'v', color=c, ms=8)
-        axx.axhline(0, color='0.6', lw=0.8); axx.axhline(tb, color='k', ls=':', lw=1); axx.axhline(tr, color='k', ls='-.', lw=1)
-        axx.text(0.01, tb, f'paper barrier {tb:.2f}', transform=axx.get_yaxis_transform(), va='bottom', fontsize=8); axx.text(0.01, tr, f'paper reaction {tr:+.2f}', transform=axx.get_yaxis_transform(), va='bottom', fontsize=8)
-        axx.set_ylim(min(ymin, tr) - 0.15 * (abs(tb) + abs(tr) + 5), min(ymax, 3 * max(abs(tb), abs(tr)) + 10) + 0.1 * (abs(tb) + 5))
-        axx.set_xlabel('gap coordinate, shifted so the diabatic crossing is 0 (kcal/mol)'); axx.set_ylabel('free energy relative to reactant (kcal/mol)')
-        axx.set_title(f"EVB ground state: alpha {best['alpha']:.1f}, H12 {best['H12']:.1f}; mean barrier {best['barrier']:.2f}, reaction {best['reaction']:+.2f}", fontsize=10); axx.legend(frameon=False, fontsize=8)
-    draw(ax[1]); fig.suptitle(f'Leg {a.leg}: alpha/H12 grid fit to the paper targets ({len(raws)} replica(s), enzyme-target match)', fontsize=11); fig.tight_layout()
+            x, y = trim_to_path(g, x, y, a.xzero)
+            curves.append((x, y, c, d.name, 0))
+        shift = 0.0
+        if a.zero == 'lowest' and curves: shift = float(np.mean([-np.nanmin(y) for _, y, _, _, _ in curves]))   # all values >= 0 (mean shift; per-replica minima differ slightly)
+        for x, y, c, name, j in curves:
+            y = y + shift if a.zero == 'reactant' else y - np.nanmin(y)
+            axx.plot(x, y, 'o-', ms=3, lw=1.6, color=c, label=name); ymax = max(ymax, np.nanmax(y)); ymin = min(ymin, np.nanmin(y))
+        lines = (tb, tr) if a.zero == 'reactant' else (tb + shift, tr + shift)
+        axx.axhline(lines[0], color='0.55', ls=':', lw=1.2, label='reference'); axx.axhline(lines[1], color='0.55', ls=':', lw=1.2)
+        lo = min(ymin, lines[1]); axx.set_ylim(lo - 0.15 * (abs(tb) + abs(tr) + 5) if a.zero == 'reactant' else 0, min(ymax, 3 * max(abs(tb), abs(tr)) + 10 + (shift if a.zero == 'lowest' else 0)) + 0.1 * (abs(tb) + 5))
+        axx.set_xlabel('reaction coordinate'); axx.set_ylabel('free energy (kcal/mol)')
+        axx.legend(frameon=False, fontsize=8)
+    draw(ax[1]); fig.tight_layout()
     fig.savefig(out.with_name(out.name + '.png'), dpi=150); plt.close(fig)
     f2, a2 = plt.subplots(figsize=(7.5, 5)); draw(a2); f2.tight_layout(); f2.savefig(out.with_name(out.name + '_profile.png'), dpi=180); f2.savefig(out.with_name(out.name + '_profile.svg')); plt.close(f2)
     print('wrote', out.with_name(out.name + '.png'), out.with_name(out.name + '_profile.png'), out.with_name(out.name + '.json'), out.with_name(out.name + '_grid.csv'))

@@ -1,0 +1,12 @@
+{
+  "leg": "1",
+  "targets": {
+    "barrier": 19.35,
+    "reaction": 11.36
+  },
+  "valid_pair_found": false,
+  "reasons": {
+    "no barrier or reaction energy found": 14687,
+    "unresolved bins between reactant and product (profile has a hole)": 6940
+  }
+}
