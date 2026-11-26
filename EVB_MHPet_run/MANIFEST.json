@@ -509,16 +509,16 @@
       "sha256": "4397d2ac3244de73080a2490bd0f8c71426420ff56db68564c8ea18cf776d0b7"
     },
     "proposal/MHETase_project_proposal_two_step_deacylation.docx": {
-      "bytes": 678250,
-      "sha256": "c34742819afa35017bf408337e51bceb8b5dac168341bb574e1a536e0554a44a"
+      "bytes": 680644,
+      "sha256": "4d973475b0f9a73a0683de9ff622ac2fc842a48cf23bc473419062f61f49c8cf"
     },
     "proposal/PROPOSAL.md": {
-      "bytes": 41146,
-      "sha256": "1f462d45120d8244f1c7fad71678413d8af02f1cbdcf0353bd6aeaa1e3b8eef5"
+      "bytes": 46580,
+      "sha256": "389805f556d8c591437048fc49ec9e6f1d9b1a9d027a4aea89168333bd3d4e64"
     },
     "proposal/build_provenance.json": {
       "bytes": 1080,
-      "sha256": "2a559f71ced45843de4c5c811c19146ea071c21c6060ae743f3742c9b9b7f3d9"
+      "sha256": "1b1b86cddc294fa5839e0aeee0721957d4f257216ee7da78e5030324a3ddf4db"
     },
     "reference/SOURCES.md": {
       "bytes": 4133,
@@ -593,8 +593,8 @@
       "sha256": "88d6eae3de7bddbab68a9ec20ee5269f531fce12261cefb2ab2092af2f806fc4"
     },
     "scripts/build_proposal.py": {
-      "bytes": 10731,
-      "sha256": "a251fff236945c7aec2cad1ed43301b9dc2bc9f7e091ef641dae91d958127ce6"
+      "bytes": 10726,
+      "sha256": "360b85a07aade3763f46aa7819295ff5d9dccf8213942e1462a222fd4b6e0429"
     },
     "scripts/build_provisional_I.py": {
       "bytes": 3193,
@@ -780,7 +780,7 @@
   "documentation_update": {
     "date": "2026-11-26",
     "active_folder": "EVB_MHPet_run",
-    "scope": "Replace obsolete/disconnected proposal figures with both complete grid profiles; reconcile current report values and historical failure descriptions. Preserve original plots and raw simulation inputs.",
+    "scope": "Add explicit WT alpha/H12 table checked against current grid reports, staged validation/replica plan and proposed single-mutant panel with mechanism rationale and numbering checks.",
     "evidence_commit": "b4de8a9"
   }
 }

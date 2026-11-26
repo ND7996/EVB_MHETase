@@ -168,6 +168,17 @@ Figure 3. Step 1, AEI → TI2: plots/leg1_grid_profile.png and plots/leg1_grid.j
 
 Figure 4. Step 2, TI2 → P: plots/leg2_grid_profile.png and plots/leg2_grid.json, replica 1. The selected α = −76.5 and H12 = 102.5 kcal/mol give a positive local barrier of 1.819 and reaction free energy of −21.795 kcal/mol. The report marks valid_pair_found=true with one valid replica. Sixteen parameter pairs meet the tolerance. The product lies below TI2 because this step is downhill. The older nonneg/scan candidate (barrier 1.985 at α = −77.5, H12 = 102) is a separate candidate and is superseded in this results presentation.
 
+### α and H12 used for the displayed WT profiles
+
+All parameter values below are in kcal/mol. These are the selected grid-fit parameters for Figures 3 and 4, not universal MHETase constants and not the parameters of older scan figures.
+
+| Step and state order | α, added to the second state | H12, off-diagonal coupling | Exact result record |
+|---|---|---|---|
+| Step 1: AEI (R) → TI2 (I) | +89.0 | 77.0 | plots/leg1_grid.json |
+| Step 2: TI2 (I) → products (P) | −76.5 | 102.5 | plots/leg2_grid.json |
+
+For each step, the two-state Hamiltonian is H = [[V1, H12], [H12, V2 + α]]. α shifts the relative energy of state 2; H12 mixes the two diabatic states and lowers the ground eigenvalue near their crossing. Neither is the activation barrier. The plotted zero shift is a separate display convention and does not alter these parameters. The α sign and state ordering must be retained when reproducing the calculation. Different acceptable parameter pairs exist, so uncertainty and parameter sensitivity must be assessed before adopting the WT model.
+
 ### Completed work and remaining checks
 
 Done: prepared systems and two-step scaffolds, logged CUDA mapping, current complete standalone profiles, grid parameter scans and literature comparison. Both JSON reports contain one valid replica and null replica SD fields; no SEM is inferred.
@@ -175,6 +186,28 @@ Done: prepared systems and two-step scaffolds, logged CUDA mapping, current comp
 Remaining: verify raw sampling coverage, decorrelation, forward/reverse agreement and binning sensitivity for the displayed candidates; inspect reacting-water placement and drift; obtain at least three independent equilibrated replicas per step; validate TI2 protonation/geometry, transferred terms and restraint treatment; reconcile the common TI2 Hamiltonian and dispersion convention before physical two-step assembly. Keep α/H12 fixed when testing mutants after WT calibration is accepted.
 
 Earlier disconnected step-1 scans and the failed replica-3 grid remain in plots/ as diagnostic history. They are excluded from the proposal figures and do not invalidate or independently validate the separate current grid candidate. A file-level record of profile sources and checksums is stored in proposal/figures/complete_profiles_provenance.json. No dynamics or raw-record reanalysis was performed for this document update.
+
+## Next steps and proposed mutant tests
+
+The current deliverable is WT only. The following is a staged plan, not a claim that mutant structures, parameters or trajectories already exist.
+
+1. Audit the displayed WT records: confirm model fingerprints, temperature, charge and atom maps; inspect the reacting water and active-site geometry; check window coverage, forward/reverse consistency, decorrelation and effective sample sizes. Compare profiles at more than one binning/count threshold. Revisit any failed reactive-water ensemble before adding more dynamics; assess restraint effects explicitly.
+2. Obtain at least three independent equilibrated replicas per step. Evaluate one common candidate parameter pair per step across all replicas, rather than independently retuning every replica to the reference. Report individual barriers, mean, SD and SEM only when independent accepted replicas exist. Keep Pinto target uncertainty and model-systematic errors separate from replica uncertainty.
+3. Validate the common TI2 state and Hamiltonian conventions, protonation, transferred reactive terms and dispersion treatment. Combine the steps only once their common-intermediate reference is physically consistent. Use Pedro's overall 18.22 kcal/mol as an external comparison, not a second local target or an extra fitted constraint.
+4. Freeze the accepted WT α/H12 values separately for each step, document the chosen pair and sensitivity range, then prepare and equilibrate each mutant independently with matched conditions and the same reactive chemistry. The values in the table above are the present candidates; they may change during WT validation. Do not refit each mutant to Pinto's WT targets.
+5. For each accepted mutant ensemble, calculate both local barrier changes ΔΔG‡ = ΔG‡(mutant) − ΔG‡(WT), reaction-energy changes and replica uncertainty. A lower barrier may suggest a chemical-step improvement; it does not alone predict kcat, substrate binding, product release or enzyme stability. Mutants that change the proton relay or reaction states need a revised model and cannot be treated as simple parameter transfers.
+
+### Initial mutant panel
+
+Use paper/UniProt numbering below. Confirm each site by sequence alignment and the residue identity in the actual supplied PDB before building it; do not assume one constant numbering offset across the protein. The catalytic Ser225/His528/Asp492 map is established, but these proposed mutation sites require their own structure mapping. S131G, E226T and F495I are literature-motivated follow-ups discussed in the Knott et al. context (PNAS 2020, DOI https://doi.org/10.1073/pnas.2006753117); the directional hypotheses below are project questions, not established EVB outcomes.
+
+| Proposed single mutant | Mechanistic question and measurements | Priority and interpretation |
+|---|---|---|
+| S131G | Does removal of the Ser hydroxyl change attacking-water positioning, occupancy and the step-1 barrier? Monitor Ow–C1 approach, water contacts and both step profiles. Pedro describes an occasional Ser131–attacking-water interaction. | First mechanistic follow-up after WT acceptance; test for either improvement or loss of preorganization, without assuming the sign. |
+| E226T | How does modifying the Glu226 region affect oxyanion stabilization and the relative energies of AEI, TI2 and the transition regions? Inspect the actual backbone/side-chain contacts and protonation. | Second follow-up; Pinto describes contacts in the Gly132/Glu226 oxyanion region. Mutation does not necessarily remove a backbone hydrogen bond, so inspect geometry rather than assuming it does. |
+| F495I | Does altered aromatic packing change substrate orientation, water access and the two chemical barriers? Compare reactive geometries and water occupancy before interpreting ΔΔG‡. | Third follow-up; Pedro discusses the Trp397/Phe495 packing region. Separating structural effects from sampling changes is essential. |
+
+Test single mutants first to keep attribution clear. Consider combinations only after single-mutant ensembles are stable and interpretable; do not assume additive barrier effects. Catalytic-triad substitutions are not the first panel because they can change the reaction/protonation scheme. The proposed panel remains subject to supervisor/laboratory priorities and experimental relevance.
 
 ## Systems prepared and work completed
 
