@@ -509,16 +509,16 @@
       "sha256": "4397d2ac3244de73080a2490bd0f8c71426420ff56db68564c8ea18cf776d0b7"
     },
     "proposal/MHETase_project_proposal_two_step_deacylation.docx": {
-      "bytes": 681222,
-      "sha256": "a8761a06c6ff2ea1729a8aa37e13b018a2d15fb8ba68e77c13f6a03939b5dc04"
+      "bytes": 680813,
+      "sha256": "c35848a71022f90469a3072cfd565b56ac7a3c42967b9f4666ff4a3a5418df65"
     },
     "proposal/PROPOSAL.md": {
-      "bytes": 48402,
-      "sha256": "555e99e0f8b6541a04dbd43b78c8c76408684f562917bd7b6440b0e219e2319c"
+      "bytes": 46328,
+      "sha256": "7b90b0e1c25dad09fe1a15638fc8e666b23010df21025b74d66168dc3b244670"
     },
     "proposal/build_provenance.json": {
       "bytes": 1080,
-      "sha256": "dfd421f9ef81bbba1d701c0bf067cd64c9744140ed4119896d6e2aace3e21019"
+      "sha256": "938f0bc4ab4248a89198b81555d0e29919d65e6ee79ea77c8de0a014127282c5"
     },
     "reference/SOURCES.md": {
       "bytes": 4133,
@@ -593,8 +593,8 @@
       "sha256": "88d6eae3de7bddbab68a9ec20ee5269f531fce12261cefb2ab2092af2f806fc4"
     },
     "scripts/build_proposal.py": {
-      "bytes": 10726,
-      "sha256": "360b85a07aade3763f46aa7819295ff5d9dccf8213942e1462a222fd4b6e0429"
+      "bytes": 10771,
+      "sha256": "1f32406f73c9acc4a28153eff3f0d9b9325642562c453674c7d1f640cf6633c4"
     },
     "scripts/build_provisional_I.py": {
       "bytes": 3193,
@@ -780,7 +780,7 @@
   "documentation_update": {
     "date": "2026-11-26",
     "active_folder": "EVB_MHPet_run",
-    "scope": "Explain positive/negative alpha using explicit state order and H22=V2+alpha convention; distinguish offsets, positive activation barriers and reaction free energies. No model parameters changed.",
+    "scope": "Reorganize proposal into research question, hypothesis, state of the art, methods, results and further work; retain mechanisms, full profiles, source comparisons, WT parameters and mutant plan.",
     "evidence_commit": "b4de8a9"
   }
 }

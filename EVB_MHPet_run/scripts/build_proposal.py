@@ -99,10 +99,13 @@ def build():
             title_border = title_ppr.find(qn('w:pBdr'))
             if title_border is not None:
                 title_ppr.remove(title_border)
+        elif line.startswith('#### '):
+            doc.add_heading(line[5:], 3)
         elif line.startswith('### '):
+            in_references = line[4:] == 'Selected references'
             doc.add_heading(line[4:], 2)
         elif line.startswith('## '):
-            in_references = line[3:] == 'Selected references'
+            in_references = False
             if line[3:] in ('The two chemical changes', 'Reactive atom map'):
                 doc.add_page_break()
             doc.add_heading(line[3:], 1)
@@ -130,7 +133,7 @@ def build():
     doc.core_properties.subject = 'MHETase EVB implementation, evidence and next milestones'
     doc.core_properties.comments = 'Proposal generated from proposal/PROPOSAL.md; supervisor-resolved background and atom mapping integrated into the two-step mechanism.'
 
-    widths = {(0, 3): (1.55, 1.35, 3.45), (1, 3): (2.08, 2.08, 2.08), (2, 4): (0.82, 1.38, 2.08, 2.07), (3, 4): (1.45, 1.8, 1.5, 1.6), (4, 4): (1.4, 1.2, 1.0, 2.65), (5, 3): (1.1, 2.85, 2.4)}
+    widths = {(0, 3): (2.08, 2.08, 2.08), (1, 4): (0.82, 1.38, 2.08, 2.07), (2, 4): (1.45, 1.8, 1.5, 1.6), (3, 4): (1.4, 1.2, 1.0, 2.65), (4, 3): (1.55, 1.35, 3.45), (5, 3): (1.1, 2.85, 2.4)}
     for tbl_index, tbl in enumerate(doc.tables):
         tbl.autofit = False
         tbl.alignment = 0
@@ -180,7 +183,7 @@ def build():
                 tr_pr.append(repeat)
                 for cell in header.cells:
                     tc_pr = cell._tc.get_or_add_tcPr()
-                    if tbl_index != 1:
+                    if tbl_index != 0:
                         shading = OxmlElement('w:shd')
                         shading.set(qn('w:fill'), 'D9EAF7')
                         tc_pr.append(shading)
@@ -191,9 +194,7 @@ def build():
     verified = Document(out)
     assert 'MHETase' in verified.paragraphs[0].text
     assert len(verified.tables) == 6
-    assert len(verified.tables[0].columns) == 3
-    assert len(verified.tables[1].columns) == 3
-    assert len(verified.tables[2].columns) == 4
+    assert [len(t.columns) for t in verified.tables] == [3, 4, 4, 4, 3, 3]
     with ZipFile(out) as z:
         assert z.testzip() is None
         xml = b' '.join(z.read(n) for n in z.namelist() if n.endswith('.xml')).decode()
