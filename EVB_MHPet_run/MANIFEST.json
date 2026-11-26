@@ -509,16 +509,16 @@
       "sha256": "4397d2ac3244de73080a2490bd0f8c71426420ff56db68564c8ea18cf776d0b7"
     },
     "proposal/MHETase_project_proposal_two_step_deacylation.docx": {
-      "bytes": 680644,
-      "sha256": "4d973475b0f9a73a0683de9ff622ac2fc842a48cf23bc473419062f61f49c8cf"
+      "bytes": 681222,
+      "sha256": "a8761a06c6ff2ea1729a8aa37e13b018a2d15fb8ba68e77c13f6a03939b5dc04"
     },
     "proposal/PROPOSAL.md": {
-      "bytes": 46580,
-      "sha256": "389805f556d8c591437048fc49ec9e6f1d9b1a9d027a4aea89168333bd3d4e64"
+      "bytes": 48402,
+      "sha256": "555e99e0f8b6541a04dbd43b78c8c76408684f562917bd7b6440b0e219e2319c"
     },
     "proposal/build_provenance.json": {
       "bytes": 1080,
-      "sha256": "1b1b86cddc294fa5839e0aeee0721957d4f257216ee7da78e5030324a3ddf4db"
+      "sha256": "dfd421f9ef81bbba1d701c0bf067cd64c9744140ed4119896d6e2aace3e21019"
     },
     "reference/SOURCES.md": {
       "bytes": 4133,
@@ -780,7 +780,7 @@
   "documentation_update": {
     "date": "2026-11-26",
     "active_folder": "EVB_MHPet_run",
-    "scope": "Add explicit WT alpha/H12 table checked against current grid reports, staged validation/replica plan and proposed single-mutant panel with mechanism rationale and numbering checks.",
+    "scope": "Explain positive/negative alpha using explicit state order and H22=V2+alpha convention; distinguish offsets, positive activation barriers and reaction free energies. No model parameters changed.",
     "evidence_commit": "b4de8a9"
   }
 }

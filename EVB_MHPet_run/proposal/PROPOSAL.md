@@ -179,6 +179,19 @@ All parameter values below are in kcal/mol. These are the selected grid-fit para
 
 For each step, the two-state Hamiltonian is H = [[V1, H12], [H12, V2 + α]]. α shifts the relative energy of state 2; H12 mixes the two diabatic states and lowers the ground eigenvalue near their crossing. Neither is the activation barrier. The plotted zero shift is a separate display convention and does not alter these parameters. The α sign and state ordering must be retained when reproducing the calculation. Different acceptable parameter pairs exist, so uncertainty and parameter sensitivity must be assessed before adopting the WT model.
 
+### Why α is positive for step 1 and negative for step 2
+
+Our convention adds α to the second diagonal state: H22 = V2 + α. A positive α raises that state's energy; a negative α lowers it. This changes its energy relative to state 1, rather than shifting the whole plotted curve.
+
+- Step 1 uses state 1 = AEI and state 2 = TI2. α = +89.0 kcal/mol raises the TI2 diabatic energy relative to its unshifted value, leaving AEI unchanged by this offset.
+- Step 2 uses state 1 = TI2 and state 2 = products. α = −76.5 kcal/mol lowers the product diabatic energy relative to its unshifted value, leaving TI2 unchanged by this offset.
+
+The two offsets are fitted to different pairs of underlying force-field states, whose unshifted energy differences are different. Opposite signs are therefore possible; they do not represent opposite signs of the activation barrier. A negative α also does not, by itself, prove a downhill reaction. The reaction free energy and barrier follow from the sampled, mixed-state free-energy profile, including the underlying potentials, coupling and statistical weights.
+
+For the displayed candidates, the activation barriers remain positive: 19.310 kcal/mol for step 1 and 1.819 kcal/mol for step 2. Their reaction free energies are +11.307 and −21.795 kcal/mol, respectively. Those quantities are distinct from α. Referencing AEI or TI2 to zero on the plot changes neither α nor any energy difference.
+
+Keep the signs when reproducing the model: changing −76.5 to +76.5 raises the product diagonal energy by 153.0 kcal/mol relative to the fitted convention. The sign would have a different interpretation under another offset convention or state ordering, so both must be documented. Independently fitted step offsets do not resolve the shared-TI2 Hamiltonian consistency question.
+
 ### Completed work and remaining checks
 
 Done: prepared systems and two-step scaffolds, logged CUDA mapping, current complete standalone profiles, grid parameter scans and literature comparison. Both JSON reports contain one valid replica and null replica SD fields; no SEM is inferred.
