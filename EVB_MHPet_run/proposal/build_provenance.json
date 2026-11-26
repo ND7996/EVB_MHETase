@@ -1,24 +1,22 @@
 {
   "scope": "Standalone MHETase-only proposal; no historical proposal imported.",
   "source": "proposal/PROPOSAL.md",
-  "source_sha256": "9af16b9126ca46455e4d77293f361ed8fb446aaf4db0c51243671369e12679ef",
+  "source_sha256": "1f462d45120d8244f1c7fad71678413d8af02f1cbdcf0353bd6aeaa1e3b8eef5",
   "mechanism_image_source": "docs/two_step_mechanism.svg",
   "progress_flowchart_source": "docs/two_step_project_flowchart.svg",
   "contains_progress_flowchart": true,
-  "output_sha256": "4635371ccc7b0c6b381708f84d45508a2a52f9a3c6293e5dde86b953351e30a7",
+  "output_sha256": "c34742819afa35017bf408337e51bceb8b5dac168341bb574e1a536e0554a44a",
   "historical_document_parts_imported": false,
   "contains_progress_table": true,
   "contains_atom_map_table": true,
   "published_mechanism_sources": "docs/paper_mechanisms/sources.json",
   "embedded_mechanism_images": 3,
   "embedded_preliminary_profile_panels": 2,
-  "embedded_diagnostic_figures": 4,
-  "diagnostic_figure_sources": [
-    "plots/leg1.png",
-    "plots/leg1_scan.png",
-    "plots/leg2_scan.png",
-    "plots/tune_-77.5_102.png"
+  "embedded_diagnostic_figures": 0,
+  "result_figure_sources": [
+    "plots/leg1_grid_profile.png",
+    "plots/leg2_grid_profile.png"
   ],
-  "profile_panel_provenance": "proposal/figures/extraction_provenance.json",
+  "profile_panel_provenance": "proposal/figures/complete_profiles_provenance.json",
   "note": "The proposal focuses on the two-step MHETase deacylation path; the reaction water is part of that enzyme mechanism."
 }

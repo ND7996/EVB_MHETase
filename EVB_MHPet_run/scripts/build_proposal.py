@@ -190,7 +190,7 @@ def build():
     doc.save(out)
     verified = Document(out)
     assert 'MHETase' in verified.paragraphs[0].text
-    assert len(verified.tables) == 6
+    assert len(verified.tables) == 4
     assert len(verified.tables[0].columns) == 3
     assert len(verified.tables[1].columns) == 3
     assert len(verified.tables[2].columns) == 4
@@ -198,8 +198,8 @@ def build():
         assert z.testzip() is None
         xml = b' '.join(z.read(n) for n in z.namelist() if n.endswith('.xml')).decode()
         assert 'Kemp' not in xml and 'Water EVB' not in xml
-        assert len([n for n in z.namelist() if n.startswith('word/media/')]) == 9
-    assert len(verified.inline_shapes) == 9
+        assert len([n for n in z.namelist() if n.startswith('word/media/')]) == 5
+    assert len(verified.inline_shapes) == 5
     provenance = {
         'scope': 'Standalone MHETase-only proposal; no historical proposal imported.',
         'source': 'proposal/PROPOSAL.md',
@@ -214,9 +214,9 @@ def build():
         'published_mechanism_sources': 'docs/paper_mechanisms/sources.json',
         'embedded_mechanism_images': 3,
         'embedded_preliminary_profile_panels': 2,
-        'embedded_diagnostic_figures': 4,
-        'diagnostic_figure_sources': ['plots/leg1.png', 'plots/leg1_scan.png', 'plots/leg2_scan.png', 'plots/tune_-77.5_102.png'],
-        'profile_panel_provenance': 'proposal/figures/extraction_provenance.json',
+        'embedded_diagnostic_figures': 0,
+        'result_figure_sources': ['plots/leg1_grid_profile.png', 'plots/leg2_grid_profile.png'],
+        'profile_panel_provenance': 'proposal/figures/complete_profiles_provenance.json',
         'note': 'The proposal focuses on the two-step MHETase deacylation path; the reaction water is part of that enzyme mechanism.'
     }
     (PROJECT / 'proposal/build_provenance.json').write_text(json.dumps(provenance, indent=2)+'\n', encoding='utf-8')

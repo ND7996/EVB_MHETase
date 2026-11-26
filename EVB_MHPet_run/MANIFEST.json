@@ -509,16 +509,16 @@
       "sha256": "4397d2ac3244de73080a2490bd0f8c71426420ff56db68564c8ea18cf776d0b7"
     },
     "proposal/MHETase_project_proposal_two_step_deacylation.docx": {
-      "bytes": 668498,
-      "sha256": "2d931babfaeeb12b1b38c61dee08ae9ce496c51c8051f60bb0f0dc18c1e0a97f"
+      "bytes": 678250,
+      "sha256": "c34742819afa35017bf408337e51bceb8b5dac168341bb574e1a536e0554a44a"
     },
     "proposal/PROPOSAL.md": {
-      "bytes": 38398,
-      "sha256": "4ddbee7d1bd47268f3f17bf6db2d5b95794b9e06afbe161c63859f418c1bab16"
+      "bytes": 41146,
+      "sha256": "1f462d45120d8244f1c7fad71678413d8af02f1cbdcf0353bd6aeaa1e3b8eef5"
     },
     "proposal/build_provenance.json": {
-      "bytes": 934,
-      "sha256": "927d0a08898a382d5ee42852dbabf3f64e573359195e83e4b88513cdea700c31"
+      "bytes": 1080,
+      "sha256": "2a559f71ced45843de4c5c811c19146ea071c21c6060ae743f3742c9b9b7f3d9"
     },
     "reference/SOURCES.md": {
       "bytes": 4133,
@@ -593,8 +593,8 @@
       "sha256": "88d6eae3de7bddbab68a9ec20ee5269f531fce12261cefb2ab2092af2f806fc4"
     },
     "scripts/build_proposal.py": {
-      "bytes": 10444,
-      "sha256": "dad96fa2f0923447e658929c19e61e95bc0d30284d1b1a0045f843c02476deca"
+      "bytes": 10731,
+      "sha256": "a251fff236945c7aec2cad1ed43301b9dc2bc9f7e091ef641dae91d958127ce6"
     },
     "scripts/build_provisional_I.py": {
       "bytes": 3193,
@@ -756,18 +756,6 @@
       "bytes": 866,
       "sha256": "503221ebacf7ef8cade50b0f0418a948c9e8a2cd6f0b086ff643a603c695a0f8"
     },
-    "proposal/figures/extraction_provenance.json": {
-      "bytes": 865,
-      "sha256": "0234ddcc8fa0961c28a7c89bfb1e7aa3b4bec68804e1350e118b0c95cfa02973"
-    },
-    "proposal/figures/step1_preliminary_profile.png": {
-      "bytes": 44673,
-      "sha256": "860bebc6efbce892f3d2ad1b61b1c26acf8e0bd40e2e8868e6c50d601d47c66f"
-    },
-    "proposal/figures/step2_preliminary_profile.png": {
-      "bytes": 47336,
-      "sha256": "e66d156202830496debc7f66c2800d6943504fd8a6758d7c1e060c364eea42ec"
-    },
     "scripts/profile_plotting.py": {
       "bytes": 3807,
       "sha256": "2e07a0fa15227e6e3d8285f733840c218ef4835e8339c9599b3e0a5c70512ea1"
@@ -775,12 +763,24 @@
     "scripts/scan_alpha_h12.py": {
       "bytes": 10646,
       "sha256": "612137d759807b4f2219f3a18710c799a4ca47a68a67d273fd179e0ee41884e5"
+    },
+    "proposal/figures/step2_complete_grid_profile.png": {
+      "bytes": 52070,
+      "sha256": "fd9072883a1666333df8eb81fc245ba52d3cf281f70e97fb2aa5ed8d0d77be98"
+    },
+    "proposal/figures/step1_complete_grid_profile.png": {
+      "bytes": 52672,
+      "sha256": "2f6ea8ca44e234657ffab8cfc46d074827efdfe865d6dd8c07e5cb9b35c3ead1"
+    },
+    "proposal/figures/complete_profiles_provenance.json": {
+      "bytes": 1468,
+      "sha256": "ad378d03b50dadcb1387c4cd479960bdaeeb0104b79ca9f6e5060c95c9ebc173"
     }
   },
   "documentation_update": {
-    "date": "2026-11-23",
+    "date": "2026-11-26",
     "active_folder": "EVB_MHPet_run",
-    "scope": "Add reactant-referenced scan plotting and separate profile exports; positive activation-barrier labels and explicit unresolved-profile status. Existing sampled energies and barriers unchanged.",
-    "evidence_commit": "ee79e94"
+    "scope": "Replace obsolete/disconnected proposal figures with both complete grid profiles; reconcile current report values and historical failure descriptions. Preserve original plots and raw simulation inputs.",
+    "evidence_commit": "b4de8a9"
   }
 }

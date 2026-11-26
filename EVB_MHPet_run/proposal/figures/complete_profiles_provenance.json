@@ -1,0 +1,46 @@
+[
+  {
+    "step": 1,
+    "image_source": "plots/leg1_grid_profile.png",
+    "image_sha256": "2f6ea8ca44e234657ffab8cfc46d074827efdfe865d6dd8c07e5cb9b35c3ead1",
+    "report_source": "plots/leg1_grid.json",
+    "report_sha256": "a45f298eac3d0bed5b8c5b948829a5397e92ba8707bc4a2303f02545d1853076",
+    "best": {
+      "alpha": 89.0,
+      "H12": 77.0,
+      "barrier": 19.310247671660953,
+      "reaction": 11.306739312196848,
+      "residual": 0.004416948473640249,
+      "barrier_per_replica": [
+        19.310247671660953
+      ],
+      "reaction_per_replica": [
+        11.306739312196848
+      ],
+      "n_valid_replicas": 1
+    },
+    "note": "Exact copy of committed full profile; raw records not reanalysed in this review."
+  },
+  {
+    "step": 2,
+    "image_source": "plots/leg2_grid_profile.png",
+    "image_sha256": "fd9072883a1666333df8eb81fc245ba52d3cf281f70e97fb2aa5ed8d0d77be98",
+    "report_source": "plots/leg2_grid.json",
+    "report_sha256": "cbaa66f8a059d5f72a99a17b6e3eb98c66973d6f51dcfff1e54be1554a35b611",
+    "best": {
+      "alpha": -76.5,
+      "H12": 102.5,
+      "barrier": 1.8188089681695452,
+      "reaction": -21.79495934693862,
+      "residual": 0.0023237354089980294,
+      "barrier_per_replica": [
+        1.8188089681695452
+      ],
+      "reaction_per_replica": [
+        -21.79495934693862
+      ],
+      "n_valid_replicas": 1
+    },
+    "note": "Exact copy of committed full profile; raw records not reanalysed in this review."
+  }
+]

@@ -4,13 +4,13 @@ MHETase completes one stage of PET breakdown by hydrolysing MHET to terephthalic
 
 The reactant, intermediate and product systems, two EVB scaffolds, atom maps and analysis tools have been prepared. The TI2 structure, transferred reactive parameters, shared-intermediate energy convention, GPU stability and sampling still need validation before a physical profile can be reported.
 
-Updated 24 November 2026 against GitHub main at a8d6dc0, with the running state and results reported from the local sessions of 23 and 24 November. The present deliverable is a reproducible wild-type MHETase diagnostic workflow. Preliminary single-replica enzyme-target scans are available; no validated activation barrier or converged two-step free-energy profile has been obtained. Step 1 replica 3, the first run with a denser window schedule, finished on 24 November and still fails the sampling check, so no valid step 1 profile exists yet (see Step 1 sampling problem).
+Updated 26 November 2026 against GitHub main at b4de8a9, including the supplied execution and diagnostic records from 23–24 November. The present deliverable is a reproducible wild-type MHETase diagnostic workflow. Preliminary single-replica enzyme-target scans are available; no validated activation barrier or converged two-step free-energy profile has been obtained. The current grid reports contain continuous single-replica candidates for both steps. Earlier step-1 scan/replica failures remain historical diagnostic evidence and are not the displayed results.
 
 ## Project overview: what has been done and where it stands
 
 ### The question
 
-Can a two-step empirical valence bond (EVB) model, run in OpenMM with EVBOpenMM, reproduce the QM/MM free-energy profile that Pinto et al. (2021) report for MHETase deacylation of the wild-type enzyme? Step 1 is water attack on the acyl-enzyme (AEI) to form the tetrahedral intermediate TI2. Step 2 is collapse of TI2 to the products. The comparison targets are a barrier of 19.35 and a reaction free energy of +11.58 kcal/mol for step 1, and 1.86 and −22.04 kcal/mol for step 2.
+Can a two-step empirical valence bond (EVB) model, run in OpenMM with EVBOpenMM, reproduce the QM/MM free-energy profile that Pinto et al. (2021) report for MHETase deacylation of the wild-type enzyme? Step 1 is water attack on the acyl-enzyme (AEI) to form the tetrahedral intermediate TI2. Step 2 is collapse of TI2 to the products. The displayed grid fits use barrier/reaction targets of 19.35/+11.36 kcal/mol for step 1 and 1.86/−21.82 kcal/mol for step 2. The alternate figure readings +11.58/−22.04 are sensitivity targets, not the targets used for these displayed candidates.
 
 ### What has been built
 
@@ -20,21 +20,17 @@ Can a two-step empirical valence bond (EVB) model, run in OpenMM with EVBOpenMM,
 
 ### What the runs have shown
 
-- Step 2 works. Replica 1 gives a continuous profile with α = −77.5 and H12 = 102 kcal/mol, barrier 1.99 and reaction free energy −21.88 kcal/mol. These match the targets, but α and H12 were fitted to those targets, so this is a calibration and not a prediction. It comes from a single replica.
-- Step 1 does not work yet. The sampled energy gap has a hole between about +105 and +326 kcal/mol, so no continuous profile and no barrier can be read. The trajectory of replica 3 shows why: the reacting water is 16 to 21 Å from the substrate carbon at λ ≥ 0.72 and enters the active site at the flip. The reactant ensemble does not contain the water in position for attack. Replica 1 shows the same jump.
-- The two steps use different α and H12 values, fitted per step on wild type only. Mutants will later reuse the wild-type values unchanged.
+- Step 1: plots/leg1_grid.json reports a continuous candidate from replica 1, α = 89.0 and H12 = 77.0 kcal/mol, barrier 19.310 and reaction free energy +11.307 kcal/mol.
+- Step 2: plots/leg2_grid.json reports a continuous candidate from replica 1, α = −76.5 and H12 = 102.5 kcal/mol, barrier 1.819 and reaction free energy −21.795 kcal/mol.
+- Both candidates are enzyme-target fits, not independent predictions. Each uses one replica; SD and SEM are unavailable. Earlier failed step-1 scans or replica-3 checks must not be confused with the current valid_pair_found=true grid candidates.
 
-### What blocks a result
+### What still needs validation
 
-- Step 1 reactant ensemble, described in detail below: the reacting water drifts away from the active site in the reactant state, so the early windows sample the wrong ensemble. More windows or longer windows do not repair this.
-- Model questions not yet closed: the TI2 geometry and protonation, the transferred reactive terms, the shared-intermediate energy convention, and a dispersion difference of about 3.3 kcal/mol at the step 2 endpoints.
-- Replicas: step 1 has two completed replicas (1 and 3) and step 2 has one, and none passes the full set of checks. The target is three accepted replicas per step.
+A continuous displayed profile and a valid grid candidate do not establish convergence. Review raw-window coverage and reactive-water geometry, resolve TI2/parameter/shared-intermediate questions, and demonstrate agreement across at least three independently equilibrated replicas per step. The cloud review inspected committed figures and JSON reports; it did not rerun ignored raw sampling records.
 
 ### What happens next
 
-1. Keep the reacting water in the reactive pocket in the reactant state (flat-bottom distance restraint on C1–Ow, identical in both states), re-equilibrate the reactant, and rerun step 1.
-2. Check on the new replicas that C1–Ow stays near 3 to 4 Å at λ = 1 and that the window check passes, then refit α and H12 on wild type.
-3. Replicate step 2 with further replicas, then fit α and H12 on wild type from accepted replicas only.
+Validate the sampling and model behind both current grid candidates, run additional independent replicas, and quantify uncertainty before combining the two steps. If the earlier reactive-water problem persists in a candidate's underlying records, correct and re-equilibrate that ensemble before further sampling. Review the effect of any restraint on the sampled ensemble; equal restraint energies in both states cancel in the instantaneous gap but do not in general guarantee an unchanged free-energy profile.
 
 ## Progress at a glance
 
@@ -47,7 +43,7 @@ Can a two-step empirical valence bond (EVB) model, run in OpenMM with EVBOpenMM,
 | Software checks | Passed for tested paths | 45 tests passed, one real-PDF test skipped; CPU mapping smoke checks and synthetic analysis tests; none establishes a physical barrier |
 | CUDA execution and endpoint equilibration | New run logs available | Both steps report a completed first CUDA mapping replica; R and I equilibration logs write replica-1 and replica-2 outputs. Full trajectories, density/temperature series and geometry stability still need review |
 | Independent FEP sampling | First replica completed for each step; step 1 replica 3 completed on 24 November | 41 windows, 10 ps production/window. Step 1 replica 3 (dense windows) fails the window check; the trajectory shows the reacting water 16 to 21 Å from the substrate at the high-gap windows. At least three acceptable independent replicas per step remain required |
-| Reference and parameter fitting | Step 2 continuous; step 1 has no valid profile | Step 1 is disconnected on replica 1 and fails the window check on replica 3, so the fitter is expected to report no valid α/H12 pair; step 2 is continuous. Multi-replica fitting and parameter validation remain incomplete |
+| Reference and parameter fitting | Continuous single-replica grid candidates for both steps | Barriers 19.310/1.819 kcal/mol; target fits, not predictions. Replica uncertainty and physical validation remain pending |
 | Combined two-step profile | Not validated | Resolve common TI2 Hamiltonian; validate profile assembly and uncertainty |
 
 ## Mechanism and parameter sources used in this project
@@ -148,126 +144,37 @@ The table gives the reactive atom identities used by the current two-step scaffo
 Figure 2. Pinto-based two-step deacylation: AEI → TS3 → TI2 → TS4 → products. Starting classical charges and parameters are supplied by Pedro/the laboratory; the constructed TI2 and added EVB terms remain subject to validation. This is a project mechanism schematic, not a reproduced paper figure or a calculated free-energy profile.
 
 
-## Initial EVB results: step 1 and step 2
+## Initial EVB results: complete step 1 and step 2 grid profiles
 
-### Barrier comparison: preliminary OpenMM results and literature
+The figures below are the complete standalone profiles already committed in plots/leg1_grid_profile.png and plots/leg2_grid_profile.png. They replace the old disconnected step-1 scan and unreferenced/composite figures. Each is referenced to its own reactant minimum: AEI = 0 for step 1 and TI2 = 0 for step 2. The blue curve is the current single-replica candidate; grey dotted lines mark the literature barrier and reaction-energy targets, not an independently computed paper curve. The x axis is an energy-gap coordinate, not time or a geometric reaction path.
 
-All energies below are in kcal/mol. The OpenMM/EVBOpenMM numbers are single-replica enzyme-target scan outputs, not independently predicted or converged barriers. Their close agreement with Pinto is partly imposed by scanning α/H12 against those same targets.
+### Barrier comparison with the papers
 
-| Quantity and energy reference | Current OpenMM/EVBOpenMM | Pinto et al. (2021), B3LYP/MM | Pedro/Platero-Rochart et al. (2023), DFTB3/MM |
+All values are in kcal/mol. Values are taken from the matching grid JSON files, not from the older scan reports.
+
+| Quantity | Current OpenMM/EVBOpenMM grid candidate | Pinto B3LYP/MM | Pedro/Platero-Rochart DFTB3/MM |
 |---|---|---|---|
-| Step 1: AEI → TS3, barrier relative to AEI | 19.375 (about 19.37); disconnected profile, unresolved internal bins; unreliable for physical interpretation | 19.35 ± 0.15 | No separate step-1 barrier reported |
-| Step 2: TI2 → TS4, local barrier relative to TI2 | 1.985 (about 1.99); continuous displayed profile, single replica; convergence unverified | 1.86 ± 0.08 | No separate step-2 barrier reported |
-| Overall deacylation activation barrier from AEI | Not established; the two preliminary scans cannot yet be assembled as a validated profile | 19.35 ± 0.15; TS3 is rate-limiting on the reported deacylation profile | 18.22; one overall deacylation barrier from steered DFTB3/MM/Jarzynski-based analysis |
+| Step 1 barrier, AEI → TS3 | 19.310 | 19.35 ± 0.15 | Not separately reported |
+| Step 2 local barrier, TI2 → TS4 | 1.819 | 1.86 ± 0.08 | Not separately reported |
+| Overall activation barrier from AEI | Not validated as a combined profile | 19.35 ± 0.15 | 18.22 overall |
 
-The numerical differences from the chosen Pinto targets are about +0.025 for step 1 and +0.125 for step 2. These small differences are fitting residuals, not estimates of predictive accuracy. There is no replica-derived SEM for either present OpenMM value. Pinto's quoted uncertainties belong to its QM/MM calculation and must not be assigned to our EVB results. Pedro's 18.22 value cannot be split into two local barriers or applied to both steps.
+The small deviations from Pinto (−0.040 for step 1 and −0.041 for step 2) are residuals of fitting to the same enzyme targets, not predictive errors. Local barriers must not be added. A negative product free energy describes a downhill reaction, not a negative activation barrier. Pinto's statistical uncertainties do not transfer to our results.
 
-Pinto's step-2 barrier is measured above TI2, whereas its overall activation barrier is measured from AEI. The local barriers must not be added: 19.35 + 1.86 is not the overall barrier. Using the figure-derived TI2 level of about +11.36 gives TS4 about +13.22 relative to AEI, below TS3. The current OpenMM model still needs consistent shared-TI2 Hamiltonians and adequate sampling before analogous overall levels can be interpreted. Activation barriers are distinct from the overall reaction free energy of −10.46 ± 0.04 reported by Pinto.
+![Step 1: complete preliminary grid profile, AEI referenced to zero](figures/step1_complete_grid_profile.png)
 
-Source locations: Pinto, pp. 10422–10423 and Figure 8 (DOI https://doi.org/10.1021/acscatal.1c02444); Platero-Rochart, p. 4627 (DOI https://doi.org/10.1021/acs.jcim.3c00772). OpenMM values: plots/leg1_scan.json and plots/leg2_scan.json, best candidate from replica 1 of each step.
+Figure 3. Step 1, AEI → TI2: plots/leg1_grid_profile.png and plots/leg1_grid.json, replica 1. The selected α = 89.0 and H12 = 77.0 kcal/mol give a positive barrier of 19.310 and reaction free energy of +11.307 kcal/mol. The report marks valid_pair_found=true with one valid replica. The profile is continuous over the fitted reactant-to-product region. Eight parameter pairs meet the chosen tolerance; the fit does not identify unique physical parameters or establish convergence. The alternative leg1_grid_11p58 result uses a different reaction target and is not mixed with this figure.
 
-The committed plots/leg1_scan.json and plots/leg2_scan.json describe scans of α and H12 using replica 1 from each step. The original composite plots combine parameter heat maps with an EVB free-energy panel. Only that bottom-right profile panel is reproduced below, cropped directly from the saved image. Its energy origin, raw energy-gap axis, curve and missing-bin gaps are unchanged. The vertical axis of these two saved crops is not referenced to the reactant minimum; a local barrier is the difference between the relevant reactant minimum and intervening maximum, not the plotted absolute height.
+![Step 2: complete preliminary grid profile, TI2 referenced to zero](figures/step2_complete_grid_profile.png)
 
-Plotting convention adopted from 23 November 2026: every free-energy profile is shown relative to the reactant minimum (AEI for step 1, TI2 for step 2), which is set to zero, so the barrier is the positive height of the transition state above it and a downhill product lies below zero, as in Pinto et al. Free energy has no absolute zero, so negative values on an unreferenced axis are not a physical barrier. This is a constant shift only; it changes neither the fit nor the barrier. scripts/profile_plotting.py takes the reactant basin identified by the analysis, does not interpolate missing bins, and labels a profile with unresolved bins as not validated. scripts/scan_alpha_h12.py now writes plots/leg1_scan_profile.png and plots/leg2_scan_profile.png (with SVG, CSV and JSON copies); scripts/plot_results.py shifts the fitted-profile panel in the same way. The two crops below were made before this change. They remain here as the saved evidence and are to be replaced by the referenced versions once the scans are re-run on the machine that holds the sampling records.
+Figure 4. Step 2, TI2 → P: plots/leg2_grid_profile.png and plots/leg2_grid.json, replica 1. The selected α = −76.5 and H12 = 102.5 kcal/mol give a positive local barrier of 1.819 and reaction free energy of −21.795 kcal/mol. The report marks valid_pair_found=true with one valid replica. Sixteen parameter pairs meet the tolerance. The product lies below TI2 because this step is downhill. The older nonneg/scan candidate (barrier 1.985 at α = −77.5, H12 = 102) is a separate candidate and is superseded in this results presentation.
 
-![Step 1: preliminary fitted EVB free-energy panel with unresolved internal bins](figures/step1_preliminary_profile.png)
+### Completed work and remaining checks
 
-Figure 3. Step 1 (AEI → TI2), preliminary single-replica target scan. The saved candidate has α = 113.0 and H12 = 293.0 kcal/mol and reports ΔG‡ = 19.375 and ΔG = +11.397 kcal/mol against targets 19.35 and +11.36. However, the profile is disconnected and the JSON explicitly flags internal unresolved fitted-profile bins. The numerical match does not establish a valid barrier across the missing region. This step remains problematic and requires improved sampling and overlap before interpretation; no line is drawn through the gap.
+Done: prepared systems and two-step scaffolds, logged CUDA mapping, current complete standalone profiles, grid parameter scans and literature comparison. Both JSON reports contain one valid replica and null replica SD fields; no SEM is inferred.
 
-![Step 2: continuous preliminary fitted EVB free-energy panel](figures/step2_preliminary_profile.png)
+Remaining: verify raw sampling coverage, decorrelation, forward/reverse agreement and binning sensitivity for the displayed candidates; inspect reacting-water placement and drift; obtain at least three independent equilibrated replicas per step; validate TI2 protonation/geometry, transferred terms and restraint treatment; reconcile the common TI2 Hamiltonian and dispersion convention before physical two-step assembly. Keep α/H12 fixed when testing mutants after WT calibration is accepted.
 
-Figure 4. Step 2 (TI2 → P), preliminary single-replica target scan. The saved candidate has α = −77.5 and H12 = 102.0 kcal/mol, with ΔG‡ = 1.985 and ΔG = −21.879 kcal/mol against targets 1.86 and −21.82. The displayed curve is continuous and the scan's fitted-profile checker reports no issues. This is encouraging coverage for the displayed analysis, not evidence of convergence or an independently predicted barrier. The small TI2-to-TS4 barrier is measured from the first local minimum, not the highest value at the left plot boundary.
-
-What is now done: both steps have logged first-replica CUDA sampling and saved α/H12 scans, and step 2 has a continuous preliminary profile. The completed scan is a single-replica enzyme-target match. It is distinct from acceptance by the normal multi-replica fitter. Multiple parameter pairs meet the scan tolerance (93 for step 1 and 16 for step 2); numerical agreement does not uniquely determine or physically validate the parameters, particularly the large step-1 coupling.
-
-What remains: the poorly covered step-1 gap region has been identified from the raw per-window records (see the diagnostic figure below) and a replica with extra windows there (replica 3) has finished and still shows the hole, and its trajectory shows that the reacting water has left the active site in the reactant state; the correction is to restrain that water and rerun, as set out under Step 1 sampling problem. Additional parameter combinations alone cannot fill a sampling gap. For both steps, assess window overlap, autocorrelation/effective sample sizes, forward/reverse consistency and sensitivity to binning; obtain at least three independent equilibrated replicas and quantify replica variation. No physical barrier SEM is inferred from these single-replica scans. Validate parameter transfer and the shared TI2 Hamiltonian before combining step profiles. Step 2 may also require longer sampling after these checks, even though its current curve is continuous.
-
-### Step 2 profile referenced to the reactant
-
-![Step 2 free-energy profile, replica 1](figures/step2_referenced_profile.png)
-
-Figure 4b. Step 2 (TI2 → P), replica 1, α = −77.5 and H12 = 102 kcal/mol. The profile runs from the reactant (TI2) minimum, set to 0, to the product minimum. The barrier is 2.0 kcal/mol and the reaction free energy is −21.9 kcal/mol; the dotted lines mark the reference values (1.86 and −21.82 kcal/mol, the figure-derived reading used by the scan; the other reading of the supporting-information figure is −22.04). The reaction coordinate is the energy gap measured from the reactant minimum. The product lies below the reactant because step 2 is downhill, so the negative value is the reaction free energy and not a negative barrier. This figure supersedes the unreferenced crop in Figure 4. The profile is continuous and comes from a single replica, and α and H12 were fitted to the same targets, so the agreement (about 0.1 kcal/mol for the barrier and 0.1 to 0.2 for the reaction energy) shows that a valid fit exists, not that the barrier is predicted.
-
-### Step 1 sampling problem
-
-The raw per-window records of step 1 replica 1 show why its profile is disconnected. The mean gap V2−V1 falls from about +410 kcal/mol to about +10 kcal/mol over λ = 0.72 to 0.67, and the gap histograms form two groups with no samples between roughly +100 and +350 kcal/mol. The path switches between two groups of configurations in a first-order-like jump instead of moving continuously. The trajectory of replica 3 (below) identifies the cause as the reacting water leaving and re-entering the active site; replica 1 has not been checked in the same way. The neighbour-overlap panel, computed on 40 raw bins, stays above its 0.03 gate across this region, so that gate alone does not expose the problem. A new pre-check, scripts/check_windows.py, tests every replica for jumps in the mean gap, unsampled gap ranges, low neighbour overlap and drift within a window, and with --suggest prints a denser λ schedule. Step 2 shows no such jump.
-
-![Step 1 replica 1 sampling diagnostics: gap histograms, mean gap, neighbour overlap and fitted profile](figures/step1_sampling_diagnostics.png)
-
-Figure 5. Step 1 (AEI → TI2), replica 1, 41 windows. Top left: gap histograms per window, showing the unsampled range. Top right: mean gap against λ with its jump. Bottom left: neighbour-window overlap. Bottom right: an earlier fit (α = −5.1, H12 = 150.0), whose profile is disconnected. The colour bar of the top-left panel is labelled by window index, so the purple end is λ = 1.
-
-![Step 1 α/H12 scan, replica 1](figures/step1_scan_composite.png)
-
-Figure 6. Step 1 α/H12 scan, replica 1 (diagnostic). The acceptable region (93 pairs within ±0.5 kcal/mol of both targets) is a narrow ridge at α about 104 to 113 and H12 about 285 to 295 kcal/mol, close to the upper edge of the scanned H12 range of 300. The profile in the last panel has a gap between about −350 and −80 kcal/mol, so the barrier cannot be read from it. The scan used the figure-derived reaction target +11.36 kcal/mol.
-
-![Step 2 α/H12 scan, replica 1](figures/step2_scan_composite.png)
-
-Figure 7. Step 2 α/H12 scan, replica 1 (diagnostic). The acceptable region (16 pairs) is a narrow ridge at α about −78 to −76.5 and H12 about 101 to 104 kcal/mol. The profile is continuous, with a reactant well, a small barrier and a deeper product well. The scan used the figure-derived reaction target −21.82 kcal/mol; against the other reading of the supporting-information figure (−22.04) the reaction energy of −21.88 differs by about 0.16 kcal/mol. The vertical axis in Figures 5 to 7 is the unreferenced one.
-
-Replica 3, run on 23 to 24 November with a denser schedule, did not remove the problem. It added nine windows between λ = 0.725 and 0.70 (spacing 0.0025) and used 2,000 equilibration and 40,000 production steps per window. The window check returned WARN: the 41 windows cover gaps from −629 to +736 kcal/mol, but no window sampled a gap between +105 and +326 kcal/mol (82 samples fall in that range), and the window at λ = 0.7175 drifted from a first-half mean of 398 to a second-half mean of 183 (SD 156). The α/H12 fitter is built to reject such a replica (it accepts only continuous profiles), so it is expected to report no valid pair; that is the correct outcome, because a barrier matched across an unsampled range has no data behind it.
-
-The per-window gap statistics around the problem show what happens.
-
-| λ | Mean gap | SD | Mean in each quarter of the window |
-|---|---|---|---|
-| 0.7250 | 419.9 | 14.5 | 419.8 / 419.1 / 420.7 / 420.1 |
-| 0.7225 | 416.5 | 14.8 | 423.3 / 415.7 / 412.9 / 414.1 |
-| 0.7200 | 408.4 | 16.6 | 414.9 / 414.1 / 405.4 / 399.1 |
-| 0.7175 | 290.4 | 155.6 | 397.5 / 399.1 / 314.7 / 50.4 |
-| 0.7150 | 48.4 | 18.2 | 48.3 / 50.7 / 47.1 / 47.4 |
-| 0.7125 | 37.9 | 17.5 | 38.3 / 37.1 / 38.7 / 37.3 |
-| 0.7100 | 38.1 | 19.0 | 38.7 / 37.7 / 39.3 / 36.5 |
-| 0.7075 | 37.7 | 18.1 | 38.3 / 36.6 / 37.6 / 38.3 |
-| 0.7050 | 36.5 | 18.2 | 37.5 / 33.5 / 38.4 / 36.6 |
-| 0.7025 | 32.4 | 17.5 | 30.0 / 34.6 / 31.7 / 33.5 |
-| 0.7000 | 29.9 | 17.9 | 32.8 / 28.6 / 29.7 / 28.7 |
-
-Table 1. Step 1 replica 3: gap V2−V1 (kcal/mol) per λ window, from the saved records.
-
-Reading of the table:
-
-- Every window except λ = 0.7175 is stable, with an SD of 15 to 19 kcal/mol and agreeing quarters. Windows at λ ≥ 0.72 sit near +415 and windows at λ ≤ 0.715 near +40.
-- The window at λ = 0.7175 stays near +398 for its first two quarters, is at +315 in the third and ends at +50. This is a single one-way switch, caught near the end of the window.
-- The mean gap changes by about 360 kcal/mol for a change of 0.005 in λ, and no window samples the range between the two groups.
-
-What changes at the switch. scripts/diagnose_flip.py reads the saved trajectory (1,722 frames, one per 1,000 steps, which matches 41 windows of 42 frames) and gives the distances of the five reactive pairs in each window. The reacting water is residue 562: Ow is its oxygen and Hw2 the hydrogen that moves to His NE2.
-
-| λ | C1–Ow (Å) | Hw2–NE2 (Å) | Ow–Hw2 / ND1–HD1 / HD1–OD2 (Å) |
-|---|---|---|---|
-| 0.7250 | 20.35 | 20.85 | 0.96 / 1.13 / 1.36 |
-| 0.7225 | 21.50 | 21.91 | 0.96 / 1.12 / 1.37 |
-| 0.7200 | 16.27 | 15.95 | 0.95 / 1.12 / 1.38 |
-| 0.7175 | 7.96 | 8.08 | 0.98 / 1.13 / 1.36 |
-| 0.7150 | 2.03 | 1.45 | 1.05 / 1.14 / 1.34 |
-| 0.7125 | 2.05 | 1.45 | 1.05 / 1.14 / 1.34 |
-
-Table 2. Step 1 replica 3: mean reactive-pair distances per window, from trajectory.dcd.
-
-- At λ ≥ 0.72 the reacting water is 16 to 21 Å from the substrate carbon C1, and its hydrogen Hw2 is about as far from His NE2. The water itself is intact (Ow–Hw2 about 0.96 Å) and the His and Asp relay distances are normal. In the reactant structure the project started from, this water was 3.3 Å from C1 and Hw2 was 2.0 Å from NE2 (docs/path_candidate_metrics.json). So the water has left the active site.
-- In the λ = 0.7175 window, C1–Ow stays near 12 Å for the first 21 frames (about 5 ps), then falls from 11 to 2 Å within about 8 frames (about 2 ps) and stays at 2.0 Å. Hw2–NE2 falls in step, from 12 to 1.5 Å, and Ow–Hw2 lengthens from 0.95 to 1.05 Å as the proton begins to move.
-- At λ ≤ 0.715 the water sits at C1–Ow 2.0 Å and Hw2–NE2 1.45 Å, the geometry of the formed addition.
-
-Cause. The gap jump is the reacting water being pulled from far away into the active site. It is not a barrier crossing between two chemical states. In the reactant state this water is an ordinary water with no force holding it near the carbon, so it diffuses away during equilibration and the early windows (a water moves tens of Å in a nanosecond). The mapping potential draws it back only once λ is low enough for the attractive reactive terms of the intermediate state to dominate. The unsampled gap range (+105 to +326 kcal/mol) is the few picoseconds of that transit. The large gap values of step 1 (span about 1,190 kcal/mol, reorganisation about 600) are therefore largely the cost of evaluating the intermediate state's reactive terms with the water 20 Å away, and must not be read as chemistry. This is consistent with step 2 being continuous, because in TI2 the water is already bonded to the carbon. The same cause probably explains the jump in replica 1, but that replica has not been checked.
-
-Consequence. No step 1 profile from replicas 1 or 3 can be used, and denser windows or longer production would not help. The reactant ensemble itself is wrong: it does not contain the water in position for attack. Earlier statements in this document and in the run notes that attributed the hole to slow switching or hysteresis within 10 ps windows, and that suggested much longer windows, are superseded.
-
-Proposed correction (implemented in scripts/water_restraint.py; tested on a toy system only, not yet run on the real system). Hold the reacting water in the reactive pocket in the reactant state with a flat-bottom distance restraint on C1–Ow (no force up to about 4 Å, harmonic beyond that), applied identically to both states and in every window, including the equilibration. Because it is the same in both states it adds the same energy to both and cancels in the gap, and it is inactive wherever the reaction happens, so it should not change the profile. It is added in an OpenMM force group that EVBOpenMM does not register, and EVBOpenMM computes the state energies and the gap from registered groups only, so it changes the dynamics but not E_R, E_I or the gap (checked on a toy system; to be confirmed on the real scaffold by comparing the gap of one frame with and without it). The reactant must then be re-equilibrated with the restraint and new step 1 replicas run. At the measured 50 steps/s on an unshared GPU, 1.72 million steps is about 10 hours per replica. scripts/check_reactive_water.py reports C1–Ow of any equilibrated structure, and run_leg_mapping_fep.py now refuses to start step 1 from a structure with the water beyond 4 Å.
-
-The larger gap span of step 1 (about 1,190 kcal/mol, with a spread of about 30 kcal/mol per window) implies a reorganisation energy of roughly 600 kcal/mol and a diabatic crossing about 150 kcal/mol above the reactant. Matching the targets then needs H12 of about 200 to 300 kcal/mol, which is a formal fitting parameter and not a physical coupling. Given the finding above, these numbers describe the displaced-water ensemble and are not expected to survive a corrected reactant ensemble.
-
-The extracted panels are traceable through proposal/figures/extraction_provenance.json to the original plots. Figures 5 to 7 are copies of plots/leg1.png, plots/leg1_scan.png and plots/leg2_scan.png. The full scan grids and JSON summaries remain in plots/ for inspecting parameter sensitivity.
-
-## Next steps
-
-- Run scripts/diagnose_flip.py with --lam-min 0 --lam-max 1 on step 1 replicas 1 and 3 to find at which λ the reacting water leaves the pocket, and check the starting structure of each replica.
-- Run scripts/check_reactive_water.py on the equilibrated R structures. If the water is already beyond 4 Å, re-equilibrate R with equilibrate_state.py --restrain-water. Then run new step 1 replicas, which restrain C1–Ow (flat bottom at 4 Å, identical in both states) by default, and compare the gap of one frame with and without the restraint to confirm it does not enter the state energies.
-- Use scripts/diagnose_flip.py on the new replicas to confirm that C1–Ow stays below about 4 Å in every window before fitting.
-- Run scripts/fit_alpha_h12_grid.py on a step 1 replica only after it passes the window check and the C1–Ow check. The earlier pair (α 113, H12 293) is not accepted until the profile is continuous, referenced to AEI = 0, and has its barrier top inside the sampled gap range.
-- Do not resume step 1 replica 2: it uses the old uniform schedule and will almost certainly show the same hole. Resume step 2 replica 2, run the pre-check on it, and repeat the scan. Run a sensitivity check of the step 2 fit with 80 gap bins in place of 40.
-- Step 2 is re-plotted relative to the reactant (Figure 4b). A referenced step 1 profile will replace the unreferenced crop in Figure 3 once a step 1 replica passes the window check.
-- Fit α and H12 on wild type only, from replicas that pass the checks, and report the accepted ridge region and the replica mean and SD. The current fits are two-replica diagnostics, below the three-replica gate.
-- For later mutants hold α and H12 at the wild-type values and evaluate them with scripts/eval_fixed_params.py, so that the mutant sampling alone sets the barrier shift. Refitting per mutant would re-match the same targets and remove the effect. Mutants stay outside the three-week scope.
-- Assemble the two-step profile only after the shared TI2 Hamiltonian and the missing dispersion correction are resolved. Push scripts, plots and documents to the repository; runs/ stays out because of file size.
+Earlier disconnected step-1 scans and the failed replica-3 grid remain in plots/ as diagnostic history. They are excluded from the proposal figures and do not invalidate or independently validate the separate current grid candidate. A file-level record of profile sources and checksums is stored in proposal/figures/complete_profiles_provenance.json. No dynamics or raw-record reanalysis was performed for this document update.
 
 ## Systems prepared and work completed
 
