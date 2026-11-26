@@ -1,11 +1,11 @@
 {
   "scope": "Standalone MHETase-only proposal; no historical proposal imported.",
   "source": "proposal/PROPOSAL.md",
-  "source_sha256": "7b90b0e1c25dad09fe1a15638fc8e666b23010df21025b74d66168dc3b244670",
+  "source_sha256": "ab1cba1f6a7a96eb56f7ac70c3394f4b16935a07e5fe10a29726544861e1e999",
   "mechanism_image_source": "docs/two_step_mechanism.svg",
   "progress_flowchart_source": "docs/two_step_project_flowchart.svg",
   "contains_progress_flowchart": true,
-  "output_sha256": "c35848a71022f90469a3072cfd565b56ac7a3c42967b9f4666ff4a3a5418df65",
+  "output_sha256": "4eb76bef143b059a46ca032240fac96dd8bdbcd059031d3814a1cee5be6a45e7",
   "historical_document_parts_imported": false,
   "contains_progress_table": true,
   "contains_atom_map_table": true,
@@ -14,7 +14,7 @@
   "embedded_preliminary_profile_panels": 2,
   "embedded_diagnostic_figures": 0,
   "result_figure_sources": [
-    "plots/leg1_grid_profile.png",
+    "plots/leg1_orient_grid_profile.png",
     "plots/leg2_grid_profile.png"
   ],
   "profile_panel_provenance": "proposal/figures/complete_profiles_provenance.json",

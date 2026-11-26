@@ -154,7 +154,7 @@ The README and run guides now document installation, bundled EVBOpenMM, CUDA che
 
 ### Initial EVB results: complete step 1 and step 2 grid profiles
 
-The figures below are the complete standalone profiles already committed in plots/leg1_grid_profile.png and plots/leg2_grid_profile.png. They replace the old disconnected step-1 scan and unreferenced/composite figures. Each is referenced to its own reactant minimum: AEI = 0 for step 1 and TI2 = 0 for step 2. The blue curve is the current single-replica candidate; grey dotted lines mark the literature barrier and reaction-energy targets, not an independently computed paper curve. The x axis is an energy-gap coordinate, not time or a geometric reaction path.
+The step-1 figure has been updated to the newly supplied orient grid, with its matching report and parameter values. The figures below are the complete standalone profiles already committed in plots/leg1_orient_grid_profile.png and plots/leg2_grid_profile.png. They replace the old disconnected step-1 scan and unreferenced/composite figures. Each is referenced to its own reactant minimum: AEI = 0 for step 1 and TI2 = 0 for step 2. The blue curve is the current single-replica candidate; grey dotted lines mark the literature barrier and reaction-energy targets, not an independently computed paper curve. The x axis is an energy-gap coordinate, not time or a geometric reaction path.
 
 #### Barrier comparison with the papers
 
@@ -170,7 +170,7 @@ The small deviations from Pinto (−0.040 for step 1 and −0.041 for step 2) ar
 
 ![Step 1: complete preliminary grid profile, AEI referenced to zero](figures/step1_complete_grid_profile.png)
 
-Figure 3. Step 1, AEI → TI2: plots/leg1_grid_profile.png and plots/leg1_grid.json, replica 1. The selected α = 89.0 and H12 = 77.0 kcal/mol give a positive barrier of 19.310 and reaction free energy of +11.307 kcal/mol. The report marks valid_pair_found=true with one valid replica. The profile is continuous over the fitted reactant-to-product region. Eight parameter pairs meet the chosen tolerance; the fit does not identify unique physical parameters or establish convergence. The alternative leg1_grid_11p58 result uses a different reaction target and is not mixed with this figure.
+Figure 3. Step 1, AEI → TI2: plots/leg1_orient_grid_profile.png and plots/leg1_orient_grid.json, replica 1. The selected α = 94.5 and H12 = 76.5 kcal/mol give a positive barrier of 19.310 and reaction free energy of +11.408 kcal/mol. The report marks valid_pair_found=true with one valid replica. The profile is continuous over the fitted reactant-to-product region. Nine parameter pairs meet the chosen tolerance; the fit does not identify unique physical parameters or establish convergence. This is the newly supplied orient grid result and supersedes the earlier leg1_grid candidate (α = +89.0, H12 = 77.0). The alternative leg1_grid_11p58 result uses a different reaction target and is not mixed with this figure. The orient filename alone does not document which restraint or ensemble changes were used; run metadata and raw-data checks remain required.
 
 ![Step 2: complete preliminary grid profile, TI2 referenced to zero](figures/step2_complete_grid_profile.png)
 
@@ -182,7 +182,7 @@ All parameter values below are in kcal/mol. These are the selected grid-fit para
 
 | Step and state order | α, added to the second state | H12, off-diagonal coupling | Exact result record |
 |---|---|---|---|
-| Step 1: AEI (R) → TI2 (I) | +89.0 | 77.0 | plots/leg1_grid.json |
+| Step 1: AEI (R) → TI2 (I) | +94.5 | 76.5 | plots/leg1_orient_grid.json |
 | Step 2: TI2 (I) → products (P) | −76.5 | 102.5 | plots/leg2_grid.json |
 
 For each step, the two-state Hamiltonian is H = [[V1, H12], [H12, V2 + α]]. α shifts the relative energy of state 2; H12 mixes the two diabatic states and lowers the ground eigenvalue near their crossing. Neither is the activation barrier. The plotted zero shift is a separate display convention and does not alter these parameters. The α sign and state ordering must be retained when reproducing the calculation. Different acceptable parameter pairs exist, so uncertainty and parameter sensitivity must be assessed before adopting the WT model.
@@ -191,12 +191,12 @@ For each step, the two-state Hamiltonian is H = [[V1, H12], [H12, V2 + α]]. α 
 
 Our convention adds α to the second diagonal state: H22 = V2 + α. A positive α raises that state's energy; a negative α lowers it. This changes its energy relative to state 1, rather than shifting the whole plotted curve.
 
-- Step 1 uses state 1 = AEI and state 2 = TI2. α = +89.0 kcal/mol raises the TI2 diabatic energy relative to its unshifted value, leaving AEI unchanged by this offset.
+- Step 1 uses state 1 = AEI and state 2 = TI2. α = +94.5 kcal/mol raises the TI2 diabatic energy relative to its unshifted value, leaving AEI unchanged by this offset.
 - Step 2 uses state 1 = TI2 and state 2 = products. α = −76.5 kcal/mol lowers the product diabatic energy relative to its unshifted value, leaving TI2 unchanged by this offset.
 
 The two offsets are fitted to different pairs of underlying force-field states, whose unshifted energy differences are different. Opposite signs are therefore possible; they do not represent opposite signs of the activation barrier. A negative α also does not, by itself, prove a downhill reaction. The reaction free energy and barrier follow from the sampled, mixed-state free-energy profile, including the underlying potentials, coupling and statistical weights.
 
-For the displayed candidates, the activation barriers remain positive: 19.310 kcal/mol for step 1 and 1.819 kcal/mol for step 2. Their reaction free energies are +11.307 and −21.795 kcal/mol, respectively. Those quantities are distinct from α. Referencing AEI or TI2 to zero on the plot changes neither α nor any energy difference.
+For the displayed candidates, the activation barriers remain positive: 19.310 kcal/mol for step 1 and 1.819 kcal/mol for step 2. Their reaction free energies are +11.408 and −21.795 kcal/mol, respectively. Those quantities are distinct from α. Referencing AEI or TI2 to zero on the plot changes neither α nor any energy difference.
 
 Keep the signs when reproducing the model: changing −76.5 to +76.5 raises the product diagonal energy by 153.0 kcal/mol relative to the fitted convention. The sign would have a different interpretation under another offset convention or state ordering, so both must be documented. Independently fitted step offsets do not resolve the shared-TI2 Hamiltonian consistency question.
 

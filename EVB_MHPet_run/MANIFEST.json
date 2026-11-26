@@ -509,16 +509,16 @@
       "sha256": "4397d2ac3244de73080a2490bd0f8c71426420ff56db68564c8ea18cf776d0b7"
     },
     "proposal/MHETase_project_proposal_two_step_deacylation.docx": {
-      "bytes": 680813,
-      "sha256": "c35848a71022f90469a3072cfd565b56ac7a3c42967b9f4666ff4a3a5418df65"
+      "bytes": 681806,
+      "sha256": "4eb76bef143b059a46ca032240fac96dd8bdbcd059031d3814a1cee5be6a45e7"
     },
     "proposal/PROPOSAL.md": {
-      "bytes": 46328,
-      "sha256": "7b90b0e1c25dad09fe1a15638fc8e666b23010df21025b74d66168dc3b244670"
+      "bytes": 46732,
+      "sha256": "ab1cba1f6a7a96eb56f7ac70c3394f4b16935a07e5fe10a29726544861e1e999"
     },
     "proposal/build_provenance.json": {
-      "bytes": 1080,
-      "sha256": "938f0bc4ab4248a89198b81555d0e29919d65e6ee79ea77c8de0a014127282c5"
+      "bytes": 1087,
+      "sha256": "b0fffbaf73e128bdd74389b942acd8b80623cf8f3fc4c0328053d9f2b8077a6c"
     },
     "reference/SOURCES.md": {
       "bytes": 4133,
@@ -593,8 +593,8 @@
       "sha256": "88d6eae3de7bddbab68a9ec20ee5269f531fce12261cefb2ab2092af2f806fc4"
     },
     "scripts/build_proposal.py": {
-      "bytes": 10771,
-      "sha256": "1f32406f73c9acc4a28153eff3f0d9b9325642562c453674c7d1f640cf6633c4"
+      "bytes": 10778,
+      "sha256": "357621fe94f5714ba034aa68badafafc6379fef7c1974a1b194874dccff585d2"
     },
     "scripts/build_provisional_I.py": {
       "bytes": 3193,
@@ -769,18 +769,18 @@
       "sha256": "fd9072883a1666333df8eb81fc245ba52d3cf281f70e97fb2aa5ed8d0d77be98"
     },
     "proposal/figures/step1_complete_grid_profile.png": {
-      "bytes": 52672,
-      "sha256": "2f6ea8ca44e234657ffab8cfc46d074827efdfe865d6dd8c07e5cb9b35c3ead1"
+      "bytes": 52902,
+      "sha256": "110dce6164f0d555c4bba53d98361702dca1b78ceb99382e7f2d5d3275f52772"
     },
     "proposal/figures/complete_profiles_provenance.json": {
-      "bytes": 1468,
-      "sha256": "ad378d03b50dadcb1387c4cd479960bdaeeb0104b79ca9f6e5060c95c9ebc173"
+      "bytes": 1480,
+      "sha256": "bf6ba7965c3c3a4119926c2f3003e1073caf76f852cad9db08125fc4dc724711"
     }
   },
   "documentation_update": {
     "date": "2026-11-26",
     "active_folder": "EVB_MHPet_run",
-    "scope": "Reorganize proposal into research question, hypothesis, state of the art, methods, results and further work; retain mechanisms, full profiles, source comparisons, WT parameters and mutant plan.",
-    "evidence_commit": "b4de8a9"
+    "evidence_commit": "846ee14",
+    "scope": "Update displayed step-1 profile to newly supplied orient grid, matching alpha/H12 and reaction energy; retain step-2 result and six-section structure. No raw-record reanalysis or new sampling."
   }
 }

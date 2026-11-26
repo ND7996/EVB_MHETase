@@ -216,7 +216,7 @@ def build():
         'embedded_mechanism_images': 3,
         'embedded_preliminary_profile_panels': 2,
         'embedded_diagnostic_figures': 0,
-        'result_figure_sources': ['plots/leg1_grid_profile.png', 'plots/leg2_grid_profile.png'],
+        'result_figure_sources': ['plots/leg1_orient_grid_profile.png', 'plots/leg2_grid_profile.png'],
         'profile_panel_provenance': 'proposal/figures/complete_profiles_provenance.json',
         'note': 'The proposal focuses on the two-step MHETase deacylation path; the reaction water is part of that enzyme mechanism.'
     }

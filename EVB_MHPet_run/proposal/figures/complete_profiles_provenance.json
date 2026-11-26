@@ -1,21 +1,21 @@
 [
   {
     "step": 1,
-    "image_source": "plots/leg1_grid_profile.png",
-    "image_sha256": "2f6ea8ca44e234657ffab8cfc46d074827efdfe865d6dd8c07e5cb9b35c3ead1",
-    "report_source": "plots/leg1_grid.json",
-    "report_sha256": "a45f298eac3d0bed5b8c5b948829a5397e92ba8707bc4a2303f02545d1853076",
+    "image_source": "plots/leg1_orient_grid_profile.png",
+    "image_sha256": "110dce6164f0d555c4bba53d98361702dca1b78ceb99382e7f2d5d3275f52772",
+    "report_source": "plots/leg1_orient_grid.json",
+    "report_sha256": "4a7e98565a43c81f88be2eadceeef62dab2778b237a5854e232a70a0ca55bd67",
     "best": {
-      "alpha": 89.0,
-      "H12": 77.0,
-      "barrier": 19.310247671660953,
-      "reaction": 11.306739312196848,
-      "residual": 0.004416948473640249,
+      "alpha": 94.5,
+      "H12": 76.5,
+      "barrier": 19.309926977047823,
+      "reaction": 11.408464769991404,
+      "residual": 0.0039546810988456,
       "barrier_per_replica": [
-        19.310247671660953
+        19.309926977047823
       ],
       "reaction_per_replica": [
-        11.306739312196848
+        11.408464769991404
       ],
       "n_valid_replicas": 1
     },
