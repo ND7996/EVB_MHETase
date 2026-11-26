@@ -9,16 +9,16 @@
   },
   "valid_pair_found": true,
   "best": {
-    "alpha": -77.5,
-    "H12": 102.0,
-    "barrier": 1.9851349143439982,
-    "reaction": -21.87866483854818,
-    "residual": 0.019100310069763628,
+    "alpha": -76.5,
+    "H12": 102.5,
+    "barrier": 1.8188089681695452,
+    "reaction": -21.79495934693862,
+    "residual": 0.0023237354089980294,
     "barrier_per_replica": [
-      1.9851349143439982
+      1.8188089681695452
     ],
     "reaction_per_replica": [
-      -21.87866483854818
+      -21.79495934693862
     ],
     "n_valid_replicas": 1
   },
@@ -27,11 +27,11 @@
   "n_acceptable_pairs": 16,
   "tolerance_kcal_mol": 0.5,
   "acceptable_alpha_range": [
-    -78.0,
-    -76.5
+    -77.5,
+    -76.0
   ],
   "acceptable_H12_range": [
-    101.0,
+    100.5,
     104.0
   ],
   "H12_at_scan_edge": false,

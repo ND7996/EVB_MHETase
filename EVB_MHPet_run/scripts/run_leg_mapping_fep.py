@@ -10,7 +10,7 @@ from protocol_checks import validate_schedule, validate_start, validate_equilibr
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from evb_leg_common import build_leg, default_args, P
-from water_restraint import reactive_indices, add_water_restraint, distances_from_structure
+from water_restraint import reactive_indices, add_water_restraint, add_orientation_restraint, distances_from_structure
 import numpy as np, openmm as mm
 from openmm import app, unit
 
@@ -23,8 +23,10 @@ ap.add_argument('--start-geometry', type=Path, default=None, help='PDB of the FI
 ap.add_argument('--smoke', action='store_true', help='plumbing test only: disables the protocol gates; results are NOT usable'); ap.add_argument('--run-dir', type=Path, default=P / 'runs/classical'); ap.add_argument('--out', type=Path)
 ap.add_argument('--timestep-fs', type=float, default=0.25)
 ap.add_argument('--no-water-restraint', action='store_true', help='leg 1 only: do NOT restrain the reacting water (not recommended: it leaves the pocket, see water_restraint.py)'); ap.add_argument('--water-r0-a', type=float, default=4.0, help='C1-Ow flat-bottom restraint distance in A (leg 1)')
+ap.add_argument('--restrain-orientation', action='store_true', help='leg 1 only: also restrain Hw2-NE2 (zero up to --orientation-r0-a); the R start structure must have been equilibrated with the same restraint (equilibrate_state.py --restrain-orientation)'); ap.add_argument('--orientation-r0-a', type=float, default=2.5, help='Hw2-NE2 flat-bottom restraint distance in A (leg 1)')
 a = ap.parse_args()
 if a.lambda_schedule is None and a.lambda_points < 2: raise SystemExit('Need at least two lambda points.')
+if a.restrain_orientation and a.leg != '1': raise SystemExit('--restrain-orientation applies to leg 1 only.')
 if not 0 < a.timestep_fs <= 0.5 or min(a.equil_steps,a.prod_steps,a.sample_interval,a.seed,a.replica,a.temperature,a.friction)<=0: raise SystemExit('Invalid positive simulation settings or timestep >0.5 fs.')
 if a.prod_steps%a.sample_interval: raise SystemExit('prod-steps must be divisible by sample-interval.')
 sched = [float(x) for x in a.lambda_schedule.split(',')] if a.lambda_schedule else [round(1 - i / (a.lambda_points - 1), 6) for i in range(a.lambda_points)]
@@ -37,6 +39,7 @@ if not a.smoke:
     if a.prod_steps*a.timestep_fs < 10000: problems.append('need >= 10 ps (steps x --timestep-fs >= 10,000 fs) production per window')
     if a.leg == '1' and a.start_geometry is not None and a.start_geometry.exists():
         _d = distances_from_structure(a.start_geometry)
+        if a.restrain_orientation and _d['Hw2-NE2_A'] > a.orientation_r0_a + 0.5: problems.append(f"Hw2-NE2 is {_d['Hw2-NE2_A']:.1f} A in the start structure (limit {a.orientation_r0_a + 0.5:.1f} A = restraint distance + 0.5 A): re-equilibrate R with scripts/equilibrate_state.py --restrain-water --restrain-orientation")
         if _d['C1-Ow_A'] > a.water_r0_a: problems.append(f"the reacting water is {_d['C1-Ow_A']:.1f} A from C1 in the start structure (limit {a.water_r0_a} A): re-equilibrate R with scripts/equilibrate_state.py --restrain-water")
     if problems: sys.exit('Refusing to sample:\n- ' + '\n- '.join(problems))
     eq_report = validate_equilibration(a.start_geometry, {'1':'R','2':'I'}[a.leg], a.temperature, a.run_dir/'solvated'/({'1':'R','2':'I'}[a.leg])/'system.xml.gz')
@@ -59,6 +62,10 @@ water_info = None
 if a.leg == '1' and not a.no_water_restraint:
     _ix = reactive_indices(); _f, _grp = add_water_restraint(scaf_sys, _ix['C1'], _ix['Ow'], r0_nm=a.water_r0_a / 10.0)
     water_info = {'pair': 'C1-Ow', 'r0_A': a.water_r0_a, 'k_kJ_mol_nm2': 4184.0, 'force_group': _grp, 'in_state_energies': False}; print('water restraint on C1-Ow:', water_info, flush=True)
+orient_info = None
+if a.leg == '1' and a.restrain_orientation:
+    _ix = reactive_indices(); _f, _grp = add_orientation_restraint(scaf_sys, _ix['Hw2'], _ix['NE2'], r0_nm=a.orientation_r0_a / 10.0)
+    orient_info = {'pair': 'Hw2-NE2', 'r0_A': a.orientation_r0_a, 'k_kJ_mol_nm2': 4184.0, 'force_group': _grp, 'in_state_energies': False}; print('orientation restraint on Hw2-NE2:', orient_info, flush=True)
 integ = mm.LangevinMiddleIntegrator(a.temperature * unit.kelvin, a.friction / unit.picosecond, a.timestep_fs * unit.femtoseconds); integ.setRandomNumberSeed(a.seed)
 plat = mm.Platform.getPlatformByName(a.platform)
 props = {'Precision':'mixed'} if a.platform in ('CUDA','OpenCL') else {}
@@ -74,7 +81,7 @@ sim.saveCheckpoint(str(out/'checkpoint.chk'))
 (out/'sampling_diagnostics.json').write_text(json.dumps(record_diagnostics(records), indent=2))
 (out / 'records.pkl').write_bytes(pickle.dumps(records))
 summ = {'complete': True, 'model_fingerprint': model_fingerprint(a.run_dir,P), 'start_geometry_sha256': sha256(geom), 'equilibration_seed': eq_report['seed'] if eq_report else None, 'timestep_fs':a.timestep_fs, 'production_ps_per_window':a.prod_steps*a.timestep_fs/1000, 'leg': a.leg, 'states': [S1, S2], 'replica': a.replica, 'seed': a.seed, 'windows': sched, 'n_records': len(records), 'equil_steps': a.equil_steps, 'prod_steps': a.prod_steps, 'sample_interval': a.sample_interval,
-        'temperature_K': a.temperature, 'platform': a.platform, 'start_geometry': str(geom), 'equilibrated_start_declared': bool(a.equilibrated_start), 'smoke_only': bool(a.smoke), 'water_restraint': water_info, 'wall_seconds': round(time.time() - t0, 1),
+        'temperature_K': a.temperature, 'platform': a.platform, 'start_geometry': str(geom), 'equilibrated_start_declared': bool(a.equilibrated_start), 'smoke_only': bool(a.smoke), 'water_restraint': water_info, 'orientation_restraint': orient_info, 'wall_seconds': round(time.time() - t0, 1),
         'record_type': type(records[0]).__name__ if records else None, 'record_fields': [f for f in dir(records[0]) if not f.startswith('_')][:30] if records else None}
 (out/'run_status.json').write_text(json.dumps({'complete':True,'smoke_only':bool(a.smoke)}))
 (out / 'run_summary.json').write_text(json.dumps(summ, indent=1)); print(json.dumps(summ, indent=1))

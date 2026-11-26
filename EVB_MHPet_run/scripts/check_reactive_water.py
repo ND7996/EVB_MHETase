@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from water_restraint import distances_from_structure, ROOT
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-ap.add_argument('files', nargs='*', type=Path); ap.add_argument('--max-c1-ow', type=float, default=4.0, help='A; default matches the restraint r0')
+ap.add_argument('files', nargs='*', type=Path); ap.add_argument('--max-c1-ow', type=float, default=4.0, help='A; default matches the restraint r0'); ap.add_argument('--max-hw2-ne2', type=float, default=None, help='A; if given (e.g. 3.0 = restraint 2.5 + 0.5), a structure whose Hw2-NE2 distance is larger is FAR too')
 a = ap.parse_args()
 files = a.files or sorted((ROOT / 'runs/classical/eq').glob('R*/equilibrated.cif')) + sorted((ROOT / 'runs/classical/eq').glob('R*/equilibrated.pdb')) + sorted((ROOT / 'runs/classical/solvated/R/short_run').glob('final.pdb'))
 if not files: sys.exit('no R structures found under runs/classical/eq (R*/equilibrated.cif); pass files explicitly')
@@ -19,8 +19,8 @@ for f in files:
     if f.parent.name[:1] in ('I', 'P') or f.parent.name.startswith(('leg2', 'solvated/I', 'solvated/P')):
         print(f'SKIP {f}: not an R structure (R atom indices do not apply)'); continue
     d = distances_from_structure(f)
-    ok = d['C1-Ow_A'] <= a.max_c1_ow
+    ok = d['C1-Ow_A'] <= a.max_c1_ow and (a.max_hw2_ne2 is None or d['Hw2-NE2_A'] <= a.max_hw2_ne2)
     bad += (not ok)
     print(f"{'OK  ' if ok else 'FAR '} C1-Ow {d['C1-Ow_A']:6.2f} A   Hw2-NE2 {d['Hw2-NE2_A']:6.2f} A   {f}")
-print('VERDICT:', 'OK' if not bad else f'{bad} structure(s) have the reacting water outside {a.max_c1_ow} A of C1: re-equilibrate R with --restrain-water')
+print('VERDICT:', 'OK' if not bad else f'{bad} structure(s) have the reacting water outside {a.max_c1_ow} A of C1' + (f' or Hw2-NE2 beyond {a.max_hw2_ne2} A' if a.max_hw2_ne2 is not None else '') + ': re-equilibrate R with --restrain-water' + (' --restrain-orientation' if a.max_hw2_ne2 is not None else ''))
 sys.exit(1 if bad else 0)
