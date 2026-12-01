@@ -1,0 +1,81 @@
+{
+ "replica": "replica1",
+ "leg": 1,
+ "bin_halfwidth_kcal_mol": 15.752820461607342,
+ "core_atoms": {
+  "C1": 41,
+  "O1": 43,
+  "Ow": 198,
+  "Hw2": 200,
+  "NE2": 183,
+  "ND1": 179,
+  "HD1": 180,
+  "OD2": 128
+ },
+ "highlight_pairs": [
+  [
+   "C1",
+   "Ow"
+  ],
+  [
+   "Hw2",
+   "NE2"
+  ]
+ ],
+ "structures": {
+  "RS": {
+   "frame": 162,
+   "window": 3,
+   "lambda": 0.94,
+   "gap_kcal_mol": 236.2998585112862,
+   "profile_x": -346.5620501553616,
+   "profile_y": 0.0,
+   "profile_gap_center": -236.54555711878547,
+   "sample_gap_E2_minus_E1": 236.54555711878547,
+   "distances_A": {
+    "C1-Ow": 2.489,
+    "Ow-Hw2": 0.978,
+    "Hw2-NE2": 2.003,
+    "ND1-HD1": 1.058,
+    "HD1-OD2": 1.629
+   },
+   "pdb": "RS.pdb"
+  },
+  "TS": {
+   "frame": 1311,
+   "window": 30,
+   "lambda": 0.4,
+   "gap_kcal_mol": -110.22296438157696,
+   "profile_x": 0.0,
+   "profile_y": 19.309926977047823,
+   "profile_gap_center": 110.01649303657611,
+   "sample_gap_E2_minus_E1": -110.01649303657611,
+   "distances_A": {
+    "C1-Ow": 1.712,
+    "Ow-Hw2": 1.235,
+    "Hw2-NE2": 1.205,
+    "ND1-HD1": 1.294,
+    "HD1-OD2": 1.157
+   },
+   "pdb": "TS.pdb"
+  },
+  "PS": {
+   "frame": 2011,
+   "window": 47,
+   "lambda": 0.06,
+   "gap_kcal_mol": -361.3819717121289,
+   "profile_x": 252.04512738571754,
+   "profile_y": 11.408464769991404,
+   "profile_gap_center": 362.06162042229363,
+   "sample_gap_E2_minus_E1": -362.06162042229363,
+   "distances_A": {
+    "C1-Ow": 1.433,
+    "Ow-Hw2": 1.728,
+    "Hw2-NE2": 1.014,
+    "ND1-HD1": 1.723,
+    "HD1-OD2": 0.975
+   },
+   "pdb": "PS.pdb"
+  }
+ }
+}

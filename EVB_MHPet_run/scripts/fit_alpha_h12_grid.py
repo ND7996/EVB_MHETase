@@ -164,6 +164,7 @@ def main():
     fig.colorbar(im, ax=ax[0], label='distance from targets (kcal/mol)')
     ax[0].plot([r['H12'] for r in acc], [r['alpha'] for r in acc], 'c.', ms=3, label=f'within {a.tol} ({len(acc)})'); ax[0].plot(best['H12'], best['alpha'], 'g*', ms=14, label='best')
     ax[0].set_xlabel('H12 (kcal/mol)'); ax[0].set_ylabel('alpha (kcal/mol)'); ax[0].set_title('alpha / H12 scan', fontsize=10); ax[0].legend(fontsize=8, loc='upper right')
+    prof_rows = []   # (replica, raw gap centre, plotted x, plotted y) of every point of the profile, for scripts/pick_structures.py
     def draw(axx):
         cols = plt.cm.tab10(np.arange(len(raws)))
         ymax = 0; ymin = 0; curves = []
@@ -171,8 +172,10 @@ def main():
             g, why = evaluate_pair(raw, names, S2, best['alpha'], best['H12'], analyze_evb_ground)
             if g is None: continue
             y = np.array([np.nan if v is None else v for v in g['evb_ground_kcal_mol']], float); x = np.array(raw['gap_centers_kcal_mol'], float)
+            i_, k_ = int(g['reactant']['index']), int(g['product']['index']); gaps_kept = x[min(i_, k_):max(i_, k_) + 1].copy()   # raw gap centres of the plotted points
             x, y = trim_to_path(g, x, y, a.xzero)
             curves.append((x, y, c, d.name, 0))
+            prof_rows.extend((d.name, float(gc), float(xx), float(yy)) for gc, xx, yy in zip(gaps_kept, x, y) if np.isfinite(yy))
         shift = 0.0
         if a.zero == 'lowest' and curves: shift = float(np.mean([-np.nanmin(y) for _, y, _, _, _ in curves]))   # all values >= 0 (mean shift; per-replica minima differ slightly)
         for x, y, c, name, j in curves:
@@ -184,8 +187,10 @@ def main():
         axx.set_xlabel('reaction coordinate'); axx.set_ylabel('free energy (kcal/mol)')
         axx.legend(frameon=False, fontsize=8)
     draw(ax[1]); fig.tight_layout()
+    with open(out.with_name(out.name + '_profile.csv'), 'w', newline='') as fh:
+        wr = csv.writer(fh); wr.writerow(['replica', 'gap_center_kcal_mol', 'x_plot', 'y_plot_kcal_mol']); wr.writerows(prof_rows)
     fig.savefig(out.with_name(out.name + '.png'), dpi=150); plt.close(fig)
     f2, a2 = plt.subplots(figsize=(7.5, 5)); draw(a2); f2.tight_layout(); f2.savefig(out.with_name(out.name + '_profile.png'), dpi=180); f2.savefig(out.with_name(out.name + '_profile.svg')); plt.close(f2)
-    print('wrote', out.with_name(out.name + '.png'), out.with_name(out.name + '_profile.png'), out.with_name(out.name + '.json'), out.with_name(out.name + '_grid.csv'))
+    print('wrote', out.with_name(out.name + '.png'), out.with_name(out.name + '_profile.png'), out.with_name(out.name + '_profile.csv'), out.with_name(out.name + '.json'), out.with_name(out.name + '_grid.csv'))
 
 if __name__ == '__main__': main()
