@@ -8,14 +8,14 @@
 #   2. step 1    (GPU)  cluster/run_pedro_step.sbatch STEP=1  R equilibration + 51 windows, both water restraints                  [MAXGPU at a time, default 2]
 #   3. step 2    (GPU)  cluster/run_pedro_step.sbatch STEP=2  I equilibration + 51 windows, no restraints                           [MAXGPU at a time, default 2; SERIAL=1 waits for step 1]
 #   4. analysis  (CPU)  cluster/analyze_pedro.sbatch          window check + fixed alpha/H12 evaluation; the wildtype task runs first (reference + grid refit)
-# Options (environment): MAXGPU=2 MAXPREP=4 REPLICA=1 PLAT=OpenCL SERIAL=0|1 GPU_PARTITION=gpu CPU_PARTITION=<name> DRY_RUN=1
+# Options (environment): MAXGPU=2 MAXPREP=4 REPLICA=1 PLAT=OpenCL SERIAL=0|1 GPU_PARTITION=gpu CPU_PARTITION=gpu DRY_RUN=1 (CPU jobs default to the gpu partition)
 # Safe to run again: finished preparations, equilibrations and samplings are skipped; unfinished folders are renamed, never deleted. Results stay in runs/ (not committed).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 LIST=cluster/pedro_variants.txt; N=$(wc -l < "$LIST")
 if [ -n "${ONLY:-}" ]; then ARR=""; for v in $ONLY; do i=$(grep -n -x "$v" "$LIST" | cut -d: -f1); [ -n "$i" ] || { echo "unknown structure $v (see $LIST)"; exit 1; }; ARR="$ARR,$i"; done; ARR="${ARR#,}"; else ARR="1-$N"; fi
 MAXGPU="${MAXGPU:-2}"; MAXPREP="${MAXPREP:-4}"; export REPLICA="${REPLICA:-1}" PLAT="${PLAT:-OpenCL}"
-GP=(--partition="${GPU_PARTITION:-gpu}"); CP=(); [ -n "${CPU_PARTITION:-}" ] && CP=(--partition="$CPU_PARTITION")
+GP=(--partition="${GPU_PARTITION:-gpu}"); CP=(--partition="${CPU_PARTITION:-gpu}")   # CPU jobs also go to the gpu partition (compute02): the conda module only exists there, vcompute* have none
 for f in cluster/prep_pedro.sbatch cluster/run_pedro_step.sbatch cluster/analyze_pedro.sbatch scripts/pedro/prepare_variant.sh scripts/pedro/make_inputs.py; do [ -e "$f" ] || { echo "MISSING $f"; exit 1; }; done
 for v in $(cat "$LIST"); do ls all_structs/snapshots/${v}_model*.pdb >/dev/null 2>&1 || { echo "MISSING snapshot for $v: git lfs/pull all_structs/snapshots"; exit 1; }; done
 head -c 200 all_structs/snapshots/wildtype_model*.pdb | grep -q "^version https://git-lfs" && { echo "all_structs/snapshots files are Git LFS pointers: run git lfs pull"; exit 1; }
