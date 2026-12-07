@@ -4,7 +4,7 @@
 #   the Pedro wildtype (runs/pedro/wildtype/legN_eval.json, made by the wildtype task of this same script) when it exists. The wildtype task also grid-fits alpha/H12 on the
 #   Pedro wildtype (plots/pedro_wildtype_leg*_grid) so you can see whether the old values still reproduce 19.35 / 1.86 before trusting the mutant numbers.
 #SBATCH --cpus-per-task=4
-#SBATCH --mem=8G
+#SBATCH --mem=3G
 #SBATCH --time=04:00:00
 #SBATCH --job-name=an
 #SBATCH --output=logs/pedro_%x_%A_%a.out

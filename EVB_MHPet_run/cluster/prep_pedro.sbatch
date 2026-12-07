@@ -1,8 +1,8 @@
 #!/bin/bash
-# CPU job: prepare ONE Pedro structure (array index = line of cluster/pedro_variants.txt): dry inputs, solvation, relaxations, I, scaffolds. About 15-30 min.
+# CPU job: prepare ONE Pedro structure (array index = line of cluster/pedro_variants.txt): dry inputs, solvation, relaxations, I, scaffolds. About 15-30 min. Peak memory measured about 0.5 GB, so it asks for only 1200M (compute02 has little free memory while another job runs there).
 # Normally submitted by cluster/submit_pedro_all.sh. Add --partition=<cpu partition> if your default partition has no CPUs for you.
-#SBATCH --cpus-per-task=4
-#SBATCH --mem=10G
+#SBATCH --cpus-per-task=2
+#SBATCH --mem=1200M
 #SBATCH --time=04:00:00
 #SBATCH --job-name=prep
 #SBATCH --output=logs/pedro_%x_%A_%a.out
