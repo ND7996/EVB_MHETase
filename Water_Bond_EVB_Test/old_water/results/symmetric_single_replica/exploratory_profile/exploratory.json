@@ -1,8 +1,0 @@
-{
-  "validated": false,
-  "fit_file": "/workspace/setup/single-water-j6fxbw4k/fit/fit_exploratory.json",
-  "warnings": [],
-  "validation_errors": [
-    "Only one replica: independent repeatability has not been validated."
-  ]
-}

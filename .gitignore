@@ -14,3 +14,5 @@ mhetase_openmm_inputs/external_reference/Pedro_2023_MD_SMD_data.tar.bz2
 
 # Local scratch timer file.
 /timer.dat
+
+EVB_MHPet_run/all_structs/

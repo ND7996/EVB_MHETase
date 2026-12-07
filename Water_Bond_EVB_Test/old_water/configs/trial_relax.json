@@ -1,6 +1,0 @@
-{
-  "schema": "water_evb_endpoint_relaxation_v1",
-  "status": "reviewed_ready",
-  "minimizer_max_iterations": 5000,
-  "note": "Short endpoint minimization for software execution trial only. Parameters are illustrative and not validated for chemistry."
-}

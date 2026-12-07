@@ -1,8 +1,0 @@
-{
-  "schema": "water_evb_sampling_diagnostics_v1",
-  "temperature_kelvin": 300.0,
-  "n_gap_bins": 40,
-  "min_points_per_bin": 20,
-  "max_edge_hysteresis_kcal_mol": 2.0,
-  "note": "Diagnostic thresholds for trial evaluation; passing these alone does not establish chemical accuracy."
-}
