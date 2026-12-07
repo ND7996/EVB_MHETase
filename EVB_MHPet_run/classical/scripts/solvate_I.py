@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np, openmm as mm
 from openmm import app, unit
 from parmed.amber import AmberOFFLibrary
-from build_lab_amber_candidate import ROOT
+from build_lab_amber_candidate import ROOT,INPUTS
 from build_lab_amber_I import add_exact_local_forces
 
 ap = argparse.ArgumentParser(); ap.add_argument('--run-dir', type=Path, required=True); a = ap.parse_args()
@@ -30,7 +30,7 @@ terms = add_exact_local_forces(system, mm.XmlSerializer.deserialize((templates /
 nb = next(f for f in system.getForces() if isinstance(f, mm.NonbondedForce)); q = sum(nb.getParticleParameters(i)[0].value_in_unit(unit.elementary_charge) for i in range(total))
 if abs(q) > 1e-4: raise ValueError(f'I not neutral: {q}')
 # maps: original-file indices are preserved by the builders (atom order unchanged)
-cm = json.loads(gzip.decompress((ROOT / 'inputs/coordinates/../../../docs/candidate_R_path_P_map.json.gz').read_bytes())) if False else json.load(gzip.open(ROOT.parent / 'docs/candidate_R_path_P_map.json.gz'))
+cm = json.loads(gzip.decompress((ROOT / 'inputs/coordinates/../../../docs/candidate_R_path_P_map.json.gz').read_bytes())) if False else json.load(gzip.open(Path(os.environ['MHPET_DOCS_MAP']) if os.environ.get('MHPET_DOCS_MAP') else ROOT.parent / 'docs/candidate_R_path_P_map.json.gz'))
 R_to_I = [(int(i), int(j)) for i, j in cm['R_to_path_indices']]
 _p2i = run / 'I_input/path_to_I_indices.json'
 if _p2i.exists() and os.environ.get('MHPET_I_SOURCE', '').endswith('optionB.pdb'):   # option B (HIE486 + ASH450): compose through the proton move (path His HD1 -> Asp HD2)

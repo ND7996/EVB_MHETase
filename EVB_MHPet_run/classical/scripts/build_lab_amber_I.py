@@ -25,6 +25,7 @@ from openmm import app,unit
 from parmed.amber import AmberOFFLibrary
 
 ROOT=Path(__file__).resolve().parents[1]
+INPUTS=Path(os.environ['MHPET_INPUT_DIR']) if os.environ.get('MHPET_INPUT_DIR') else ROOT/'inputs/coordinates'   # per-structure override (Pedro variants): MHPET_INPUT_DIR
 ANCHORS={'N','H','CA','HA','CB','HB2','HB3','C','O'}
 STM_ROLE={'C5':'CB','H10':'HB2','H11':'HB3'}   # the STM library names the Ser side-chain carbon/hydrogens C5/H10/H11; Amber backbone classes call them CB/HB2/HB3
 
@@ -167,7 +168,7 @@ PATCH_REPORT={}
 def patch_path_bonds(pdb):
     """relay_path_candidate.pdb has NO intra-residue bonds for residue 183. Take R's SMT183 bonds by atom name (same names) and add the two bonds
     that define the tetrahedral intermediate: C1-OH and OH-HH (the former water oxygen/hydrogen carried as OH/HH in the path file)."""
-    R=app.PDBFile(str(ROOT/'inputs/coordinates/mhetase_P3_reactant_endpoint.pdb'))
+    R=app.PDBFile(str(INPUTS/'mhetase_P3_reactant_endpoint.pdb'))
     rres=[r for r in R.topology.residues() if r.id=='183' and r.name=='SMT'][0];rids={a.index for a in rres.atoms()}
     rb={frozenset((a.name,b.name)) for a,b in R.topology.bonds() if a.index in rids and b.index in rids}
     pres=[r for r in pdb.topology.residues() if r.id=='183' and r.name=='SMT'][0];byname={a.name:a for a in pres.atoms()}
@@ -189,7 +190,7 @@ def patch_path_bonds(pdb):
 
 def build(state,template_dir,out):
     name={'R':'STP','I':'STM','P':'TPA'}[state];lib=AmberOFFLibrary.parse(str(ROOT/(name+'.lib')))[name]
-    source=ROOT/'inputs/coordinates'/{'R':'mhetase_P3_reactant_endpoint.pdb','I':'relay_path_candidate.pdb','P':'mhetase_P3_product_endpoint_candidate.pdb'}[state]
+    source=INPUTS/{'R':'mhetase_P3_reactant_endpoint.pdb','I':'relay_path_candidate.pdb','P':'mhetase_P3_product_endpoint_candidate.pdb'}[state]
     if state=='I' and os.environ.get('MHPET_I_SOURCE'):source=Path(os.environ['MHPET_I_SOURCE'])   # path snapshot re-expressed in R's frame (scripts/make_I_in_R_frame.py)
     pdb=app.PDBFile(str(source))
     if state=='I':patch_path_bonds(pdb)

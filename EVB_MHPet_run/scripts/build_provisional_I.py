@@ -6,7 +6,7 @@ Prerequisite: `two_step_protocol.py --mode prepare --run` (runs/classical). Step
 Not a validated TI2; it only supplies a third classical state."""
 import argparse, gzip, json, os, subprocess, sys
 from pathlib import Path
-P = Path(__file__).resolve().parents[1]; run = P / 'runs/classical'
+P = Path(__file__).resolve().parents[1]; run = Path(os.environ['MHPET_RUN_DIR']) if os.environ.get('MHPET_RUN_DIR') else P / 'runs/classical'
 ap = argparse.ArgumentParser(description=__doc__); ap.add_argument('--microstate', choices=['A', 'B'], default='B'); a = ap.parse_args()
 if not (run / 'solvated/R/system.xml.gz').exists(): sys.exit('Run two_step_protocol.py --mode prepare --run first.')
 if (run / 'solvated/I').exists() or (run / 'dry/I').exists(): sys.exit('runs/classical/solvated/I or dry/I exists; remove them (and the R_to_I / I_to_P maps) to rebuild.')

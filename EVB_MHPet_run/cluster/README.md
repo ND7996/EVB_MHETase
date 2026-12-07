@@ -38,3 +38,12 @@ rsync -av cluster_host:~/EVB_MHETase/EVB_MHPet_run/plots/ ./plots/
 # records are needed locally only to re-run scans: rsync -av --include='*/' --include='records.pkl' --include='run_summary.json' --exclude='*' cluster_host:.../runs/classical/leg1_R_I_fep/ runs/classical/leg1_R_I_fep/
 ```
 Then on the laptop: `python scripts/eval_fixed_params.py ...` for fixed-parameter evaluation, and commit plots, scripts and the proposal (not `runs/`).
+
+## 6. Pedro's structures (wildtype + 15 mutants)
+Same settings as the Pinto-structure wildtype, one array task per structure. Full description: `docs/PEDRO_STRUCTURES_PROTOCOL.md`.
+```bash
+git pull                                              # snapshots are in all_structs/snapshots (plain files)
+bash cluster/submit_pedro_all.sh                      # prep (CPU) -> step 1 (GPU) -> step 2 (GPU) -> analysis (CPU), all 16 structures
+ONLY="wildtype" bash cluster/submit_pedro_all.sh      # or the wildtype alone first
+```
+Options: `MAXGPU=2` (GPU tasks at a time per array), `SERIAL=1` (step 2 waits for step 1), `REPLICA=2`, `CPU_PARTITION=<name>`, `DRY_RUN=1`. Results stay in `runs/pedro/` (git-ignored).

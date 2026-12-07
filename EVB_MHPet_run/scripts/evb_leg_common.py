@@ -16,7 +16,7 @@ from evbopenmm.system import EVBSystem
 
 
 def default_args(leg, run_dir=None, write=True):
-    ns = argparse.Namespace(); ns.leg = str(leg); ns.run_dir = Path(run_dir) if run_dir else P / 'runs/classical'
+    ns = argparse.Namespace(); ns.leg = str(leg); ns.run_dir = Path(run_dir) if run_dir else (Path(os.environ['MHPET_RUN_DIR']) if os.environ.get('MHPET_RUN_DIR') else P / 'runs/classical')
     ns.params = P / 'configs/reactive_parameters_literature_v1.json'; ns.qm_region = P / 'configs/qm_region_P3_candidate.json'
     ns.cutoff_nm = 1.0; ns.output = None; ns.write = write; return ns
 
@@ -38,7 +38,7 @@ def build_leg(a):
 
     R2I = dict(pairs('R_to_I_indices.json.gz')); I2P = dict(pairs('I_to_P_indices.json.gz')); R2P = dict(pairs('R_to_P_indices.json.gz'))
     # original R PDB (dry atoms keep their index in every solvated state)
-    orig = app.PDBFile(str(P / 'classical/inputs/coordinates/mhetase_P3_reactant_endpoint.pdb'))
+    orig = app.PDBFile(str((Path(os.environ['MHPET_INPUT_DIR']) if os.environ.get('MHPET_INPUT_DIR') else P / 'classical/inputs/coordinates') / 'mhetase_P3_reactant_endpoint.pdb'))
     oidx = {(a_.residue.chain.id, str(a_.residue.id), a_.name): a_.index for a_ in orig.topology.atoms()}
     to_state = {'R': lambda i: i, 'I': lambda i: R2I[i], 'P': lambda i: R2P[i]}
     names = {'C1': ('1', '183', 'C1'), 'O1': ('1', '183', 'O1'), 'Ow': ('1', '562', 'O'), 'Hw2': ('1', '562', 'H2'), 'NE2': ('1', '486', 'NE2'),

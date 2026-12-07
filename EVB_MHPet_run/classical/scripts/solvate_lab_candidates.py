@@ -14,7 +14,7 @@ import numpy as np
 import openmm as mm
 from openmm import app,unit
 from parmed.amber import AmberOFFLibrary
-from build_lab_amber_candidate import ROOT,add_exact_local_forces
+from build_lab_amber_candidate import ROOT,INPUTS,add_exact_local_forces
 
 
 def reference_lookup(pdb,state):
@@ -29,13 +29,13 @@ def prepare(dry_dir,template_dir,out,seed=7001):
     if n!=pdb['P'].topology.getNumAtoms():raise ValueError('Unequal R/P dry particle counts.')
     ff={s:app.ForceField(str(dry_dir/s/'lab_residue.ffxml'),'amber14/protein.ff14SB.xml','amber14/tip3p.xml',str(dry_dir/s/'backbone_interface.ffxml')) for s in ('R','P')}
     # The original atom names establish the pre-rename index mapping.
-    originals={s:app.PDBFile(str(ROOT/'inputs/coordinates'/('mhetase_P3_reactant_endpoint.pdb' if s=='R' else 'mhetase_P3_product_endpoint_candidate.pdb'))) for s in ('R','P')}
+    originals={s:app.PDBFile(str(INPUTS/('mhetase_P3_reactant_endpoint.pdb' if s=='R' else 'mhetase_P3_product_endpoint_candidate.pdb'))) for s in ('R','P')}
     refs={s:reference_lookup(originals[s],s) for s in ('R','P')}
-    raw=json.loads(gzip.decompress((ROOT/'inputs/coordinates/mhetase_P3_R_to_P_mapping.json.gz').read_bytes()))
+    raw=json.loads(gzip.decompress((INPUTS/'mhetase_P3_R_to_P_mapping.json.gz').read_bytes()))
     pairs=[(refs['R'][tuple(a)],refs['P'][tuple(b)]) for a,b in raw['pairs']]
     if len(pairs)!=n or len({i for i,j in pairs})!=n or len({j for i,j in pairs})!=n:raise ValueError('Dry map is not one-to-one and complete.')
     random.seed(seed);r=app.Modeller(pdb['R'].topology,pdb['R'].positions)
-    box_record=json.loads((ROOT/'inputs/coordinates/box_vectors.json').read_text())
+    box_record=json.loads((INPUTS/'box_vectors.json').read_text())
     box=tuple(mm.Vec3(*v) for v in box_record['vectors_nm'])*unit.nanometer
     r.addSolvent(ff['R'],model='tip3p',boxVectors=box,neutralize=True,ionicStrength=0*unit.molar)
     if not np.allclose(r.positions.value_in_unit(unit.nanometer)[:n],pdb['R'].positions.value_in_unit(unit.nanometer),atol=1e-10):raise ValueError('Solvation moved/replaced original mapped solute particles.')

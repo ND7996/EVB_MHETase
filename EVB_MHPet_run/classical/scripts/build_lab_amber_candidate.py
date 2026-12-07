@@ -11,6 +11,7 @@ import copy
 import itertools
 import io
 import json
+import os
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -21,6 +22,7 @@ from openmm import app,unit
 from parmed.amber import AmberOFFLibrary
 
 ROOT=Path(__file__).resolve().parents[1]
+INPUTS=Path(os.environ['MHPET_INPUT_DIR']) if os.environ.get('MHPET_INPUT_DIR') else ROOT/'inputs/coordinates'   # per-structure override (Pedro variants): MHPET_INPUT_DIR
 ANCHORS={'N','H','CA','HA','CB','HB2','HB3','C','O'}
 
 
@@ -150,7 +152,7 @@ def add_exact_local_forces(system,component,indices):
 
 def build(state,template_dir,out):
     name='STP' if state=='R' else 'TPA';lib=AmberOFFLibrary.parse(str(ROOT/(name+'.lib')))[name]
-    source=ROOT/'inputs/coordinates'/('mhetase_P3_reactant_endpoint.pdb' if state=='R' else 'mhetase_P3_product_endpoint_candidate.pdb')
+    source=INPUTS/('mhetase_P3_reactant_endpoint.pdb' if state=='R' else 'mhetase_P3_product_endpoint_candidate.pdb')
     pdb=app.PDBFile(str(source));top,mapping,symmetries=mapped_topology(pdb,lib,name)
     component=mm.XmlSerializer.deserialize((template_dir/name/'internal_template_system.xml').read_text())
     text=custom_xml(template_dir/name/'lab_template.ffxml',component,lib,name)

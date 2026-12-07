@@ -20,10 +20,11 @@ Atoms are looked up as evb_leg_common.py does: chain '1', residue id and name in
 """
 from pathlib import Path
 import itertools
+import os
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-DRY_R_PDB = ROOT / 'classical/inputs/coordinates/mhetase_P3_reactant_endpoint.pdb'
+DRY_R_PDB = (Path(os.environ['MHPET_INPUT_DIR']) if os.environ.get('MHPET_INPUT_DIR') else ROOT / 'classical/inputs/coordinates') / 'mhetase_P3_reactant_endpoint.pdb'   # MHPET_INPUT_DIR: per-structure (Pedro variants) override
 ATOMS = {'C1': ('1', '183', 'C1'), 'Ow': ('1', '562', 'O'), 'Hw2': ('1', '562', 'H2'), 'NE2': ('1', '486', 'NE2')}
 KCAL = 4.184
 R0_NM_DEFAULT = 0.40            # 4.0 A (the starting structure has 3.3 A)

@@ -5,13 +5,13 @@ so R's solvent cannot be placed around it. Build a PROVISIONAL I coordinate file
   2. atoms of the reacting residues (ligand unit 183 [incl. former water O/H], His486, Asp450) take the fitted PATH coordinates;
   3. every other atom takes R's coordinates.
 Same atom order as relay_path_candidate.pdb (so the candidate maps still apply). Not a validated TI2. Output: runs/classical/I_input/relay_path_R_frame.pdb"""
-import argparse, gzip, json
+import argparse, gzip, json, os
 from pathlib import Path
 import numpy as np, openmm.app as app, openmm.unit as u
-P = Path(__file__).resolve().parents[1]; C = P / 'classical/inputs/coordinates'
-ap = argparse.ArgumentParser(); ap.add_argument('--shell-nm', type=float, default=1.0); ap.add_argument('--out', type=Path, default=P / 'runs/classical/I_input/relay_path_R_frame.pdb'); a = ap.parse_args()
+P = Path(__file__).resolve().parents[1]; C = Path(os.environ['MHPET_INPUT_DIR']) if os.environ.get('MHPET_INPUT_DIR') else P / 'classical/inputs/coordinates'; RUN = Path(os.environ['MHPET_RUN_DIR']) if os.environ.get('MHPET_RUN_DIR') else P / 'runs/classical'
+ap = argparse.ArgumentParser(); ap.add_argument('--shell-nm', type=float, default=1.0); ap.add_argument('--out', type=Path, default=RUN / 'I_input/relay_path_R_frame.pdb'); a = ap.parse_args()
 R = app.PDBFile(str(C / 'mhetase_P3_reactant_endpoint.pdb')); Pa = app.PDBFile(str(C / 'relay_path_candidate.pdb'))
-m = json.load(gzip.open(P / 'docs/candidate_R_path_P_map.json.gz')); rp = {int(i): int(j) for i, j in m['R_to_path_indices']}
+m = json.load(gzip.open(Path(os.environ['MHPET_DOCS_MAP']) if os.environ.get('MHPET_DOCS_MAP') else P / 'docs/candidate_R_path_P_map.json.gz')); rp = {int(i): int(j) for i, j in m['R_to_path_indices']}
 xr = np.array(R.positions.value_in_unit(u.angstrom)); xa = np.array(Pa.positions.value_in_unit(u.angstrom))
 Ratoms = list(R.topology.atoms()); Patoms = list(Pa.topology.atoms())
 c1 = [x.index for x in Ratoms if x.residue.id == '183' and x.name == 'C1'][0]
