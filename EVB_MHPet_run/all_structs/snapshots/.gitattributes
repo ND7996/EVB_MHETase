@@ -1,0 +1,2 @@
+# Snapshots are small (~5.6 MB each): store as normal git files, not LFS
+*.pdb -filter -diff -merge text
