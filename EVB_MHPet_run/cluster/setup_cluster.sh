@@ -3,7 +3,7 @@
 # Edit the module line for your cluster (names differ: `module avail cuda`, `module avail miniconda`).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-source cluster/conda_init.sh   # finds conda (module, CONDA_MODULE, CONDA_SH or a usual folder)
+MHPET_NO_DIRECT=1 source cluster/conda_init.sh   # finds conda (module, CONDA_MODULE, CONDA_SH or a usual folder)
 if ! conda env list | grep -q '^mhpet-two-step '; then conda env create -f environment.yml; fi
 conda activate mhpet-two-step
 mkdir -p logs runs
