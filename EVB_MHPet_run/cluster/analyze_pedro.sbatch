@@ -10,8 +10,7 @@
 #SBATCH --output=logs/pedro_%x_%A_%a.out
 set -uo pipefail
 cd "${SLURM_SUBMIT_DIR:-$PWD}"
-set +u; module load conda/miniconda3; set -u
-source "$(conda info --base)/etc/profile.d/conda.sh"; conda activate mhpet-two-step
+source cluster/conda_init.sh; set +u; conda activate "${CONDA_ENV:-mhpet-two-step}"; set -u
 IDX="${SLURM_ARRAY_TASK_ID:?submit with sbatch --array}"; V=$(sed -n "${IDX}p" cluster/pedro_variants.txt); R="${REPLICA:-1}"
 A1="${A1:-94.5}"; H1="${H1:-76.5}"; A2="${A2:--76.5}"; H2="${H2:-102.5}"
 RUN="runs/pedro/$V/classical"; B="runs/pedro/$V"; mkdir -p plots

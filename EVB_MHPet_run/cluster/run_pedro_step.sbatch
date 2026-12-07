@@ -15,8 +15,7 @@
 #SBATCH --output=logs/pedro_%x_%A_%a.out
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:-$PWD}"
-set +u; module load conda/miniconda3; set -u
-source "$(conda info --base)/etc/profile.d/conda.sh"; conda activate mhpet-two-step
+source cluster/conda_init.sh; set +u; conda activate "${CONDA_ENV:-mhpet-two-step}"; set -u
 STEP="${STEP:?set STEP=1 or STEP=2}"; IDX="${SLURM_ARRAY_TASK_ID:?submit with sbatch --array}"; R="${REPLICA:-1}"; PLAT="${PLAT:-OpenCL}"
 V=$(sed -n "${IDX}p" cluster/pedro_variants.txt); [ -n "$V" ] || { echo "no variant at line $IDX of cluster/pedro_variants.txt"; exit 2; }
 RUN="runs/pedro/$V/classical"
