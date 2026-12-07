@@ -10,7 +10,7 @@
 #SBATCH --partition=gpu
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=4
-#SBATCH --mem=12G
+#SBATCH --mem=4G
 #SBATCH --time=96:00:00
 #SBATCH --output=logs/pedro_%x_%A_%a.out
 set -euo pipefail
