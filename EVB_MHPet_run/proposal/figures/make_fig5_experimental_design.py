@@ -1,69 +1,72 @@
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, Rectangle
+from matplotlib.patches import FancyBboxPatch, Rectangle, Circle
 plt.rcParams["font.family"]="DejaVu Sans"
-INK="#222222"; BLUE="#1f6fb2"; RED="#c0392b"; GREY="#888888"; LIGHT="#eef2f9"
-fig=plt.figure(figsize=(14.4,7.8),dpi=150)
-ax=fig.add_axes([0,0,1,1]); ax.set_xlim(0,144); ax.set_ylim(0,78); ax.axis("off")
-def rbox(x,y,w,h,fc="white",ec=INK,lw=2,ls="-"):
-    ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle="round,pad=0.0,rounding_size=1.6",fc=fc,ec=ec,lw=lw,ls=ls))
-def arrow(x0,y0,x1,y1,c=INK,lw=2.2):
-    ax.annotate("",xy=(x1,y1),xytext=(x0,y0),arrowprops=dict(arrowstyle="-|>",lw=lw,color=c,shrinkA=0,shrinkB=0))
-# ---------- a: pipeline
-ax.text(1.5,75.2,"a",fontsize=19,fontweight="bold",va="center")
-ax.text(6,75.2,"What is run for every structure",fontsize=13.5,fontweight="bold",va="center")
-boxes=[("Structures","WT + 15 mutants\nPedro MD models,\none frame each",LIGHT),
-       ("Build","lab reactive geometry,\nshared TIP3P + Na⁺ box,\nrelax R, I, P","white"),
-       ("EVB, both steps","Step 1: RS → I (restrained)\nStep 2: I → P\n51 λ windows, 1.02 ns each","white"),
-       ("Fixed α, H12","fitted once on the WT,\nthen kept for all mutants","white"),
-       ("Result per structure","ΔG‡ and ΔG₀ for each step,\nΔΔG‡ relative to WT","white")]
-bw=24.0; gap=4.6; x=1.5; y0=57; h=14
+INK="#222222"; BLUE="#1f6fb2"; LB="#6fa3d1"; RED="#c0392b"; GREY="#7a7a7a"; PALE="#eef2f9"
+W,H=90,92
+fig=plt.figure(figsize=(9,9.5),dpi=250)
+ax=fig.add_axes([0,0,1,1]); ax.set_xlim(0,W); ax.set_ylim(-3,H); ax.axis("off")
+def rbox(x,y,w,h,fc="white",ec=INK,lw=1.8):
+    ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle="round,pad=0,rounding_size=1.4",fc=fc,ec=ec,lw=lw))
+def arrow(x0,y0,x1,y1):
+    ax.annotate("",xy=(x1,y1),xytext=(x0,y0),arrowprops=dict(arrowstyle="-|>",lw=2,color=INK,shrinkA=0,shrinkB=0))
+def head(n,t,y):
+    ax.add_patch(Circle((3.2,y),2.1,fc=INK,ec=INK)); ax.text(3.2,y-0.05,n,color="white",ha="center",va="center",fontsize=13,fontweight="bold")
+    ax.text(7,y,t,va="center",fontsize=13.5,fontweight="bold")
+# ---- A
+head("A","What we do",89)
+boxes=[("1  Structures","wild type +\n15 mutants,\none MD frame each",PALE),
+       ("2  Two steps","Step 1: water attack\nStep 2: TPA release\n(51 λ windows each)","white"),
+       ("3  Same settings","α and H12 fitted\non the wild type,\nnever changed","white"),
+       ("4  Compare","barrier ΔG‡ of each\nmutant against\nthe wild type","white")]
+bw=19.6; gp=3.2; x=1.5; y0=68; h=15.5
 for i,(t,s,fc) in enumerate(boxes):
     rbox(x,y0,bw,h,fc=fc)
-    ax.text(x+bw/2,y0+h-2.6,t,ha="center",va="center",fontsize=12,fontweight="bold",color=INK)
-    ax.text(x+bw/2,y0+h/2-1.6,s,ha="center",va="center",fontsize=9.8,color=INK,linespacing=1.4)
-    if i<len(boxes)-1: arrow(x+bw+0.4,y0+h/2,x+bw+gap-0.4,y0+h/2)
-    x+=bw+gap
-# ---------- b: run matrix
-ax.text(1.5,50.2,"b",fontsize=19,fontweight="bold",va="center")
-ax.text(6,50.2,"Runs: one replica now, more later",fontsize=13.5,fontweight="bold",va="center")
-colx0=26; cw=7.6; cg=1.2; sg=7   # replica column width, gap, gap between steps
-rows=["WT","mutant 1","mutant 2","⋮","mutant 15"]
-rh=5.4; ytop=40.5
-def colpos(step,r): return colx0+step*(3*(cw+cg)+sg)+r*(cw+cg)
-for st,name in enumerate(["Step 1  (RS → I)","Step 2  (I → P)"]):
-    ax.text(colpos(st,0)+1.5*(cw+cg)-cg/2,ytop+5.6,name,ha="center",fontsize=11.5,fontweight="bold",color=BLUE)
-    for r,lab in enumerate(["rep 1","rep 2","rep 3 …"]):
-        ax.text(colpos(st,r)+cw/2,ytop+2.3,lab,ha="center",fontsize=9.3,color=INK if r==0 else GREY)
-for i,nm in enumerate(rows):
-    y=ytop-(i+1)*rh+0.8
-    ax.text(colx0-2,y+rh/2-0.8,nm,ha="right",va="center",fontsize=10.5,color=INK if nm=="WT" else GREY,fontweight="bold" if nm=="WT" else "normal")
-    if nm=="⋮": continue
-    for st in (0,1):
-        for r in range(3):
-            if r==0: ax.add_patch(Rectangle((colpos(st,r),y),cw,rh-1.6,fc=BLUE,ec=INK,lw=1.2))
-            else: ax.add_patch(Rectangle((colpos(st,r),y),cw,rh-1.6,fc="white",ec=GREY,lw=1.3,ls=(0,(3,2))))
-# legend and counts
-lx=colx0; ly=8.6
-ax.add_patch(Rectangle((lx,ly),4,2.6,fc=BLUE,ec=INK,lw=1.2)); ax.text(lx+5.4,ly+1.3,"now: replica 1 of each step",va="center",fontsize=9.8)
-ax.add_patch(Rectangle((lx+42,ly),4,2.6,fc="white",ec=GREY,lw=1.3,ls=(0,(3,2)))); ax.text(lx+47.4,ly+1.3,"later: replicas with new seeds",va="center",fontsize=9.8,color=GREY)
-ax.text(lx-1,4.3,"now: 16 structures × 2 steps × 1 replica = 32 runs      n = 3: 96 runs\neach run ≈ 1 ns of production, about one GPU day",fontsize=9.8,va="center",color=INK,linespacing=1.5)
-# ---------- c: what the barplot shows
-cx0=97.5
-ax.text(cx0-5.5,50.2,"c",fontsize=19,fontweight="bold",va="center")
-ax.text(cx0,50.2,"Barplot of ΔG‡",fontsize=13.5,fontweight="bold",va="center")
-def bars(x0,title,err):
-    ax.plot([x0,x0],[11,43],color=INK,lw=1.6); ax.plot([x0,x0+21],[11,11],color=INK,lw=1.6)
-    for k,hh in enumerate([27,19,23]):
-        xb=x0+1.8+k*6.4
-        ax.add_patch(Rectangle((xb,11),4.6,hh*0.82,fc=BLUE if k==0 else "#6fa3d1",ec=INK,lw=1.2))
+    ax.text(x+bw/2,y0+h-2.6,t,ha="center",va="center",fontsize=11,fontweight="bold")
+    ax.text(x+bw/2,y0+h/2-2.2,s,ha="center",va="center",fontsize=9.6,linespacing=1.45)
+    if i<3: arrow(x+bw+0.3,y0+h/2,x+bw+gp-0.3,y0+h/2)
+    x+=bw+gp
+# ---- B
+head("B","How many runs",63)
+ax.text(7,60.3,"one square = one run (one step of one structure, about one GPU day)",fontsize=9.3,color=GREY,va="center")
+cw=1.4; pitch=1.7; rh=2.6
+def grid(x0,rows,ytop,title,tcol,sub):
+    gx=x0+16*pitch-0.3
+    ax.text((x0+gx)/2,ytop+4.0,title,ha="center",fontsize=11.5,fontweight="bold",color=tcol)
+    ax.text(x0+cw/2,ytop+1.4,"WT",ha="center",fontsize=8.8,fontweight="bold",va="bottom")
+    ax.plot([x0+pitch+0.2,gx],[ytop+1.2,ytop+1.2],color=GREY,lw=1)
+    ax.text((x0+pitch+gx)/2,ytop+1.5,"15 mutants",ha="center",fontsize=8.8,va="bottom",color=GREY)
+    y=ytop
+    for ri,(lab,filled,newgrp) in enumerate(rows):
+        if newgrp: y-=1.3
+        y-=rh
+        ax.text(x0-0.8,y+(rh-0.6)/2,lab,ha="right",va="center",fontsize=8.6,color=INK if filled else GREY)
+        for c in range(16):
+            xx=x0+c*pitch
+            if filled: ax.add_patch(Rectangle((xx,y),cw,rh-0.6,fc=BLUE if c==0 else LB,ec=INK,lw=0.8))
+            else: ax.add_patch(Rectangle((xx,y),cw,rh-0.6,fc="white",ec=GREY,lw=0.9,ls=(0,(2,1.5))))
+    return y
+yb=grid(10,[("Step 1",True,False),("Step 2",True,False)],52,"NOW:  1 replica",BLUE,"")
+ax.text(10+(16*pitch-0.3)/2,yb-1.8,"16 structures × 2 steps = 32 runs",ha="center",va="top",fontsize=10)
+rowsL=[("Step 1 · rep 1",True,False),("rep 2",False,False),("rep 3",False,False),("Step 2 · rep 1",True,True),("rep 2",False,False),("rep 3",False,False)]
+yb=grid(57,rowsL,52,"LATER:  3 replicas",GREY,"")
+ax.text(57+(16*pitch-0.3)/2,yb-1.8,"16 × 2 × 3 = 96 runs (dashed = still to run)",ha="center",va="top",fontsize=10)
+# ---- C
+head("C","What the bar plot will show",27)
+def bars(x0,title,err,note,ncol):
+    y=11; ytop=21.5
+    ax.plot([x0,x0],[y,ytop],color=INK,lw=1.6); ax.plot([x0,x0+30],[y,y],color=INK,lw=1.6)
+    ax.text(x0-0.8,ytop-0.2,"ΔG‡",ha="right",va="center",fontsize=9.3)
+    for k,hh in enumerate([8.5,5.8,7.2]):
+        xb=x0+3+k*9
+        ax.add_patch(Rectangle((xb,y),6,hh,fc=BLUE if k==0 else LB,ec=INK,lw=1))
         if err:
-            t=11+hh*0.82; e=[2.6,3.3,2.1][k]
-            ax.plot([xb+2.3,xb+2.3],[t-e,t+e],color=RED,lw=1.8); ax.plot([xb+1.2,xb+3.4],[t+e,t+e],color=RED,lw=1.8); ax.plot([xb+1.2,xb+3.4],[t-e,t-e],color=RED,lw=1.8)
-        ax.text(xb+2.3,8.9,["WT","mut 1","mut 2"][k],ha="center",fontsize=8.2,color=INK)
-    ax.text(x0+10.5,45.2,title,ha="center",fontsize=10.5,fontweight="bold",color=INK)
-bars(cx0,"now, n = 1",False); ax.text(cx0+10.5,4.2,"one value per bar,\nno error bar possible",ha="center",fontsize=8.8,color=GREY,linespacing=1.4)
-bars(cx0+23,"later, n ≥ 3",True); ax.text(cx0+33.5,4.2,"mean ± SEM\nSEM = SD / √n",ha="center",fontsize=8.8,color=RED,linespacing=1.4)
-ax.text(cx0,0.9,"Schematic bars; no data plotted.",fontsize=8.5,color=GREY,va="center")
-ax.text(1.5,0.9,"Replicas share the starting frame and differ only in seeds (equilibration 10 + r, sampling 100 + r): SEM reflects sampling, not spread between MD frames.",fontsize=8.3,color=GREY,va="center")
-fig.savefig("experimental_design.png")
+            t=y+hh; e=[1.2,1.5,0.9][k]
+            ax.plot([xb+3,xb+3],[t-e,t+e],color=RED,lw=2); ax.plot([xb+1.6,xb+4.4],[t+e,t+e],color=RED,lw=2); ax.plot([xb+1.6,xb+4.4],[t-e,t-e],color=RED,lw=2)
+        ax.text(xb+3,y-0.8,["WT","mut 1","mut 2"][k],ha="center",va="top",fontsize=8.8)
+    ax.text(x0+15,ytop+2.0,title,ha="center",fontsize=10.5,fontweight="bold",color=ncol)
+    ax.text(x0+15,6.6,note,ha="center",va="top",fontsize=9.3,color=ncol,linespacing=1.4)
+bars(10,"now (n = 1)",False,"one value per bar: no error bar, so\ndifferences cannot yet be called significant",BLUE)
+bars(55,"later (n = 3)",True,"bar = mean of the replicas\nerror bar = SEM = SD / √n",RED)
+fig.text(0.017,0.010,"Replicas start from the same MD frame and differ only in random seeds, so SEM reflects sampling, not spread between MD frames.\nSchematic bars, no data plotted.",fontsize=7.8,color=GREY,va="bottom")
+fig.savefig("fig5_experimental_design.png")
