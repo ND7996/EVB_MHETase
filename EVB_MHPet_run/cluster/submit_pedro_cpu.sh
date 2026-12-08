@@ -1,37 +1,34 @@
 #!/usr/bin/env bash
-# Run Pedro mutants on the CPU partitions (OpenMM CPU platform), spread equally over several partitions, same settings as the GPU runs.
-#   bash cluster/submit_pedro_cpu.sh                        # all 15 mutants over CPU_PARTS (default: normal1 normal2 highmem normal3), round robin
-#   ONLY="F415A S131G" bash cluster/submit_pedro_cpu.sh     # a subset
-#   DRY_RUN=1 bash cluster/submit_pedro_cpu.sh              # print the sbatch commands only
-# Per mutant (one chain per structure, all on the SAME partition): prep -> step 1 -> step 2 -> analysis. SERIAL=1: step 2 waits for step 1 (default: both start once prep is done).
-# Options (environment): CPU_PARTS="normal1 normal2 highmem normal3"  CPU_CPUS=<cores per job; default min(16, cores of the partition's smallest node)>  CPU_MEM=6G
-#   CPU_TIME=<limit; default = the partition's time limit>  REPLICA=1  SERIAL=0|1  WT_AN=<job id of the wildtype analysis: mutant analysis then waits for it>
-# The wildtype stays on the GPU (cluster/submit_pedro_all.sh). Results stay in runs/ (not committed). Safe to run again (finished work is skipped).
+# Mutants on the CPU partitions, ONE JOB PER 14 CORES AT A TIME (the cluster oversubscribes CPUs: OverSubscribe=FORCE, so Slurm itself would stack many jobs on a node).
+# The mutants are put, in PRIORITY order, on "slots" = chains of jobs that run strictly one after the other (afterany): normal1, normal2, normal3 one slot each, highmem three slots (42 cores).
+# Each slot runs mutant A step 1, A step 2, A analysis-ready, then mutant B step 1, ... so complete mutants come out early. Priority 1..6 are the heads of the 6 slots (they start now); 7..12 second; 13..15 third.
+#   bash cluster/submit_pedro_cpu.sh                                       # all 15 mutants in file order
+#   PRIORITY="S131G H488A F415A R411A" bash cluster/submit_pedro_cpu.sh     # these first (in this order); the rest follow in file order
+#   DRY_RUN=1 bash cluster/submit_pedro_cpu.sh                              # print the sbatch commands only
+# Env: SLOTS="normal1 normal2 normal3 highmem highmem highmem"  CPU_CPUS=14  CPU_MEM=6G  REPLICA=1  WT_AN=<wildtype analysis job id (mutant analysis then waits for it)>  FORCE=1 (skip the busy check)
+# Preparation is not repeated (done); a step skips finished work and renames unfinished folders (never deletes). Results stay in runs/ (not committed).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 LIST=cluster/pedro_variants.txt
-read -r -a PARTS <<< "${CPU_PARTS:-normal1 normal2 highmem normal3}"
-if [ -n "${ONLY:-}" ]; then MUT="$ONLY"; else MUT=$(grep -v -x wildtype "$LIST" | tr '\n' ' '); fi
-REPLICA="${REPLICA:-1}"; CPU_MEM="${CPU_MEM:-6G}"
-for f in cluster/prep_pedro.sbatch cluster/run_pedro_step.sbatch cluster/analyze_pedro.sbatch; do [ -e "$f" ] || { echo "MISSING $f"; exit 1; }; done
-head -c 200 all_structs/snapshots/wildtype_model*.pdb | grep -q "^version https://git-lfs" && { echo "snapshots are Git LFS pointers: run git lfs pull"; exit 1; }
+read -r -a SLOTS <<< "${SLOTS:-normal1 normal2 normal3 highmem highmem highmem}"
+ORDER=""; for v in ${PRIORITY:-}; do grep -q -x "$v" "$LIST" || { echo "unknown structure $v"; exit 1; }; ORDER="$ORDER $v"; done
+for v in $(grep -v -x wildtype "$LIST"); do case " $ORDER " in *" $v "*) ;; *) ORDER="$ORDER $v";; esac; done
+C="${CPU_CPUS:-14}"; M="${CPU_MEM:-6G}"; REPLICA="${REPLICA:-1}"
 sb() { if [ "${DRY_RUN:-0}" = 1 ]; then echo "DRY RUN: sbatch $*" >&2; echo 0; else sbatch --parsable "$@"; fi; }
-# resources per partition from sinfo (fallbacks when sinfo is not available)
-cpus_of() { local c; c=$(sinfo -h -p "$1" -o %c 2>/dev/null | sort -n | head -1 | tr -dc 0-9); c=${c:-16}; [ "$c" -gt 16 ] && c=16; echo "${CPU_CPUS:-$c}"; }
-time_of() { local t; t=$(sinfo -h -p "$1" -o %l 2>/dev/null | head -1 | tr -d ' '); case "$t" in ""|infinite|UNLIMITED) t=30-00:00:00;; esac; echo "${CPU_TIME:-$t}"; }
-mkdir -p logs; k=0
-for v in $MUT; do
-  i=$(grep -n -x "$v" "$LIST" | cut -d: -f1); [ -n "$i" ] || { echo "unknown structure $v"; exit 1; }
-  [ "$v" = wildtype ] && { echo "skipping wildtype (GPU)"; continue; }
-  ls all_structs/snapshots/${v}_model*.pdb >/dev/null 2>&1 || { echo "MISSING snapshot for $v"; exit 1; }
-  P="${PARTS[$((k % ${#PARTS[@]}))]}"; k=$((k+1)); C=$(cpus_of "$P"); T=$(time_of "$P")
-  RES=(--partition="$P" --gres=none --cpus-per-task="$C" --mem="$CPU_MEM" --time="$T" --array="$i")
-  PR=$(sb --partition="$P" --array="$i" cluster/prep_pedro.sbatch)
-  S1=$(sb "${RES[@]}" --job-name=s1 --dependency=afterok:"$PR" --export=ALL,STEP=1,PLAT=CPU,REPLICA="$REPLICA" cluster/run_pedro_step.sbatch)
-  D2=afterok:"$PR"; [ "${SERIAL:-0}" = 1 ] && D2=afterok:"$S1"
-  S2=$(sb "${RES[@]}" --job-name=s2 --dependency="$D2" --export=ALL,STEP=2,PLAT=CPU,REPLICA="$REPLICA" cluster/run_pedro_step.sbatch)
+if [ "${DRY_RUN:-0}" != 1 ] && [ -z "${FORCE:-}" ] && command -v squeue >/dev/null; then
+  for p in $(printf '%s\n' "${SLOTS[@]}" | sort -u); do n=$(squeue -h -u "${USER:-$(whoami)}" -p "$p" | wc -l); [ "$n" = 0 ] || { echo "you still have $n job(s) in partition $p: cancel them first (scancel -u \$USER --partition=$p) or set FORCE=1"; exit 1; }; done
+fi
+mkdir -p logs; declare -A LAST; k=0
+for v in $ORDER; do
+  i=$(grep -n -x "$v" "$LIST" | cut -d: -f1); s=$((k % ${#SLOTS[@]})); P="${SLOTS[$s]}"; k=$((k+1))
+  [ -f "runs/pedro/$v/classical/leg2_I_P_scaffold.xml" ] || { echo "$v is not prepared: bash scripts/pedro/prepare_variant.sh $v CPU (or sbatch --array=$i cluster/prep_pedro.sbatch)"; exit 1; }
+  RES=(--partition="$P" --gres=none --cpus-per-task="$C" --mem="$M" --time=30-00:00:00 --array="$i")
+  D1=(); [ -n "${LAST[$s]:-}" ] && D1=(--dependency=afterany:"${LAST[$s]}")
+  S1=$(sb "${RES[@]}" "${D1[@]}" --job-name=s1 --export=ALL,STEP=1,PLAT=CPU,REPLICA="$REPLICA" cluster/run_pedro_step.sbatch)
+  S2=$(sb "${RES[@]}" --dependency=afterany:"$S1" --job-name=s2 --export=ALL,STEP=2,PLAT=CPU,REPLICA="$REPLICA" cluster/run_pedro_step.sbatch)
   DA=afterany:"$S1":"$S2"; [ -n "${WT_AN:-}" ] && DA="$DA:$WT_AN"
-  AN=$(sb --partition="$P" --array="$i" --dependency="$DA" cluster/analyze_pedro.sbatch)
-  printf '%-6s idx %-2s %-8s %2s cores %s   prep %s  s1 %s  s2 %s  analysis %s\n' "$v" "$i" "$P" "$C" "$T" "$PR" "$S1" "$S2" "$AN"
+  AN=$(sb --partition="$P" --array="$i" --dependency="$DA" --job-name=an cluster/analyze_pedro.sbatch)
+  LAST[$s]="$S2"
+  printf '%2d. %-6s idx %-2s slot %d %-8s s1 %s -> s2 %s   analysis %s\n' "$k" "$v" "$i" "$s" "$P" "$S1" "$S2" "$AN"
 done
-[ "${DRY_RUN:-0}" = 1 ] || squeue -u "${USER:-$(whoami)}"
+[ "${DRY_RUN:-0}" = 1 ] || squeue -u "${USER:-$(whoami)}" -o "%i %j %P %T %r"
