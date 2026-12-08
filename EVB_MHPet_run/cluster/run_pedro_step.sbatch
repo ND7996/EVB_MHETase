@@ -22,6 +22,7 @@ RUN="runs/pedro/$V/classical"
 case "$STEP" in 1) STATE=R; LEGDIR=leg1_R_I_fep; SCAF=leg1_R_I_scaffold.xml;; 2) STATE=I; LEGDIR=leg2_I_P_fep; SCAF=leg2_I_P_scaffold.xml;; *) echo "STEP must be 1 or 2"; exit 2;; esac
 [ -f "$RUN/$SCAF" ] || { echo "ERROR: $RUN is not prepared: bash scripts/pedro/prepare_variant.sh $V"; exit 3; }
 export MHPET_INPUT_DIR="$PWD/runs/pedro/$V/inputs" MHPET_DOCS_MAP="$PWD/runs/pedro/$V/inputs/candidate_R_path_P_map.json.gz" MHPET_RUN_DIR="$PWD/$RUN"
+[ "$PLAT" = CPU ] && export OPENMM_CPU_THREADS="${SLURM_CPUS_PER_TASK:-4}"   # OpenMM CPU platform: use exactly the cores SLURM gave this job
 DT=0.5; HEAT=80000; NPT=2000000; WINDOWS=51; EQUIL=2500; PROD=40000; EQ0=10; FEP0=100
 EQ="$RUN/eq/${STATE}_rep${R}"; OUT="$RUN/$LEGDIR/replica${R}"
 echo "host $(hostname)  structure $V  STEP $STEP  replica $R  platform $PLAT  $(date)"; nvidia-smi -L || true
