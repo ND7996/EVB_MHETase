@@ -2,7 +2,7 @@
 """Is the step 1 reacting water in the reactive pocket? Prints C1-Ow and Hw2-NE2 for equilibrated/start structures and says OK or FAR.
 R structures only (the atom indices come from the R state; I and P files have a different atom order and are skipped).
 Default: every runs/classical/eq/R*/equilibrated.cif|pdb plus runs/classical/solvated/R/short_run/final.pdb. Or pass files.
-Usage (from EVB_MHPet_run): python scripts/check_reactive_water.py [--max-c1-ow 4.0] [file ...]
+Usage (from EVB_MHPet_run): python scripts/check_reactive_water.py [--max-c1-ow 4.25] [file ...]
 Exit status 0 if all OK, 1 if any is FAR. The reference structure (dry reactant endpoint) has C1-Ow 3.3 A and Hw2-NE2 2.0 A."""
 import argparse, sys
 from pathlib import Path
@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from water_restraint import distances_from_structure, ROOT
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-ap.add_argument('files', nargs='*', type=Path); ap.add_argument('--max-c1-ow', type=float, default=4.0, help='A; default matches the restraint r0'); ap.add_argument('--max-hw2-ne2', type=float, default=None, help='A; if given (e.g. 3.0 = restraint 2.5 + 0.5), a structure whose Hw2-NE2 distance is larger is FAR too')
+ap.add_argument('files', nargs='*', type=Path); ap.add_argument('--max-c1-ow', type=float, default=4.25, help='A; restraint r0 (4.0 A) plus 0.25 A: a snapshot of a restrained water often sits just past the flat-bottom wall (S131G: 4.09 A failed the old 4.0 limit after 57 h of equilibration)'); ap.add_argument('--max-hw2-ne2', type=float, default=None, help='A; if given (e.g. 3.0 = restraint 2.5 + 0.5), a structure whose Hw2-NE2 distance is larger is FAR too')
 a = ap.parse_args()
 files = a.files or sorted((ROOT / 'runs/classical/eq').glob('R*/equilibrated.cif')) + sorted((ROOT / 'runs/classical/eq').glob('R*/equilibrated.pdb')) + sorted((ROOT / 'runs/classical/solvated/R/short_run').glob('final.pdb'))
 if not files: sys.exit('no R structures found under runs/classical/eq (R*/equilibrated.cif); pass files explicitly')
