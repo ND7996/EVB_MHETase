@@ -40,7 +40,7 @@ if not a.smoke:
     if a.leg == '1' and a.start_geometry is not None and a.start_geometry.exists():
         _d = distances_from_structure(a.start_geometry)
         if a.restrain_orientation and _d['Hw2-NE2_A'] > a.orientation_r0_a + 0.5: problems.append(f"Hw2-NE2 is {_d['Hw2-NE2_A']:.1f} A in the start structure (limit {a.orientation_r0_a + 0.5:.1f} A = restraint distance + 0.5 A): re-equilibrate R with scripts/equilibrate_state.py --restrain-water --restrain-orientation")
-        if _d['C1-Ow_A'] > a.water_r0_a: problems.append(f"the reacting water is {_d['C1-Ow_A']:.1f} A from C1 in the start structure (limit {a.water_r0_a} A): re-equilibrate R with scripts/equilibrate_state.py --restrain-water")
+        if _d['C1-Ow_A'] > a.water_r0_a + 0.25: problems.append(f"the reacting water is {_d['C1-Ow_A']:.2f} A from C1 in the start structure (limit {a.water_r0_a + 0.25:.2f} A = restraint distance + 0.25 A, same as scripts/check_reactive_water.py): re-equilibrate R with scripts/equilibrate_state.py --restrain-water")
     if problems: sys.exit('Refusing to sample:\n- ' + '\n- '.join(problems))
     eq_report = validate_equilibration(a.start_geometry, {'1':'R','2':'I'}[a.leg], a.temperature, a.run_dir/'solvated'/({'1':'R','2':'I'}[a.leg])/'system.xml.gz')
 S1, S2 = {'1':('R','I'),'2':('I','P')}[a.leg]
