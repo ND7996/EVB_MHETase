@@ -25,6 +25,9 @@ ap.add_argument('--timestep-fs', type=float, default=0.25)
 ap.add_argument('--no-water-restraint', action='store_true', help='leg 1 only: do NOT restrain the reacting water (not recommended: it leaves the pocket, see water_restraint.py)'); ap.add_argument('--water-r0-a', type=float, default=4.0, help='C1-Ow flat-bottom restraint distance in A (leg 1)')
 ap.add_argument('--restrain-orientation', action='store_true', help='leg 1 only: also restrain Hw2-NE2 (zero up to --orientation-r0-a); the R start structure must have been equilibrated with the same restraint (equilibrate_state.py --restrain-orientation)'); ap.add_argument('--orientation-r0-a', type=float, default=2.5, help='Hw2-NE2 flat-bottom restraint distance in A (leg 1)')
 a = ap.parse_args()
+import os
+if a.platform.upper() == 'CPU' and not a.smoke and os.environ.get('MHPET_CPU_PRODUCTION') != '1':
+    print('CPU production disabled (about 10 lines/h = 1/4 of the CPU equilibration speed; GPU production takes ~9.4 h). The equilibrated structure is saved: rerun this step on the GPU (PLAT=OpenCL). Set MHPET_CPU_PRODUCTION=1 to override.', flush=True); sys.exit(0)
 if a.lambda_schedule is None and a.lambda_points < 2: raise SystemExit('Need at least two lambda points.')
 if a.restrain_orientation and a.leg != '1': raise SystemExit('--restrain-orientation applies to leg 1 only.')
 if not 0 < a.timestep_fs <= 0.5 or min(a.equil_steps,a.prod_steps,a.sample_interval,a.seed,a.replica,a.temperature,a.friction)<=0: raise SystemExit('Invalid positive simulation settings or timestep >0.5 fs.')
