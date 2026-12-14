@@ -40,6 +40,7 @@ def panel(ax, leg, show_muts, annotate):
         ax.text(w[0][j], max(w[1][j], 0) + 0.05 * np.ptp(w[1]), f'ΔG‡ = {w[2]:.1f}', color='#b03a2e', va='bottom', ha='center')
         ax.annotate('', xy=(w[0][-1], w[1][-1]), xytext=(w[0][-1], 0), arrowprops=dict(arrowstyle='<->', color=GREY, lw=1.2))
         ax.text(w[0][-1] - 0.03 * np.ptp(w[0]), w[1][-1] / 2, f'ΔG° = {w[3]:+.1f}', color=GREY, va='center', ha='right')
+    lo, hi = ax.get_ylim(); ax.set_ylim(lo, hi + 0.12 * (hi - lo))
     ax.set_title(STEP[leg], fontsize=10); ax.set_xlabel('energy-gap reaction coordinate (kcal/mol, TS at 0)'); ax.set_ylabel('ΔG relative to reactant (kcal/mol)')
 
 for name, show_muts, annot, sub in [('fig8_profiles_wildtype.png', False, True, 'Wild type, one replica, fixed α and H12. Zero = reactant minimum.'),
