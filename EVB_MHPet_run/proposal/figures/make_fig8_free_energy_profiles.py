@@ -44,7 +44,7 @@ def panel(ax, leg, show_muts, annotate):
     ax.set_title(STEP[leg], fontsize=10); ax.set_xlabel('energy-gap reaction coordinate (kcal/mol, TS at 0)'); ax.set_ylabel('ΔG relative to reactant (kcal/mol)')
 
 for name, show_muts, annot, sub in [('fig8_profiles_wildtype.png', False, True, 'Wild type, one replica, fixed α and H12. Zero = reactant minimum.'),
-                                    ('fig8_profiles_all.png', True, True, f'Blue = wild type; orange = {len(muts)} finished mutants ({", ".join(muts)}). One replica each, same α and H12; zero = reactant minimum.')]:
+                                    ('fig8_profiles_all.png', True, False, f'Blue = wild type; orange = {len(muts)} finished mutants ({", ".join(muts)}). One replica each, same α and H12; zero = reactant minimum.')]:
     fig, axs = plt.subplots(1, 2, figsize=(10, 4.4)); 
     for ax, leg, lab in zip(axs, (1, 2), 'ab'):
         panel(ax, leg, show_muts, annot); ax.text(-0.02, 1.06, lab, transform=ax.transAxes, fontsize=13, fontweight='bold', va='bottom')
