@@ -40,8 +40,8 @@ def load(v, leg):
 def profiles(leg, out, zoom):
     wt = load('wildtype', leg)
     muts = sorted(v for v in {re.match(r'pedro_(.+)_leg\d', p.name).group(1) for p in data.glob(f'pedro_*_leg{leg}_profile.csv')} if v != 'wildtype' and (data / f'pedro_{v}_leg1_profile.csv').exists() and (data / f'pedro_{v}_leg2_profile.csv').exists())
-    nc = 3; nr = math.ceil(len(muts) / nc)
-    fig, axs = plt.subplots(nr, nc, figsize=(6.2, 3.0 * nr + 0.35), squeeze=False, sharey=True, sharex=True, dpi=250)
+    nc = 2; nr = math.ceil(len(muts) / nc)
+    fig, axs = plt.subplots(nr, nc, figsize=(6.2, 2.15 * nr + 0.45), squeeze=False, sharey=True, sharex=True, dpi=250)
     for ax, v in zip(axs.flat, muts):
         d = load(v, leg)
         ax.plot(wt['gap'], wt['y'], '-', lw=1.8, color=BLUE, zorder=2); ax.plot(d['gap'], d['y'], '-', lw=1.5, color=ORANGE, zorder=3)
