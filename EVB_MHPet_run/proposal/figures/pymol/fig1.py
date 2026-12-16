@@ -30,8 +30,8 @@ for l,r,v,st in POS:
     p=proj(sc(r),origin,R,cal); items.append((p,f'{l}→{v}',('#d9822b' if st else '#5b6472'),geom[l][2]))
 for t,r,col in CAT: 
     items.append((proj(sc(r) if r!=183 else c1,origin,R,cal),t,'#1f6fb2',None))
-wat=[np.array(a.coord) for a in A if a.resn=='WAT' and a.name=='O']
-if wat: items.append((proj(wat[0],origin,R,cal),'nearest water','#c0392b',None))
+wat=[np.array(a.coord) for a in A if a.resn=='WAT' and a.symbol=='O']
+if wat: items.append((proj(wat[0],origin,R,cal),'water (H₂O)','#c0392b',None))
 # label columns: left/right by x relative to centre
 cx=cal['c0'][0]
 L=sorted([i for i in items if i[0][0]<cx],key=lambda i:i[0][1]); Rr=sorted([i for i in items if i[0][0]>=cx],key=lambda i:i[0][1])

@@ -10,7 +10,7 @@ POS=[('E226',184,'T',1),('F415',373,'A, H',1),('H488',446,'A',1),('R411',369,'A,
 def base(name='wt',file='wildtype_model42.pdb'):
     cmd.load(S+file,name)
     cmd.select('keepw',f'bymol ({name} and resn WAT and name O within 3.6 of ({name} and resi 183 and name C1))')
-    cmd.remove(f'{name} and (resn WAT+Na++Cl-+CA) and not keepw'); cmd.remove(f'{name} and elem H')
+    cmd.remove(f'{name} and (resn WAT+Na++Cl-+CA) and not keepw'); cmd.remove(f'{name} and elem H and not keepw')
 def style():
     cmd.bg_color('white'); cmd.hide('everything'); 
     for k,v in dict(antialias=2,ray_shadow=0,depth_cue=0,cartoon_fancy_helices=1,cartoon_transparency=0.0,stick_radius=0.2,ray_opaque_background=1,
@@ -23,5 +23,5 @@ def decorate(sel_obj='wt'):
     for lab,r,v,st in POS:
         cmd.select('p',f'{o} and resi {r} and not resn WAT')
         cmd.show('sticks','p'); cmd.color('corg' if st else 'cslate','p and elem C')
-    cmd.select('w',f'{o} and resn WAT'); cmd.show('spheres','w'); cmd.color('cred','w')
     cmd.util.cnc('all')
+    cmd.select('w',f'{o} and resn WAT'); cmd.show('sticks','w'); cmd.show('spheres','w'); cmd.set('sphere_scale',0.42,'w and elem O'); cmd.set('sphere_scale',0.3,'w and elem H'); cmd.set('stick_radius',0.12,'w'); cmd.color('cred','w and elem O'); cmd.color('0xdfe3e8','w and elem H')
