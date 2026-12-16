@@ -21,7 +21,7 @@ def load(v, leg):
 
 def figure(leg, name, title, zoom, legloc):
     wt = load('wildtype', leg)
-    muts = sorted(v for v in {re.match(r'pedro_(.+)_leg\d', p.name).group(1) for p in data.glob(f'pedro_*_leg{leg}_profile.csv')} if v != 'wildtype')
+    muts = sorted(v for v in {re.match(r'pedro_(.+)_leg\d', p.name).group(1) for p in data.glob(f'pedro_*_leg{leg}_profile.csv')} if v != 'wildtype' and (data / f'pedro_{v}_leg1_profile.csv').exists() and (data / f'pedro_{v}_leg2_profile.csv').exists())
     n = len(muts); nc = 3 if n <= 6 else 4; nr = math.ceil(n / nc)
     fig, axs = plt.subplots(nr, nc, figsize=(3.6 * nc, 3.3 * nr + 0.6), squeeze=False, sharey=True, sharex=True)
     for ax in axs.flat: ax.set_visible(False)

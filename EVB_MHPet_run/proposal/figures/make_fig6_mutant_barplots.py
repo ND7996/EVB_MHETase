@@ -5,12 +5,12 @@ import csv, pathlib, matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 here = pathlib.Path(__file__).resolve().parent
-rows = list(csv.DictReader(open(here / "mutant_results.csv")))
+rows = [r for r in csv.DictReader(open(here / "mutant_results.csv")) if all(r[k] != "" for k in ("step1_barrier", "step1_reaction", "step2_barrier", "step2_reaction"))]  # only structures with BOTH steps finished and usable
 BLUE, ORANGE, GREY, INK = "#1f6fb2", "#d9822b", "#7a7a7a", "#222222"
 P = {"b1": ("step1_barrier", "Step 1 (water attack): barrier", "ΔG‡ (kcal/mol)"), "b2": ("step2_barrier", "Step 2 (TPA release): barrier", "ΔG‡ (kcal/mol)"),
      "r1": ("step1_reaction", "Step 1: reaction free energy (R → I)", "ΔG (kcal/mol)"), "r2": ("step2_reaction", "Step 2: reaction free energy (I → P)", "ΔG (kcal/mol)")}
 NOTE = ("One replica per bar, no error bars: differences of a few kcal/mol are unresolved. Same α and H12 for every structure (fitted on the wild type).\n"
-        "Blue = wild type (dotted line); orange = mutants; dashed = not finished yet.")
+        "Blue = wild type (dotted line); orange = mutants. Only structures with both steps finished are shown.")
 def draw(ax, key, title, ylab, tag, fs):
     names = [r["variant"] for r in rows]; vals = [float(r[key]) if r[key] != "" else None for r in rows]
     wt = vals[0]; fin = [v for v in vals if v is not None]; lo, hi = min(min(fin), 0), max(max(fin), 0); pad = (hi - lo) * 0.14
