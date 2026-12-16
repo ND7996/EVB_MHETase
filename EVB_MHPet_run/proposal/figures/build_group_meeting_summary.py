@@ -51,7 +51,7 @@ pic(t.cell(0,1),M+'image2.png',14.0,('Second step. ','Acyl-intermediate, tetrahe
 pic(t.cell(0,1),M+'image5.png',11.0,('Why an enzyme lowers the barrier. ','Schematic only, no numbers: pre-oriented dipoles vs reorganisation in water.'))
 d.add_page_break()
 # ---------- page 2 structure
-header('Where the mutations sit','2 Wild-type structure, active site and the 10 mutated positions')
+header('Where the mutations sit','2 Wild-type structure, active site and the 15 mutants (10 positions, some with two variants)')
 t=grid([13.65,13.65])
 pic(t.cell(0,0),'/home/claude/two5/over.png',13.4,('Whole enzyme. ','Wild-type snapshot (PyMOL), cartoon; mutated side chains and the catalytic residues as sticks.'),first=True)
 pic(t.cell(0,1),'/home/claude/two5/close.png',13.4,('Active site. ','Distance = closest side-chain atom to the acyl carbon C1, wild-type snapshot, residue numbers as in the papers.'),first=True)
