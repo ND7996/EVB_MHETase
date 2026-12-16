@@ -37,7 +37,7 @@ def figure(leg, name, title, zoom, legloc):
         ax.set_title(f"{v}", fontsize=10.5, fontweight='bold', color=INK, loc='left')
         ax.text(0.97, 0.96, f"ΔG‡  WT {wt['bar']:.1f}  →  {v} {d['bar']:.1f}\nΔΔG‡ = {dd:+.1f} kcal/mol".replace('-', '−') + "", transform=ax.transAxes, ha='right', va='top', fontsize=8.8, color=RED, linespacing=1.4)
         if zoom: ax.set_xlim(min(wt['ts'], d['ts']) - 170, max(wt['ts'], d['ts']) + 170)
-    if zoom: axs.flat[0].set_ylim(-5, 4.2)
+    if zoom: axs.flat[0].set_ylim(-5, 5.8)
     else: axs.flat[0].set_ylim(-1, wt['bar'] + 8.5)
     for ax in axs[-1]: ax.set_xlabel('energy gap (kcal/mol)')
     for ax in axs[:, 0]: ax.set_ylabel('ΔG relative to reactant (kcal/mol)')
