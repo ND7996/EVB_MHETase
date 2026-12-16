@@ -6,8 +6,8 @@ cmd.set_color('cblue',[0x1f/255,0x6f/255,0xb2/255]); cmd.set_color('corg',[0xd9/
 cmd.set_color('cslate',[0x5b/255,0x64/255,0x72/255]); cmd.set_color('cpale',[0xc3/255,0xcc/255,0xd8/255]); cmd.set_color('cred',[0xc0/255,0x39/255,0x2b/255])
 # local residue = paper - 42 ; (label, local resi, variants, status)
 POS=[('E226',184,'T',1),('F415',373,'A, H',1),('H488',446,'A',1),('R411',369,'A, Q',1),('S131',89,'G',1),
-     ('F424',382,'N, Q',0),('F495',453,'A, I',0),('S416',374,'A, G',0),('S419',377,'G',0),('W397',355,'A',0)]
-ACTR=[90,185,186,187,206,207,208,209,212,487]
+     ('F424',382,'N, Q',1),('F495',453,'A, I',1),('S416',374,'A, G',1),('S419',377,'G',1),('W397',355,'A',1)]
+ACTR=[]
 ACTN={90:'G132',185:'G227',186:'G228',187:'R229',206:'G248',207:'A249',208:'P250',209:'G251',212:'L254',487:'C529'}
 def base(name='wt',file='wildtype_model42.pdb'):
     cmd.load(S+file,name)

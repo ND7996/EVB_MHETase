@@ -51,6 +51,6 @@ else:
     pc=proj(c1,origin,R,cal); ax.add_patch(Circle(pc,17*cal['M'][0,0] if False else 330,fill=False,ec='#c0392b',lw=2.2,ls='--'))
     ax.annotate('active site\n(close-up on next figure)',xy=(pc[0]-300,pc[1]-170),xytext=(130,250),color='#c0392b',fontsize=14,fontweight='bold',ha='left',va='center',arrowprops=dict(arrowstyle='-',color='#c0392b',lw=1.5))
     import matplotlib.patches as mp
-    hs=[mp.Patch(fc='#1f6fb2',label='Ser225-acyl, His528, Asp492 (catalytic)'),mp.Patch(fc='#3f9a8c',label='other residues within 4 Å of the acyl group'),mp.Patch(fc='#d9822b',label='mutated position, both steps done'),mp.Patch(fc='#5b6472',label='mutated position, not yet finished'),mp.Patch(fc='#c3ccd8',label='protein backbone (wild-type snapshot)')]
+    hs=[mp.Patch(fc='#1f6fb2',label='catalytic residues (Ser225-acyl, His528, Asp492)'),mp.Patch(fc='#d9822b',label='mutated positions'),mp.Patch(fc='#c3ccd8',label='protein backbone (wild-type snapshot)')]
     ax.legend(handles=hs,loc='lower right',fontsize=13,frameon=True,framealpha=0.9,edgecolor='#cccccc',bbox_to_anchor=(0.99,0.02))
 fig.savefig(f'{which}.png',dpi=200); print('ok',len(items))

@@ -53,12 +53,11 @@ d.add_page_break()
 # ---------- page 2 structure
 header('Where the mutations sit','2 Wild-type structure, active site and the 15 mutants (10 positions, some with two variants)')
 t=grid([13.65,13.65])
-pic(t.cell(0,0),'/home/claude/two5/over.png',13.4,('Whole enzyme. ','Wild-type snapshot (PyMOL), cartoon; mutated side chains, catalytic and other active-site residues as sticks.'),first=True)
+pic(t.cell(0,0),'/home/claude/two5/over.png',13.4,('Whole enzyme. ','Wild-type snapshot (PyMOL), cartoon; mutated side chains and catalytic residues as sticks.'),first=True)
 pic(t.cell(0,1),'/home/claude/two5/close.png',13.4,('Active site. ','Distance = closest side-chain atom to the acyl carbon C1, wild-type snapshot, residue numbers as in the papers.'),first=True)
 rows=[('Position','E226','S131','F495','W397','R411','F424','S416','H488','F415','S419'),
 ('Variants','T','G','A, I','A','A, Q','N, Q','A, G','A','A, H','G'),
-('Distance to C1 (Å)','4.0','4.9','4.5','5.5','7.5','9.3','9.0','9.7','10.1','10.4'),
-('Status','done','done','step 2 only','queued','A done','step 2 only','running','done','done','queued')]
+('Distance to C1 (Å)','4.0','4.9','4.5','5.5','7.5','9.3','9.0','9.7','10.1','10.4')]
 tb=d.add_table(rows=len(rows),cols=11); tb.style='Table Grid'; tb.autofit=False
 for i,r in enumerate(rows):
     for j,v in enumerate(r):
@@ -67,7 +66,7 @@ for i,r in enumerate(rows):
         if i==0:
             sh=OxmlElement('w:shd'); sh.set(qn('w:val'),'clear'); sh.set(qn('w:fill'),'D9EAF7'); cell._tc.get_or_add_tcPr().append(sh)
 q=d.add_paragraph(); q.paragraph_format.space_before=Pt(4)
-run(q,'Reading the picture  ',bold=True,size=9.5); run(q,'the catalytic Ser225 (here carrying the acyl group), His528 and Asp492 are blue; the other residues within 4 Å of the acyl group (G132, G227, G228, R229, G248, A249, P250, G251, L254, C529) are teal. Orange positions have both steps done, grey ones are still queued, running or have only step 2. Mutated side chains lie 4 to 10 Å from the carbon the water attacks, with E226, F495, S131 and W397 closest. Distances come from one simulated frame and move with thermal motion.',size=9.5)
+run(q,'Reading the picture  ',bold=True,size=9.5); run(q,'catalytic residues (Ser225 carrying the acyl group, His528, Asp492) are blue, mutated positions orange. The 10 positions lie 4.0 to 10.4 Å from the carbon that the water attacks, with E226, F495, S131 and W397 closest. Distances come from one simulated frame and move with thermal motion.',size=9.5)
 d.add_page_break()
 # ---------- page 3 gallery
 header('The 15 mutants in the active site','3 Wild-type residue against the mutant residue, one panel each')
@@ -134,4 +133,27 @@ pic(t.cell(0,1),F+'h_profiles_step2.png',12.4,('Step 2, TPA release (zoom on the
 lead(d,'Status  ','7 of 16 structures have both steps (wild type, S131G, E226T, R411A, F415A, F415H, H488A). Step 1 is queued for F424N, F424Q, F495A and F495I (their step 2 is done); R411Q step 2 gave 10.8 kcal/mol with a sampling hole and drift, so it must be repeated; S416A, S416G, S419G and W397A are running or queued. Expected finish 20–21 December.',after=2)
 lead(d,'Next  ','independent replicas for error bars; repeat the comparison with the refitted wild-type α and H12 (93.5 / 75.5 and −77.0 / 103.5) as a robustness check; electrostatic split of ΔΔG‡.',after=2)
 lead(d,'To decide  ','15 or 17 mutants; whether F415H means a protonated histidine; effect of the step 1 restraints on R411Q, S131G and W397A.',after=0)
+d.add_page_break()
+# ---------- page 8 analysis
+header('Analysis','8 What the first results say, and what they do not')
+t=grid([14.6,12.7])
+c=t.cell(0,0)
+lead(c,'1  Step 1 limits the rate in every structure. ','In all seven structures the first barrier (17.6 to 21.7 kcal/mol) is higher than the intermediate energy plus the second barrier (13.3 to 18.7), so the overall barrier equals the step 1 barrier. Step 2 barriers are small (1.0 to 2.2) and cannot change the ranking.',first=True,after=5,size=10)
+lead(c,'2  Only S131G lowers the barrier clearly. ','It reaches 17.6 (−1.7 against wild type), the only value below the 18.2 reference from Platero-Rochart, which comes from a different method. E226T and R411A stay within 0.4 of the wild type; F415A (+1.1), F415H (+2.4) and H488A (+2.5) raise it.',after=5,size=10)
+lead(c,'3  A less stable intermediate usually means a higher barrier. ','Across the seven structures the step 1 barrier rises by about 0.5 kcal/mol for each kcal/mol of intermediate energy (correlation 0.64, seven points). H488A shows it best: intermediate +5.3, barrier +2.5. E226T (intermediate +2.6, barrier −0.2) and S131G (intermediate +0.3, barrier −1.7) break the pattern, so the intermediate is not the whole story. For step 2 the link is weak (slope 0.13).',after=5,size=10)
+lead(c,'4  Distance to the reaction centre does not predict the effect. ','The two largest increases come from F415 and H488, about 10 Å from C1, while E226 at 4.0 Å barely moves the barrier and S131 at 4.9 Å lowers it. If these long-range effects hold, they point to electrostatics or to changes in the surrounding structure; with one frame per structure, sampling is the other possibility.',after=5,size=10)
+lead(c,'5  Step 2 is lower in every mutant. ','Barriers fall by 0.5 to 1.2 and the product is more stable by 0.9 to 3.5 kcal/mol in five of six (H488A is +0.5). All shifts have one sign, so the wild-type step 2 value may simply be high; it does not touch the overall barrier.',after=5,size=10)
+c=t.cell(0,1)
+pic(c,'/home/claude/two5/h_distance.png',12.3,('ΔΔG‡ of step 1 against distance. ','One point per mutant against the wild type; F415 appears twice (A, H).'),first=True)
+rows=[('Mutant','ΔΔG‡ 1','ΔΔG° 1','ΔΔG‡ 2','ΔΔG° 2','Overall'),('Wild type','–','–','–','–','19.2'),('S131G','−1.7','+0.3','−1.2','−3.5','17.6'),('E226T','−0.2','+2.6','−1.2','−3.5','19.0'),('R411A','+0.4','+0.6','−0.5','−3.0','19.7'),('F415A','+1.1','+1.3','−1.0','−0.9','20.4'),('F415H','+2.4','+1.8','−0.8','−2.4','21.6'),('H488A','+2.5','+5.3','−0.8','+0.5','21.7')]
+tb=c.add_table(rows=len(rows),cols=6); tb.style='Table Grid'; tb.autofit=False
+for i,r in enumerate(rows):
+    for j,v in enumerate(r):
+        cell=tb.cell(i,j); cell.width=Cm(2.6 if j==0 else 2.0); p=cell.paragraphs[0]; p.paragraph_format.space_after=Pt(0)
+        run(p,v,bold=(i==0 or j==0),size=8.5)
+        if i==0:
+            sh=OxmlElement('w:shd'); sh.set(qn('w:val'),'clear'); sh.set(qn('w:fill'),'D9EAF7'); cell._tc.get_or_add_tcPr().append(sh)
+q=c.add_paragraph(); run(q,'Differences from the wild type in kcal/mol; 1 = step 1, 2 = step 2; ΔΔG° = reaction free energy; Overall = overall barrier.',size=8,color=GREY)
+lead(d,'Not shown yet  ','one replica per structure and no error bars, so a difference near 1 kcal/mol is not yet an effect; α and H12 were fixed from the wild type and mutants may need their own; F415H step 1 and H488A step 2 carry drift flags, so F415H +2.4 needs care; profiles have only 16 to 21 bins; 6 of 15 mutants are in.',after=2,size=10).paragraph_format.space_before=Pt(6)
+lead(d,'Next tests  ','three replicas per step for error bars; split ΔΔG‡ into electrostatic and non-electrostatic parts to tell direct from long-range effects; repeat with the refitted wild-type α and H12; redraw the distance plot with all 15 mutants.',after=0,size=10)
 d.save('/home/claude/two5/MHETase_group_meeting_summary.docx')
