@@ -53,7 +53,7 @@ d.add_page_break()
 # ---------- page 2 structure
 header('Where the mutations sit','2 Wild-type structure, active site and the 15 mutants (10 positions, some with two variants)')
 t=grid([13.65,13.65])
-pic(t.cell(0,0),'/home/claude/two5/over.png',13.4,('Whole enzyme. ','Wild-type snapshot (PyMOL), cartoon; mutated side chains and the catalytic residues as sticks.'),first=True)
+pic(t.cell(0,0),'/home/claude/two5/over.png',13.4,('Whole enzyme. ','Wild-type snapshot (PyMOL), cartoon; mutated side chains, catalytic and other active-site residues as sticks.'),first=True)
 pic(t.cell(0,1),'/home/claude/two5/close.png',13.4,('Active site. ','Distance = closest side-chain atom to the acyl carbon C1, wild-type snapshot, residue numbers as in the papers.'),first=True)
 rows=[('Position','E226','S131','F495','W397','R411','F424','S416','H488','F415','S419'),
 ('Variants','T','G','A, I','A','A, Q','N, Q','A, G','A','A, H','G'),
@@ -67,7 +67,7 @@ for i,r in enumerate(rows):
         if i==0:
             sh=OxmlElement('w:shd'); sh.set(qn('w:val'),'clear'); sh.set(qn('w:fill'),'D9EAF7'); cell._tc.get_or_add_tcPr().append(sh)
 q=d.add_paragraph(); q.paragraph_format.space_before=Pt(4)
-run(q,'Reading the picture  ',bold=True,size=9.5); run(q,'the catalytic Ser225 (here carrying the acyl group), His528 and Asp492 are blue, and the water closest to C1 is drawn in full (red oxygen, two white hydrogens). Orange positions have both steps done, grey ones are still queued, running or have only step 2. Mutated side chains lie 4 to 10 Å from the carbon the water attacks, with E226, F495, S131 and W397 closest. Distances come from one simulated frame and move with thermal motion.',size=9.5)
+run(q,'Reading the picture  ',bold=True,size=9.5); run(q,'the catalytic Ser225 (here carrying the acyl group), His528 and Asp492 are blue; the other residues within 4 Å of the acyl group (G132, G227, G228, R229, G248, A249, P250, G251, L254, C529) are teal. Orange positions have both steps done, grey ones are still queued, running or have only step 2. Mutated side chains lie 4 to 10 Å from the carbon the water attacks, with E226, F495, S131 and W397 closest. Distances come from one simulated frame and move with thermal motion.',size=9.5)
 d.add_page_break()
 # ---------- page 3 gallery
 header('The 15 mutants in the active site','3 Wild-type residue against the mutant residue, one panel each')
