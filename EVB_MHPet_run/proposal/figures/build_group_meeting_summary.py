@@ -50,8 +50,32 @@ pic(t.cell(0,0),M+'image1.png',11.8,('Mechanism. ','Acylation and deacylation (P
 pic(t.cell(0,1),M+'image2.png',14.0,('Second step. ','Acyl-intermediate, tetrahedral intermediate, enzyme + TPA (Platero-Rochart et al.).'),first=True)
 pic(t.cell(0,1),M+'image5.png',11.0,('Why an enzyme lowers the barrier. ','Schematic only, no numbers: pre-oriented dipoles vs reorganisation in water.'))
 d.add_page_break()
-# ---------- page 2
-header('Wild-type calibration','2 Reference values and fitted profiles')
+# ---------- page 2 structure
+header('Where the mutations sit','2 Wild-type structure, active site and the 10 mutated positions')
+t=grid([13.65,13.65])
+pic(t.cell(0,0),'/home/claude/two5/over.png',13.4,('Whole enzyme. ','Wild-type snapshot (PyMOL), cartoon; mutated side chains and the catalytic residues as sticks.'),first=True)
+pic(t.cell(0,1),'/home/claude/two5/close.png',13.4,('Active site. ','Distance = closest side-chain atom to the acyl carbon C1, wild-type snapshot, residue numbers as in the papers.'),first=True)
+rows=[('Position','E226','S131','F495','W397','R411','F424','S416','H488','F415','S419'),
+('Variants','T','G','A, I','A','A, Q','N, Q','A, G','A','A, H','G'),
+('Distance to C1 (Å)','4.0','4.9','4.5','5.5','7.5','9.3','9.0','9.7','10.1','10.4'),
+('Status','done','done','step 2 only','queued','A done','step 2 only','running','done','done','queued')]
+tb=d.add_table(rows=len(rows),cols=11); tb.style='Table Grid'; tb.autofit=False
+for i,r in enumerate(rows):
+    for j,v in enumerate(r):
+        cell=tb.cell(i,j); cell.width=Cm(4.0 if j==0 else 2.3); p=cell.paragraphs[0]; p.paragraph_format.space_after=Pt(0)
+        run(p,v,bold=(i==0 or j==0),size=8.5)
+        if i==0:
+            sh=OxmlElement('w:shd'); sh.set(qn('w:val'),'clear'); sh.set(qn('w:fill'),'D9EAF7'); cell._tc.get_or_add_tcPr().append(sh)
+q=d.add_paragraph(); q.paragraph_format.space_before=Pt(4)
+run(q,'Reading the picture  ',bold=True,size=9.5); run(q,'the catalytic Ser225 (here carrying the acyl group), His528 and Asp492 are blue. Orange positions have both steps done, grey ones are still queued, running or have only step 2. Mutated side chains lie 4 to 10 Å from the carbon the water attacks, with E226, F495, S131 and W397 closest. Distances come from one simulated frame and move with thermal motion.',size=9.5)
+d.add_page_break()
+# ---------- page 3 gallery
+header('The 15 mutants in the active site','3 Wild-type residue against the mutant residue, one panel each')
+d.add_picture('/home/claude/two5/mutant_gallery.png',width=Cm(25.2)); d.paragraphs[-1].alignment=1
+q=d.add_paragraph(); run(q,'Each mutant comes from its own simulated structure, aligned on the Cα atoms of the wild type, so side-chain positions also reflect thermal motion. F415H is drawn as the protonated histidine (HIP) in the setup, which is still an open decision.',size=9,color=GREY)
+d.add_page_break()
+# ---------- page 4
+header('Wild-type calibration','4 Reference values and fitted profiles')
 t=grid([13.65,13.65])
 pic(t.cell(0,0),M+'image3.png',13.0,('Step 1, RS → TS1 → intermediate. ','Wild type, Pinto structure; α 94.5, H12 76.5 give ΔG‡ 19.31 and ΔG° +11.41 kcal/mol.'),first=True)
 pic(t.cell(0,1),M+'image4.png',13.0,('Step 2, intermediate → TS2 → product. ','α −76.5, H12 102.5 give ΔG‡ 1.82 and ΔG° −21.80 kcal/mol.'),first=True)
@@ -64,7 +88,7 @@ bullet(c,'Overall barrier ','= step 1 here (19.2), against 18.22 from the steere
 bullet(c,'Caution: ','reproducing the targets is calibration, not a test of predictive accuracy.')
 d.add_page_break()
 # ---------- page 3
-header('Design and method','3 What was run')
+header('Design and method','5 What was run')
 t=grid([13.4,13.9])
 pic(t.cell(0,0),F+'fig5_experimental_design.png',12.9,('Design. ','16 structures × 2 steps now (one replica); three replicas later for error bars.'),first=True)
 c=t.cell(0,1); lead(c,'Method','',first=True,after=3)
@@ -75,12 +99,12 @@ bullet(c,'Parameters. ','α and H12 enter only in the analysis, so refitting nee
 bullet(c,'Step 1 restraints. ','Flat-bottom, C1–Ow ≤ 4.0 Å and Hw2–NE2 ≤ 2.5 Å, to keep the reactive water in place; none in step 2.')
 bullet(c,'Structures. ','Wild type plus the 15 mutants of the Pedro set, one MD frame each.')
 lead(c,'Planned analyses','',after=3).paragraph_format.space_before=Pt(8)
-bullet(c,'','ΔG‡ against ΔG° across mutants (first version on page 4).')
+bullet(c,'','ΔG‡ against ΔG° across mutants (first version on page 6).')
 bullet(c,'','Electrostatic and non-electrostatic parts of ΔΔG‡ per mutant.')
 bullet(c,'','Three replicas per step: mean and SEM instead of single values.')
 d.add_page_break()
 # ---------- page 4
-header('Results so far','4 Wild type and six mutants, both steps, one replica each')
+header('Results so far','6 Wild type and six mutants, both steps, one replica each')
 t=grid([13.65,13.65])
 pic(t.cell(0,0),F+'h_barriers.png',13.1,('Barriers. ','Wild type blue, mutants orange, kcal/mol; dotted line = wild type.'),first=True)
 pic(t.cell(0,1),F+'h_reaction.png',13.1,('Reaction free energies. ','Step 1 R → I, step 2 I → P, kcal/mol.'),first=True)
@@ -103,7 +127,7 @@ pic(t.cell(0,1),F+'h_relation.png',13.1,('ΔG‡ against ΔG°. ','One point per
 q=t.cell(0,1).add_paragraph(); run(q,'Read with care  ',bold=True,size=9.5); run(q,'one replica per bar and no error bars: differences of a few kcal/mol are unresolved, and the slopes above rest on seven points.',size=9.5)
 d.add_page_break()
 # ---------- page 5
-header('Profiles against the wild type','5 One panel per mutant, and what comes next')
+header('Profiles against the wild type','7 One panel per mutant, and what comes next')
 t=grid([13.65,13.65])
 pic(t.cell(0,0),F+'h_profiles_step1.png',12.4,('Step 1, water attack. ','Wild type blue, mutant orange; red text: ΔG‡ wild type → mutant, ΔΔG‡ (kcal/mol).'),first=True)
 pic(t.cell(0,1),F+'h_profiles_step2.png',12.4,('Step 2, TPA release (zoom on the barrier). ','Same layout.'),first=True)
