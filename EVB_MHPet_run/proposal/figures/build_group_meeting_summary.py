@@ -1,0 +1,113 @@
+from docx import Document
+from docx.shared import Cm, Pt, RGBColor
+from docx.enum.section import WD_ORIENT
+from docx.oxml.ns import qn
+from docx.oxml import OxmlElement
+F='/home/claude/evbclone2/EVB_MHPet_run/proposal/figures/'; M='/tmp/v3b/word/media/'
+d=Document(); s=d.sections[0]
+s.orientation=WD_ORIENT.LANDSCAPE; s.page_width=Cm(29.7); s.page_height=Cm(21.0)
+s.left_margin=s.right_margin=Cm(1.2); s.top_margin=Cm(1.0); s.bottom_margin=Cm(0.9)
+st=d.styles['Normal']; st.font.name='Calibri'; st.font.size=Pt(10.5); st.paragraph_format.space_after=Pt(0)
+GREY=RGBColor(0x66,0x66,0x66)
+def run(p,t,bold=False,size=None,color=None):
+    r=p.add_run(t); r.bold=bold
+    if size: r.font.size=Pt(size)
+    if color: r.font.color.rgb=color
+    return r
+def lead(cell_or_doc,a,b,after=3,size=10.5,first=False):
+    p=cell_or_doc.paragraphs[0] if first else cell_or_doc.add_paragraph(); run(p,a,bold=True,size=size); run(p,b,size=size); p.paragraph_format.space_after=Pt(after); return p
+def bullet(cell_or_doc,a,b,size=10):
+    p=cell_or_doc.add_paragraph(); p.paragraph_format.left_indent=Cm(0.4); p.paragraph_format.first_line_indent=Cm(-0.4); p.paragraph_format.space_after=Pt(2)
+    run(p,'•  ',size=size); 
+    if a: run(p,a,bold=True,size=size)
+    run(p,b,size=size); return p
+def header(t,sub=''):
+    p=d.add_paragraph(); run(p,t,bold=True,size=15); 
+    if sub: run(p,'   '+sub,size=10,color=GREY)
+    p.paragraph_format.space_after=Pt(4)
+def nobord(tbl):
+    b=OxmlElement('w:tblBorders')
+    for e in ('top','left','bottom','right','insideH','insideV'):
+        x=OxmlElement('w:'+e); x.set(qn('w:val'),'nil'); b.append(x)
+    tbl._tbl.tblPr.append(b)
+def grid(widths):
+    t=d.add_table(rows=1,cols=len(widths)); nobord(t); t.autofit=False
+    for c,w in zip(t.rows[0].cells,widths): c.width=Cm(w)
+    return t
+def pic(cell,path,w,cap=None,first=False):
+    p=cell.paragraphs[0] if first else cell.add_paragraph(); p.add_run().add_picture(path,width=Cm(w))
+    if cap:
+        q=cell.add_paragraph(); q.paragraph_format.space_after=Pt(5); run(q,cap[0],bold=True,size=8.5); run(q,cap[1],size=8.5,color=GREY)
+def txt(cell,items,first=True):
+    pass
+# ---------- page 1
+header('MHETase deacylation: two-step EVB','group meeting, 16 December 2026  ·  1 Background and question')
+lead(d,'Question  ','Can a calibrated two-state EVB model in OpenMM resolve both deacylation events of MHETase (step 1 water attack, step 2 TPA release) and show how each mutation shifts the two barriers?',after=2)
+lead(d,'Hypothesis  ','With α and H12 fitted on the wild type and then held fixed, mutations near the reactive water, the oxyanion site or the bound substrate give reproducible ΔΔG‡. Matching the wild-type targets is calibration, not validation; independent replicas are the test.',after=2)
+lead(d,'Reaction  ','Ser225-acyl enzyme, water attack forms the tetrahedral intermediate (TI2), TI2 collapses and releases TPA; His528 and Asp492 relay the protons. Pinto (B3LYP/MM) gives two barriers, 19.35 and 1.86 kcal/mol; Platero-Rochart (DFTB3/MM) one overall barrier, 18.22, used only as a rough check.',after=5)
+t=grid([12.4,14.9])
+pic(t.cell(0,0),M+'image1.png',11.8,('Mechanism. ','Acylation and deacylation (Pinto et al.); this project models the lower half.'),first=True)
+pic(t.cell(0,1),M+'image2.png',14.0,('Second step. ','Acyl-intermediate, tetrahedral intermediate, enzyme + TPA (Platero-Rochart et al.).'),first=True)
+pic(t.cell(0,1),M+'image5.png',11.0,('Why an enzyme lowers the barrier. ','Schematic only, no numbers: pre-oriented dipoles vs reorganisation in water.'))
+d.add_page_break()
+# ---------- page 2
+header('Wild-type calibration','2 Reference values and fitted profiles')
+t=grid([13.65,13.65])
+pic(t.cell(0,0),M+'image3.png',13.0,('Step 1, RS → TS1 → intermediate. ','Wild type, Pinto structure; α 94.5, H12 76.5 give ΔG‡ 19.31 and ΔG° +11.41 kcal/mol.'),first=True)
+pic(t.cell(0,1),M+'image4.png',13.0,('Step 2, intermediate → TS2 → product. ','α −76.5, H12 102.5 give ΔG‡ 1.82 and ΔG° −21.80 kcal/mol.'),first=True)
+t=grid([13.65,13.65])
+pic(t.cell(0,0),M+'image6.png',13.0,('Reference values. ','Pinto and Pedro, wild type only; step values for Pedro are not reported.'),first=True)
+c=t.cell(0,1); lead(c,'Calibration  ','α and H12 were fitted once on the wild type against Pinto’s two steps and are never refitted.',first=True,after=3)
+bullet(c,'Pinto structure: ','19.31 / +11.41 (step 1) and 1.82 / −21.80 (step 2), against targets 19.35 / +11.36 and 1.86 / −21.82.')
+bullet(c,'Pedro structure (used for all mutants): ','same α and H12 give 19.23 / +12.04 and 2.21 / −21.12 kcal/mol, so the wild type is reproduced within 0.7.')
+bullet(c,'Overall barrier ','= step 1 here (19.2), against 18.22 from the steered-MD estimate.')
+bullet(c,'Caution: ','reproducing the targets is calibration, not a test of predictive accuracy.')
+d.add_page_break()
+# ---------- page 3
+header('Design and method','3 What was run')
+t=grid([13.4,13.9])
+pic(t.cell(0,0),F+'fig5_experimental_design.png',12.9,('Design. ','16 structures × 2 steps now (one replica); three replicas later for error bars.'),first=True)
+c=t.cell(0,1); lead(c,'Method','',first=True,after=3)
+bullet(c,'Model. ','Mapping-potential EVB/FEP, 51 λ windows per step, 0.5 fs time step, 303 K, OpenCL on GPU; H = [[V1, H12], [H12, V2 + α]].')
+bullet(c,'Sampling. ','Per window 2,500 equilibration and 40,000 production steps; each leg has about 2.2 million production steps.')
+bullet(c,'Equilibration. ','Stepwise heating, then 1 ns NPT; done on CPU nodes, production on the GPU node (about 9 h per step 1, 17 h per step 2 on the faster card).')
+bullet(c,'Parameters. ','α and H12 enter only in the analysis, so refitting needs no new simulation.')
+bullet(c,'Step 1 restraints. ','Flat-bottom, C1–Ow ≤ 4.0 Å and Hw2–NE2 ≤ 2.5 Å, to keep the reactive water in place; none in step 2.')
+bullet(c,'Structures. ','Wild type plus the 15 mutants of the Pedro set, one MD frame each.')
+lead(c,'Planned analyses','',after=3).paragraph_format.space_before=Pt(8)
+bullet(c,'','ΔG‡ against ΔG° across mutants (first version on page 4).')
+bullet(c,'','Electrostatic and non-electrostatic parts of ΔΔG‡ per mutant.')
+bullet(c,'','Three replicas per step: mean and SEM instead of single values.')
+d.add_page_break()
+# ---------- page 4
+header('Results so far','4 Wild type and six mutants, both steps, one replica each')
+t=grid([13.65,13.65])
+pic(t.cell(0,0),F+'h_barriers.png',13.1,('Barriers. ','Wild type blue, mutants orange, kcal/mol; dotted line = wild type.'),first=True)
+pic(t.cell(0,1),F+'h_reaction.png',13.1,('Reaction free energies. ','Step 1 R → I, step 2 I → P, kcal/mol.'),first=True)
+t=grid([13.65,13.65])
+c=t.cell(0,0)
+rows=[('Structure','Step 1 ΔG‡','Step 1 ΔG°','Step 2 ΔG‡','Step 2 ΔG°','ΔΔG‡ vs WT'),('Pinto reference','19.35','+11.36','1.86','−21.82','–'),('Wild type','19.23','+12.04','2.21','−21.12','–'),('S131G','17.55','+12.29','1.01','−24.62','−1.68'),('E226T','19.04','+14.67','1.04','−24.64','−0.19'),('R411A','19.65','+12.63','1.73','−24.13','+0.42'),('F415A','20.36','+13.31','1.26','−22.04','+1.13'),('F415H','21.64','+13.84','1.40','−23.50','+2.42'),('H488A','21.71','+17.30','1.40','−20.64','+2.48')]
+tb=c.add_table(rows=len(rows),cols=6); tb.style='Table Grid'; tb.autofit=False
+ws=[3.0,1.9,1.9,1.9,1.9,2.0]
+for i,r in enumerate(rows):
+    for j,(v,w) in enumerate(zip(r,ws)):
+        cell=tb.cell(i,j); cell.width=Cm(w); p=cell.paragraphs[0]; p.paragraph_format.space_after=Pt(0)
+        run(p,v,bold=(i==0 or i==2),size=8.5)
+        if i==0:
+            sh=OxmlElement('w:shd'); sh.set(qn('w:val'),'clear'); sh.set(qn('w:fill'),'D9EAF7'); cell._tc.get_or_add_tcPr().append(sh)
+q=c.add_paragraph(); run(q,'kcal/mol; ΔG‡ = barrier, ΔG° = reaction free energy; same α and H12 for every structure.',size=8,color=GREY)
+bullet(c,'S131G ','lowers the step 1 barrier most (−1.7); H488A and F415H raise it (+2.5, +2.4); E226T and R411A stay within 0.4.')
+bullet(c,'H488A ','also lifts the intermediate by 5.3 kcal/mol (+17.3 against +12.0).')
+bullet(c,'Step 2 ','barriers are 1.0–1.7 for every mutant (wild type 2.2) and never limit the overall barrier.')
+pic(t.cell(0,1),F+'h_relation.png',13.1,('ΔG‡ against ΔG°. ','One point per structure, line fit for orientation only; the sketch of the planned relation is now filled with data.'),first=True)
+q=t.cell(0,1).add_paragraph(); run(q,'Read with care  ',bold=True,size=9.5); run(q,'one replica per bar and no error bars: differences of a few kcal/mol are unresolved, and the slopes above rest on seven points.',size=9.5)
+d.add_page_break()
+# ---------- page 5
+header('Profiles against the wild type','5 One panel per mutant, and what comes next')
+t=grid([13.65,13.65])
+pic(t.cell(0,0),F+'h_profiles_step1.png',13.2,('Step 1, water attack. ','Wild type blue, mutant orange; red text: ΔG‡ wild type → mutant, ΔΔG‡ (kcal/mol).'),first=True)
+pic(t.cell(0,1),F+'h_profiles_step2.png',13.2,('Step 2, TPA release (zoom on the barrier). ','Same layout.'),first=True)
+lead(d,'Status  ','7 of 16 structures have both steps (wild type, S131G, E226T, R411A, F415A, F415H, H488A). Step 1 is queued for F424N, F424Q, F495A and F495I (their step 2 is done); R411Q step 2 gave 10.8 kcal/mol with a sampling hole and drift, so it must be repeated; S416A, S416G, S419G and W397A are running or queued. Expected finish 20–21 December.',after=2)
+lead(d,'Next  ','independent replicas for error bars; repeat the comparison with the refitted wild-type α and H12 (93.5 / 75.5 and −77.0 / 103.5) as a robustness check; electrostatic split of ΔΔG‡.',after=2)
+lead(d,'To decide  ','15 or 17 mutants; whether F415H means a protonated histidine; effect of the step 1 restraints on R411Q, S131G and W397A.',after=0)
+d.save('/home/claude/two5/MHETase_group_meeting_summary.docx')

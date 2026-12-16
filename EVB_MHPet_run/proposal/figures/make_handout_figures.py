@@ -60,3 +60,14 @@ def profiles(leg, out, zoom):
     fig.tight_layout(); fig.savefig(here / out); plt.close(fig); print('wrote', out, muts)
 profiles(1, 'h_profiles_step1.png', False)
 profiles(2, 'h_profiles_step2.png', True)
+
+# free-energy relation: barrier against reaction free energy, one point per finished structure (descriptive, one replica)
+fig, axs = plt.subplots(1, 2, figsize=(6.2, 2.7), dpi=250)
+for ax, (kx, ky, t) in zip(axs, (('step1_reaction', 'step1_barrier', 'Step 1'), ('step2_reaction', 'step2_barrier', 'Step 2'))):
+    x = np.array([float(r[kx]) for r in rows]); y = np.array([float(r[ky]) for r in rows]); names = [r['variant'] for r in rows]
+    for i, (a, b, n) in enumerate(zip(x, y, names)):
+        ax.plot(a, b, 'o', ms=5, color=BLUE if i == 0 else ORANGE, mec=INK, mew=0.5, zorder=3); ax.annotate(n, (a, b), xytext=(3, -8) if (n == 'S131G' and kx == 'step2_reaction') else (3, 3), textcoords='offset points', fontsize=6.2)
+    m, c = np.polyfit(x, y, 1); xs = np.linspace(x.min(), x.max(), 20); ax.plot(xs, m * xs + c, '-', color=GREY, lw=0.9, zorder=1)
+    ax.text(0.97, 0.05, f'line fit: slope {m:+.2f} (7 points)', transform=ax.transAxes, fontsize=6.8, va='bottom', ha='right', color=GREY)
+    ax.set_title(t, fontsize=8.5, loc='left', fontweight='bold'); ax.set_xlabel('ΔG of reaction (kcal/mol)', fontsize=7); ax.set_ylabel('ΔG‡ (kcal/mol)', fontsize=7); ax.tick_params(labelsize=6.5)
+fig.tight_layout(); fig.savefig(here / 'h_relation.png'); plt.close(fig); print('wrote h_relation.png')
