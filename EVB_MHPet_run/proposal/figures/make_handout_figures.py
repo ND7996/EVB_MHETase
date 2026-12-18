@@ -8,6 +8,7 @@ import numpy as np
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
+HELD_OUT = {'F495A'}   # both steps run but step 2 window check says WARN (hole); see mutant_results_notes.md
 here = Path(__file__).resolve().parent; data = here.parent / 'profile_data'
 BLUE, ORANGE, RED, INK, GREY = '#1f6fb2', '#d9822b', '#b03a2e', '#222222', '#777777'
 plt.rcParams.update({'font.size': 8, 'axes.spines.top': False, 'axes.spines.right': False})
@@ -39,9 +40,12 @@ def load(v, leg):
 
 def profiles(leg, out, zoom):
     wt = load('wildtype', leg)
-    muts = sorted(v for v in {re.match(r'pedro_(.+)_leg\d', p.name).group(1) for p in data.glob(f'pedro_*_leg{leg}_profile.csv')} if v != 'wildtype' and (data / f'pedro_{v}_leg1_profile.csv').exists() and (data / f'pedro_{v}_leg2_profile.csv').exists())
-    nc = 2; nr = math.ceil(len(muts) / nc)
-    fig, axs = plt.subplots(nr, nc, figsize=(6.2, 2.15 * nr + 0.45), squeeze=False, sharey=True, sharex=True, dpi=250)
+    muts = sorted(v for v in {re.match(r'pedro_(.+)_leg\d', p.name).group(1) for p in data.glob(f'pedro_*_leg{leg}_profile.csv')} if v != 'wildtype' and v not in HELD_OUT and (data / f'pedro_{v}_leg1_profile.csv').exists() and (data / f'pedro_{v}_leg2_profile.csv').exists())
+    nc = 2 if len(muts) <= 6 else 3; nr = math.ceil(len(muts) / nc)   # 2 columns up to six mutants, 3 columns beyond (keeps the figure short enough for one page)
+    fig, axs = plt.subplots(nr, nc, figsize=(6.2, (2.15 if nc == 2 else 1.85) * nr + 0.5), squeeze=False, sharey=True, sharex=True, dpi=250)
+    for ax in axs.flat[len(muts):]: ax.set_visible(False)
+    for c in range(nc - (nr * nc - len(muts)), nc):   # panels above an empty slot keep their own x axis
+        if nr > 1: axs[nr - 2, c].tick_params(labelbottom=True); axs[nr - 2, c].set_xlabel('energy gap (kcal/mol)', fontsize=7)
     for ax, v in zip(axs.flat, muts):
         d = load(v, leg)
         ax.plot(wt['gap'], wt['y'], '-', lw=1.8, color=BLUE, zorder=2); ax.plot(d['gap'], d['y'], '-', lw=1.5, color=ORANGE, zorder=3)
@@ -54,7 +58,8 @@ def profiles(leg, out, zoom):
         if zoom: ax.set_xlim(min(wt['ts'], d['ts']) - 170, max(wt['ts'], d['ts']) + 170)
     if zoom: axs.flat[0].set_ylim(-5, 6.5)
     else: axs.flat[0].set_ylim(-1, wt['bar'] + 9)
-    for ax in axs[-1]: ax.set_xlabel('energy gap (kcal/mol)', fontsize=7)
+    for ax in axs[-1]:
+        if ax.get_visible(): ax.set_xlabel('energy gap (kcal/mol)', fontsize=7)
     for ax in axs[:, 0]: ax.set_ylabel('ΔG vs reactant (kcal/mol)', fontsize=7)
     axs.flat[0].plot([], [], color=BLUE, lw=1.8, label='wild type'); axs.flat[0].plot([], [], color=ORANGE, lw=1.5, label='mutant'); axs.flat[0].legend(frameon=False, fontsize=6.5, loc='lower left' if zoom else 'upper left', handlelength=1.2)
     fig.tight_layout(); fig.savefig(here / out); plt.close(fig); print('wrote', out, muts)
@@ -62,12 +67,13 @@ profiles(1, 'h_profiles_step1.png', False)
 profiles(2, 'h_profiles_step2.png', True)
 
 # free-energy relation: barrier against reaction free energy, one point per finished structure (descriptive, one replica)
+OFFS = {('S131G', 'step2_reaction'): (3, -9), ('F415H', 'step2_reaction'): (-4, -8), ('F424N', 'step2_reaction'): (4, 3), ('E226T', 'step2_reaction'): (4, 2), ('S131G', 'step1_reaction'): (3, -9)}
 fig, axs = plt.subplots(1, 2, figsize=(6.2, 2.7), dpi=250)
 for ax, (kx, ky, t) in zip(axs, (('step1_reaction', 'step1_barrier', 'Step 1'), ('step2_reaction', 'step2_barrier', 'Step 2'))):
     x = np.array([float(r[kx]) for r in rows]); y = np.array([float(r[ky]) for r in rows]); names = [r['variant'] for r in rows]
     for i, (a, b, n) in enumerate(zip(x, y, names)):
-        ax.plot(a, b, 'o', ms=5, color=BLUE if i == 0 else ORANGE, mec=INK, mew=0.5, zorder=3); ax.annotate(n, (a, b), xytext=(3, -8) if (n == 'S131G' and kx == 'step2_reaction') else (3, 3), textcoords='offset points', fontsize=6.2)
-    m, c = np.polyfit(x, y, 1); xs = np.linspace(x.min(), x.max(), 20); ax.plot(xs, m * xs + c, '-', color=GREY, lw=0.9, zorder=1)
-    ax.text(0.97, 0.05, f'line fit: slope {m:+.2f} (7 points)', transform=ax.transAxes, fontsize=6.8, va='bottom', ha='right', color=GREY)
+        ax.plot(a, b, 'o', ms=5, color=BLUE if i == 0 else ORANGE, mec=INK, mew=0.5, zorder=3); ax.annotate(n, (a, b), xytext=OFFS.get((n, kx), (3, 3)), textcoords='offset points', fontsize=6.2, ha=('right' if OFFS.get((n, kx), (3, 3))[0] < 0 else 'left'))
+    ax.margins(y=0.12); m, c = np.polyfit(x, y, 1); xs = np.linspace(x.min(), x.max(), 20); ax.plot(xs, m * xs + c, '-', color=GREY, lw=0.9, zorder=1)
+    ax.set_title(f'line fit: slope {m:+.2f} ({len(x)} points)', fontsize=6.5, loc='right', color=GREY)
     ax.set_title(t, fontsize=8.5, loc='left', fontweight='bold'); ax.set_xlabel('ΔG of reaction (kcal/mol)', fontsize=7); ax.set_ylabel('ΔG‡ (kcal/mol)', fontsize=7); ax.tick_params(labelsize=6.5)
 fig.tight_layout(); fig.savefig(here / 'h_relation.png'); plt.close(fig); print('wrote h_relation.png')

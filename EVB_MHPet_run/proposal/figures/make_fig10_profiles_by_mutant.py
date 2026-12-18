@@ -8,6 +8,7 @@ import numpy as np
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
+HELD_OUT = {'F495A'}   # both steps run, but the step 2 window check reports a hole (see mutant_results_notes.md)
 here = Path(__file__).resolve().parent; data = here.parent / 'profile_data'
 BLUE, ORANGE, RED, INK, GREY = '#1f6fb2', '#d9822b', '#b03a2e', '#222222', '#777777'
 plt.rcParams.update({'font.size': 9.5, 'axes.spines.top': False, 'axes.spines.right': False})
@@ -21,7 +22,7 @@ def load(v, leg):
 
 def figure(leg, name, title, zoom, legloc):
     wt = load('wildtype', leg)
-    muts = sorted(v for v in {re.match(r'pedro_(.+)_leg\d', p.name).group(1) for p in data.glob(f'pedro_*_leg{leg}_profile.csv')} if v != 'wildtype' and (data / f'pedro_{v}_leg1_profile.csv').exists() and (data / f'pedro_{v}_leg2_profile.csv').exists())
+    muts = sorted(v for v in {re.match(r'pedro_(.+)_leg\d', p.name).group(1) for p in data.glob(f'pedro_*_leg{leg}_profile.csv')} if v != 'wildtype' and v not in HELD_OUT and (data / f'pedro_{v}_leg1_profile.csv').exists() and (data / f'pedro_{v}_leg2_profile.csv').exists())
     n = len(muts); nc = 3 if n <= 6 else 4; nr = math.ceil(n / nc)
     fig, axs = plt.subplots(nr, nc, figsize=(3.6 * nc, 3.3 * nr + 0.6), squeeze=False, sharey=True, sharex=True)
     for ax in axs.flat: ax.set_visible(False)
