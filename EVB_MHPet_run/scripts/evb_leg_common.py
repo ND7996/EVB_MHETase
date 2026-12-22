@@ -18,7 +18,10 @@ from evbopenmm.system import EVBSystem
 def default_args(leg, run_dir=None, write=True):
     ns = argparse.Namespace(); ns.leg = str(leg); ns.run_dir = Path(run_dir) if run_dir else (Path(os.environ['MHPET_RUN_DIR']) if os.environ.get('MHPET_RUN_DIR') else P / 'runs/classical')
     ns.params = P / 'configs/reactive_parameters_literature_v1.json'; ns.qm_region = P / 'configs/qm_region_P3_candidate.json'
-    ns.cutoff_nm = 1.0; ns.output = None; ns.write = write; return ns
+    ns.cutoff_nm = 1.0; ns.output = None; ns.write = write
+    if (ns.run_dir / 'droplet.json').exists():   # a folder written by scripts/droplet/carve_droplet.py: spherical droplet, non-periodic Coulomb (MM 2.0 nm, reactive atoms 9.9 nm)
+        ns.boundary = 'droplet'; ns.cutoff_nm = 2.0; ns.qm_cutoff_nm = 9.9
+    return ns
 
 
 def build_leg(a):
@@ -102,8 +105,13 @@ def build_leg(a):
                     atom_mapping=mapping, prebuilt_state_systems=systems, evb_initial_state=S1,
                     reactive_residue_names=res_names, auto_build_forces=False)
     box = pdbs[S1].topology.getPeriodicBoxVectors()
-    evb._boundary_mode = 'periodic'; evb._electrostatics_mode = 'per_state'; evb._ewald_error_tolerance = 5e-4
-    evb._mm_nonbonded_cutoff_nm = evb._qm_nonbonded_cutoff_nm = a.cutoff_nm
+    droplet = getattr(a, 'boundary', 'periodic') == 'droplet'   # spherical droplet (SCAAS, scripts/droplet/): non-periodic, plain Coulomb; periodic PME stays the default and is unchanged
+    qm_cut = getattr(a, 'qm_cutoff_nm', a.cutoff_nm)
+    if droplet:
+        evb._boundary_mode = 'nonperiodic'; evb._mm_nonbonded_cutoff_nm = a.cutoff_nm; evb._qm_nonbonded_cutoff_nm = qm_cut
+    else:
+        evb._boundary_mode = 'periodic'; evb._electrostatics_mode = 'per_state'; evb._ewald_error_tolerance = 5e-4
+        evb._mm_nonbonded_cutoff_nm = evb._qm_nonbonded_cutoff_nm = a.cutoff_nm
     evb.set_qm_atoms(qm_refs)
     vd = evb.validate_diabat_topology(raise_on_error=True)
     detected = evb.get_forming_breaking_bond_pairs()
@@ -113,18 +121,20 @@ def build_leg(a):
     if got != want:
         print('DETECTED:', sorted(map(str, got))); print('EXPECTED:', sorted(map(str, want))); sys.exit('reactive pairs detected from the bond graphs differ from the literature pair list')
     # canonical order (EVBOpenMM build_reactive_forces steps 1-7), with per-pair literature soft-pair values
-    evb.add_vdw_forces(mm_cutoff_distance=a.cutoff_nm, qm_cutoff_distance=a.cutoff_nm)
+    evb.add_vdw_forces(mm_cutoff_distance=a.cutoff_nm, qm_cutoff_distance=qm_cut)
     evb.add_bond_forces(); evb.add_angle_forces(); evb.add_torsion_forces()
     evb.replace_reactive_bonds_with_morse(morse)
     evb.add_reactive_softpair_vdw_forces(softpair_ab_by_pair=soft_ab, reactive_pairs=list(morse.keys()))
     evb.add_state_dependent_onethree_exclusion_patches()
     scaf = evb.evb_scaffold
     if scaf is None: raise RuntimeError('EVBOpenMM did not create a scaffold')
-    scaf.setDefaultPeriodicBoxVectors(*box)
-    bx = box[0][0].value_in_unit(unit.nanometer)
-    for f in scaf.getForces():
-        if isinstance(f, openmm.NonbondedForce) and f.getNonbondedMethod() == openmm.NonbondedForce.PME:
-            assert 2 * f.getCutoffDistance().value_in_unit(unit.nanometer) < bx
+    bx = None
+    if not droplet:
+        scaf.setDefaultPeriodicBoxVectors(*box)
+        bx = box[0][0].value_in_unit(unit.nanometer)
+        for f in scaf.getForces():
+            if isinstance(f, openmm.NonbondedForce) and f.getNonbondedMethod() == openmm.NonbondedForce.PME:
+                assert 2 * f.getCutoffDistance().value_in_unit(unit.nanometer) < bx
     if getattr(a, 'write', True):
         if out.exists() or out.with_suffix('.metadata.json').exists(): raise FileExistsError(f'Preserving existing scaffold: {out}')
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -136,7 +146,7 @@ def build_leg(a):
         except TypeError: return str(x)
     vd_summary = {st: [_summ(item) for item in (tup if isinstance(tup, (tuple, list)) else [tup])] for st, tup in dict(vd).items()}
     meta = {'leg': a.leg, 'states': [S1, S2], 'status': 'PROVISIONAL scaffold: literature (transferred) Morse/soft-pair, I = Pinto-matched option B (HIE486 + ASH450) but still a classical, unvalidated intermediate, alpha/H12 NOT set',
-            'particles': scaf.getNumParticles(), 'forces': scaf.getNumForces(), 'box_nm': bx, 'cutoff_nm': a.cutoff_nm, 'lj_combining': 'lorentz-berthelot', 'electrostatics': 'PME per state, ewald tol 5e-4',
+            'particles': scaf.getNumParticles(), 'forces': scaf.getNumForces(), 'box_nm': bx, 'cutoff_nm': a.cutoff_nm, 'lj_combining': 'lorentz-berthelot', 'electrostatics': ('plain Coulomb, non-periodic droplet: MM cutoff %.2f nm, reactive (QM) atoms %.2f nm' % (a.cutoff_nm, qm_cut)) if droplet else 'PME per state, ewald tol 5e-4',
             'reactive_pairs': pair_report, 'qm_atoms': len(qm_refs), 'validate_diabat_topology': vd_summary, 'parameter_record': str(a.params),
             'force_types': [type(f).__name__ for f in scaf.getForces()]}
     if getattr(a, 'write', True):
