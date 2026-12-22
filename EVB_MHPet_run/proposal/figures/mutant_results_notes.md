@@ -10,3 +10,8 @@ Empty cells = not finished, or not usable yet. Only structures with all four val
 - **S416A, W397A**: step 2 finished; step 1 never started because the equilibrated reactant had the reacting water 4.35 A (S416A) / 4.39 A (W397A) from C1 (limit 4.25 A; check_reactive_water.py).
   Step 1 re-equilibrated with another seed (EQ0=20), jobs 40726 / analysis 40727 (22 Dec 2026). The first equilibrations are kept as eq/R_rep1_seed11_far.
 - **F495I**: step 2 barrier 0.33 kcal/mol is the lowest of all structures, and its step 2 profile has only 15 bins, the transition state sits at the first bins; treat with care.
+
+## Decision of 22 December 2026: spherical boundary only
+All results in `mutant_results.csv` come from the PERIODIC setup (cubic box, PME 1.0 nm, 96.13 A, one replica). From here on production runs use a spherical droplet (EVBOpenMM SCAAS, radius 25 A around C1, scripts/droplet/).
+Periodic results stay in the repo and in the handout, labelled "periodic box, PME", and are not mixed with droplet results. The periodic repeats of F495A step 2 and R411Q (jobs 40730-40734) were cancelled before they started;
+their old runs stay excluded (window holes). S416A and W397A periodic step 1 (jobs 40726/40727) are left to finish.
