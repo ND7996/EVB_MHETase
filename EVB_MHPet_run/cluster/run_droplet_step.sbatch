@@ -5,7 +5,8 @@
 # Radius RAD (A, default 25) around C1. Needs the periodic equilibrated frame of the first state (runs/pedro/<V>/classical/eq/{R,I}_rep1/equilibrated.cif) to carve from.
 # Stages: carve droplet (skipped if present) -> droplet equilibration (heat 5 x 20 ps, hold 400 ps, 0.5 fs) -> [step 1: reacting-water check] -> sampling
 #   (51 windows x (2500 equilibration + 40000 production) steps of 0.5 fs, 303.15 K), the same protocol as the periodic runs.
-# Output: runs/pedro/<V>/classical/droplet<RAD>_leg<STEP>/{eq/<S>_rep<N>, leg<STEP>_*_fep/replica<N>}     Log: logs/pedro_<jobname>_<jobid>_<index>.out
+# Output (own folder, apart from the periodic runs): runs/spherical/<V>/droplet<RAD>_leg<STEP>/{eq/<S>_rep<N>, leg<STEP>_*_fep/replica<N>}     Log: logs/pedro_<jobname>_<jobid>_<index>.out
+# The periodic inputs under runs/pedro/<V>/ are only READ.
 # Seeds: equilibration EQ0+REPLICA (EQ0 default 10), sampling FEP0+REPLICA (FEP0 default 100); override from the environment for a new seed.
 #SBATCH --partition=gpu
 #SBATCH --gres=gpu:1
@@ -23,13 +24,14 @@ case "$STEP" in 1) STATE=R; LEGDIR=leg1_R_I_fep;; 2) STATE=I; LEGDIR=leg2_I_P_fe
 export MHPET_INPUT_DIR="$PWD/runs/pedro/$V/inputs" MHPET_DOCS_MAP="$PWD/runs/pedro/$V/inputs/candidate_R_path_P_map.json.gz" MHPET_RUN_DIR="$PWD/$RUN"
 [ "$PLAT" = CPU ] && export OPENMM_CPU_THREADS="${SLURM_CPUS_PER_TASK:-4}"
 EQ0="${EQ0:-10}"; FEP0="${FEP0:-100}"; DT=0.5; HEAT="${HEAT:-40000}"; HOLD="${HOLD:-800000}"; WINDOWS=51; EQUIL=2500; PROD=40000
-DROP="$RUN/droplet${RAD}_leg${STEP}"; EQ="$DROP/eq/${STATE}_rep${R}"; OUT="$DROP/$LEGDIR/replica${R}"; FRAME="$RUN/eq/${STATE}_rep1/equilibrated.cif"
+SPH="runs/spherical/$V"; DROP="$SPH/droplet${RAD}_leg${STEP}"; EQ="$DROP/eq/${STATE}_rep${R}"; OUT="$DROP/$LEGDIR/replica${R}"
+FRAME="$RUN/eq/${STATE}_rep1/equilibrated.cif"; [ -f "$FRAME" ] || FRAME="$RUN/eq/${STATE}_rep1_seed11_far/equilibrated.cif"   # fallback: the earlier periodic equilibration (S416A, W397A)
 echo "host $(hostname)  structure $V  STEP $STEP  droplet radius ${RAD} A  replica $R  platform $PLAT  $(date)"; nvidia-smi -L || true
 echo "dt $DT fs; heating 5 x $HEAT steps, hold $HOLD steps; $WINDOWS windows x $PROD steps = $(python -c "print($WINDOWS*$PROD*$DT/1000)") ps production"
 # 0) carve the droplet from the periodic equilibrated frame
 if [ ! -f "$DROP/droplet.json" ]; then
   [ -f "$FRAME" ] || { echo "ERROR: $FRAME not found (needs the periodic equilibration of this structure to carve from)"; exit 3; }
-  python scripts/droplet/carve_droplet.py --run-dir "$RUN" --leg "$STEP" --radius "$RAD" --frame "$FRAME" --out "$DROP"
+  mkdir -p "$SPH"; python scripts/droplet/carve_droplet.py --run-dir "$RUN" --leg "$STEP" --radius "$RAD" --frame "$FRAME" --out "$DROP"
 fi
 # 1) droplet equilibration (an unfinished folder is renamed, never deleted)
 if [ ! -f "$EQ/equilibrated.cif" ]; then

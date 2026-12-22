@@ -2,6 +2,8 @@
 
 From 22 December 2026 the production method is a spherical droplet, not the periodic box. Results made with the periodic box (PME, 96 A cubic box) stay in the repository and are labelled "periodic box, PME"; they are not mixed with droplet results.
 
+All droplet output lives in its own folder `runs/spherical/<structure>/droplet<R>_leg<N>/` (the periodic inputs under `runs/pedro/` are only read).
+
 ## What is the droplet
 * Centre: the acyl carbon C1. Radius 25 A (main), 30 A (comparison). Set with `RAD`.
 * Everything of chain 1 (protein, substrate, the reacting water) is kept in the system. Only bulk water and ions are cut: those with the oxygen (ion) within the radius of C1 stay, in the periodic image nearest to C1.
