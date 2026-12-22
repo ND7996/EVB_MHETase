@@ -1,11 +1,12 @@
 #!/bin/bash
 # ONE step of ONE structure in the SPHERICAL DROPLET (SCAAS) setup. Array index = line of cluster/pedro_variants.txt (1 = wildtype, ...).
+#   STEP=1 VIDX=1 sbatch cluster/run_droplet_step.sbatch  (one job per structure and step; cluster/submit_droplet_all.sh submits them all; --array=N also still works)
 #   STEP=1 sbatch --array=1 cluster/run_droplet_step.sbatch      (R -> I; water restraints C1-Ow <= 4.0 A and Hw2-NE2 <= 2.5 A, as in the periodic runs)
 #   STEP=2 sbatch --array=1 cluster/run_droplet_step.sbatch      (I -> P; no restraints)
 # Radius RAD (A, default 25) around C1. Needs the periodic equilibrated frame of the first state (runs/pedro/<V>/classical/eq/{R,I}_rep1/equilibrated.cif) to carve from.
 # Stages: carve droplet (skipped if present) -> droplet equilibration (heat 5 x 20 ps, hold 400 ps, 0.5 fs) -> [step 1: reacting-water check] -> sampling
 #   (51 windows x (2500 equilibration + 40000 production) steps of 0.5 fs, 303.15 K), the same protocol as the periodic runs.
-# Output (own folder, apart from the periodic runs): runs/spherical/<V>/droplet<RAD>_leg<STEP>/{eq/<S>_rep<N>, leg<STEP>_*_fep/replica<N>}     Log: logs/pedro_<jobname>_<jobid>_<index>.out
+# Output (own folder, apart from the periodic runs): runs/spherical/<V>/droplet<RAD>_leg<STEP>/{eq/<S>_rep<N>, leg<STEP>_*_fep/replica<N>}     Log: logs/pedro_<jobname>_<jobid>.out
 # The periodic inputs under runs/pedro/<V>/ are only READ.
 # Seeds: equilibration EQ0+REPLICA (EQ0 default 10), sampling FEP0+REPLICA (FEP0 default 100); override from the environment for a new seed.
 #SBATCH --partition=gpu
@@ -13,11 +14,11 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=4G
 #SBATCH --time=96:00:00
-#SBATCH --output=logs/pedro_%x_%A_%a.out
+#SBATCH --output=logs/pedro_%x_%j.out
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:-$PWD}"
 source cluster/conda_init.sh; set +u; conda activate "${CONDA_ENV:-mhpet-two-step}"; set -u
-STEP="${STEP:?set STEP=1 or STEP=2}"; IDX="${SLURM_ARRAY_TASK_ID:?submit with sbatch --array}"; R="${REPLICA:-1}"; PLAT="${PLAT:-OpenCL}"; RAD="${RAD:-25}"
+STEP="${STEP:?set STEP=1 or STEP=2}"; IDX="${VIDX:-${SLURM_ARRAY_TASK_ID:?set VIDX=<line of pedro_variants.txt> or submit with --array}}"; R="${REPLICA:-1}"; PLAT="${PLAT:-OpenCL}"; RAD="${RAD:-25}"
 V=$(sed -n "${IDX}p" cluster/pedro_variants.txt); [ -n "$V" ] || { echo "no variant at line $IDX of cluster/pedro_variants.txt"; exit 2; }
 RUN="runs/pedro/$V/classical"
 case "$STEP" in 1) STATE=R; LEGDIR=leg1_R_I_fep;; 2) STATE=I; LEGDIR=leg2_I_P_fep;; *) echo "STEP must be 1 or 2"; exit 2;; esac
