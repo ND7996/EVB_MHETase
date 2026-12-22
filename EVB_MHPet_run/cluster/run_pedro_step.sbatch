@@ -23,7 +23,7 @@ case "$STEP" in 1) STATE=R; LEGDIR=leg1_R_I_fep; SCAF=leg1_R_I_scaffold.xml;; 2)
 [ -f "$RUN/$SCAF" ] || { echo "ERROR: $RUN is not prepared: bash scripts/pedro/prepare_variant.sh $V"; exit 3; }
 export MHPET_INPUT_DIR="$PWD/runs/pedro/$V/inputs" MHPET_DOCS_MAP="$PWD/runs/pedro/$V/inputs/candidate_R_path_P_map.json.gz" MHPET_RUN_DIR="$PWD/$RUN"
 [ "$PLAT" = CPU ] && export OPENMM_CPU_THREADS="${SLURM_CPUS_PER_TASK:-4}"   # OpenMM CPU platform: use exactly the cores SLURM gave this job
-DT=0.5; HEAT=80000; NPT=2000000; WINDOWS=51; EQUIL=2500; PROD=40000; EQ0=10; FEP0=100
+DT=0.5; HEAT=80000; NPT=2000000; WINDOWS=51; EQUIL=2500; PROD=40000; EQ0="${EQ0:-10}"; FEP0="${FEP0:-100}"   # EQ0/FEP0 (seed offsets) can be overridden in the environment, e.g. EQ0=20 to re-equilibrate with another seed
 EQ="$RUN/eq/${STATE}_rep${R}"; OUT="$RUN/$LEGDIR/replica${R}"
 echo "host $(hostname)  structure $V  STEP $STEP  replica $R  platform $PLAT  $(date)"; nvidia-smi -L || true
 echo "CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-unset} GPU_DEVICE_ORDINAL=${GPU_DEVICE_ORDINAL:-unset}"
