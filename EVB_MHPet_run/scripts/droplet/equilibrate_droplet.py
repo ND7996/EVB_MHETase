@@ -50,6 +50,9 @@ sim.context.setVelocitiesToTemperature(50 * u.kelvin, a.seed)
 sim.reporters.append(app.StateDataReporter(str(out / 'energies.csv'), 1000, step=True, potentialEnergy=True, kineticEnergy=True, temperature=True))
 wat_O = [at.index for at in top.atoms() if at.residue.name.strip().upper() in WATER and at.element is not None and at.element.atomic_number == 8]
 ix = reactive_indices()
+if a.leg == '2':   # the diagnostic atoms are named in R numbering; leg 2 starts in state I, so translate them (dry atoms keep their index block, no restraint uses these)
+    import gzip as _gz
+    _r2i = {int(i): int(j) for i, j in json.load(_gz.open(a.run_dir / 'solvated/R_to_I_indices.json.gz'))['pairs']}; ix = {k: _r2i[v] for k, v in ix.items()}
 log = {'leg': a.leg, 'state': S1, 'seed': a.seed, 'smoke': a.smoke, 'short_test': bool(a.short_test), 'platform': a.platform, 'timestep_fs': a.timestep_fs, 'temperature_K': a.temperature, 'radius_A': meta['radius_A'], 'stages': [], 'complete': False,
        'heat_ps_per_stage': a.heat_steps * a.timestep_fs / 1000, 'hold_ps': a.hold_steps * a.timestep_fs / 1000, 'water_restraints': water_info, 'scaas': {'backend': b['scaas'].get('backend'), 'excluded_atoms': b['scaas_lists']['excluded'], 'shell_atoms': b['scaas_lists']['shell'], 'water_molecules': b['scaas'].get('solvent_molecule_count')}}
 t0 = time.time()
