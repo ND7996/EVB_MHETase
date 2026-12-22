@@ -105,13 +105,13 @@ bullet(c,'','Electrostatic and non-electrostatic parts of ΔΔG‡ per mutant.')
 bullet(c,'','Three replicas per step: mean and SEM instead of single values.')
 d.add_page_break()
 # ---------- page 4
-header('Results so far','6 Wild type and eight mutants, both steps, one replica each')
+header('Results so far','6 Wild type and eleven mutants, both steps, one replica each')
 t=grid([13.65,13.65])
 pic(t.cell(0,0),F+'h_barriers.png',13.1,('Barriers. ','Wild type blue, mutants orange, kcal/mol; dotted line = wild type.'),first=True)
 pic(t.cell(0,1),F+'h_reaction.png',13.1,('Reaction free energies. ','Step 1 R → I, step 2 I → P, kcal/mol.'),first=True)
 t=grid([13.65,13.65])
 c=t.cell(0,0)
-rows=[('Structure','Step 1 ΔG‡','Step 1 ΔG°','Step 2 ΔG‡','Step 2 ΔG°','ΔΔG‡ vs WT'),('Pinto reference','19.35','+11.36','1.86','−21.82','–'),('Wild type','19.23','+12.04','2.21','−21.12','–'),('S131G','17.55','+12.29','1.01','−24.62','−1.68'),('F424Q','18.45','+10.30','2.75','−20.20','−0.78'),('E226T','19.04','+14.67','1.04','−24.64','−0.19'),('R411A','19.65','+12.63','1.73','−24.13','+0.42'),('F415A','20.36','+13.31','1.26','−22.04','+1.13'),('F424N','21.34','+16.21','1.50','−23.22','+2.11'),('F415H','21.64','+13.84','1.40','−23.50','+2.41'),('H488A','21.71','+17.30','1.40','−20.64','+2.48')]
+rows=[('Structure','Step 1 ΔG‡','Step 1 ΔG°','Step 2 ΔG‡','Step 2 ΔG°','ΔΔG‡ vs WT'),('Pinto reference','19.35','+11.36','1.86','−21.82','–'),('Wild type','19.23','+12.04','2.21','−21.12','–'),('S131G','17.55','+12.29','1.01','−24.62','−1.68'),('F424Q','18.45','+10.30','2.75','−20.20','−0.78'),('S416G','18.51','+9.44','2.31','−21.90','−0.72'),('E226T','19.04','+14.67','1.04','−24.64','−0.19'),('R411A','19.65','+12.63','1.73','−24.13','+0.42'),('F415A','20.36','+13.31','1.26','−22.04','+1.13'),('S419G','20.66','+12.48','2.58','−20.37','+1.43'),('F495I','21.20','+15.70','0.33','−25.41','+1.97'),('F424N','21.34','+16.21','1.50','−23.22','+2.11'),('F415H','21.64','+13.84','1.40','−23.50','+2.41'),('H488A','21.71','+17.30','1.40','−20.64','+2.48')]
 tb=c.add_table(rows=len(rows),cols=6); tb.style='Table Grid'; tb.autofit=False
 ws=[3.0,1.9,1.9,1.9,1.9,2.0]
 for i,r in enumerate(rows):
@@ -121,33 +121,36 @@ for i,r in enumerate(rows):
         if i==0:
             sh=OxmlElement('w:shd'); sh.set(qn('w:val'),'clear'); sh.set(qn('w:fill'),'D9EAF7'); cell._tc.get_or_add_tcPr().append(sh)
 q=c.add_paragraph(); run(q,'kcal/mol; ΔG‡ = barrier, ΔG° = reaction free energy; same α and H12 for every structure.',size=8,color=GREY)
-bullet(c,'S131G ','lowers the step 1 barrier most (−1.7), F424Q a little (−0.8); H488A, F415H and F424N raise it (+2.5, +2.4, +2.1); E226T and R411A stay within 0.5.')
-bullet(c,'F424 ','shows that the residue matters as well as the position: N raises the barrier, Q lowers it. H488A and F424N also lift the intermediate (+5.3, +4.2 kcal/mol), F424Q lowers it (−1.7).')
-bullet(c,'Step 2 ','barriers are 1.0–1.7 for seven mutants (wild type 2.2), 2.8 for F424Q, and never limit the overall barrier.')
+bullet(c,'S131G ','lowers the step 1 barrier most (−1.7); F424Q and S416G a little (−0.8, −0.7); H488A, F415H, F424N and F495I raise it by 2.0 to 2.5; E226T and R411A stay within 0.5.')
+bullet(c,'Same change, different effect: ','F424N raises and F424Q lowers the barrier; S416G lowers and S419G raises it (−0.7, +1.4). The residue and its place both matter.')
+bullet(c,'Step 2 ','barriers are lower than the wild type (2.2) in eight mutants (0.3 to 1.7) and 0.1 to 0.5 higher in S416G, S419G and F424Q; step 2 never limits the overall barrier.')
 pic(t.cell(0,1),F+'h_relation.png',13.1,('ΔG‡ against ΔG°. ','One point per structure, line fit for orientation only; the sketch of the planned relation is now filled with data.'),first=True)
-q=t.cell(0,1).add_paragraph(); run(q,'Read with care  ',bold=True,size=9.5); run(q,'one replica per bar and no error bars: differences of a few kcal/mol are unresolved, and the slopes above rest on nine points.',size=9.5)
+q=t.cell(0,1).add_paragraph(); run(q,'Read with care  ',bold=True,size=9.5); run(q,'one replica per bar and no error bars: differences of a few kcal/mol are unresolved, and the slopes above rest on twelve points.',size=9.5)
 d.add_page_break()
-# ---------- page 5
-header('Profiles against the wild type','7 One panel per mutant, and what comes next')
-t=grid([13.65,13.65])
-pic(t.cell(0,0),F+'h_profiles_step1.png',12.4,('Step 1, water attack. ','Wild type blue, mutant orange; red text: ΔG‡ wild type → mutant, ΔΔG‡ (kcal/mol).'),first=True)
-pic(t.cell(0,1),F+'h_profiles_step2.png',12.4,('Step 2, TPA release (zoom on the barrier). ','Same layout.'),first=True)
-lead(d,'Status  ','9 of 16 structures have both steps (wild type and eight mutants: S131G, E226T, R411A, F415A, F415H, H488A, F424N, F424Q). F495A has both steps, but its step 2 window check reports a gap, so it is held out until that is repeated or cleared. Step 1 of F495I is running (its step 2 is done); R411Q step 2 gave 10.8 kcal/mol with a sampling hole and drift, so it must be repeated; S416A, S416G, S419G and W397A are running or queued. Expected finish around 20 December.',after=2)
+# ---------- page 7 profiles
+header('Profiles against the wild type','7 Step 1, water attack: one panel per mutant')
+pic(d,F+'h_profiles_step1.png',25.4,('Step 1, water attack. ','Wild type blue, mutant orange; red text: ΔG‡ wild type → mutant, ΔΔG‡ (kcal/mol).'),first=False)
+d.paragraphs[-2].alignment=1
+d.add_page_break()
+header('Profiles against the wild type','8 Step 2, TPA release, and what comes next')
+pic(d,F+'h_profiles_step2.png',22.0,('Step 2, TPA release (zoom on the barrier). ','Same layout.'),first=False)
+d.paragraphs[-2].alignment=1
+lead(d,'Status  ','12 of 16 structures have both steps (wild type and eleven mutants). F495A has both steps, but its step 2 window check reports a gap, so it is held out; R411Q has gaps in both steps and needs both repeated. For S416A and W397A step 2 is done and step 1 did not start, because the reacting water sat 4.35 and 4.39 Å from C1 after equilibration (limit 4.25 Å); they are being re-equilibrated with another seed, result expected on 23 December.',after=2)
 lead(d,'Next  ','independent replicas for error bars; repeat the comparison with the refitted wild-type α and H12 (93.5 / 75.5 and −77.0 / 103.5) as a robustness check; electrostatic split of ΔΔG‡.',after=2)
-lead(d,'To decide  ','15 or 17 mutants; whether F415H means a protonated histidine; effect of the step 1 restraints on R411Q, S131G and W397A.',after=0)
+lead(d,'To decide  ','15 or 17 mutants; whether F415H means a protonated histidine; effect of the step 1 restraints on R411Q, S131G and W397A; whether to repeat R411Q and F495A step 2 now.',after=0)
 d.add_page_break()
 # ---------- page 8 analysis
-header('Analysis','8 What the first results say, and what they do not')
+header('Analysis','9 What the first results say, and what they do not')
 t=grid([14.6,12.7])
 c=t.cell(0,0)
-lead(c,'1  Step 1 limits the rate in every structure. ','In all nine structures the first barrier (17.6 to 21.7 kcal/mol) is higher than the intermediate energy plus the second barrier (13.1 to 18.7), so the overall barrier equals the step 1 barrier. Step 2 barriers are small (1.0 to 2.8) and cannot change the ranking.',first=True,after=5,size=10)
-lead(c,'2  S131G lowers the barrier most. ','It reaches 17.6 (−1.7 against wild type), the only value below the 18.2 reference from Platero-Rochart, which comes from a different method; F424Q (18.4, −0.8) is just above it. E226T and R411A stay within 0.5 of the wild type; F415A (+1.1), F424N (+2.1), F415H (+2.4) and H488A (+2.5) raise it.',after=5,size=10)
-lead(c,'3  A less stable intermediate usually means a higher barrier. ','Across the nine structures the step 1 barrier rises by about 0.5 kcal/mol for each kcal/mol of intermediate energy (correlation 0.74). H488A (intermediate +5.3, barrier +2.5), F424N (+4.2, +2.1) and F424Q (−1.7, −0.8) follow it. E226T (intermediate +2.6, barrier −0.2) and S131G (intermediate +0.3, barrier −1.7) break the pattern, so the intermediate is not the whole story. For step 2 the slope is 0.23 (correlation 0.70) over a range of only 1.0 to 2.8, and it leans on F424Q.',after=5,size=10)
-lead(c,'4  Distance to the reaction centre does not predict the effect. ','The largest increases come from F415, H488 and F424, 9 to 10 Å from C1, while E226 at 4.0 Å barely moves the barrier and S131 at 4.9 Å lowers it. F424 moves the barrier in both directions (N +2.1, Q −0.8), so it is the residue and not only the distance that counts. If these long-range effects hold, they point to electrostatics or to changes in the surrounding structure; with one frame per structure, sampling is the other possibility.',after=5,size=10)
-lead(c,'5  Step 2 is lower in most mutants. ','The barrier falls by 0.5 to 1.2 in seven of eight mutants (F424Q is +0.5), and the product is more stable by 0.9 to 3.5 kcal/mol in six of eight (H488A and F424Q are less stable by 0.5 and 0.9). Most shifts have one sign, so the wild-type step 2 value may simply be high; it does not touch the overall barrier.',after=5,size=10)
+lead(c,'1  Step 1 limits the rate in every structure. ','In all twelve structures the first barrier (17.6 to 21.7 kcal/mol) is higher than the intermediate energy plus the second barrier (11.8 to 18.7), so the overall barrier equals the step 1 barrier. Step 2 barriers are small (0.3 to 2.8) and cannot change the ranking.',first=True,after=5,size=10)
+lead(c,'2  S131G lowers the barrier most. ','It reaches 17.6 (−1.7 against wild type), the only value below the 18.2 reference from Platero-Rochart, which comes from a different method; F424Q (18.4) and S416G (18.5) are just above it. E226T and R411A stay within 0.5 of the wild type; F415A (+1.1), S419G (+1.4), F495I (+2.0), F424N (+2.1), F415H (+2.4) and H488A (+2.5) raise it.',after=5,size=10)
+lead(c,'3  A less stable intermediate usually means a higher barrier. ','Across the twelve structures the step 1 barrier rises by about 0.45 kcal/mol for each kcal/mol of intermediate energy (correlation 0.74). H488A (intermediate +5.3, barrier +2.5), F424N (+4.2, +2.1), F495I (+3.7, +2.0), F424Q (−1.7, −0.8) and S416G (−2.6, −0.7) follow it. E226T (+2.6, −0.2), S131G (+0.3, −1.7) and S419G (+0.4, +1.4) break the pattern, so the intermediate is not the whole story. For step 2 the slope is 0.32 (correlation 0.81), over a range of only 0.3 to 2.8.',after=5,size=10)
+lead(c,'4  Distance to the reaction centre does not predict the effect. ','Positions 4.5 to 10.4 Å from C1 give anything between −1.7 and +2.5. The largest increases come from H488, F415 and F424 (9 to 10 Å) and F495I (4.5 Å), while E226 at 4.0 Å barely moves the barrier and S131 at 4.9 Å lowers it. The residue counts as well as the place: F424N +2.1 against F424Q −0.8, S416G −0.7 against S419G +1.4. Long-range effects would point to electrostatics or to changes in the surrounding structure; with one frame per structure, sampling is the other possibility.',after=5,size=10)
+lead(c,'5  Step 2 is lower in most mutants. ','The barrier falls by 0.5 to 1.9 in eight of eleven mutants (S416G, S419G and F424Q are 0.1 to 0.5 higher), and the product is more stable by 0.8 to 4.3 kcal/mol in eight of eleven (H488A, S419G and F424Q are less stable by 0.5 to 0.9). Most shifts have one sign, so the wild-type step 2 value may simply be high; it does not touch the overall barrier.',after=5,size=10)
 c=t.cell(0,1)
 pic(c,F+'h_distance.png',12.3,('ΔΔG‡ of step 1 against distance. ','One point per mutant against the wild type; F415 appears twice (A, H).'),first=True)
-rows=[('Mutant','ΔΔG‡ 1','ΔΔG° 1','ΔΔG‡ 2','ΔΔG° 2','Overall'),('Wild type','–','–','–','–','19.2'),('S131G','−1.7','+0.3','−1.2','−3.5','17.6'),('F424Q','−0.8','−1.7','+0.5','+0.9','18.4'),('E226T','−0.2','+2.6','−1.2','−3.5','19.0'),('R411A','+0.4','+0.6','−0.5','−3.0','19.7'),('F415A','+1.1','+1.3','−1.0','−0.9','20.4'),('F424N','+2.1','+4.2','−0.7','−2.1','21.3'),('F415H','+2.4','+1.8','−0.8','−2.4','21.6'),('H488A','+2.5','+5.3','−0.8','+0.5','21.7')]
+rows=[('Mutant','ΔΔG‡ 1','ΔΔG° 1','ΔΔG‡ 2','ΔΔG° 2','Overall'),('Wild type','–','–','–','–','19.2'),('S131G','−1.7','+0.3','−1.2','−3.5','17.6'),('F424Q','−0.8','−1.7','+0.5','+0.9','18.4'),('S416G','−0.7','−2.6','+0.1','−0.8','18.5'),('E226T','−0.2','+2.6','−1.2','−3.5','19.0'),('R411A','+0.4','+0.6','−0.5','−3.0','19.6'),('F415A','+1.1','+1.3','−1.0','−0.9','20.4'),('S419G','+1.4','+0.4','+0.4','+0.8','20.7'),('F495I','+2.0','+3.7','−1.9','−4.3','21.2'),('F424N','+2.1','+4.2','−0.7','−2.1','21.3'),('F415H','+2.4','+1.8','−0.8','−2.4','21.6'),('H488A','+2.5','+5.3','−0.8','+0.5','21.7')]
 tb=c.add_table(rows=len(rows),cols=6); tb.style='Table Grid'; tb.autofit=False
 for i,r in enumerate(rows):
     for j,v in enumerate(r):
@@ -156,6 +159,6 @@ for i,r in enumerate(rows):
         if i==0:
             sh=OxmlElement('w:shd'); sh.set(qn('w:val'),'clear'); sh.set(qn('w:fill'),'D9EAF7'); cell._tc.get_or_add_tcPr().append(sh)
 q=c.add_paragraph(); run(q,'Differences from the wild type in kcal/mol; 1 = step 1, 2 = step 2; ΔΔG° = reaction free energy; Overall = overall barrier.',size=8,color=GREY)
-lead(d,'Not shown yet  ','one replica per structure and no error bars, so a difference near 1 kcal/mol is not yet an effect; α and H12 were fixed from the wild type and mutants may need their own; F415H step 1 and H488A step 2 carry drift flags, so F415H +2.4 needs care; profiles have only 16 to 21 bins; 8 of 15 mutants are in (F495A held out, see page 7).',after=2,size=10).paragraph_format.space_before=Pt(6)
-lead(d,'Next tests  ','three replicas per step for error bars; split ΔΔG‡ into electrostatic and non-electrostatic parts to tell direct from long-range effects; repeat with the refitted wild-type α and H12; redraw the distance plot with all 15 mutants.',after=0,size=10)
+lead(d,'Not shown yet  ','one replica per structure and no error bars, so a difference near 1 kcal/mol is not yet an effect; α and H12 were fixed from the wild type and mutants may need their own; F415H step 1 and H488A step 2 carry drift flags, so F415H +2.4 needs care; the F495I step 2 profile has only 15 bins and its transition state sits at the first bins; profiles have 15 to 21 bins; 11 of 15 mutants are in (F495A and R411Q held out, S416A and W397A step 1 pending, see page 8).',after=2,size=10).paragraph_format.space_before=Pt(6)
+lead(d,'Next tests  ','three replicas per step for error bars; split ΔΔG‡ into electrostatic and non-electrostatic parts to tell direct from long-range effects; repeat with the refitted wild-type α and H12; redraw the distance plot with all 15 mutants (4 still to come).',after=0,size=10)
 d.save(OUT)

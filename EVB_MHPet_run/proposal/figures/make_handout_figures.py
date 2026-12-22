@@ -22,7 +22,7 @@ def bars(keys, titles, ylab, out, note):
         ax.set_ylim(lo - (pad if lo < 0 else 0), hi + pad)
         for i, v in enumerate(vals):
             ax.bar(i, v, 0.72, color=BLUE if i == 0 else ORANGE, ec=INK, lw=0.6)
-            d = 0.02 * (hi - lo); ax.text(i, v + (d if v >= 0 else -d), f'{v:.1f}', ha='center', va='bottom' if v >= 0 else 'top', fontsize=6.8)
+            d = 0.02 * (hi - lo); ax.text(i, v + (d if v >= 0 else -d), f'{v:.1f}', ha='center', va='bottom' if v >= 0 else 'top', fontsize=6.8 if len(vals) <= 9 else 5.6)
         ax.axhline(wt, color=BLUE, ls=':', lw=1.1); ax.axhline(0, color=INK, lw=0.8)
         ax.set_xticks(range(len(names))); ax.set_xticklabels(names, rotation=45, ha='right', fontsize=7)
         ax.set_title(t, fontsize=8.5, loc='left', fontweight='bold'); ax.set_ylabel(ylab, fontsize=7.5); ax.tick_params(axis='y', labelsize=7)
@@ -41,8 +41,8 @@ def load(v, leg):
 def profiles(leg, out, zoom):
     wt = load('wildtype', leg)
     muts = sorted(v for v in {re.match(r'pedro_(.+)_leg\d', p.name).group(1) for p in data.glob(f'pedro_*_leg{leg}_profile.csv')} if v != 'wildtype' and v not in HELD_OUT and (data / f'pedro_{v}_leg1_profile.csv').exists() and (data / f'pedro_{v}_leg2_profile.csv').exists())
-    nc = 2 if len(muts) <= 6 else 3; nr = math.ceil(len(muts) / nc)   # 2 columns up to six mutants, 3 columns beyond (keeps the figure short enough for one page)
-    fig, axs = plt.subplots(nr, nc, figsize=(6.2, (2.15 if nc == 2 else 1.85) * nr + 0.5), squeeze=False, sharey=True, sharex=True, dpi=250)
+    nc = 2 if len(muts) <= 6 else (3 if len(muts) <= 9 else 4); nr = math.ceil(len(muts) / nc)   # more mutants -> more columns (keeps the figure short enough for one page)
+    fig, axs = plt.subplots(nr, nc, figsize=({2: 6.2, 3: 6.2, 4: 11.0}[nc], {2: 2.15, 3: 1.85, 4: 1.9}[nc] * nr + 0.5), squeeze=False, sharey=True, sharex=True, dpi=250)
     for ax in axs.flat[len(muts):]: ax.set_visible(False)
     for c in range(nc - (nr * nc - len(muts)), nc):   # panels above an empty slot keep their own x axis
         if nr > 1: axs[nr - 2, c].tick_params(labelbottom=True); axs[nr - 2, c].set_xlabel('energy gap (kcal/mol)', fontsize=7)
@@ -67,7 +67,7 @@ profiles(1, 'h_profiles_step1.png', False)
 profiles(2, 'h_profiles_step2.png', True)
 
 # free-energy relation: barrier against reaction free energy, one point per finished structure (descriptive, one replica)
-OFFS = {('S131G', 'step2_reaction'): (3, -9), ('F415H', 'step2_reaction'): (-4, -8), ('F424N', 'step2_reaction'): (4, 3), ('E226T', 'step2_reaction'): (4, 2), ('S131G', 'step1_reaction'): (3, -9)}
+OFFS = {('S419G', 'step2_reaction'): (4, -9), ('F495I', 'step1_reaction'): (-4, 3), ('S419G', 'step1_reaction'): (-4, 3), ('F424Q', 'step1_reaction'): (4, -9), ('S131G', 'step2_reaction'): (3, -9), ('F415H', 'step2_reaction'): (-4, -8), ('F424N', 'step2_reaction'): (4, 3), ('E226T', 'step2_reaction'): (4, 2), ('S131G', 'step1_reaction'): (3, -9)}
 fig, axs = plt.subplots(1, 2, figsize=(6.2, 2.7), dpi=250)
 for ax, (kx, ky, t) in zip(axs, (('step1_reaction', 'step1_barrier', 'Step 1'), ('step2_reaction', 'step2_barrier', 'Step 2'))):
     x = np.array([float(r[kx]) for r in rows]); y = np.array([float(r[ky]) for r in rows]); names = [r['variant'] for r in rows]
