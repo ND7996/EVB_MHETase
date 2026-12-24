@@ -25,6 +25,9 @@ def build_droplet_leg(leg, run_dir, backend='cpp', temperature=303.15, enable=Tr
     assert meta['leg'] == str(leg), f"{run_dir} was carved for leg {meta['leg']}"
     b = build_leg(droplet_args(leg, run_dir, False, cutoff_nm, qm_cutoff_nm)); evb = b['evb']
     R_A = float(meta['radius_A']); c = meta['centre_nm']
+    if os.environ.get('MHPET_DROPLET_NEUTRALIZE') == '1':   # opt-in test: make every protein residue centred outside R neutral (same in all states); inside charge unchanged
+        rep = evb.neutralize_outside_sphere(solvent_radius_angstrom=R_A, center=openmm.Vec3(*c) * unit.nanometer, apply=True)
+        print('neutralize_outside_sphere:', dict(rep), flush=True); b['neutralize'] = dict(rep)
     if enable:
         # lists replicate EVBOpenMM's automatic choice (protein beyond R -> stiff restraint, heavy atoms beyond 0.85 R -> shell restraint) and add the ions to the shell set
         S1 = b['S1']; top = b['pdbs'][S1].topology; pos = np.array(b['pdbs'][S1].positions.value_in_unit(unit.nanometer)); cen = np.array(c)

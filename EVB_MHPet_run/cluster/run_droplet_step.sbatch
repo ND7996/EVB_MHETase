@@ -25,7 +25,8 @@ case "$STEP" in 1) STATE=R; LEGDIR=leg1_R_I_fep;; 2) STATE=I; LEGDIR=leg2_I_P_fe
 export MHPET_INPUT_DIR="$PWD/runs/pedro/$V/inputs" MHPET_DOCS_MAP="$PWD/runs/pedro/$V/inputs/candidate_R_path_P_map.json.gz" MHPET_RUN_DIR="$PWD/$RUN"
 [ "$PLAT" = CPU ] && export OPENMM_CPU_THREADS="${SLURM_CPUS_PER_TASK:-4}"
 EQ0="${EQ0:-10}"; FEP0="${FEP0:-100}"; DT=0.5; HEAT="${HEAT:-40000}"; HOLD="${HOLD:-800000}"; WINDOWS=51; EQUIL=2500; PROD=40000
-SPH="runs/spherical/$V"; DROP="$SPH/droplet${RAD}_leg${STEP}"; EQ="$DROP/eq/${STATE}_rep${R}"; OUT="$DROP/$LEGDIR/replica${R}"
+SPH="runs/spherical${TAG:-}/$V"   # TAG=_neut for the neutralised-periphery test (with DROPLET_NEUTRALIZE=1)
+[ "${DROPLET_NEUTRALIZE:-0}" = 1 ] && export MHPET_DROPLET_NEUTRALIZE=1; DROP="$SPH/droplet${RAD}_leg${STEP}"; EQ="$DROP/eq/${STATE}_rep${R}"; OUT="$DROP/$LEGDIR/replica${R}"
 FRAME="$RUN/eq/${STATE}_rep1/equilibrated.cif"; [ -f "$FRAME" ] || FRAME="$RUN/eq/${STATE}_rep1_seed11_far/equilibrated.cif"   # fallback: the earlier periodic equilibration (S416A, W397A)
 echo "host $(hostname)  structure $V  STEP $STEP  droplet radius ${RAD} A  replica $R  platform $PLAT  $(date)"; nvidia-smi -L || true
 echo "dt $DT fs; heating 5 x $HEAT steps, hold $HOLD steps; $WINDOWS windows x $PROD steps = $(python -c "print($WINDOWS*$PROD*$DT/1000)") ps production"

@@ -26,3 +26,7 @@ All droplet output lives in its own folder `runs/spherical/<structure>/droplet<R
 * Protein outside R is frozen and unsolvated (vacuum) but still interacts electrostatically with the inside; charged groups there are not neutralised. EVBOpenMM has `neutralize_outside_sphere` (off here) if a radius test shows an edge effect.
 * alpha and H12 must be refitted on the DROPLET wild type (same Pinto targets: 19.35 / +11.36 kcal/mol for step 1, 1.86 / -21.82 for step 2) before any mutant number is read. They only enter the analysis, so no new sampling is needed to refit.
 * Compare R = 25 A with R = 30 A on the wild type before trusting the absolute numbers.
+
+## Test options (24 Dec 2026)
+- Second replica of a structure (noise check): `REPLICA=2 STEP=1 VIDX=1 sbatch cluster/run_droplet_step.sbatch` (same carved droplet, new equilibration and sampling seeds). Analyse with `REPLICA=2` (outputs get a `_rep2` suffix, the replica-1 reference files are not overwritten).
+- Neutralised periphery: `DROPLET_NEUTRALIZE=1 TAG=_neut` in front of the same commands (output under `runs/spherical_neut/`); every protein residue centred beyond R is made neutral in all states (EVBOpenMM `neutralize_outside_sphere`). Needs its own wild-type droplet and alpha/H12 refit (`TAG=_neut` also for `analyze_droplet.sbatch`). Sandbox check on wild type step 1: 48 residues changed, -4.0 e moved.
