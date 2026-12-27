@@ -30,3 +30,7 @@ All droplet output lives in its own folder `runs/spherical/<structure>/droplet<R
 ## Test options (24 Dec 2026)
 - Second replica of a structure (noise check): `REPLICA=2 STEP=1 VIDX=1 sbatch cluster/run_droplet_step.sbatch` (same carved droplet, new equilibration and sampling seeds). Analyse with `REPLICA=2` (outputs get a `_rep2` suffix, the replica-1 reference files are not overwritten).
 - Neutralised periphery: `DROPLET_NEUTRALIZE=1 TAG=_neut` in front of the same commands (output under `runs/spherical_neut/`); every protein residue centred beyond R is made neutral in all states (EVBOpenMM `neutralize_outside_sphere`). Needs its own wild-type droplet and alpha/H12 refit (`TAG=_neut` also for `analyze_droplet.sbatch`). Sandbox check on wild type step 1: 48 residues changed, -4.0 e moved.
+
+## Free-energy profile plots (27 Dec 2026)
+`cluster/plot_droplet_profiles.sbatch` (array = variant line; set A1 H1 A2 H2 to the droplet wild-type values) writes `plots/droplet_profiles/<V>_leg<N>.csv/.json` for each finished structure;
+`python scripts/droplet/plot_profiles.py combine --leg N --out plots/droplet_profiles/stepN_overlay plots/droplet_profiles/*_legN.csv` overlays them (wild type in black, a profile with a hole dashed).
