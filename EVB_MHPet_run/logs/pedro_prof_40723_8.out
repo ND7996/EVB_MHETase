@@ -1,0 +1,11 @@
+env from folder /home/nsekhar/.conda/envs/mhpet-two-step (Python 3.12.16)
+R particles 84861
+I particles 84861
+QM atoms 38
+detected reactive pairs: 5 expected: 5
+wrote proposal/profile_data/pedro_F495I_leg1_profile.csv   barrier 21.20   reaction 15.70
+I particles 84861
+P particles 84861
+QM atoms 38
+detected reactive pairs: 5 expected: 5
+wrote proposal/profile_data/pedro_F495I_leg2_profile.csv   barrier 0.33   reaction -25.41

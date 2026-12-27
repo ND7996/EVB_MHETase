@@ -1,0 +1,4 @@
+env from folder /home/nsekhar/.conda/envs/mhpet-two-step (Python 3.12.16)
+droplet 25 A analysis of F415A replica 1   leg 1: alpha 108.5 H12 72.5   leg 2: alpha -89.0 H12 102.0   Thu Dec 24 08:58:59 PM CET 2026
+leg 1: no records in runs/spherical/F415A/droplet25_leg1/leg1_R_I_fep/replica1
+leg 2: no records in runs/spherical/F415A/droplet25_leg2/leg2_I_P_fep/replica1

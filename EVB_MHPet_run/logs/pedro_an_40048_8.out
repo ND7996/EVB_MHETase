@@ -1,0 +1,19 @@
+env from folder /home/nsekhar/.conda/envs/mhpet-two-step (Python 3.12.16)
+analysis of F495I replica 1   leg 1: alpha 94.5 H12 76.5   leg 2: alpha -76.5 H12 102.5   Tue Dec 15 08:38:36 AM CET 2026
+leg 1: no records in runs/pedro/F495I/classical/leg1_R_I_fep/replica1
+runs/pedro/F495I/classical/leg2_I_P_fep/replica1: 51 windows, sampled gap -685 .. 824 kcal/mol
+VERDICT: OK
+I particles 84861
+P particles 84861
+QM atoms 38
+detected reactive pairs: 5 expected: 5
+runs/pedro/F495I/classical/leg2_I_P_fep/replica1: building diabatic curves (51 windows x 4000 samples) ...
+  barrier 0.33   reaction -25.41   kcal/mol
+
+leg 2, alpha=-76.5, H12=102.5, 1 of 1 replicas evaluated
+  barrier  0.33  (one replica: no SD)
+  reaction -25.41  (one replica: no SD)
+  ddG barrier  (this - reference) -1.88  (error needs >= 2 replicas in each set)
+  ddG reaction (this - reference) -4.30  (error needs >= 2 replicas in each set)
+Note: one replica gives no error bar; treat ddG smaller than a few kcal/mol as unresolved.
+wrote runs/pedro/F495I/leg2_eval.json

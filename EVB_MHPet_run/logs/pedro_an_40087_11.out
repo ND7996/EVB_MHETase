@@ -1,0 +1,49 @@
+env from folder /home/nsekhar/.conda/envs/mhpet-two-step (Python 3.12.16)
+analysis of R411Q replica 1   leg 1: alpha 94.5 H12 76.5   leg 2: alpha -76.5 H12 102.5   Sat Dec 19 02:22:05 AM CET 2026
+runs/pedro/R411Q/classical/leg1_R_I_fep/replica1: 51 windows, sampled gap -784 .. 750 kcal/mol
+  HOLE     no window sampled gap 654 .. 673 kcal/mol (19 samples): the profile cannot be built across it
+  DRIFT    lambda 0.0000: first half -513, second half -615, SD 82
+VERDICT: WARN
+  Fitting or scanning this replica will not give a valid profile. Add windows where flagged (see --suggest) before fitting.
+
+suggested --lambda-schedule (51 windows):
+1,0.98,0.96,0.94,0.92,0.9,0.88,0.86,0.84,0.82,0.8,0.78,0.76,0.74,0.72,0.7,0.68,0.66,0.64,0.62,0.6,0.58,0.56,0.54,0.52,0.5,0.48,0.46,0.44,0.42,0.4,0.38,0.36,0.34,0.32,0.3,0.28,0.26,0.24,0.22,0.2,0.18,0.16,0.14,0.12,0.1,0.08,0.06,0.04,0.02,0
+WARNING: runs/pedro/R411Q/classical/leg1_R_I_fep/replica1 has window problems (see above); do not trust its numbers
+R particles 84664
+I particles 84664
+QM atoms 38
+detected reactive pairs: 5 expected: 5
+runs/pedro/R411Q/classical/leg1_R_I_fep/replica1: building diabatic curves (51 windows x 4000 samples) ...
+  barrier 20.55   reaction 17.92   kcal/mol
+
+leg 1, alpha=94.5, H12=76.5, 1 of 1 replicas evaluated
+  barrier  20.55  (one replica: no SD)
+  reaction 17.92  (one replica: no SD)
+  ddG barrier  (this - reference) +1.32  (error needs >= 2 replicas in each set)
+  ddG reaction (this - reference) +5.87  (error needs >= 2 replicas in each set)
+Note: one replica gives no error bar; treat ddG smaller than a few kcal/mol as unresolved.
+wrote runs/pedro/R411Q/leg1_eval.json
+runs/pedro/R411Q/classical/leg2_I_P_fep/replica1: 51 windows, sampled gap -515 .. 1175 kcal/mol
+  HOLE     no window sampled gap 710 .. 731 kcal/mol (16 samples): the profile cannot be built across it
+  DRIFT    lambda 0.9600: first half 768, second half 610, SD 121
+  DRIFT    lambda 0.9000: first half 507, second half 398, SD 66
+VERDICT: WARN
+  Fitting or scanning this replica will not give a valid profile. Add windows where flagged (see --suggest) before fitting.
+
+suggested --lambda-schedule (51 windows):
+1,0.98,0.96,0.94,0.92,0.9,0.88,0.86,0.84,0.82,0.8,0.78,0.76,0.74,0.72,0.7,0.68,0.66,0.64,0.62,0.6,0.58,0.56,0.54,0.52,0.5,0.48,0.46,0.44,0.42,0.4,0.38,0.36,0.34,0.32,0.3,0.28,0.26,0.24,0.22,0.2,0.18,0.16,0.14,0.12,0.1,0.08,0.06,0.04,0.02,0
+WARNING: runs/pedro/R411Q/classical/leg2_I_P_fep/replica1 has window problems (see above); do not trust its numbers
+I particles 84664
+P particles 84664
+QM atoms 38
+detected reactive pairs: 5 expected: 5
+runs/pedro/R411Q/classical/leg2_I_P_fep/replica1: building diabatic curves (51 windows x 4000 samples) ...
+  barrier 10.77   reaction -13.88   kcal/mol
+
+leg 2, alpha=-76.5, H12=102.5, 1 of 1 replicas evaluated
+  barrier  10.77  (one replica: no SD)
+  reaction -13.88  (one replica: no SD)
+  ddG barrier  (this - reference) +8.56  (error needs >= 2 replicas in each set)
+  ddG reaction (this - reference) +7.24  (error needs >= 2 replicas in each set)
+Note: one replica gives no error bar; treat ddG smaller than a few kcal/mol as unresolved.
+wrote runs/pedro/R411Q/leg2_eval.json

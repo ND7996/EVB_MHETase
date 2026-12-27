@@ -1,0 +1,7 @@
+env from folder /home/nsekhar/.conda/envs/mhpet-two-step (Python 3.12.16)
+R411Q leg 1: no records in runs/pedro/R411Q/classical/leg1_R_I_fep/replica1
+I particles 84664
+P particles 84664
+QM atoms 38
+detected reactive pairs: 5 expected: 5
+wrote proposal/profile_data/pedro_R411Q_leg2_profile.csv   barrier 10.77   reaction -13.88

@@ -1,0 +1,8 @@
+env from folder /home/nsekhar/.conda/envs/mhpet-two-step (Python 3.12.16)
+host compute02  structure S416A  STEP 1  replica 1  platform OpenCL  Sat Dec 19 01:06:44 AM CET 2026
+GPU 0: Tesla K20c (UUID: GPU-bfc91db9-6867-bb34-6770-c34cf4c01638)
+GPU 1: Quadro K5000 (UUID: GPU-504e7f76-22c2-61f4-64bf-f00fc7627466)
+CUDA_VISIBLE_DEVICES=0 GPU_DEVICE_ORDINAL=0
+dt 0.5 fs; 51 windows x 40000 steps = 1020.0 ps production; step 1 restraints: C1-Ow <= 4.0 A and Hw2-NE2 <= 2.5 A (flat bottom); step 2: none
+FAR  C1-Ow   4.35 A   Hw2-NE2   2.21 A   runs/pedro/S416A/classical/eq/R_rep1/equilibrated.cif
+VERDICT: 1 structure(s) have the reacting water outside 4.25 A of C1 or Hw2-NE2 beyond 3.0 A: re-equilibrate R with --restrain-water --restrain-orientation

@@ -1,0 +1,110 @@
+env from folder /home/nsekhar/.conda/envs/mhpet-two-step (Python 3.12.16)
+host compute02  structure R411Q  STEP 2  replica 1  platform OpenCL  Tue Dec 15 08:38:37 AM CET 2026
+GPU 0: Tesla K20c (UUID: GPU-bfc91db9-6867-bb34-6770-c34cf4c01638)
+GPU 1: Quadro K5000 (UUID: GPU-504e7f76-22c2-61f4-64bf-f00fc7627466)
+CUDA_VISIBLE_DEVICES=0 GPU_DEVICE_ORDINAL=0
+dt 0.5 fs; 51 windows x 40000 steps = 1020.0 ps production; step 1 restraints: C1-Ow <= 4.0 A and Hw2-NE2 <= 2.5 A (flat bottom); step 2: none
+{"stage": "minimise kr=1000", "PE_kJ_mol": -1397285.449001967, "unaligned_heavy_displacement_rms_nm": 0.017993763706554575, "density_g_cm3": 0.9703, "box_nm": 9.613}
+{"stage": "minimise kr=100", "PE_kJ_mol": -1397890.245450546, "unaligned_heavy_displacement_rms_nm": 0.017993763706554575, "density_g_cm3": 0.9703, "box_nm": 9.613}
+{"stage": "minimise kr=0", "PE_kJ_mol": -1397991.3826256217, "unaligned_heavy_displacement_rms_nm": 0.01811819190420475, "density_g_cm3": 0.9703, "box_nm": 9.613}
+{"stage": "NVT 50 K kr=1000", "PE_kJ_mol": -1380219.1530707125, "unaligned_heavy_displacement_rms_nm": 0.02113106355628231, "density_g_cm3": 0.9703, "box_nm": 9.613}
+{"stage": "NVT 100 K kr=700", "PE_kJ_mol": -1339061.4043120556, "unaligned_heavy_displacement_rms_nm": 0.026853464582887426, "density_g_cm3": 0.9703, "box_nm": 9.613}
+{"stage": "NVT 150 K kr=500", "PE_kJ_mol": -1291879.040113978, "unaligned_heavy_displacement_rms_nm": 0.03150510031664457, "density_g_cm3": 0.9703, "box_nm": 9.613}
+{"stage": "NVT 200 K kr=300", "PE_kJ_mol": -1231792.2080905708, "unaligned_heavy_displacement_rms_nm": 0.039960378181173685, "density_g_cm3": 0.9703, "box_nm": 9.613}
+{"stage": "NVT 303.15 K kr=100", "PE_kJ_mol": -1027918.1400155993, "unaligned_heavy_displacement_rms_nm": 0.0576199982738406, "density_g_cm3": 0.9703, "box_nm": 9.613}
+{"stage": "NPT kr=100", "PE_kJ_mol": -1043527.708182238, "unaligned_heavy_displacement_rms_nm": 0.059225582126082726, "density_g_cm3": 1.0378, "box_nm": 9.4}
+{"stage": "NPT kr=50", "PE_kJ_mol": -1045254.874534471, "unaligned_heavy_displacement_rms_nm": 0.06954255729349065, "density_g_cm3": 1.0385, "box_nm": 9.3978}
+{"stage": "NPT kr=10", "PE_kJ_mol": -1043424.0086455466, "unaligned_heavy_displacement_rms_nm": 0.08944265541684565, "density_g_cm3": 1.0359, "box_nm": 9.4057}
+{"stage": "NPT kr=0", "PE_kJ_mol": -1043890.0809000414, "unaligned_heavy_displacement_rms_nm": 0.28215216068196475, "density_g_cm3": 1.0388, "box_nm": 9.397}
+wrote runs/pedro/R411Q/classical/eq/I_rep1
+I particles 84664
+P particles 84664
+QM atoms 38
+detected reactive pairs: 5 expected: 5
+{
+ "complete": true,
+ "model_fingerprint": "62fbc0a19eb1b61800e75b885f7489b163811ab0081704e983f8bdacc63b8431",
+ "start_geometry_sha256": "9445a272feff14570ee80c667f9753f7a6d19f382b07593c728ab004f2df505f",
+ "equilibration_seed": 11,
+ "timestep_fs": 0.5,
+ "production_ps_per_window": 20.0,
+ "leg": "2",
+ "states": [
+  "I",
+  "P"
+ ],
+ "replica": 1,
+ "seed": 101,
+ "windows": [
+  1.0,
+  0.98,
+  0.96,
+  0.94,
+  0.92,
+  0.9,
+  0.88,
+  0.86,
+  0.84,
+  0.82,
+  0.8,
+  0.78,
+  0.76,
+  0.74,
+  0.72,
+  0.7,
+  0.68,
+  0.66,
+  0.64,
+  0.62,
+  0.6,
+  0.58,
+  0.56,
+  0.54,
+  0.52,
+  0.5,
+  0.48,
+  0.46,
+  0.44,
+  0.42,
+  0.4,
+  0.38,
+  0.36,
+  0.34,
+  0.32,
+  0.3,
+  0.28,
+  0.26,
+  0.24,
+  0.22,
+  0.2,
+  0.18,
+  0.16,
+  0.14,
+  0.12,
+  0.1,
+  0.08,
+  0.06,
+  0.04,
+  0.02,
+  0.0
+ ],
+ "n_records": 51,
+ "equil_steps": 2500,
+ "prod_steps": 40000,
+ "sample_interval": 10,
+ "temperature_K": 303.15,
+ "platform": "OpenCL",
+ "start_geometry": "runs/pedro/R411Q/classical/eq/I_rep1/equilibrated.cif",
+ "equilibrated_start_declared": true,
+ "smoke_only": false,
+ "water_restraint": null,
+ "orientation_restraint": null,
+ "wall_seconds": 33804.3,
+ "record_type": "FEPWindowRecord",
+ "record_fields": [
+  "index",
+  "lambda_values",
+  "samples"
+ ]
+}
+done Wed Dec 16 01:34:44 AM CET 2026

@@ -1,0 +1,117 @@
+env from folder /home/nsekhar/.conda/envs/mhpet-two-step (Python 3.12.16)
+host compute02  structure wildtype  STEP 2  droplet radius 25 A  replica 1  platform OpenCL  Wed Dec 23 12:36:24 PM CET 2026
+GPU 0: Tesla K20c (UUID: GPU-bfc91db9-6867-bb34-6770-c34cf4c01638)
+GPU 1: Quadro K5000 (UUID: GPU-504e7f76-22c2-61f4-64bf-f00fc7627466)
+dt 0.5 fs; heating 5 x 40000 steps, hold 800000 steps; 51 windows x 40000 steps = 1020.0 ps production
+I particles 10191
+P particles 10191
+QM atoms 38
+detected reactive pairs: 5 expected: 5
+{"stage": "start", "PE_kJ_mol": -58342.12932549065, "water_max_radius_A": 25.0, "waters_beyond_R": 0, "waters_beyond_R+2A": 0, "heavy_rms_displacement_A": 0.0, "C1_Ow_A": 1.42, "Hw2_NE2_A": 1.05}
+{"stage": "minimise kr=1000", "PE_kJ_mol": -88559.30707643623, "water_max_radius_A": 25.05, "waters_beyond_R": 1, "waters_beyond_R+2A": 0, "heavy_rms_displacement_A": 0.059, "C1_Ow_A": 1.4, "Hw2_NE2_A": 1.02}
+{"stage": "minimise kr=100", "PE_kJ_mol": -88612.59294223708, "water_max_radius_A": 25.05, "waters_beyond_R": 1, "waters_beyond_R+2A": 0, "heavy_rms_displacement_A": 0.059, "C1_Ow_A": 1.4, "Hw2_NE2_A": 1.02}
+{"stage": "NVT 50 K kr=1000", "PE_kJ_mol": -77168.47165500907, "water_max_radius_A": 25.03, "waters_beyond_R": 2, "waters_beyond_R+2A": 0, "heavy_rms_displacement_A": 0.145, "C1_Ow_A": 1.42, "Hw2_NE2_A": 1.04}
+{"stage": "NVT 100 K kr=700", "PE_kJ_mol": -81235.31579141499, "water_max_radius_A": 25.07, "waters_beyond_R": 3, "waters_beyond_R+2A": 0, "heavy_rms_displacement_A": 0.165, "C1_Ow_A": 1.41, "Hw2_NE2_A": 1.01}
+{"stage": "NVT 150 K kr=500", "PE_kJ_mol": -69573.62922354059, "water_max_radius_A": 25.07, "waters_beyond_R": 5, "waters_beyond_R+2A": 0, "heavy_rms_displacement_A": 0.191, "C1_Ow_A": 1.41, "Hw2_NE2_A": 1.04}
+{"stage": "NVT 200 K kr=300", "PE_kJ_mol": -73473.90420625935, "water_max_radius_A": 25.2, "waters_beyond_R": 7, "waters_beyond_R+2A": 0, "heavy_rms_displacement_A": 0.217, "C1_Ow_A": 1.39, "Hw2_NE2_A": 1.05}
+{"stage": "NVT 303.15 K kr=100", "PE_kJ_mol": -51895.53384749916, "water_max_radius_A": 25.06, "waters_beyond_R": 4, "waters_beyond_R+2A": 0, "heavy_rms_displacement_A": 0.287, "C1_Ow_A": 1.38, "Hw2_NE2_A": 0.99}
+{"stage": "hold kr=100", "PE_kJ_mol": -52411.94388324153, "water_max_radius_A": 25.03, "waters_beyond_R": 6, "waters_beyond_R+2A": 0, "heavy_rms_displacement_A": 0.296, "C1_Ow_A": 1.39, "Hw2_NE2_A": 1.04}
+{"stage": "hold kr=50", "PE_kJ_mol": -59140.2674979607, "water_max_radius_A": 25.2, "waters_beyond_R": 13, "waters_beyond_R+2A": 0, "heavy_rms_displacement_A": 0.322, "C1_Ow_A": 1.46, "Hw2_NE2_A": 0.96}
+{"stage": "hold kr=10", "PE_kJ_mol": -65335.33613715766, "water_max_radius_A": 25.18, "waters_beyond_R": 13, "waters_beyond_R+2A": 0, "heavy_rms_displacement_A": 0.327, "C1_Ow_A": 1.4, "Hw2_NE2_A": 0.98}
+{"stage": "hold kr=0", "PE_kJ_mol": -48058.91208569144, "water_max_radius_A": 25.13, "waters_beyond_R": 8, "waters_beyond_R+2A": 0, "heavy_rms_displacement_A": 0.328, "C1_Ow_A": 1.45, "Hw2_NE2_A": 1.01}
+wrote runs/spherical/wildtype/droplet25_leg2/eq/I_rep1
+I particles 10191
+P particles 10191
+QM atoms 38
+detected reactive pairs: 5 expected: 5
+{
+ "complete": true,
+ "boundary": "spherical droplet (SCAAS)",
+ "droplet": {
+  "radius_A": 25.0,
+  "centre_nm": [
+   4.6382900000000005,
+   4.467560000000001,
+   4.70317
+  ],
+  "n_waters_kept": 700,
+  "charge_inside_sphere_e": -4.359198999999979,
+  "frame": "runs/pedro/wildtype/classical/eq/I_rep1/equilibrated.cif"
+ },
+ "model_fingerprint": "ace9bdc1764b881e798452b432b4daf9e6bbfe72878e596b098e679e1a113417",
+ "start_geometry_sha256": "c5cbe598c59e915b51cabc707841ede48f45ac65d5bd72faa24b6efb08215bac",
+ "timestep_fs": 0.5,
+ "production_ps_per_window": 20.0,
+ "leg": "2",
+ "states": [
+  "I",
+  "P"
+ ],
+ "replica": 1,
+ "seed": 101,
+ "windows": [
+  1.0,
+  0.98,
+  0.96,
+  0.94,
+  0.92,
+  0.9,
+  0.88,
+  0.86,
+  0.84,
+  0.82,
+  0.8,
+  0.78,
+  0.76,
+  0.74,
+  0.72,
+  0.7,
+  0.68,
+  0.66,
+  0.64,
+  0.62,
+  0.6,
+  0.58,
+  0.56,
+  0.54,
+  0.52,
+  0.5,
+  0.48,
+  0.46,
+  0.44,
+  0.42,
+  0.4,
+  0.38,
+  0.36,
+  0.34,
+  0.32,
+  0.3,
+  0.28,
+  0.26,
+  0.24,
+  0.22,
+  0.2,
+  0.18,
+  0.16,
+  0.14,
+  0.12,
+  0.1,
+  0.08,
+  0.06,
+  0.04,
+  0.02,
+  0.0
+ ],
+ "n_records": 51,
+ "equil_steps": 2500,
+ "prod_steps": 40000,
+ "sample_interval": 10,
+ "temperature_K": 303.15,
+ "platform": "OpenCL",
+ "start_geometry": "runs/spherical/wildtype/droplet25_leg2/eq/I_rep1/equilibrated.cif",
+ "smoke_only": false,
+ "water_restraint": null,
+ "orientation_restraint": null,
+ "wall_seconds": 40483.4
+}
+done Thu Dec 24 04:58:14 AM CET 2026

@@ -1,0 +1,19 @@
+env from folder /home/nsekhar/.conda/envs/mhpet-two-step (Python 3.12.16)
+analysis of W397A replica 1   leg 1: alpha 94.5 H12 76.5   leg 2: alpha -76.5 H12 102.5   Fri Dec 18 06:36:40 AM CET 2026
+leg 1: no records in runs/pedro/W397A/classical/leg1_R_I_fep/replica1
+runs/pedro/W397A/classical/leg2_I_P_fep/replica1: 51 windows, sampled gap -562 .. 787 kcal/mol
+VERDICT: OK
+I particles 84749
+P particles 84749
+QM atoms 38
+detected reactive pairs: 5 expected: 5
+runs/pedro/W397A/classical/leg2_I_P_fep/replica1: building diabatic curves (51 windows x 4000 samples) ...
+  barrier 2.62   reaction -21.12   kcal/mol
+
+leg 2, alpha=-76.5, H12=102.5, 1 of 1 replicas evaluated
+  barrier  2.62  (one replica: no SD)
+  reaction -21.12  (one replica: no SD)
+  ddG barrier  (this - reference) +0.41  (error needs >= 2 replicas in each set)
+  ddG reaction (this - reference) -0.00  (error needs >= 2 replicas in each set)
+Note: one replica gives no error bar; treat ddG smaller than a few kcal/mol as unresolved.
+wrote runs/pedro/W397A/leg2_eval.json

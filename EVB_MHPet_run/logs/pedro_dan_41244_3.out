@@ -1,0 +1,42 @@
+env from folder /home/nsekhar/.conda/envs/mhpet-two-step (Python 3.12.16)
+droplet 25 A analysis of F415A replica 1   leg 1: alpha 108.5 H12 72.5   leg 2: alpha -89.0 H12 102.0   Sun Dec 27 02:27:09 PM CET 2026
+runs/spherical/F415A/droplet25_leg1/leg1_R_I_fep/replica1: 51 windows, sampled gap -850 .. 573 kcal/mol
+VERDICT: OK
+R particles 10269
+I particles 10269
+QM atoms 38
+detected reactive pairs: 5 expected: 5
+runs/spherical/F415A/droplet25_leg1/leg1_R_I_fep/replica1: building diabatic curves (51 windows x 4000 samples) ...
+  barrier 12.62   reaction -1.59   kcal/mol
+
+leg 1, alpha=108.5, H12=72.5, 1 of 1 replicas evaluated
+  barrier  12.62  (one replica: no SD)
+  reaction -1.59  (one replica: no SD)
+  ddG barrier  (this - reference) -6.80  (error needs >= 2 replicas in each set)
+  ddG reaction (this - reference) -13.03  (error needs >= 2 replicas in each set)
+Note: one replica gives no error bar; treat ddG smaller than a few kcal/mol as unresolved.
+wrote runs/spherical/F415A/leg1_eval.json
+runs/spherical/F415A/droplet25_leg2/leg2_I_P_fep/replica1: 51 windows, sampled gap -835 .. 797 kcal/mol
+  JUMP     between lambda 0.0200 and 0.0000: mean gap -284 -> -689 (change -404; typical step 15)
+  HOLE     no window sampled gap -590 .. -406 kcal/mol (40 samples): the profile cannot be built across it
+  OVERLAP  lambda 0.0200 -> 0.0000: histogram overlap 0.000 (< 0.03)
+VERDICT: WARN
+  Fitting or scanning this replica will not give a valid profile. Add windows where flagged (see --suggest) before fitting.
+
+suggested --lambda-schedule (60 windows):
+1,0.98,0.96,0.94,0.92,0.9,0.88,0.86,0.84,0.82,0.8,0.78,0.76,0.74,0.72,0.7,0.68,0.66,0.64,0.62,0.6,0.58,0.56,0.54,0.52,0.5,0.48,0.46,0.44,0.42,0.4,0.38,0.36,0.34,0.32,0.3,0.28,0.26,0.24,0.22,0.2,0.18,0.16,0.14,0.12,0.1,0.08,0.06,0.04,0.02,0.018,0.016,0.014,0.012,0.01,0.008,0.006,0.004,0.002,0
+WARNING: runs/spherical/F415A/droplet25_leg2/leg2_I_P_fep/replica1 has window problems (see above); do not trust its numbers
+I particles 10232
+P particles 10232
+QM atoms 38
+detected reactive pairs: 5 expected: 5
+runs/spherical/F415A/droplet25_leg2/leg2_I_P_fep/replica1: building diabatic curves (51 windows x 4000 samples) ...
+  barrier 1.35   reaction -17.78   kcal/mol
+
+leg 2, alpha=-89, H12=102, 1 of 1 replicas evaluated
+  barrier  1.35  (one replica: no SD)
+  reaction -17.78  (one replica: no SD)
+  ddG barrier  (this - reference) -0.54  (error needs >= 2 replicas in each set)
+  ddG reaction (this - reference) +4.11  (error needs >= 2 replicas in each set)
+Note: one replica gives no error bar; treat ddG smaller than a few kcal/mol as unresolved.
+wrote runs/spherical/F415A/leg2_eval.json

@@ -1,0 +1,15 @@
+env from folder /home/nsekhar/.conda/envs/mhpet-two-step (Python 3.12.16)
+host compute02  structure W397A  STEP 1  replica 1  platform OpenCL  Tue Dec 22 04:37:27 PM CET 2026
+GPU 0: Tesla K20c (UUID: GPU-bfc91db9-6867-bb34-6770-c34cf4c01638)
+GPU 1: Quadro K5000 (UUID: GPU-504e7f76-22c2-61f4-64bf-f00fc7627466)
+CUDA_VISIBLE_DEVICES=1 GPU_DEVICE_ORDINAL=1
+dt 0.5 fs; 51 windows x 40000 steps = 1020.0 ps production; step 1 restraints: C1-Ow <= 4.0 A and Hw2-NE2 <= 2.5 A (flat bottom); step 2: none
+water restraint on C1-Ow: zero up to 4.0 A, force group 1
+orientation restraint on Hw2-NE2: zero up to 2.5 A, force group 2
+{"stage": "minimise kr=1000", "PE_kJ_mol": -1400432.85366238, "unaligned_heavy_displacement_rms_nm": 0.018562688039966486, "density_g_cm3": 0.9711, "box_nm": 9.613, "C1_Ow_A": 3.37, "Hw2_NE2_A": 1.9}
+{"stage": "minimise kr=100", "PE_kJ_mol": -1401118.761296072, "unaligned_heavy_displacement_rms_nm": 0.01870503072768561, "density_g_cm3": 0.9711, "box_nm": 9.613, "C1_Ow_A": 3.37, "Hw2_NE2_A": 1.9}
+{"stage": "minimise kr=0", "PE_kJ_mol": -1401191.2385398224, "unaligned_heavy_displacement_rms_nm": 0.01870503072768561, "density_g_cm3": 0.9711, "box_nm": 9.613, "C1_Ow_A": 3.37, "Hw2_NE2_A": 1.9}
+{"stage": "NVT 50 K kr=1000", "PE_kJ_mol": -1381682.6902602222, "unaligned_heavy_displacement_rms_nm": 0.020582411563099895, "density_g_cm3": 0.9711, "box_nm": 9.613, "C1_Ow_A": 3.41, "Hw2_NE2_A": 1.92}
+{"stage": "NVT 100 K kr=700", "PE_kJ_mol": -1341078.3989355862, "unaligned_heavy_displacement_rms_nm": 0.026868805353895773, "density_g_cm3": 0.9711, "box_nm": 9.613, "C1_Ow_A": 3.7, "Hw2_NE2_A": 1.92}
+{"stage": "NVT 150 K kr=500", "PE_kJ_mol": -1294958.0368459644, "unaligned_heavy_displacement_rms_nm": 0.03225279026100039, "density_g_cm3": 0.9711, "box_nm": 9.613, "C1_Ow_A": 4.12, "Hw2_NE2_A": 1.86}
+slurmstepd-compute02: error: *** JOB 40726 ON compute02 CANCELLED AT 2026-12-22T18:14:23 ***

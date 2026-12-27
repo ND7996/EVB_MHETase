@@ -1,0 +1,36 @@
+env from folder /home/nsekhar/.conda/envs/mhpet-two-step (Python 3.12.16)
+droplet 25 A analysis of E226T replica 1   leg 1: alpha 108.5 H12 72.5   leg 2: alpha -89.0 H12 102.0   Thu Dec 24 04:20:23 PM CET 2026
+runs/spherical/E226T/droplet25_leg1/leg1_R_I_fep/replica1: 51 windows, sampled gap -715 .. 669 kcal/mol
+  DRIFT    lambda 1.0000: first half 340, second half 427, SD 78
+VERDICT: OK  (drift flags alone are informational)
+R particles 10262
+I particles 10262
+QM atoms 38
+detected reactive pairs: 5 expected: 5
+runs/spherical/E226T/droplet25_leg1/leg1_R_I_fep/replica1: building diabatic curves (51 windows x 4000 samples) ...
+  barrier 11.99   reaction 0.14   kcal/mol
+
+leg 1, alpha=108.5, H12=72.5, 1 of 1 replicas evaluated
+  barrier  11.99  (one replica: no SD)
+  reaction 0.14  (one replica: no SD)
+  ddG barrier  (this - reference) -7.43  (error needs >= 2 replicas in each set)
+  ddG reaction (this - reference) -11.30  (error needs >= 2 replicas in each set)
+Note: one replica gives no error bar; treat ddG smaller than a few kcal/mol as unresolved.
+wrote runs/spherical/E226T/leg1_eval.json
+runs/spherical/E226T/droplet25_leg2/leg2_I_P_fep/replica1: 51 windows, sampled gap -521 .. 836 kcal/mol
+  DRIFT    lambda 0.0000: first half -372, second half -288, SD 59
+VERDICT: OK  (drift flags alone are informational)
+I particles 10325
+P particles 10325
+QM atoms 38
+detected reactive pairs: 5 expected: 5
+runs/spherical/E226T/droplet25_leg2/leg2_I_P_fep/replica1: building diabatic curves (51 windows x 4000 samples) ...
+  barrier 5.15   reaction -9.53   kcal/mol
+
+leg 2, alpha=-89, H12=102, 1 of 1 replicas evaluated
+  barrier  5.15  (one replica: no SD)
+  reaction -9.53  (one replica: no SD)
+  ddG barrier  (this - reference) +3.26  (error needs >= 2 replicas in each set)
+  ddG reaction (this - reference) +12.36  (error needs >= 2 replicas in each set)
+Note: one replica gives no error bar; treat ddG smaller than a few kcal/mol as unresolved.
+wrote runs/spherical/E226T/leg2_eval.json

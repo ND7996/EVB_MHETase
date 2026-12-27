@@ -1,0 +1,49 @@
+env from folder /home/nsekhar/.conda/envs/mhpet-two-step (Python 3.12.16)
+host compute02  structure F495A  STEP 1  droplet radius 25 A  replica 1  platform OpenCL  Sun Dec 27 04:51:57 AM CET 2026
+GPU 0: Tesla K20c (UUID: GPU-bfc91db9-6867-bb34-6770-c34cf4c01638)
+GPU 1: Quadro K5000 (UUID: GPU-504e7f76-22c2-61f4-64bf-f00fc7627466)
+dt 0.5 fs; heating 5 x 40000 steps, hold 800000 steps; 51 windows x 40000 steps = 1020.0 ps production
+dry (non-bulk-solvent) atoms: 8081
+{
+ "radius_A": 25.0,
+ "centre_nm": [
+  5.04696,
+  5.06392,
+  4.6128
+ ],
+ "n_waters_kept": 729,
+ "ions_kept": [],
+ "n_particles_per_state": {
+  "R": 10268,
+  "I": 10268,
+  "P": 10268
+ },
+ "dry_atoms_inside_radius": 4678,
+ "dry_atoms_outside_radius": 3403,
+ "charge_inside_sphere_e": -7.29559899999998
+}
+wrote runs/spherical/F495A/droplet25_leg1
+R particles 10268
+I particles 10268
+QM atoms 38
+detected reactive pairs: 5 expected: 5
+{"stage": "start", "PE_kJ_mol": -48176.91307923474, "water_max_radius_A": 24.99, "waters_beyond_R": 0, "waters_beyond_R+2A": 0, "heavy_rms_displacement_A": 0.0, "C1_Ow_A": 3.76, "Hw2_NE2_A": 2.08}
+{"stage": "minimise kr=1000", "PE_kJ_mol": -76367.54197986887, "water_max_radius_A": 25.01, "waters_beyond_R": 2, "waters_beyond_R+2A": 0, "heavy_rms_displacement_A": 0.058, "C1_Ow_A": 3.81, "Hw2_NE2_A": 2.04}
+{"stage": "minimise kr=100", "PE_kJ_mol": -76447.02058742571, "water_max_radius_A": 25.01, "waters_beyond_R": 2, "waters_beyond_R+2A": 0, "heavy_rms_displacement_A": 0.058, "C1_Ow_A": 3.81, "Hw2_NE2_A": 2.04}
+{"stage": "NVT 50 K kr=1000", "PE_kJ_mol": -73601.18990071732, "water_max_radius_A": 25.0, "waters_beyond_R": 1, "waters_beyond_R+2A": 0, "heavy_rms_displacement_A": 0.147, "C1_Ow_A": 4.3, "Hw2_NE2_A": 1.86}
+{"stage": "NVT 100 K kr=700", "PE_kJ_mol": -79221.22474254262, "water_max_radius_A": 25.14, "waters_beyond_R": 4, "waters_beyond_R+2A": 0, "heavy_rms_displacement_A": 0.171, "C1_Ow_A": 4.11, "Hw2_NE2_A": 1.89}
+{"stage": "NVT 150 K kr=500", "PE_kJ_mol": -56015.751445783724, "water_max_radius_A": 25.05, "waters_beyond_R": 4, "waters_beyond_R+2A": 0, "heavy_rms_displacement_A": 0.194, "C1_Ow_A": 4.16, "Hw2_NE2_A": 1.9}
+{"stage": "NVT 200 K kr=300", "PE_kJ_mol": -57943.539226621135, "water_max_radius_A": 25.1, "waters_beyond_R": 3, "waters_beyond_R+2A": 0, "heavy_rms_displacement_A": 0.227, "C1_Ow_A": 4.13, "Hw2_NE2_A": 1.95}
+{"stage": "NVT 303.15 K kr=100", "PE_kJ_mol": -45841.80039945975, "water_max_radius_A": 25.11, "waters_beyond_R": 10, "waters_beyond_R+2A": 0, "heavy_rms_displacement_A": 0.29, "C1_Ow_A": 3.83, "Hw2_NE2_A": 2.58}
+{"stage": "hold kr=100", "PE_kJ_mol": -48423.659365178435, "water_max_radius_A": 25.19, "waters_beyond_R": 9, "waters_beyond_R+2A": 0, "heavy_rms_displacement_A": 0.283, "C1_Ow_A": 3.76, "Hw2_NE2_A": 2.02}
+{"stage": "hold kr=50", "PE_kJ_mol": -54354.073791166025, "water_max_radius_A": 25.13, "waters_beyond_R": 14, "waters_beyond_R+2A": 0, "heavy_rms_displacement_A": 0.326, "C1_Ow_A": 3.49, "Hw2_NE2_A": 2.03}
+{"stage": "hold kr=10", "PE_kJ_mol": -53495.74445788078, "water_max_radius_A": 25.23, "waters_beyond_R": 9, "waters_beyond_R+2A": 0, "heavy_rms_displacement_A": 0.374, "C1_Ow_A": 3.83, "Hw2_NE2_A": 1.96}
+{"stage": "hold kr=0", "PE_kJ_mol": -46758.17966414109, "water_max_radius_A": 25.17, "waters_beyond_R": 13, "waters_beyond_R+2A": 0, "heavy_rms_displacement_A": 0.387, "C1_Ow_A": 3.18, "Hw2_NE2_A": 1.67}
+wrote runs/spherical/F495A/droplet25_leg1/eq/R_rep1
+OK   C1-Ow   3.18 A   Hw2-NE2   1.67 A   runs/spherical/F495A/droplet25_leg1/eq/R_rep1/equilibrated.cif
+VERDICT: OK
+R particles 10268
+I particles 10268
+QM atoms 38
+detected reactive pairs: 5 expected: 5
+restraints: {'pair': 'C1-Ow', 'r0_A': 4.0, 'k_kJ_mol_nm2': 4184.0, 'force_group': 19, 'in_state_energies': False} {'pair': 'Hw2-NE2', 'r0_A': 2.5, 'k_kJ_mol_nm2': 4184.0, 'force_group': 20, 'in_state_energies': False}

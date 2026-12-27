@@ -1,0 +1,113 @@
+env from folder /home/nsekhar/.conda/envs/mhpet-two-step (Python 3.12.16)
+host compute02  structure R411Q  STEP 1  replica 1  platform OpenCL  Fri Dec 18 06:36:41 AM CET 2026
+GPU 0: Tesla K20c (UUID: GPU-bfc91db9-6867-bb34-6770-c34cf4c01638)
+GPU 1: Quadro K5000 (UUID: GPU-504e7f76-22c2-61f4-64bf-f00fc7627466)
+CUDA_VISIBLE_DEVICES=1 GPU_DEVICE_ORDINAL=1
+dt 0.5 fs; 51 windows x 40000 steps = 1020.0 ps production; step 1 restraints: C1-Ow <= 4.0 A and Hw2-NE2 <= 2.5 A (flat bottom); step 2: none
+OK   C1-Ow   3.68 A   Hw2-NE2   2.53 A   runs/pedro/R411Q/classical/eq/R_rep1/equilibrated.cif
+VERDICT: OK
+R particles 84664
+I particles 84664
+QM atoms 38
+detected reactive pairs: 5 expected: 5
+water restraint on C1-Ow: {'pair': 'C1-Ow', 'r0_A': 4.0, 'k_kJ_mol_nm2': 4184.0, 'force_group': 17, 'in_state_energies': False}
+orientation restraint on Hw2-NE2: {'pair': 'Hw2-NE2', 'r0_A': 2.5, 'k_kJ_mol_nm2': 4184.0, 'force_group': 18, 'in_state_energies': False}
+{
+ "complete": true,
+ "model_fingerprint": "62fbc0a19eb1b61800e75b885f7489b163811ab0081704e983f8bdacc63b8431",
+ "start_geometry_sha256": "6d5f47204e926bd04548182f140f8471afac41703211e615e04d70de25734341",
+ "equilibration_seed": 11,
+ "timestep_fs": 0.5,
+ "production_ps_per_window": 20.0,
+ "leg": "1",
+ "states": [
+  "R",
+  "I"
+ ],
+ "replica": 1,
+ "seed": 101,
+ "windows": [
+  1.0,
+  0.98,
+  0.96,
+  0.94,
+  0.92,
+  0.9,
+  0.88,
+  0.86,
+  0.84,
+  0.82,
+  0.8,
+  0.78,
+  0.76,
+  0.74,
+  0.72,
+  0.7,
+  0.68,
+  0.66,
+  0.64,
+  0.62,
+  0.6,
+  0.58,
+  0.56,
+  0.54,
+  0.52,
+  0.5,
+  0.48,
+  0.46,
+  0.44,
+  0.42,
+  0.4,
+  0.38,
+  0.36,
+  0.34,
+  0.32,
+  0.3,
+  0.28,
+  0.26,
+  0.24,
+  0.22,
+  0.2,
+  0.18,
+  0.16,
+  0.14,
+  0.12,
+  0.1,
+  0.08,
+  0.06,
+  0.04,
+  0.02,
+  0.0
+ ],
+ "n_records": 51,
+ "equil_steps": 2500,
+ "prod_steps": 40000,
+ "sample_interval": 10,
+ "temperature_K": 303.15,
+ "platform": "OpenCL",
+ "start_geometry": "runs/pedro/R411Q/classical/eq/R_rep1/equilibrated.cif",
+ "equilibrated_start_declared": true,
+ "smoke_only": false,
+ "water_restraint": {
+  "pair": "C1-Ow",
+  "r0_A": 4.0,
+  "k_kJ_mol_nm2": 4184.0,
+  "force_group": 17,
+  "in_state_energies": false
+ },
+ "orientation_restraint": {
+  "pair": "Hw2-NE2",
+  "r0_A": 2.5,
+  "k_kJ_mol_nm2": 4184.0,
+  "force_group": 18,
+  "in_state_energies": false
+ },
+ "wall_seconds": 70949.8,
+ "record_type": "FEPWindowRecord",
+ "record_fields": [
+  "index",
+  "lambda_values",
+  "samples"
+ ]
+}
+done Sat Dec 19 02:22:05 AM CET 2026

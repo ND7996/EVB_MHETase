@@ -1,0 +1,11 @@
+env from folder /home/nsekhar/.conda/envs/mhpet-two-step (Python 3.12.16)
+R particles 10294
+I particles 10294
+QM atoms 38
+detected reactive pairs: 5 expected: 5
+wrote plots/droplet_profiles/F424N_leg1.csv | valid: True 26.06842262067082 21.96727880194572 
+I particles 10300
+P particles 10300
+QM atoms 38
+detected reactive pairs: 5 expected: 5
+wrote plots/droplet_profiles/F424N_leg2.csv | valid: True 4.588243204379886 -11.32638370528269 

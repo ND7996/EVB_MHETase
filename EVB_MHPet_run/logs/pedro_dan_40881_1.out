@@ -1,0 +1,29 @@
+env from folder /home/nsekhar/.conda/envs/mhpet-two-step (Python 3.12.16)
+droplet 25 A analysis of wildtype replica 1   leg 1: alpha 94.5 H12 76.5   leg 2: alpha -76.5 H12 102.5   Wed Dec 23 03:27:43 PM CET 2026
+runs/spherical/wildtype/droplet25_leg1/leg1_R_I_fep/replica1: 51 windows, sampled gap -688 .. 613 kcal/mol
+  DRIFT    lambda 1.0000: first half 303, second half 382, SD 74
+VERDICT: OK  (drift flags alone are informational)
+R particles 10237
+I particles 10237
+QM atoms 38
+detected reactive pairs: 5 expected: 5
+runs/spherical/wildtype/droplet25_leg1/leg1_R_I_fep/replica1: building diabatic curves (51 windows x 4000 samples) ...
+  barrier 10.88   reaction -0.86   kcal/mol
+
+leg 1, alpha=94.5, H12=76.5, 1 of 1 replicas evaluated
+  barrier  10.88  (one replica: no SD)
+  reaction -0.86  (one replica: no SD)
+Note: one replica gives no error bar; treat ddG smaller than a few kcal/mol as unresolved.
+wrote runs/spherical/wildtype/leg1_eval.json
+R particles 10237
+I particles 10237
+QM atoms 38
+detected reactive pairs: 5 expected: 5
+runs/spherical/wildtype/droplet25_leg1/leg1_R_I_fep/replica1: building diabatic curves (51 windows x 4000 samples) ...
+targets: barrier 19.35, reaction 11.36; scanning 255 x 81 = 20655 pairs on 1 replica(s) ...
+1190 of 20655 pairs give a continuous profile on at least 1 replica(s)
+best: alpha=108.50  H12=72.50  mean barrier 19.42 (target 19.35)  mean reaction 11.44 (target 11.36)
+   replica1: barrier 19.42  reaction 11.44
+10 pairs within +/-0.5 of both targets; alpha 108..109, H12 72..74
+wrote plots/spherical_wildtype_leg1_grid.png plots/spherical_wildtype_leg1_grid_profile.png plots/spherical_wildtype_leg1_grid_profile.csv plots/spherical_wildtype_leg1_grid.json plots/spherical_wildtype_leg1_grid_grid.csv
+leg 2: no records in runs/spherical/wildtype/droplet25_leg2/leg2_I_P_fep/replica1

@@ -1,0 +1,34 @@
+env from folder /home/nsekhar/.conda/envs/mhpet-two-step (Python 3.12.16)
+droplet 25 A analysis of F424Q replica 1   leg 1: alpha 108.5 H12 72.5   leg 2: alpha -89.0 H12 102.0   Sun Dec 27 02:27:09 PM CET 2026
+runs/spherical/F424Q/droplet25_leg1/leg1_R_I_fep/replica1: 51 windows, sampled gap -726 .. 536 kcal/mol
+VERDICT: OK
+R particles 10317
+I particles 10317
+QM atoms 38
+detected reactive pairs: 5 expected: 5
+runs/spherical/F424Q/droplet25_leg1/leg1_R_I_fep/replica1: building diabatic curves (51 windows x 4000 samples) ...
+  barrier 23.22   reaction 10.86   kcal/mol
+
+leg 1, alpha=108.5, H12=72.5, 1 of 1 replicas evaluated
+  barrier  23.22  (one replica: no SD)
+  reaction 10.86  (one replica: no SD)
+  ddG barrier  (this - reference) +3.80  (error needs >= 2 replicas in each set)
+  ddG reaction (this - reference) -0.58  (error needs >= 2 replicas in each set)
+Note: one replica gives no error bar; treat ddG smaller than a few kcal/mol as unresolved.
+wrote runs/spherical/F424Q/leg1_eval.json
+runs/spherical/F424Q/droplet25_leg2/leg2_I_P_fep/replica1: 51 windows, sampled gap -463 .. 830 kcal/mol
+VERDICT: OK
+I particles 10362
+P particles 10362
+QM atoms 38
+detected reactive pairs: 5 expected: 5
+runs/spherical/F424Q/droplet25_leg2/leg2_I_P_fep/replica1: building diabatic curves (51 windows x 4000 samples) ...
+  barrier 3.13   reaction -17.07   kcal/mol
+
+leg 2, alpha=-89, H12=102, 1 of 1 replicas evaluated
+  barrier  3.13  (one replica: no SD)
+  reaction -17.07  (one replica: no SD)
+  ddG barrier  (this - reference) +1.24  (error needs >= 2 replicas in each set)
+  ddG reaction (this - reference) +4.82  (error needs >= 2 replicas in each set)
+Note: one replica gives no error bar; treat ddG smaller than a few kcal/mol as unresolved.
+wrote runs/spherical/F424Q/leg2_eval.json

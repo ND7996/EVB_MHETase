@@ -1,0 +1,40 @@
+env from folder /home/nsekhar/.conda/envs/mhpet-two-step (Python 3.12.16)
+analysis of F495A replica 1   leg 1: alpha 94.5 H12 76.5   leg 2: alpha -76.5 H12 102.5   Fri Dec 18 06:15:22 AM CET 2026
+runs/pedro/F495A/classical/leg1_R_I_fep/replica1: 51 windows, sampled gap -705 .. 789 kcal/mol
+VERDICT: OK
+R particles 84639
+I particles 84639
+QM atoms 38
+detected reactive pairs: 5 expected: 5
+runs/pedro/F495A/classical/leg1_R_I_fep/replica1: building diabatic curves (51 windows x 4000 samples) ...
+  barrier 18.89   reaction 12.74   kcal/mol
+
+leg 1, alpha=94.5, H12=76.5, 1 of 1 replicas evaluated
+  barrier  18.89  (one replica: no SD)
+  reaction 12.74  (one replica: no SD)
+  ddG barrier  (this - reference) -0.34  (error needs >= 2 replicas in each set)
+  ddG reaction (this - reference) +0.70  (error needs >= 2 replicas in each set)
+Note: one replica gives no error bar; treat ddG smaller than a few kcal/mol as unresolved.
+wrote runs/pedro/F495A/leg1_eval.json
+runs/pedro/F495A/classical/leg2_I_P_fep/replica1: 51 windows, sampled gap -710 .. 810 kcal/mol
+  HOLE     no window sampled gap -672 .. -615 kcal/mol (49 samples): the profile cannot be built across it
+VERDICT: WARN
+  Fitting or scanning this replica will not give a valid profile. Add windows where flagged (see --suggest) before fitting.
+
+suggested --lambda-schedule (51 windows):
+1,0.98,0.96,0.94,0.92,0.9,0.88,0.86,0.84,0.82,0.8,0.78,0.76,0.74,0.72,0.7,0.68,0.66,0.64,0.62,0.6,0.58,0.56,0.54,0.52,0.5,0.48,0.46,0.44,0.42,0.4,0.38,0.36,0.34,0.32,0.3,0.28,0.26,0.24,0.22,0.2,0.18,0.16,0.14,0.12,0.1,0.08,0.06,0.04,0.02,0
+WARNING: runs/pedro/F495A/classical/leg2_I_P_fep/replica1 has window problems (see above); do not trust its numbers
+I particles 84639
+P particles 84639
+QM atoms 38
+detected reactive pairs: 5 expected: 5
+runs/pedro/F495A/classical/leg2_I_P_fep/replica1: building diabatic curves (51 windows x 4000 samples) ...
+  barrier 1.58   reaction -24.12   kcal/mol
+
+leg 2, alpha=-76.5, H12=102.5, 1 of 1 replicas evaluated
+  barrier  1.58  (one replica: no SD)
+  reaction -24.12  (one replica: no SD)
+  ddG barrier  (this - reference) -0.63  (error needs >= 2 replicas in each set)
+  ddG reaction (this - reference) -3.01  (error needs >= 2 replicas in each set)
+Note: one replica gives no error bar; treat ddG smaller than a few kcal/mol as unresolved.
+wrote runs/pedro/F495A/leg2_eval.json
