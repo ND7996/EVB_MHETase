@@ -23,34 +23,17 @@ ax.plot([],[],"o",mfc="none",mec="k",label="Pinto et al. reference"); ax.plot([]
 ax.legend(frameon=False,fontsize=7,loc="lower left"); ax.set_xticks([]); ax.set_xlabel("reaction progress (two separate energy-gap coordinates, joined at I)")
 ax.set_ylabel("free energy (kcal/mol)"); ax.set_ylim(-16,26)
 fig.tight_layout(); fig.savefig("figures/fig3_wt_two_step.png",dpi=300)
-# ---- Fig S: periodic vs droplet shifts (preliminary)
-names=["E226T","F415A","F424N","F424Q"]
-per1=[14.67,13.31,16.21,10.30]; per2=[-24.64,-22.04,-23.22,-20.20]; w1p,w2p=12.04,-21.12
-dr1=[0.14,-1.59,21.97,10.86]; dr2=[-9.53,-17.78,-11.33,-17.07]; w1d,w2d=11.44,-21.89
-fig,axs=plt.subplots(1,2,figsize=(6.4,2.8),sharey=True)
-xx=np.arange(4);w=.38
-for ax,(p,d,wp,wd,t) in zip(axs,[(per1,dr1,w1p,w1d,"Step 1 reaction energy"),(per2,dr2,w2p,w2d,"Step 2 reaction energy")]):
-    ax.bar(xx-w/2,np.array(p)-wp,w,color="#7a7a7a",label="periodic box"); ax.bar(xx+w/2,np.array(d)-wd,w,color="#1f5fa8",label="spherical droplet")
-    ax.axhline(0,color="k",lw=.6); ax.set_xticks(xx); ax.set_xticklabels(names,rotation=30); ax.set_title(t,fontsize=9)
-axs[0].set_ylabel("change vs wild type (kcal/mol)"); axs[0].legend(frameon=False,fontsize=7)
-fig.tight_layout(); fig.savefig("figures/figS_prelim_periodic_vs_droplet.png",dpi=300)
-# ---- Fig 5: consistency test (change of reaction energies vs wild type)
+# ---- Fig 5: droplet variants, change of reaction energies vs wild type
 names=["E226T","F424N","F424Q","F495A"]
-per=dict(E226T=(14.67,-24.64),F424N=(16.21,-23.22),F424Q=(10.30,-20.20))
 dr=dict(E226T=(0.14,-9.53),F424N=(21.97,-11.33),F424Q=(10.86,-17.07),F495A=(6.94,-21.51))
-Wp=(12.04,-21.12);Wd=(11.44,-21.89)
-def ch(d,W,k):
-    out=[]
-    for n in names:
-        if n not in d: out.append(np.nan);continue
-        a,b=d[n]
-        out.append({0:a-W[0],1:b-W[1],2:a+b-W[0]-W[1]}[k])
-    return np.array(out)
+Wd=(11.44,-21.89)
+def ch(k):
+    return np.array([{0:dr[n][0]-Wd[0],1:dr[n][1]-Wd[1],2:dr[n][0]+dr[n][1]-Wd[0]-Wd[1]}[k] for n in names])
 fig,axs=plt.subplots(1,3,figsize=(7.2,2.8),sharey=True)
-xx=np.arange(4);w=.38
+xx=np.arange(4)
 for k,(ax,t) in enumerate(zip(axs,["Step 1 reaction energy","Step 2 reaction energy","Sum of both steps (R $\\to$ P)"])):
-    ax.bar(xx-w/2,ch(per,Wp,k),w,color="#7a7a7a",label="periodic box")
-    ax.bar(xx+w/2,ch(dr,Wd,k),w,color="#1f5fa8",label="spherical droplet")
+    ax.bar(xx,ch(k),0.6,color="#1f5fa8")
     ax.axhline(0,color="k",lw=.6); ax.set_xticks(xx); ax.set_xticklabels(names,rotation=40,ha="right"); ax.set_title(t,fontsize=8.5)
-axs[0].set_ylabel("change vs wild type (kcal/mol)"); axs[0].legend(frameon=False,fontsize=7,loc="upper left")
+    for xi,v in zip(xx,ch(k)): ax.text(xi,v+(0.8 if v>=0 else -2.2),f"{v:+.1f}",ha="center",fontsize=6.5)
+axs[0].set_ylabel("change vs wild type (kcal/mol)"); axs[0].set_ylim(-16,25)
 fig.tight_layout(); fig.savefig("figures/fig5_consistency.png",dpi=300)
