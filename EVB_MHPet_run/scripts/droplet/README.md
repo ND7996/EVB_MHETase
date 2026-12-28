@@ -34,3 +34,7 @@ All droplet output lives in its own folder `runs/spherical/<structure>/droplet<R
 ## Free-energy profile plots (27 Dec 2026)
 `cluster/plot_droplet_profiles.sbatch` (array = variant line; set A1 H1 A2 H2 to the droplet wild-type values) writes `plots/droplet_profiles/<V>_leg<N>.csv/.json` for each finished structure;
 `python scripts/droplet/plot_profiles.py combine --leg N --out plots/droplet_profiles/stepN_overlay plots/droplet_profiles/*_legN.csv` overlays them (wild type in black, a profile with a hole dashed).
+
+## Snapshots of a droplet run (28 Dec 2026)
+`python scripts/droplet/snapshot_droplet.py --droplet-dir runs/spherical/<V>/droplet25_leg<N> --leg <N> --dcd <replica>/trajectory.dcd --lambdas 1.0 0.5 0.0 --out plots/droplet_snapshots/<V>_leg<N>`
+writes a PNG (6 A slice through the sphere + shell counts of waters and enzyme atoms) and a multi-model PDB for PyMOL. The DCD reader is built in (numpy only).
