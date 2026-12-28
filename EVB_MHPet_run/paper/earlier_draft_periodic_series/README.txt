@@ -1,0 +1,1 @@
+Earlier co-author draft (periodic-box variant series, calibration 19.31/1.82). Kept for the record only; the figures it refers to are not in this repository folder. The current paper is ../main.tex (spherical droplet only).
