@@ -1,0 +1,208 @@
+% Draft manuscript: two-step EVB of MHETase deacylation in a spherical (SCAAS) droplet.
+% Build: pdflatex main && bibtex main && pdflatex main && pdflatex main
+%
+% STATUS OF THE CONTENT (27-28 Dec 2026)
+%  - Validated and reported: the wild-type droplet fit (alpha, H12) and the sampling checks.
+%  - NOT yet reportable: the droplet mutant results (one replica each; shifts up to 13 kcal/mol, cause under test).
+%    They are hidden by default. Set \preliminarytrue below to show the preliminary mutant table and figures.
+%  - Items marked TODO need your input (authors, journal, replicas, final numbers).
+\documentclass[journal=jctcce,manuscript=article]{achemso}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{url}
+\SectionNumbersOn
+
+\newif\ifpreliminary
+\preliminaryfalse   % change to \preliminarytrue to show the preliminary droplet mutant results
+
+\newcommand{\kcal}{\mathrm{kcal\,mol^{-1}}}
+\newcommand{\kcalmol}{kcal\,mol$^{-1}$}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\EVB}{EVB}
+
+\author{[Author list TODO]}
+\affiliation{[Affiliation TODO]}
+\email{corresponding.author@example.org}
+
+\title{Two-Step Empirical Valence Bond Simulations of MHETase Deacylation in a Spherical Droplet}
+
+\begin{document}
+
+\begin{abstract}
+MHET hydrolase (MHETase) converts mono(2-hydroxyethyl) terephthalate (MHET), the product of PET hydrolysis by PETase, into terephthalic acid and ethylene glycol.
+Its deacylation half-reaction has two chemical events: water attack on the acyl-enzyme, which forms a tetrahedral intermediate, and collapse of that intermediate, which releases terephthalate and restores the catalytic serine.
+We built a two-step mapping-potential empirical valence bond (EVB) model of these two events in OpenMM, calibrated once on the wild type against the two local QM/MM reference barriers of Pinto et al., and applied it with the parameters held fixed to a set of 15 single-point variants.
+Each structure is simulated in a 25~\AA{} spherical droplet with a surface-constrained all-atom solvent (SCAAS) boundary centred on the acyl carbon.
+After calibration, the droplet wild type reproduces both reference barriers and reaction free energies within 0.1~\kcalmol{} (step~1: 19.42 and +11.44~\kcalmol; step~2: 1.89 and $-21.89$~\kcalmol), with continuous, adequately sampled profiles.
+\todo{Replace with the mutant result once the replica and setup tests are finished; as of now the single-replica mutant shifts are too large and scattered to interpret.}
+\end{abstract}
+
+\section{Introduction}
+
+Poly(ethylene terephthalate) (PET) is degraded by the two-enzyme system of \textit{Ideonella sakaiensis}: PETase releases MHET, and MHETase hydrolyses MHET to terephthalic acid (TPA) and ethylene glycol.\cite{Palm2019,Knott2020,Sagong2020}
+MHETase is a serine hydrolase. Its deacylation half-reaction starts from an acyl-enzyme in which the TPA-derived acyl carbon is bonded to the catalytic serine.
+A water molecule, activated through a histidine--aspartate relay, attacks this carbon; the tetrahedral intermediate then collapses, the serine bond breaks, and TPA is released.\cite{Pinto2021}
+
+Pinto et al.\ described these two events with B3LYP/MM umbrella sampling and reported a local barrier of 19.35 $\pm$ 0.15~\kcalmol{} for water attack and a small local barrier of 1.86 $\pm$ 0.08~\kcalmol{} for collapse of the intermediate.\cite{Pinto2021}
+Other studies describe the same chemistry differently: Knott et al.\ found no metastable tetrahedral basin along their minimum free-energy path,\cite{Knott2020} and Platero-Rochart et al.\ estimated one overall barrier of 18.22~\kcalmol{} from steered DFTB3/MM dynamics.\cite{PlateroRochart2023}
+These calculations treat the wild type. They are too expensive to screen many variants with adequate sampling.
+
+The empirical valence bond (EVB) approach represents the reacting system by a small number of valence-bond states whose energies come from a classical force field, mixed through an off-diagonal coupling.\cite{WarshelWeiss1980}
+Once its few parameters are calibrated on a reference reaction, it can be sampled for many structures at force-field cost.
+Here we implement a two-step EVB model of the MHETase deacylation events in OpenMM, calibrate it on the wild type against Pinto's two local barriers, and keep the parameters fixed for the variants, so that a change in the profile comes from the variant's environment.
+Reproducing the calibration targets is a calibration, not a prediction; the test of the model is whether variant differences are reproducible and larger than sampling noise.
+
+\section{Methods}
+
+\subsection{Reaction model and states}
+
+The modelled sequence is the acyl-enzyme with a bound water (RS, state R), the tetrahedral intermediate (I), and the products (PS, state P), within deacylation (Figure~\ref{fig:mech}).
+In step~1 the attacking water oxygen (Ow) bonds to the acyl carbon C1, the water proton Hw2 moves to the histidine NE2, and the histidine proton HD1 moves to the aspartate OD2.
+In step~2 the C1--O1 bond to the serine breaks, Hw2 moves from NE2 to O1, and HD1 returns to the histidine.
+Residues are labelled with the numbering of Pinto et al.\ in the figures (Ser225, His528, Asp492); in our structures the same residues are Ser183, His486 and Asp450.
+The intermediate I is a constructed model state (histidine protonated on NE2, aspartate protonated), not an independently validated structure.
+Atom mapping between states is one-to-one, with every atom identity conserved, so proton relocation creates or deletes no nuclei.
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_mechanism.png}
+\caption{Modelled two-step deacylation. Step~1 (RS $\rightarrow$ TS1 $\rightarrow$ I): water attack and formation of the tetrahedral intermediate. Step~2 (I $\rightarrow$ TS2 $\rightarrow$ PS): collapse of the intermediate, TPA release and regeneration of the serine. Numbers are the Pinto et al.\ local barriers in \kcalmol. Dashed blue: bonds forming; solid red: bonds breaking. The tetrahedral intermediate is a constructed model state.}
+\label{fig:mech}
+\end{figure*}
+
+\subsection{Two-state EVB and calibration}
+
+Each step is an independent two-state EVB problem. The Hamiltonian is
+\begin{equation}
+\mathbf{H} = \begin{pmatrix} V_1 & H_{12} \\ H_{12} & V_2 + \alpha \end{pmatrix},
+\end{equation}
+where $V_1$ and $V_2$ are the force-field energies of the two states, $\alpha$ is an offset on the second state and $H_{12}$ is a constant coupling.
+Reactive covalent terms are Morse functions and soft pair terms, five reactive pairs per step; their parameters are transferred from an earlier EVB study of an epoxide hydrolase\cite{Bauer2016} and remain provisional for MHETase.
+Free energies along the energy-gap coordinate $\Delta E = V_2 - V_1$ are obtained from mapping-potential sampling at 51~$\lambda$ windows and reweighting to the EVB ground state.
+The parameters $\alpha$ and $H_{12}$ of each step are determined once on the wild type by scanning a grid of pairs and selecting the pair for which the profile reproduces the Pinto et al.\ barrier and reaction free energy of that step.
+The same values are then used for every variant, so that a variant changes the profile only through its own sampled environment.
+The reference values are 19.35 and +11.36~\kcalmol{} for step~1 (barrier, reaction) and 1.86 and $-21.82$~\kcalmol{} for step~2. \todo{state how the two reference reaction energies were obtained from Pinto et al.\ (read from a figure or derived from the overall reaction free energy) and their uncertainty}.\cite{Pinto2021}
+
+\subsection{Spherical droplet}
+
+Each structure is simulated as a droplet of radius $R = 25$~\AA{} centred on C1, using a surface-constrained all-atom solvent (SCAAS) boundary\cite{KingWarshel1989} as implemented in EVBOpenMM.
+The droplet is carved from an equilibrated, solvated structure of the first state of each step (R for step~1, I for step~2) by removing every particle outside the sphere that does not belong to the enzyme or the substrate.
+The wild-type droplet contains 715 waters and the reacting water (10\,237 particles per state in step~1; 10\,191 in step~2) and about 4\,800 enzyme and substrate atoms inside the sphere; the sphere volume is about 65\,000~\AA$^3$.
+Enzyme atoms beyond $R$ are kept but held at their starting positions by a stiff harmonic restraint (200~\kcalmol{}\,\AA$^{-2}$); heavy atoms beyond 85\,\% of $R$ and any ions inside the sphere feel a weaker shell restraint (10~\kcalmol{}\,\AA$^{-2}$); a radial wall and a polarisation restraint act on the waters; and a charge correction uses the net charge inside the sphere.
+Electrostatics are plain Coulomb without periodic boundaries, with a 2.0~nm cutoff for the force-field terms and a 9.9~nm cutoff for the reactive pairs; 38 atoms take part in the reactive terms.
+The frozen enzyme outside the sphere has no solvent around it, and its charge outside the sphere is not neutralised.
+These are known approximations, examined in the Discussion.
+
+\subsection{Sampling protocol}
+
+All steps use the same protocol: 51~$\lambda$ windows, a 0.5~fs time step, 2\,500 equilibration and 40\,000 production steps per window (about 1~ns of production per step) and Langevin dynamics at 303.15~K with a friction of 1~ps$^{-1}$ \todo{state the water model and force field, and the energy output interval}.
+Before sampling, each droplet is minimised, heated from 50 to 303.15~K in five stages of 20~ps with restraints on heavy solute atoms, and held for 400~ps with the restraints removed in four stages.
+Step~1 carries two flat-bottom restraints that keep the reacting water in a reactive pose: C1--Ow $\le 4.0$~\AA{} and Hw2--NE2 $\le 2.5$~\AA{} (force constant 10~\kcalmol{}\,\AA$^{-2}$).
+A pre-check stops step~1 if, after equilibration, the reacting water lies beyond 4.25~\AA{} of C1 or its transferred proton beyond 3.0~\AA{} of NE2.
+Each profile is built from one replica; a window check verifies energy-gap coverage between windows and flags gaps, holes and drift before any fit is accepted.
+All simulations use OpenMM\cite{Eastman2017} with EVBOpenMM \todo{cite the EVBOpenMM release or repository and the pinned revision}.
+
+\subsection{Structures}
+
+The wild type and \todo{15} single-point variants (E226T, F415A, F415H, F424N, F424Q, F495A, F495I, H488A, R411A, R411Q, S131G, S416A, S416G, S419G, W397A) are each represented by one MD frame chosen by the same rule and prepared identically \todo{state the snapshot rule and the source of the variant structures}.
+The energy-gap and window analysis, the fitting scripts and all run records are in the project repository (see Data availability).
+
+\section{Results}
+
+\subsection{Wild-type calibration in the droplet}
+
+With the droplet wild type, both steps give continuous, adequately sampled profiles (window checks passed for both steps).
+Calibrating $\alpha$ and $H_{12}$ on the droplet reproduces the reference values to within 0.1~\kcalmol{} (Table~\ref{tab:wt}, Figure~\ref{fig:wt}).
+Parameters from an earlier periodic-box model do not transfer to the droplet: they give barriers and reaction energies of 10.88 and $-0.86$~\kcalmol{} for step~1 and 3.87 and $-12.07$~\kcalmol{} for step~2, so the parameters are determined anew on the droplet and then held fixed.
+The calibration is well determined by the data: 10 of the scanned parameter pairs for step~1 and 17 for step~2 match both targets within $\pm0.5$~\kcalmol{} \todo{add the $\alpha$ and $H_{12}$ ranges of these pairs from the scan}.
+Because the parameters are tuned to the targets, this agreement shows that the fit converged. It does not validate the model.
+
+\begin{table}
+\caption{Wild-type droplet calibration (one replica per step; energies in \kcalmol). Targets from Pinto et al.\cite{Pinto2021}}
+\label{tab:wt}
+\begin{tabular}{lccccc}
+\toprule
+Step & $\alpha$ & $H_{12}$ & Barrier (target) & Reaction (target) \\
+\midrule
+1, R $\rightarrow$ I & 108.5 & 72.5 & 19.42 (19.35) & $+$11.44 ($+$11.36) \\
+2, I $\rightarrow$ P & $-$89.0 & 102.0 & 1.89 (1.86) & $-$21.89 ($-$21.82) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.48\columnwidth]{figures/fig2a_wt_step1_profile.png}\hfill
+\includegraphics[width=0.48\columnwidth]{figures/fig2b_wt_step2_profile.png}
+\caption{Wild-type free-energy profiles in the 25~\AA{} droplet, referenced to the reactant minimum of each step. Left: step~1 (R $\rightarrow$ I); right: step~2 (I $\rightarrow$ P). Dotted lines mark the reference barrier and reaction energy. The x axis is the energy-gap coordinate, not a distance. One replica per step.}
+\label{fig:wt}
+\end{figure}
+
+\subsection{Droplet integrity}
+
+The droplet is stable through the sampling. In the wild-type step~1 trajectory the waters stay at the wall: at the first, middle and last windows 11 to 13 waters lie beyond 25~\AA{} and the farthest is 25.25~\AA{} from C1, and the number of enzyme atoms inside the sphere changes by about 0.3\,\% from the starting structure.
+The 25~\AA{} sphere is mostly enzyme (about 4\,800 enzyme atoms against about 700 waters), with the solvent forming a cap on one side and an outer layer.
+
+\subsection{Variants}
+
+\ifpreliminary
+\begin{table}
+\caption{PRELIMINARY droplet results for variants (one replica each, wild-type $\alpha$ and $H_{12}$; energies in \kcalmol). Not for interpretation.}
+\label{tab:mut}
+\begin{tabular}{lcccc}
+\toprule
+Structure & Step 1 barrier & Step 1 reaction & Step 2 barrier & Step 2 reaction \\
+\midrule
+Wild type & 19.42 & $+$11.44 & 1.89 & $-$21.89 \\
+E226T & 11.99 & $+$0.14 & 5.15 & $-$9.53 \\
+F415A & 12.62 & $-$1.59 & 1.35 & $-$17.78 \\
+F424N & 26.07 & $+$21.97 & 4.59 & $-$11.33 \\
+F424Q & 23.22 & $+$10.86 & 3.13 & $-$17.07 \\
+F495A & 16.93 & $+$6.94 & 1.19 & $-$21.51 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/figS_prelim_step1_overlay.png}
+\caption{PRELIMINARY step~1 droplet profiles, wild type in black. One replica each. Not for interpretation.}
+\end{figure}
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/figS_prelim_step2_overlay.png}
+\caption{PRELIMINARY step~2 droplet profiles, wild type in black. One replica each. Not for interpretation.}
+\end{figure}
+
+The reaction energies of the first five variants differ from the wild type by up to 13~\kcalmol{}, far more than the few \kcalmol{} that single substitutions are expected to cause, and the shifts point in no consistent direction.
+These values are single replicas and are not interpreted here.
+\else
+\todo{Variant results. They are not yet reportable: single-replica droplet results for the first variants differ from the wild type by up to 13~\kcalmol{}, far more than expected for single substitutions, and the cause is under test (second wild-type replica; neutralised-periphery setup). Report here, for every structure with both steps finished and clean window checks, the barrier and reaction energy of each step with $\alpha$ and $H_{12}$ fixed from the wild type, with at least three replicas per step and a standard error.}
+\fi
+
+\section{Discussion}
+
+The wild-type calibration shows that the two-step EVB model can be run in a spherical droplet with adequate sampling and that its two parameters are well determined by the two reference barriers.
+Three limitations decide how far the variant results can be trusted.
+First, each profile is one replica, so no uncertainty is available and differences of a few \kcalmol{} are unresolved.
+Second, the droplet is mostly enzyme, with the solvent as a cap on one side, and the charge inside the sphere varies between structures and steps from $-0.3$ to $-8.1$~e. The enzyme outside the sphere is frozen, unsolvated and not neutralised. Either of these can change the energy of one state relative to another and appears to be a candidate cause of the large variant shifts in the first droplet runs; two tests (a second wild-type replica, and a setup with the periphery neutralised and the wild type refitted) are planned to separate sampling noise from setup effects.
+Third, the tetrahedral intermediate and the transferred reactive terms are constructed and provisional, and the step~1 profile is a restrained-reactant profile, which does not count the free energy of orienting the water.
+Calibration to the Pinto et al.\ values also does not make our barriers independent predictions; the reference calculation is itself at a different level of theory and has its own uncertainty.
+
+\section{Conclusions}
+
+\todo{Write after the variant results are settled. Currently supportable: a two-step EVB model of the MHETase deacylation events, calibrated on the wild type in a 25~\AA{} spherical droplet, reproduces both reference barriers and reaction energies with sampling that passes the window checks.}
+
+\begin{acknowledgement}
+\todo{Funding, computing resources and the source of the structures and parameters.}
+\end{acknowledgement}
+
+\section{Data availability}
+Scripts, input files, analysis records and run logs are in the project repository (\url{https://github.com/ND7996/EVB_MHETase}, folder \texttt{EVB\_MHPet\_run}). \todo{Add a release tag or archive DOI.}
+
+\bibliography{references}
+
+\end{document}
