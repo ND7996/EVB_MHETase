@@ -34,3 +34,23 @@ for ax,(p,d,wp,wd,t) in zip(axs,[(per1,dr1,w1p,w1d,"Step 1 reaction energy"),(pe
     ax.axhline(0,color="k",lw=.6); ax.set_xticks(xx); ax.set_xticklabels(names,rotation=30); ax.set_title(t,fontsize=9)
 axs[0].set_ylabel("change vs wild type (kcal/mol)"); axs[0].legend(frameon=False,fontsize=7)
 fig.tight_layout(); fig.savefig("figures/figS_prelim_periodic_vs_droplet.png",dpi=300)
+# ---- Fig 5: consistency test (change of reaction energies vs wild type)
+names=["E226T","F424N","F424Q","F495A"]
+per=dict(E226T=(14.67,-24.64),F424N=(16.21,-23.22),F424Q=(10.30,-20.20))
+dr=dict(E226T=(0.14,-9.53),F424N=(21.97,-11.33),F424Q=(10.86,-17.07),F495A=(6.94,-21.51))
+Wp=(12.04,-21.12);Wd=(11.44,-21.89)
+def ch(d,W,k):
+    out=[]
+    for n in names:
+        if n not in d: out.append(np.nan);continue
+        a,b=d[n]
+        out.append({0:a-W[0],1:b-W[1],2:a+b-W[0]-W[1]}[k])
+    return np.array(out)
+fig,axs=plt.subplots(1,3,figsize=(7.2,2.8),sharey=True)
+xx=np.arange(4);w=.38
+for k,(ax,t) in enumerate(zip(axs,["Step 1 reaction energy","Step 2 reaction energy","Sum of both steps (R $\\to$ P)"])):
+    ax.bar(xx-w/2,ch(per,Wp,k),w,color="#7a7a7a",label="periodic box")
+    ax.bar(xx+w/2,ch(dr,Wd,k),w,color="#1f5fa8",label="spherical droplet")
+    ax.axhline(0,color="k",lw=.6); ax.set_xticks(xx); ax.set_xticklabels(names,rotation=40,ha="right"); ax.set_title(t,fontsize=8.5)
+axs[0].set_ylabel("change vs wild type (kcal/mol)"); axs[0].legend(frameon=False,fontsize=7,loc="upper left")
+fig.tight_layout(); fig.savefig("figures/fig5_consistency.png",dpi=300)
