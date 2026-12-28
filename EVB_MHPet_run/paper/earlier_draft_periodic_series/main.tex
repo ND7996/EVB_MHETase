@@ -1,0 +1,142 @@
+\documentclass[journal=accacs,manuscript=article]{achemso}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\setkeys{acs}{articletitle=true,email=false}
+% Add confirmed affiliations and corresponding author contact before submission.
+\author{Nayanika Das}
+\author{Daniel Platero Rochart}
+\author{Martin Floor Pilquil}
+\author{Jordi Villà i Freixa}
+\author{Pedro Alejandro Sánchez-Murcia}
+\title{Modeling Two-Step Deacylation in MHETase with Empirical Valence Bond Theory}
+\keywords{MHETase, empirical valence bond, deacylation, enzyme catalysis, tetrahedral intermediate, free energy}
+\begin{document}
+\begin{abstract}
+We modeled water attack and tetrahedral intermediate collapse in MHETase using separate empirical valence bond (EVB) calculations. Wild-type calibration yielded local barriers of 19.31 and 1.82 kcal/mol, respectively. A separate series used fixed parameters to compare six variants for water attack and ten for collapse. Relative to the wild type in that series, S131G had the lowest water-attack barrier (\ensuremath{-}1.68 kcal/mol), while F495I had the lowest collapse barrier (\ensuremath{-}1.88 kcal/mol). No water-attack profile was available for F495I. These single-replica comparisons describe individual chemical steps. Water displacement in a separate run and inconsistent intermediate energies across the two models limit conclusions about overall catalysis.
+\end{abstract}
+
+\section{Introduction}
+
+During MHETase deacylation, water attacks the acyl-enzyme to form a tetrahedral intermediate (TI2), which then collapses to release products in the pathway proposed by Pinto et al.\cite{Pinto2021} A substitution could affect these events differently because each activation barrier is measured from a different starting state.
+
+We first examined whether two EVB calculations could reproduce the local reference energies and describe TI2 consistently. We then compared each variant with a wild-type calculation from the same series to determine whether changes in the two local barriers followed the same direction.
+
+\section{Computational Methods}
+
+We represented the acyl-enzyme (R), TI2 (I), and products (P) using three solvated models. We mapped corresponding particles between R and I and between I and P. The intermediate model examined in the topology audit used neutral His486 protonated at the epsilon nitrogen and protonated Asp450. We tracked the two transferring hydrogen nuclei through both mappings.
+
+We used OpenMM and EVBOpenMM to treat R to I and I to P as separate two-state calculations. The first describes water attack and the second describes intermediate collapse. For each step we varied the energy offset ($\alpha$) and coupling ($H_{12}$) on a grid to fit a local activation free energy and a reaction free energy. We used a reconstruction of the quantum mechanics/molecular mechanics (QM/MM) pathway of Pinto et al.\cite{Pinto2021} Each barrier is measured from the starting state of its own step.
+
+For the variant series, the offset and coupling were 94.5 and 76.5 kcal/mol for attack and \ensuremath{-}76.5 and 102.5 kcal/mol for collapse. We extracted the maximum and final value of each profile relative to its starting point. For each quantity, we subtracted the matching wild-type value before rounding. We checked all 18 profiles against their recorded summaries. Each profile represents one replica.
+
+Figure~\ref{fig:design} summarizes the computational design and identifies the profiles available for each step.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/Experimental_design.pdf}
+\caption{Experimental design for the EVB calculations. (A) Two local reactions share the tetrahedral intermediate (TI2). (B) The energy offset and coupling were held fixed within each step for the variant comparisons. (C) The initial plan covered wild type and 15 variants across two steps. The analysis includes 18 available profiles from this set. Five planned variants had no available profile for either step and are omitted.}
+\label{fig:design}
+\end{figure}
+
+\section{Results and Discussion}
+
+\subsection{Particle mapping preserved the identities of the transferring protons}
+
+All three audited systems contained 84,829 particles. Each mapping paired every particle uniquely with a particle of equal mass. The hydrogen initially bound to water passed through His486 to the catalytic serine. The second hydrogen moved from His486 to Asp450 and back to His486 in the assigned states. This mapping specifies the proposed relay. Its construction alone cannot establish which protonation state the enzyme favors.
+
+\subsection{Both local profiles could be fitted in the first replica}
+
+\begin{table}[htbp]
+\caption{Single-Replica Calibration of Local Free Energies (kcal/mol)}
+\label{tab:cal}
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Step & Target $\Delta G^{\ddagger}$ & Fitted $\Delta G^{\ddagger}$ & Target $\Delta G$ & Fitted $\Delta G$ \\
+\midrule
+Water attack & 19.35 & 19.31 & 11.36 & 11.41 \\
+TI2 collapse & 1.86 & 1.82 & $-21.82$ & $-21.79$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\footnotesize Positive reaction free energies indicate an uphill step. Targets are the values used in the parameter scans.
+\end{table}
+
+Both fitted barriers were approximately 0.04 kcal/mol below their respective targets. Because the fit included both barriers, their separation largely reflects the reference pathway. The residuals measure the quality of the fit and provide no estimate of sampling uncertainty.
+
+\subsection{Water displacement compromised a separate replica}
+
+The project sampling report identified a failed window check in water-attack replica 3. In the affected windows, the reacting water was reported to lie 16--21 \AA{} from the substrate. At these separations the designated water cannot directly attack the acyl group. The failed replica raises a question about whether the same reactive ensemble is sampled across independent runs.
+
+\subsection{The two descriptions of TI2 differed in energy}
+
+The two calculations use different reactive interactions for TI2. Preliminary project checks at two intermediate geometries gave energy differences of \ensuremath{-}0.641 and \ensuremath{-}0.364 kcal/mol, calculated as the first model minus the second. A constant shift that aligns the models at one geometry would leave a discrepancy of 0.277 kcal/mol at the other. Two geometries are insufficient to estimate the effect on the ensemble free energy.
+
+\subsection{Variant effects differed between steps}
+
+A separate series of single-replica profiles included six mutants for water attack and ten for TI2 collapse. The matching wild-type barriers were 19.23 and 2.21 kcal/mol, respectively. All differences below use this series' own wild-type profiles. The origin of the difference from Table~\ref{tab:cal} remains to be established. Independent replicas are needed to assess reproducibility.
+
+Figures~\ref{fig:1} and~\ref{fig:2} compare wild type with the six variants for which both profiles were available. S131G and E226T had lower local barriers for both steps than wild type (Figure~\ref{fig:1}). The other four variants with paired profiles had higher barriers for attack and lower barriers for collapse. H488A showed the largest increase for attack (+2.48 kcal/mol). Across all ten collapse profiles (Figure~\ref{fig:4}), F495I showed the largest decrease in the local barrier (\ensuremath{-}1.88 kcal/mol), but its first step remains uncharacterized.
+
+All six water-attack reaction free energies increased relative to wild type (Figure~\ref{fig:2}). For S131G, the endpoint rose by 0.25 kcal/mol even though the barrier fell by 1.68 kcal/mol. The profile shapes in Figures~\ref{fig:3} and~\ref{fig:4} show how the maxima and endpoints contribute separately to these comparisons.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.76\textheight,keepaspectratio]{figures/Barrier_bars.pdf}
+\caption{Local activation free energies for (A) water attack and (B) TI2 collapse in wild type and the six variants with profiles for both steps. Each bar shows the maximum of one profile relative to its starting point. The dashed lines mark the corresponding wild-type barriers in the variant series. The panels use different vertical scales. No replicate uncertainty can be estimated from a single profile.}
+\label{fig:1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.76\textheight,keepaspectratio]{figures/Reaction_bars.pdf}
+\caption{Reaction free energies for (A) water attack and (B) TI2 collapse in wild type and the six variants with profiles for both steps. Each bar shows the final energy relative to the starting point of that step. Dashed lines mark wild-type values. The reported mutant differences were calculated before rounding the bar labels.}
+\label{fig:2}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.76\textheight,keepaspectratio]{figures/F3_profiles.pdf}
+\caption{Water attack in six variants. The dashed curve shows wild type. Blue points show the exported mutant profile bins. Each profile starts at zero free energy. The horizontal axis is shifted to place the maximum at zero energy gap.}
+\label{fig:3}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.76\textheight,keepaspectratio]{figures/F4_profiles.pdf}
+\caption{TI2 collapse in ten variants. Orange points show mutant profiles against the wild-type curve, using the alignment in Figure~\ref{fig:3}. Lines connect adjacent exported bins. Alignment allows comparison of profile shapes but removes differences in peak position.}
+\label{fig:4}
+\end{figure}
+
+\subsection{Interpretation of Local Barrier Changes}
+
+The contrast between S131G and H488A illustrates why the two local barriers should be examined separately. Both variants had lower collapse barriers than wild type, yet their water-attack barriers shifted in opposite directions. The S131G profile also separates the change in the attack barrier from the change in TI2 stability relative to the acyl-enzyme.
+
+The collapse barrier is measured from TI2. A lower local barrier can therefore arise if TI2 rises in energy relative to the transition region. The discrepancy between the two descriptions of TI2 prevents us from placing these changes on a common energy scale. Adding the two local barriers would not describe the overall reaction.
+
+The wild-type calibration and variant series also differ by 0.08 kcal/mol for attack and 0.39 kcal/mol for collapse in absolute terms. Independent repeats with fixed parameters and checks of water position are needed to quantify variability. The calibration residuals cannot provide that uncertainty.
+
+\section{Conclusions}
+
+Six paired profiles reveal two patterns of local barrier changes. Figures~\ref{fig:1} and~\ref{fig:2} compare wild type with the six variants for which both profiles were available. S131G and E226T had lower barriers for both steps, whereas R411A, F415A, F415H and H488A had higher attack barriers and lower collapse barriers. Replication and a consistent description of TI2 are needed before these patterns can support conclusions about catalytic turnover.
+
+\section*{Author Information}
+\textbf{Author Contributions.} [Confirm contributions with all authors.]
+
+\textbf{Notes.} [Insert the authors' competing financial interest declaration.]
+
+\begin{acknowledgement}
+[Confirm funding sources, grant numbers, computational resources, and other contributions.]
+\end{acknowledgement}
+
+\bibliography{references}
+
+\begin{tocentry}
+\centering
+\includegraphics[width=3.20in]{figures/TOC.pdf}
+\end{tocentry}
+\end{document}
+
+
+

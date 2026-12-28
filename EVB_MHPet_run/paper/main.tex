@@ -6,44 +6,46 @@
 %  - Only structures with both steps finished AND clean window checks appear in tables, figures and text.
 %  - All variant values are single replicas; no uncertainty is available and none is claimed.
 %  - Items marked TODO need your input.
-\documentclass[journal=jctcce,manuscript=article]{achemso}
+\documentclass[journal=accacs,manuscript=article]{achemso}
 \usepackage[T1]{fontenc}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{amsmath}
 \usepackage{xcolor}
 \usepackage{url}
-\SectionNumbersOn
+\setkeys{acs}{articletitle=true,email=false}
 
 \newcommand{\kcalmol}{kcal\,mol$^{-1}$}
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 
-\author{[Author list TODO]}
-\affiliation{[Affiliation TODO]}
-\email{corresponding.author@example.org}
+% Add confirmed affiliations and corresponding author contact before submission.
+\author{Nayanika Das}
+\author{Daniel Platero Rochart}
+\author{Martin Floor Pilquil}
+\author{Jordi Villà i Freixa}
+\author{Pedro Alejandro Sánchez-Murcia}
 
-\title{Two-Step Empirical Valence Bond Calculations of MHETase Deacylation in a Spherical Droplet: Wild-Type Calibration and a First Variant Check}
+\title{Modeling Two-Step Deacylation in MHETase with Empirical Valence Bond Theory in a Spherical Droplet}
+\keywords{MHETase, empirical valence bond, deacylation, enzyme catalysis, tetrahedral intermediate, free energy, spherical boundary}
 
 \begin{document}
 
 \begin{abstract}
-MHET hydrolase (MHETase) hydrolyses mono(2-hydroxyethyl) terephthalate (MHET), the product of PET hydrolysis by PETase.
-Its deacylation half-reaction has two chemical events: attack of a water molecule on the acyl-enzyme, which forms a tetrahedral intermediate, and collapse of that intermediate, which releases terephthalate.
-We built a two-step mapping-potential empirical valence bond (EVB) model of these events in OpenMM, with each structure simulated in a 25~\AA\ spherical droplet with a surface-constrained all-atom solvent (SCAAS) boundary centred on the acyl carbon.
+We modeled water attack and tetrahedral intermediate (TI2) collapse in MHETase using separate empirical valence bond (EVB) calculations, with each structure simulated in a 25~\AA\ spherical droplet with a surface-constrained all-atom solvent (SCAAS) boundary centred on the acyl carbon.
 Two parameters per step were calibrated once on the wild type against the local QM/MM reference of Pinto et al.
-The droplet wild type reproduces both reference barriers and both reaction free energies within 0.1~\kcalmol\ (step~1: 19.42 and +11.44~\kcalmol; step~2: 1.89 and $-21.89$~\kcalmol), with continuous, adequately sampled profiles, and the droplet stays intact through the sampling.
+The droplet wild type reproduces both reference barriers and both reaction free energies within 0.1~kcal\,mol$^{-1}$ (water attack: 19.42 and +11.44; TI2 collapse: 1.89 and $-21.89$~kcal\,mol$^{-1}$), with continuous, adequately sampled profiles, and the droplet stays intact through the sampling.
 With the parameters held fixed, we tested four single-point variants.
 The sum of the two reaction free energies is the free energy of the whole deacylation and should change little for substitutions away from the reacting groups.
-It changes by $+1.1$ and $+4.2$~\kcalmol\ for E226T and F424Q and by $-4.1$ and $+21.1$~\kcalmol\ for F495A and F424N, and the per-step reaction energies move by up to 12~\kcalmol.
-These single-replica results cannot be read as chemistry, and the largest change shows that the set-up does not yet transfer reliably from the wild type to variants.
-We discuss which features of the droplet could cause this, and the tests that will separate them.
+It changes by $+1.1$ and $+4.2$~kcal\,mol$^{-1}$ for E226T and F424Q and by $-4.1$ and $+21.1$~kcal\,mol$^{-1}$ for F495A and F424N, and the per-step reaction energies move by up to 12~kcal\,mol$^{-1}$.
+These single-replica results cannot be read as chemistry; the largest change shows that the set-up does not yet transfer reliably from the wild type to variants.
+We discuss which features of the droplet could cause this, together with the other limits on conclusions about overall catalysis: single replicas, a possible displacement of the reacting water, and slightly different descriptions of TI2 in the two models.
 \end{abstract}
 
 \section{Introduction}
 
 Poly(ethylene terephthalate) (PET) is degraded by the two-enzyme system of \textit{Ideonella sakaiensis}: PETase releases MHET, and MHETase hydrolyses MHET to terephthalic acid (TPA) and ethylene glycol.\cite{Palm2019,Knott2020,Sagong2020}
 MHETase is a serine hydrolase. In its deacylation half-reaction the acyl carbon of the TPA-derived acyl-enzyme is bonded to the catalytic serine.
-A water molecule, activated through a histidine--aspartate relay, attacks this carbon; the tetrahedral intermediate then collapses, the serine bond breaks, and TPA is released.\cite{Pinto2021}
+A water molecule, activated through a histidine--aspartate relay, attacks this carbon; the tetrahedral intermediate (TI2 in the notation of Pinto et al.) then collapses, the serine bond breaks, and TPA is released.\cite{Pinto2021} A substitution could affect these two events differently, because each activation barrier is measured from a different starting state.
 Variants of the enzyme are being engineered to speed up PET depolymerisation, and a quick way to rank variants by their effect on the chemical step would help to choose which ones to make.
 
 Quantum-mechanical/molecular-mechanical (QM/MM) calculations describe the chemistry, but their sampling is expensive.
@@ -60,9 +62,20 @@ This is a question of transferability, and it depends on the boundary treatment 
 Here we implement a two-step EVB model of the MHETase deacylation events in a spherical droplet in OpenMM and calibrate it on the wild type.
 We then test four single-point variants with the parameters fixed.
 As a consistency test of transferability we use the free energy of the overall reaction, the sum of the two reaction free energies, because it should be nearly unchanged by substitutions away from the reacting groups.
-We present the wild-type calibration, the stability of the droplet and the result of the test, and we state what remains unresolved.
+We first examine whether two EVB calculations reproduce the local reference energies and describe TI2 consistently, then compare each variant with the wild-type calculation, and we state what remains unresolved.
 
 \section{Methods}
+
+\subsection{Design}
+
+Figure~\ref{fig:design} summarizes the computational design and the status of the planned calculations: the wild type and 15 variants, two steps each, one replica per step.
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig_design.png}
+\caption{Computational design. (A) Two local reactions share the tetrahedral intermediate (TI2). (B) The energy offset and coupling are fitted once per step on the droplet wild type and held fixed for the variants. (C) Status of the 32 planned step calculations on 28 December 2026; only structures with both steps finished and clean window checks are analysed in this paper.}
+\label{fig:design}
+\end{figure*}
 
 \subsection{Reaction model and states}
 
@@ -70,8 +83,8 @@ The modelled sequence is the acyl-enzyme with a bound water (RS, state R), the t
 In step~1 the attacking water oxygen (Ow) bonds to the acyl carbon C1, the water proton Hw2 moves to the histidine NE2, and the histidine proton HD1 moves to the aspartate OD2.
 In step~2 the C1--O1 bond to the serine breaks, Hw2 moves from NE2 to O1, and HD1 returns to the histidine.
 Residues are labelled with the numbering of Pinto et al.\ (Ser225, His528, Asp492); in our structures the same residues are Ser183, His486 and Asp450.
-The intermediate I is a constructed model state (histidine protonated on NE2, aspartate protonated), not an independently validated structure.
-Atom mapping between states is one-to-one, so proton relocation creates or deletes no nuclei.
+The intermediate I (TI2) is a constructed model state (neutral histidine protonated on the epsilon nitrogen NE2, aspartate protonated), not an independently validated structure.
+Particles of R and I, and of I and P, are mapped one-to-one, each to a particle of equal mass, and the two transferring hydrogen nuclei are tracked through both mappings, so proton relocation creates or deletes no nuclei.
 
 \begin{figure*}
 \centering
@@ -123,16 +136,23 @@ This criterion was chosen after the first variant results were seen and has not 
 
 \section{Results}
 
+\subsection{Particle mapping preserved the identities of the transferring protons}
+
+The mapping was audited on the three full solvated systems from which the droplets are carved (R, I and P; 84\,829 particles each) \todo{confirm that this audit applies to the droplet inputs, which have about 10\,200 particles per state}.
+Each mapping pairs every particle uniquely with a particle of equal mass.
+The hydrogen initially bound to the water passes through His486 to the catalytic serine, and the second hydrogen moves from His486 to Asp450 and back to His486 in the assigned states.
+This mapping specifies the proposed relay. Its construction alone cannot establish which protonation state the enzyme favours.
+
 \subsection{Wild-type calibration}
 
 Fitting $\alpha$ and $H_{12}$ on the droplet wild type reproduces the reference values to within 0.1~\kcalmol\ in both steps (Table~\ref{tab:wt}, Figure~\ref{fig:wt}), and both steps pass the window checks.
 The fit is well determined: 10 of the scanned parameter pairs for step~1 and 17 for step~2 match both targets within $\pm0.5$~\kcalmol\ \todo{add the $\alpha$ and $H_{12}$ ranges of these pairs from the scan}.
-Because the parameters are tuned to the targets, this agreement shows that the fit converged. It does not validate the model.
+Because the parameters are tuned to the targets, this agreement shows that the fit converged. The residuals measure the quality of the fit and give no estimate of sampling uncertainty. It does not validate the model.
 Joining the two profiles at the intermediate gives the full wild-type deacylation profile (Figure~\ref{fig:two}): water attack is rate-limiting, the intermediate lies 11.4~\kcalmol\ above the acyl-enzyme, and its collapse has a barrier of 1.9~\kcalmol\ and ends 10.4~\kcalmol\ below the start.
 Each step has its own energy-gap coordinate, so the joined curve shows energies, not a continuous path in configuration space.
 
 \begin{table}
-\caption{Wild-type calibration in the droplet (one replica per step; energies in \kcalmol). Targets from Pinto et al.\cite{Pinto2021}}
+\caption{Wild-type calibration in the droplet (one replica per step; energies in \kcalmol). Targets from Pinto et al.\cite{Pinto2021} are the values used in the parameter scans. Positive reaction free energies indicate an uphill step.}
 \label{tab:wt}
 \begin{tabular}{lccccc}
 \toprule
@@ -170,6 +190,19 @@ The sphere is mostly enzyme (about 4\,800 enzyme atoms against about 700 waters)
 \caption{Wild-type droplet (step~1) at the first, middle and last window. Top: 6~\AA\ slice through the centre C1 showing waters (blue), enzyme atoms inside the sphere (dark grey), frozen enzyme atoms outside (light grey) and the sodium ion. Bottom: number of waters and (one third of) enzyme heavy atoms in 2~\AA\ shells around C1; the dashed line is the sphere radius.}
 \label{fig:snap}
 \end{figure*}
+
+\subsection{Position of the reacting water}
+
+The reacting water can leave a reactive position. The project sampling report records a failed window check in an earlier water-attack replica, in which the reacting water lay 16--21~\AA\ from the substrate in the affected windows, where it cannot attack the acyl group \todo{state which model and boundary treatment that replica used, or remove this sentence}.
+In the droplet runs, the pre-check of the Methods stopped the water-attack step of one structure, F415H, whose equilibrated water lay 4.28~\AA\ from C1 (limit 4.25~\AA); it is being re-equilibrated with a new seed.
+Whether independent runs of one structure sample the same reactive ensemble is therefore a question that replicas must answer.
+
+\subsection{The two descriptions of TI2 differ in energy}
+
+The two calculations use different reactive interactions for TI2.
+Preliminary project checks at two intermediate geometries gave energy differences of $-0.641$ and $-0.364$~\kcalmol, calculated as the first model minus the second.
+A constant shift that aligns the models at one geometry would leave a discrepancy of 0.277~\kcalmol\ at the other.
+Two geometries are insufficient to estimate the effect on the ensemble free energy, but a discrepancy of this size cannot account for the changes of the overall energy reported below, which reach 21~\kcalmol.
 
 \subsection{Variants and the consistency test}
 
@@ -240,6 +273,9 @@ Two tests are prepared to separate these explanations: a second wild-type replic
 If the replicas agree within about 2~\kcalmol, the problem is in the set-up, and the neutralised set-up is the next step; if they differ by 5~\kcalmol\ or more, the sampling noise dominates, and more replicas are needed for every structure.
 \todo{Replace this paragraph with the outcome of the two tests when they are finished.}
 
+A second point concerns how the two steps are compared. The barrier of TI2 collapse is measured from TI2, so a lower local barrier can arise if TI2 rises in energy relative to the transition region, and the two barriers sit on different energy scales; adding them would not describe the overall reaction.
+This is why the consistency test uses the sum of the reaction free energies, which is a property of the end states R and P, and why the slightly different descriptions of TI2 in the two steps must be kept in mind (Results).
+
 Three further limitations apply to all results.
 The tetrahedral intermediate and the transferred reactive terms are constructed and provisional; the step~1 profile is a restrained-reactant profile, which does not count the free energy of orienting the water; and calibration to the Pinto et al.\ values does not make our barriers independent predictions, because the reference is itself at a different level of theory with its own uncertainty.
 The consistency criterion was defined after the first variant results were seen, so it should be confirmed on the remaining structures.
@@ -252,12 +288,22 @@ Wild-type calibration is therefore not sufficient to trust the set-up for varian
 A second wild-type replica and the neutralised-periphery set-up, followed by the remaining structures, will show whether the droplet can be made transferable.
 
 \begin{acknowledgement}
-\todo{Funding, computing resources and the source of the structures and parameters.}
+[Confirm funding sources, grant numbers, computational resources, and other contributions.]
 \end{acknowledgement}
 
-\section{Data availability}
+\section*{Author Information}
+\textbf{Author Contributions.} [Confirm contributions with all authors.]
+
+\textbf{Notes.} [Insert the authors' competing financial interest declaration.]
+
+\section*{Data availability}
 Scripts, input files, analysis records and run logs are in the project repository (\url{https://github.com/ND7996/EVB_MHETase}, folder \texttt{EVB\_MHPet\_run}). \todo{Add a release tag or archive DOI.}
 
 \bibliography{references}
+
+\begin{tocentry}
+\centering
+\includegraphics[width=3.20in]{figures/TOC.png}
+\end{tocentry}
 
 \end{document}
