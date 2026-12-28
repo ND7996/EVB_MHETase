@@ -37,7 +37,7 @@ Its deacylation half-reaction has two chemical events: water attack on the acyl-
 We built a two-step mapping-potential empirical valence bond (EVB) model of these two events in OpenMM, calibrated once on the wild type against the two local QM/MM reference barriers of Pinto et al., and applied it with the parameters held fixed to a set of 15 single-point variants.
 Each structure is simulated in a 25~\AA{} spherical droplet with a surface-constrained all-atom solvent (SCAAS) boundary centred on the acyl carbon.
 After calibration, the droplet wild type reproduces both reference barriers and reaction free energies within 0.1~\kcalmol{} (step~1: 19.42 and +11.44~\kcalmol; step~2: 1.89 and $-21.89$~\kcalmol), with continuous, adequately sampled profiles.
-\todo{Replace with the mutant result once the replica and setup tests are finished; as of now the single-replica mutant shifts are too large and scattered to interpret.}
+\todo{Add the main variant result. In the earlier periodic-box model, eleven variants shift the barriers by up to 2.5~\kcalmol{} (single replicas); the droplet variant results are still being tested.}
 \end{abstract}
 
 \section{Introduction}
@@ -105,6 +105,13 @@ A pre-check stops step~1 if, after equilibration, the reacting water lies beyond
 Each profile is built from one replica; a window check verifies energy-gap coverage between windows and flags gaps, holes and drift before any fit is accepted.
 All simulations use OpenMM\cite{Eastman2017} with EVBOpenMM \todo{cite the EVBOpenMM release or repository and the pinned revision}.
 
+\subsection{Periodic-box model}
+
+The earlier set of variant simulations used the same EVB model in a cubic periodic box of 96.13~\AA{} with particle-mesh Ewald electrostatics (1.0~nm real-space cutoff) and the same sampling protocol (51~$\lambda$ windows, 40\,000 production steps per window).
+Its two parameters were calibrated once on the periodic wild type and held fixed for the variants: $\alpha = 94.5$ and $H_{12} = 76.5$~\kcalmol{} for step~1, and $\alpha = -76.5$ and $H_{12} = 102.5$~\kcalmol{} for step~2 \todo{confirm the $\alpha$/$H_{12}$ units and the exact periodic box set-up}.
+With these values the periodic wild type gives 19.23 and +12.04~\kcalmol{} (step~1) and 2.21 and $-21.12$~\kcalmol{} (step~2).
+A structure enters the results only when both steps are finished and the window checks of both are clean; F495A, R411Q, S416A and W397A are therefore not yet included.
+
 \subsection{Structures}
 
 The wild type and \todo{15} single-point variants (E226T, F415A, F415H, F424N, F424Q, F495A, F495I, H488A, R411A, R411Q, S131G, S416A, S416G, S419G, W397A) are each represented by one MD frame chosen by the same rule and prepared identically \todo{state the snapshot rule and the source of the variant structures}.
@@ -156,7 +163,59 @@ Each step has its own energy-gap coordinate, so the joined curve shows energies,
 The droplet is stable through the sampling. In the wild-type step~1 trajectory the waters stay at the wall: at the first, middle and last windows 11 to 13 waters lie beyond 25~\AA{} and the farthest is 25.25~\AA{} from C1, and the number of enzyme atoms inside the sphere changes by about 0.3\,\% from the starting structure.
 The 25~\AA{} sphere is mostly enzyme (about 4\,800 enzyme atoms against about 700 waters), with the solvent forming a cap on one side and an outer layer.
 
-\subsection{Variants}
+\subsection{Variants in the periodic-box model}
+
+Eleven variants have both steps finished with clean window checks in the periodic-box model (Table~\ref{tab:per}, Figures~\ref{fig:bars}--\ref{fig:step2}).
+All values are single replicas with $\alpha$ and $H_{12}$ fixed from the periodic wild type, so differences of a few \kcalmol{} are not resolved.
+Step~1 barriers lie between 17.6 and 21.7~\kcalmol{} against 19.2 for the wild type, and step~2 barriers between 0.3 and 2.8~\kcalmol{} against 2.2.
+Step~1 reaction energies vary more (9.4 to 17.3~\kcalmol{}; wild type 12.0), and the step~2 reaction energies are all between $-20.2$ and $-25.4$~\kcalmol{}.
+The step~2 profile of F495I is the lowest, with a barrier of 0.3~\kcalmol{} and few bins around its transition state, so its value is treated with care.
+
+\begin{table}
+\caption{Variants in the periodic-box model (PME; one replica per structure; $\alpha$ and $H_{12}$ fixed from the wild type; energies in \kcalmol).}
+\label{tab:per}
+\begin{tabular}{lcccc}
+\toprule
+Structure & Step 1 barrier & Step 1 reaction & Step 2 barrier & Step 2 reaction \\
+\midrule
+Wild type & 19.23 & 12.04 & 2.21 & $-$21.12 \\
+E226T & 19.04 & 14.67 & 1.04 & $-$24.64 \\
+F415A & 20.36 & 13.31 & 1.26 & $-$22.04 \\
+F415H & 21.64 & 13.84 & 1.40 & $-$23.50 \\
+F424N & 21.34 & 16.21 & 1.50 & $-$23.22 \\
+F424Q & 18.45 & 10.30 & 2.75 & $-$20.20 \\
+F495I & 21.20 & 15.70 & 0.33 & $-$25.41 \\
+H488A & 21.71 & 17.30 & 1.40 & $-$20.64 \\
+R411A & 19.65 & 12.63 & 1.73 & $-$24.13 \\
+S131G & 17.55 & 12.29 & 1.01 & $-$24.62 \\
+S416G & 18.51 & 9.44 & 2.31 & $-$21.90 \\
+S419G & 20.66 & 12.48 & 2.58 & $-$20.37 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig6_mutant_barplots.png}
+\caption{Barriers (a, b) and reaction free energies (c, d) of the two steps for the wild type (blue, dotted line) and eleven variants (orange) in the periodic-box model. One replica per bar, no error bars.}
+\label{fig:bars}
+\end{figure*}
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig10_step1_by_mutant.png}
+\caption{Step~1 (water attack) profiles of each variant (orange) against the wild type (blue) in the periodic-box model. One replica each; dots mark the transition state.}
+\label{fig:step1}
+\end{figure*}
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig11_step2_by_mutant.png}
+\caption{Step~2 (TPA release) profiles of each variant (orange) against the wild type (blue) in the periodic-box model, zoomed on the barrier region. One replica each.}
+\label{fig:step2}
+\end{figure*}
+
+\subsection{Variants in the spherical droplet}
 
 \ifpreliminary
 \begin{table}
@@ -196,7 +255,7 @@ F495A & 16.93 & $+$6.94 & 1.19 & $-$21.51 \\
 The reaction energies of the first five variants differ from the wild type by up to 13~\kcalmol{}, far more than the few \kcalmol{} that single substitutions are expected to cause, and the shifts point in no consistent direction.
 These values are single replicas and are not interpreted here.
 \else
-\todo{Variant results. They are not yet reportable: single-replica droplet results for the first variants differ from the wild type by up to 13~\kcalmol{}, far more than expected for single substitutions, and the cause is under test (second wild-type replica; neutralised-periphery setup). Report here, for every structure with both steps finished and clean window checks, the barrier and reaction energy of each step with $\alpha$ and $H_{12}$ fixed from the wild type, with at least three replicas per step and a standard error.}
+\todo{Droplet variant results. They are not yet reportable: single-replica droplet results for the first variants differ from the wild type by up to 13~\kcalmol{}, far more than expected for single substitutions, and the cause is under test (second wild-type replica; neutralised-periphery setup). Report here, for every structure with both steps finished and clean window checks, the barrier and reaction energy of each step with $\alpha$ and $H_{12}$ fixed from the wild type, with at least three replicas per step and a standard error.}
 \fi
 
 \section{Discussion}
