@@ -34,10 +34,10 @@
 We modeled water attack and tetrahedral intermediate (TI2) collapse in MHETase using separate empirical valence bond (EVB) calculations, with each structure simulated in a 25~\AA\ spherical droplet with a surface-constrained all-atom solvent (SCAAS) boundary centred on the acyl carbon.
 Two parameters per step were calibrated once on the wild type against the local QM/MM reference of Pinto et al.
 The droplet wild type reproduces both reference barriers and both reaction free energies within 0.1~kcal\,mol$^{-1}$ (water attack: 19.42 and +11.44; TI2 collapse: 1.89 and $-21.89$~kcal\,mol$^{-1}$), with continuous, adequately sampled profiles, and the droplet stays intact through the sampling.
-With the parameters held fixed, we tested four single-point variants.
+With the parameters held fixed, we tested eight single-point variants.
 The sum of the two reaction free energies is the free energy of the whole deacylation and should change little for substitutions away from the reacting groups.
-It changes by $+1.1$ and $+4.2$~kcal\,mol$^{-1}$ for E226T and F424Q and by $-4.1$ and $+21.1$~kcal\,mol$^{-1}$ for F495A and F424N, and the per-step reaction energies move by up to 12~kcal\,mol$^{-1}$.
-These single-replica results cannot be read as chemistry; the largest change shows that the set-up does not yet transfer reliably from the wild type to variants.
+It changes by $-4.1$ to $+21.1$~kcal\,mol$^{-1}$, and by $+4$ to $+21$~kcal\,mol$^{-1}$ for six of the eight variants; the water-attack barrier is higher than for the wild type in six of them, and the per-step reaction energies move by up to 15~kcal\,mol$^{-1}$.
+The shifts are too large and too one-sided to be read as chemistry, so the set-up does not yet transfer reliably from the wild type to variants. Because they are mostly in one direction, the wild-type reference itself, a single replica, needs to be checked first.
 We discuss which features of the droplet could cause this, together with the other limits on conclusions about overall catalysis: single replicas, a possible displacement of the reacting water, and slightly different descriptions of TI2 in the two models.
 \end{abstract}
 
@@ -60,7 +60,7 @@ The calibration fixes the wild type at the reference; what matters for a variant
 This is a question of transferability, and it depends on the boundary treatment as well as on the force field.
 
 Here we implement a two-step EVB model of the MHETase deacylation events in a spherical droplet in OpenMM and calibrate it on the wild type.
-We then test four single-point variants with the parameters fixed.
+We then test eight single-point variants with the parameters fixed.
 As a consistency test of transferability we use the free energy of the overall reaction, the sum of the two reaction free energies, because it should be nearly unchanged by substitutions away from the reacting groups.
 We first examine whether two EVB calculations reproduce the local reference energies and describe TI2 consistently, then compare each variant with the wild-type calculation, and we state what remains unresolved.
 
@@ -73,7 +73,7 @@ Figure~\ref{fig:design} summarizes the computational design and the status of th
 \begin{figure*}
 \centering
 \includegraphics[width=0.9\textwidth]{figures/fig_design.png}
-\caption{Computational design. (A) Two local reactions share the tetrahedral intermediate (TI2). (B) The energy offset and coupling are fitted once per step on the droplet wild type and held fixed for the variants. (C) Status of the 32 planned step calculations on 28 December 2026; only structures with both steps finished and clean window checks are analysed in this paper.}
+\caption{Computational design. (A) Two local reactions share the tetrahedral intermediate (TI2). (B) The energy offset and coupling are fitted once per step on the droplet wild type and held fixed for the variants. (C) Status of the 32 planned step calculations on 29 December 2026; only structures with both steps finished and clean window checks are analysed in this paper (window checks of the four newest structures reviewed from the analysis log).}
 \label{fig:design}
 \end{figure*}
 
@@ -206,21 +206,22 @@ Two geometries are insufficient to estimate the effect on the ensemble free ener
 
 \subsection{Variants and the consistency test}
 
-Four variants have both steps finished with clean window checks: E226T, F424N, F424Q and F495A (Table~\ref{tab:var}, Figures~\ref{fig:ov1}--\ref{fig:cons}).
+Eight variants have both steps finished with no window warnings: E226T, F424N, F424Q, F495A, F495I, H488A, S419G and W397A (Table~\ref{tab:var}, Figures~\ref{fig:ov1}--\ref{fig:cons}).
 All values are single replicas with $\alpha$ and $H_{12}$ fixed from the wild type, so differences of a few \kcalmol\ are not resolved.
-A fifth variant, F415A, was left out: its step~2 window check reports a gap in the energy-gap coverage.
+A ninth variant, F415A, was left out: its step~2 window check reports a gap in the energy-gap coverage.
 The other structures are still running or waiting.
 
-The variant profiles differ from the wild type by much more than expected for single substitutions.
-The step~1 barrier is 6.7~\kcalmol\ higher for F424N and 7.4~\kcalmol\ lower for E226T, and reaction energies move by up to 12~\kcalmol\ per step.
-The change of the overall energy shows that these differences are not simple chemistry: $\Delta\Delta G_\mathrm{tot}$ is $+21.1$~\kcalmol\ for F424N, $+4.2$ for F424Q and $-4.1$~\kcalmol\ for F495A, and only E226T stays within 1.1~\kcalmol, where a shift in one step is cancelled by the opposite shift in the other.
-By the criterion of the Methods the droplet set-up fails the test for F424N, and the other values are too scattered to be read as chemistry.
+The variant profiles differ from the wild type by much more than expected for single substitutions, and mostly in one direction.
+The step~1 barrier is higher than the wild-type 19.4~\kcalmol\ for six of the eight variants (by 3.8 to 8.3~\kcalmol) and lower for E226T and F495A (by 7.4 and 2.5~\kcalmol).
+The step~1 reaction energy rises by 6 to 15~\kcalmol\ for five variants, and the step~2 reaction energy is less negative than in the wild type for seven of the eight, by up to 12~\kcalmol.
+The change of the overall energy shows that these differences are not simple chemistry: $\Delta\Delta G_\mathrm{tot}$ is positive for seven of the eight variants, with a median of $+10.5$~\kcalmol, from $+7.7$ to $+21.1$~\kcalmol\ for five of them; only E226T (+1.1), F424Q (+4.2) and F495A ($-4.1$) stay within about 4~\kcalmol, and E226T does so because a shift of $-11.3$~\kcalmol\ in step~1 is cancelled by $+12.4$~\kcalmol\ in step~2.
+By the criterion of the Methods (ten \kcalmol\ or more) the droplet set-up fails the test for four of the eight variants (F424N, F495I, W397A and S419G, $\Delta\Delta G_\mathrm{tot} \ge 13.3$~\kcalmol), H488A ($+7.7$) lies between the two limits, and the one-sided pattern suggests a systematic offset between the wild type and the variants rather than random scatter.
 
-The net charge inside the sphere differs between structures and steps (Table~\ref{tab:var}), but does not explain the changes by itself.
+The net charge inside the sphere differs between structures and steps (Table~\ref{tab:var}), but does not explain the changes by itself: its correlation with $\Delta\Delta G_\mathrm{tot}$ over the eight variants is weak ($r = 0.23$ for the sum of the two charges).
 E226T and F495A have almost the same charge inside the sphere in step~2 ($-3.8$ and $-3.9$~e), yet their step~2 reaction energies differ by 12~\kcalmol.
 
 \begin{table*}
-\caption{Droplet results for the wild type and for the variants with both steps finished and clean window checks (one replica per structure; $\alpha$ and $H_{12}$ fixed from the wild type; energies in \kcalmol). $\Delta\Delta G_\mathrm{tot}$ is the change of the sum of the two reaction energies relative to the wild type; $q_1$ and $q_2$ are the net charges (e) inside the sphere in step~1 and step~2.}
+\caption{Droplet results for the wild type and for the variants with both steps finished and no window warnings (one replica per structure; $\alpha$ and $H_{12}$ fixed from the wild type; energies in \kcalmol). $\Delta\Delta G_\mathrm{tot}$ is the change of the sum of the two reaction energies relative to the wild type; $q_1$ and $q_2$ are the net charges (e) inside the sphere in step~1 and step~2.}
 \label{tab:var}
 \begin{tabular}{lccccccc}
 \toprule
@@ -231,6 +232,10 @@ E226T & 11.99 & $+$0.14 & 5.15 & $-$9.53 & $+$1.1 & $-$8.08 & $-$3.77 \\
 F424N & 26.07 & $+$21.97 & 4.59 & $-$11.33 & $+$21.1 & $-$2.47 & $-$0.26 \\
 F424Q & 23.22 & $+$10.86 & 3.13 & $-$17.07 & $+$4.2 & $-$2.37 & $+$2.75 \\
 F495A & 16.93 & $+$6.94 & 1.19 & $-$21.51 & $-$4.1 & $-$7.30 & $-$3.86 \\
+F495I & 27.71 & $+$26.14 & 2.87 & $-$17.82 & $+$18.8 & $-$4.29 & $-$3.79 \\
+H488A & 26.24 & $+$21.93 & 1.93 & $-$24.64 & $+$7.7 & $+$0.30 & $+$1.12 \\
+S419G & 25.25 & $+$17.53 & 4.46 & $-$14.68 & $+$13.3 & $-$6.91 & $-$1.85 \\
+W397A & 26.75 & $+$20.28 & 4.99 & $-$11.70 & $+$19.0 & $-$5.89 & $-$0.54 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -238,28 +243,28 @@ F495A & 16.93 & $+$6.94 & 1.19 & $-$21.51 & $-$4.1 & $-$7.30 & $-$3.86 \\
 \begin{figure}
 \centering
 \includegraphics[width=\columnwidth]{figures/fig_droplet_step1_overlay.png}
-\caption{Step~1 (water attack) droplet profiles of four variants and the wild type (black). One replica each; legend: barrier / reaction energy in \kcalmol.}
+\caption{Step~1 (water attack) droplet profiles of the wild type (black) and four variants (E226T, F424N, F424Q, F495A) \todo{redraw with all eight variants once the new profile files are in the repository}. One replica each; legend: barrier / reaction energy in \kcalmol.}
 \label{fig:ov1}
 \end{figure}
 
 \begin{figure}
 \centering
 \includegraphics[width=\columnwidth]{figures/fig_droplet_step2_overlay.png}
-\caption{Step~2 (TPA release) droplet profiles of four variants and the wild type (black). One replica each; legend: barrier / reaction energy in \kcalmol.}
+\caption{Step~2 (TPA release) droplet profiles of the wild type (black) and four variants (E226T, F424N, F424Q, F495A) \todo{redraw with all eight variants}. One replica each; legend: barrier / reaction energy in \kcalmol.}
 \label{fig:ov2}
 \end{figure}
 
 \begin{figure*}
 \centering
 \includegraphics[width=0.9\textwidth]{figures/fig5_consistency.png}
-\caption{Change of the reaction free energies relative to the droplet wild type for four variants. The right panel is the change of the sum of both steps, the consistency test of the Methods. One replica each.}
+\caption{Change of the reaction free energies relative to the droplet wild type for eight variants. The right panel is the change of the sum of both steps, the consistency test of the Methods. One replica each.}
 \label{fig:cons}
 \end{figure*}
 
 \section{Discussion}
 
 The droplet reproduces the two reference barriers and reaction energies of the wild type after a one-time fit of two parameters per step, and it stays intact through the sampling.
-The first variant results do not behave as a transferable model should: the overall deacylation energy, which should change by at most a few \kcalmol, changes by up to 21~\kcalmol, and the per-step shifts are of similar size and have no consistent direction.
+The variant results do not behave as a transferable model should: the overall deacylation energy, which should change by at most a few \kcalmol, rises by 8 to 21~\kcalmol\ for five of eight variants, and the per-step shifts are of similar size.
 We do not yet know why. Three features of the set-up could contribute.
 
 First, the droplet sphere is mostly enzyme, with the solvent as a cap on one side, and the net charge inside the sphere varies between structures and steps (from $-0.3$ to $-8.1$~e).
@@ -267,10 +272,10 @@ The charge correction uses the net charge inside the sphere, but a different cha
 Charge alone does not explain the results, as the E226T and F495A comparison shows.
 Second, the enzyme outside the sphere is frozen, unsolvated and not neutralised, so the field at the reacting groups includes unscreened charges from outside the sphere.
 Either feature can shift the energy of one valence-bond state relative to the other, which a fixed $\alpha$ cannot absorb.
-Third, each value is one replica, and noise cannot be ruled out, although the size of the shifts makes it less likely.
+Third, each value is one replica. Random noise would scatter the shifts in both directions, whereas seven of eight are positive, so a systematic offset is more likely; but if the wild-type replica itself is off, every variant is shifted against it in the same way, so a second wild-type replica is the first thing to check.
 
 Two tests are prepared to separate these explanations: a second wild-type replica, which shows how reproducible the droplet profile is, and a set-up with the charges outside the sphere neutralised, with the wild type refitted.
-If the replicas agree within about 2~\kcalmol, the problem is in the set-up, and the neutralised set-up is the next step; if they differ by 5~\kcalmol\ or more, the sampling noise dominates, and more replicas are needed for every structure.
+If the two wild-type replicas agree within about 2~\kcalmol, the wild-type reference is sound and the problem is in the set-up, and the neutralised set-up is the next step; if they differ by 5~\kcalmol\ or more, the reference is unreliable and more replicas are needed for every structure.
 \todo{Replace this paragraph with the outcome of the two tests when they are finished.}
 
 A second point concerns how the two steps are compared. The barrier of TI2 collapse is measured from TI2, so a lower local barrier can arise if TI2 rises in energy relative to the transition region, and the two barriers sit on different energy scales; adding them would not describe the overall reaction.
@@ -283,7 +288,7 @@ The consistency criterion was defined after the first variant results were seen,
 \section{Conclusions}
 
 A two-step EVB model of the MHETase deacylation events, calibrated once on the wild type in a 25~\AA\ spherical droplet, reproduces the Pinto et al.\ barriers and reaction energies and gives stable, adequately sampled droplets.
-With the parameters held fixed, four variants change the free energy of the overall deacylation by up to 21~\kcalmol, which is not plausible for single substitutions, so the variant results cannot yet be interpreted.
+With the parameters held fixed, eight variants change the free energy of the overall deacylation by $-4$ to $+21$~\kcalmol, mostly upwards, which is not plausible for single substitutions, so the variant results cannot yet be interpreted.
 Wild-type calibration is therefore not sufficient to trust the set-up for variants, and the change of the overall reaction energy is a quick test to run first.
 A second wild-type replica and the neutralised-periphery set-up, followed by the remaining structures, will show whether the droplet can be made transferable.
 
