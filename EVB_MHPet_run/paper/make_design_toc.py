@@ -6,8 +6,8 @@ from matplotlib.patches import FancyBboxPatch, Rectangle
 plt.rcParams.update({"font.size":8})
 V=["WT","E226T","F415A","F415H","F424N","F424Q","F495A","F495I","H488A","R411A","R411Q","S131G","S416A","S416G","S419G","W397A"]
 # c = finished, clean window checks; f = finished, window check flagged; n = finished, not yet analysed; r = running; w = waiting
-S1=dict(zip(V,"c c c w c c c c c r w w w w c c".split()))
-S2=dict(zip(V,"c c f n c c c c c r w w w r c c".split()))
+S1=dict(zip(V,"c c c w c c c c c c w w w w c c".split()))
+S2=dict(zip(V,"c c f n c c c c c c w w w n c c".split()))
 
 sty={"c":("#1f5fa8","white","\u2713"),"f":("#e08a00","black","!"),"n":("#9ec3e6","black","?"),"r":("#b0b0b0","black","\u25b6"),"w":("white","0.4","\u2013")}
 lab={"c":"finished, clean","f":"finished, flagged","n":"finished, not analysed","r":"running","w":"waiting"}
@@ -28,7 +28,7 @@ for i,(h,t) in enumerate([("Calibrate","fit \u03b1 and H12 of each step\non the 
     if i<2: axB.annotate("",xy=(x+0.30,0.35),xytext=(x+0.275,0.35),arrowprops=dict(arrowstyle="->",lw=1.5))
 # C
 axC=fig.add_axes([0.14,0.03,0.84,0.37]);axC.set_xlim(0,16);axC.set_ylim(-0.7,3.3);axC.axis("off")
-fig.text(0.005,0.50,"C",fontsize=11,weight="bold",va="top"); fig.text(0.04,0.50,"Status of the 32 planned step calculations (29 December 2026)",fontsize=9,weight="bold",va="top")
+fig.text(0.005,0.50,"C",fontsize=11,weight="bold",va="top"); fig.text(0.04,0.50,"Status of the 32 planned step calculations (30 December 2026)",fontsize=9,weight="bold",va="top")
 for j,v in enumerate(V):
     axC.text(j+0.5,2.1,v,ha="center",rotation=45,fontsize=7,va="bottom")
     for row,(S,name) in enumerate([(S1,"Water attack"),(S2,"TI2 collapse")]):
