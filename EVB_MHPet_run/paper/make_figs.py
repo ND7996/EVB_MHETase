@@ -24,16 +24,17 @@ ax.legend(frameon=False,fontsize=7,loc="lower left"); ax.set_xticks([]); ax.set_
 ax.set_ylabel("free energy (kcal/mol)"); ax.set_ylim(-16,26)
 fig.tight_layout(); fig.savefig("figures/fig3_wt_two_step.png",dpi=300)
 # ---- Fig 5: droplet variants, change of reaction energies vs wild type
-names=["E226T","F424N","F424Q","F495A","F495I","H488A","S419G","W397A","R411A"]
-dr=dict(E226T=(0.14,-9.53),F424N=(21.97,-11.33),F424Q=(10.86,-17.07),F495A=(6.94,-21.51),F495I=(26.14,-17.82),H488A=(21.93,-24.64),S419G=(17.53,-14.68),W397A=(20.28,-11.70),R411A=(3.88,-16.58))
+names=["E226T","F424N","F424Q","F495A","F495I","H488A","S419G","W397A","R411A","S131G"]
+dr=dict(E226T=(0.14,-9.53),F424N=(21.97,-11.33),F424Q=(10.86,-17.07),F495A=(6.94,-21.51),F495I=(26.14,-17.82),H488A=(21.93,-24.64),S419G=(17.53,-14.68),W397A=(20.28,-11.70),R411A=(3.88,-16.58),S131G=(29.88,-24.32))
 Wd=(11.44,-21.89)
 def ch(k):
     return np.array([{0:dr[n][0]-Wd[0],1:dr[n][1]-Wd[1],2:dr[n][0]+dr[n][1]-Wd[0]-Wd[1]}[k] for n in names])
 fig,axs=plt.subplots(1,3,figsize=(7.4,2.9),sharey=True)
-xx=np.arange(9)
+xx=np.arange(10)
 for k,(ax,t) in enumerate(zip(axs,["Step 1 reaction energy","Step 2 reaction energy","Sum of both steps (R $\\to$ P)"])):
     ax.bar(xx,ch(k),0.6,color="#1f5fa8")
     ax.axhline(0,color="k",lw=.6); ax.set_xticks(xx); ax.set_xticklabels(names,rotation=40,ha="right"); ax.set_title(t,fontsize=8.5)
     for xi,v in zip(xx,ch(k)): ax.text(xi,v+(0.8 if v>=0 else -2.2),f"{v:+.1f}",ha="center",fontsize=5.5)
+axs[2].axhline(-4.64,color="0.4",lw=.8,ls="--")
 axs[0].set_ylabel("change vs wild type (kcal/mol)"); axs[0].set_ylim(-16,32)
 fig.tight_layout(); fig.savefig("figures/fig5_consistency.png",dpi=300)
