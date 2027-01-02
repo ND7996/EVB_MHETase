@@ -43,18 +43,18 @@ We discuss which features of the droplet could cause this, together with the oth
 
 \section{Introduction}
 
-Poly(ethylene terephthalate) (PET) is degraded by the two-enzyme system of \textit{Ideonella sakaiensis}: PETase releases MHET, and MHETase hydrolyses MHET to terephthalic acid (TPA) and ethylene glycol.\cite{Palm2019,Knott2020,Sagong2020}
+Poly(ethylene terephthalate) (PET) is degraded by the two-enzyme system of \textit{Ideonella sakaiensis}:\cite{Yoshida2016} PETase releases MHET, and MHETase hydrolyses MHET to terephthalic acid (TPA) and ethylene glycol.\cite{Palm2019,Knott2020,Sagong2020}
 MHETase is a serine hydrolase. In its deacylation half-reaction the acyl carbon of the TPA-derived acyl-enzyme is bonded to the catalytic serine.
 A water molecule, activated through a histidine--aspartate relay, attacks this carbon; the tetrahedral intermediate (TI2 in the notation of Pinto et al.) then collapses, the serine bond breaks, and TPA is released.\cite{Pinto2021} A substitution could affect these two events differently, because each activation barrier is measured from a different starting state.
-Variants of the enzyme are being engineered to speed up PET depolymerisation, and a quick way to rank variants by their effect on the chemical step would help to choose which ones to make.
+Structures of both enzymes are known,\cite{Joo2018,Palm2019} and variants of PET-degrading enzymes have been engineered to speed up depolymerisation,\cite{Austin2018,Tournier2020,Knott2020} so a quick way to rank variants by their effect on the chemical step would help to choose which ones to make.
 
 Quantum-mechanical/molecular-mechanical (QM/MM) calculations describe the chemistry, but their sampling is expensive.
 Pinto et al.\ used B3LYP/MM umbrella sampling and reported a local barrier of 19.35 $\pm$ 0.15~\kcalmol\ for water attack and a small local barrier of 1.86 $\pm$ 0.08~\kcalmol\ for collapse of the intermediate.\cite{Pinto2021}
 Other studies describe the same chemistry differently: Knott et al.\ found no metastable tetrahedral basin along their minimum free-energy path,\cite{Knott2020} and Platero-Rochart et al.\ estimated one overall barrier of 18.22~\kcalmol\ from steered DFTB3/MM dynamics.\cite{PlateroRochart2023}
-These calculations treat the wild type, and are too expensive for many variants with adequate sampling.
+QM/MM calculations have also been used for the related PETase.\cite{Boneta2021} These calculations treat the wild type, and are too expensive for many variants with adequate sampling.
 
-The empirical valence bond (EVB) approach represents the reacting system by a small number of valence-bond states whose energies come from a classical force field, mixed through an off-diagonal coupling.\cite{WarshelWeiss1980}
-After a few parameters are calibrated on a reference reaction, the model can be sampled for many structures at force-field cost.
+The empirical valence bond (EVB) approach represents the reacting system by a small number of valence-bond states whose energies come from a classical force field, mixed through an off-diagonal coupling.\cite{WarshelWeiss1980,Aqvist1993,Kamerlin2011}
+After a few parameters are calibrated on a reference reaction, the model can be sampled for many structures at force-field cost; EVB has been used for serine proteases and for the effect of mutations on catalytic free energies.\cite{Warshel1989,Hwang1987,Warshel2003}
 A spherical droplet with a SCAAS boundary\cite{KingWarshel1989} keeps the system small: a droplet around the reacting groups needs about 10\,000 particles, and each structure and step can be run on one GPU in less than a day.
 The calibration fixes the wild type at the reference; what matters for a variant screen is whether the same parameters remain meaningful when the environment changes.
 This is a question of transferability, and it depends on the boundary treatment as well as on the force field.
@@ -122,7 +122,7 @@ Sampling uses 51~$\lambda$ windows, a 0.5~fs time step, 2\,500 equilibration and
 Step~1 carries two flat-bottom restraints that keep the reacting water in a reactive pose: C1--Ow $\le 4.0$~\AA\ and Hw2--NE2 $\le 2.5$~\AA\ (force constant 10~\kcalmol~\AA$^{-2}$).
 A pre-check stops step~1 if, after equilibration, the reacting water lies beyond 4.25~\AA\ of C1 or its transferred proton beyond 3.0~\AA\ of NE2.
 Each profile is built from one replica. A window check verifies energy-gap coverage between windows and flags gaps, holes and drift, and a structure is used only if both of its steps pass.
-All simulations use OpenMM\cite{Eastman2017} with EVBOpenMM \todo{cite the EVBOpenMM release or repository and the pinned revision}.
+All simulations use OpenMM\cite{Eastman2017} with EVBOpenMM\cite{EVBOpenMM} (pinned revision dedf301). Other EVB programs exist, such as Q.\cite{Marelius1998,Bauer2018} \todo{check the EVBOpenMM citation (authors, year, any release or DOI) with its developers}
 On a Tesla K20c GPU one step of one structure takes 16 to 18~h of sampling (about 22~h on a Quadro K5000).
 
 \subsection{Structures and the consistency test}
@@ -299,7 +299,7 @@ First, the droplet sphere is mostly enzyme, with the solvent as a cap on one sid
 The charge correction uses the net charge inside the sphere, but a different charge inside the sphere changes the field at the reacting groups.
 Charge alone does not explain the results, as the E226T and F495A comparison shows.
 Second, the enzyme outside the sphere is frozen, unsolvated and not neutralised, so the field at the reacting groups includes unscreened charges from outside the sphere.
-Either feature can shift the energy of one valence-bond state relative to the other, which a fixed $\alpha$ cannot absorb.
+Either feature can shift the energy of one valence-bond state relative to the other, which a fixed $\alpha$ cannot absorb. Our plain Coulomb treatment is also a candidate: a local reaction field method\cite{Lee1992} is an alternative treatment of long-range electrostatics in spherical systems.
 Third, each value is one replica. Random noise would scatter the shifts in both directions, whereas eight of ten are positive, so a systematic offset is more likely; but if the wild-type replica itself is off, every variant is shifted against it in the same way.
 
 The second wild-type replica (Results) has been run. It differs from the first by 4.6~\kcalmol\ in the overall energy, so single-replica values are uncertain by several \kcalmol, and shifts of 4~\kcalmol\ or less cannot be interpreted.
